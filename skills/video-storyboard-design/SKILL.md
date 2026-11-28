@@ -29,6 +29,8 @@ Trước khi duyệt storyboard explainer/vlog có avatar, đọc [chuẩn chuy�
 
 Khi yêu cầu ba draft nâng cấp hoặc phản biện sáng tạo, đọc [review sáng tạo](references/creative-review.md): tổ chức các góc nhìn chuyên môn, review toàn bài theo bằng chứng và lập kế hoạch sửa cụ thể từng cảnh trước mỗi lượt; không tự nhận đã có chuyên gia độc lập.
 
+Cảnh cần hình sinh bằng AI (b-roll, cảnh minh hoạ, ảnh tĩnh → chuyển động) thì ghi thẻ cảnh "Nguồn hình: genvideo" kèm **khối genvideo** đủ trường (định nghĩa chuẩn ở skill `video-scene-generation`, không chép lại); clip 4–8 s, thiếu thì chia cảnh. Mặt người thật không đi đường này (`avatar-create`).
+
 ## Giao tiếp và review
 
 Giao file storyboard, tóm tắt ý tưởng, lựa chọn motion, nguồn/quyền, chi phí và điểm cần người dùng quyết. Nếu được giao dựng video đầy đủ, theo [workflow chung](../video-routing/references/video-workflow.md): draft 1 → agent xem/nghe trực tiếp, đề xuất và sửa → draft 2 → xem/nghe, đề xuất sáng tạo phù hợp và sửa → draft 3; kiểm và bàn giao cả ba để người dùng chọn. Pilot ngắn không tính draft. Nếu không thể xem hoặc nghe trực tiếp, ghi rõ chưa kiểm, không tự nhận đã review và báo phần phụ thuộc chưa hoàn thành. Không tự mở thêm vòng sau draft 3 nếu chưa được giao.

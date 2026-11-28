@@ -41,6 +41,8 @@ metadata:
 
 Đầu ra cuối là **một** `STORYBOARD.md`; các file trên là bước trung gian. Ví dụ điền sẵn: [example-storyboard](references/example-storyboard.md).
 
+Cảnh chèn hoặc hoạt cảnh sinh bằng AI: manifest tài nguyên (bước 5) có loại `genvideo`, mỗi dòng mang **khối genvideo** (định nghĩa chuẩn ở skill `video-scene-generation`) cộng vị trí trong timeline; clip 4–8 s, đầu ra nội bộ tới khi chủ máy quyết giấy phép.
+
 Hỏng ở bước nào thì sửa tại bước đó rồi chạy lại kiểm của bước, không nhảy qua.
 
 ## Thư viện (đọc khi tới bước tương ứng)

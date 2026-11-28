@@ -53,6 +53,8 @@ hình, B-roll, đồ hoạ, caption, nhạc, tên gọi. **Đổi một vai trò
 nó**; đổi người dẫn mà giữ giọng hay B-roll cũ là chưa đổi. Dùng bảng ở
 [`references/role-matrix.md`](references/role-matrix.md).
 
+Beat cần thay tư liệu mẫu bằng cảnh sinh: đánh dấu mã beat → mã cảnh và điền **khối genvideo** (định nghĩa chuẩn ở skill `video-scene-generation`); ảnh đầu lấy từ media của người dùng, không từ mẫu. Không tái tạo người hay thương hiệu có trong mẫu bằng cảnh sinh.
+
 Giọng người trong mẫu **không bao giờ** được nhân bản, kể cả khi `approved`. Giọng dùng là giọng
 của chính người dùng đã đồng ý (qua `agent-voice-studio`), hoặc giọng tổng hợp thiết kế mới.
 
