@@ -2,7 +2,7 @@
 
 Sinh cảnh minh hoạ 4–8 giây từ chữ, hoặc từ chữ + ảnh khung đầu/cuối, bằng model MiniMax-H3 chạy qua engine FreeVideo ngay trên GPU NVIDIA của máy. Clip ra có hình 24 fps và âm thanh stereo do model tạo.
 
-> **Trạng thái:** chạy qua `video-studio genvideo` (`doctor`, `plan`, `generate`). Engine và model nằm ngoài Git, ở runtime OpcOS; chưa có receipt `opcos-runtime`, cài theo các bước dưới. **Đầu ra chỉ dùng nội bộ cho tới khi chủ máy quyết CQ2 (quyết định giấy phép đầu ra của chủ máy; xem mục "Nguồn và quyền sử dụng").** Ngày 29/11/2026, mã tại `95b58ea`, hai lượt thật qua chính lệnh `genvideo generate`, preset `final`: chữ → video 8 s (mã 0, 554,6 s gồm ~75 s mã hoá prompt mới; 1344×768, 24 fps, 2 kênh, 8,000 s) và ảnh → video 5 s với `--first-frame` (mã 0, 311,3 s; 1344×768, 24 fps, 2 kênh, 5,175 s); không kết nối mạng ra ngoài (lấy mẫu 5 s), không ghi ngoài thư mục engine. **Chưa chạy thật qua lệnh:** `--last-frame`, preset `draft`, preset `quality` (BENCH đo engine trực tiếp cho draft/quality).
+> **Trạng thái:** chạy qua `video-studio genvideo` (`doctor`, `plan`, `generate`). Engine và model nằm ngoài Git, ở runtime OpcOS; chưa có receipt `opcos-runtime`, cài theo các bước dưới. **Đầu ra chỉ dùng nội bộ cho tới khi chủ máy quyết CQ2 (quyết định giấy phép đầu ra của chủ máy; xem mục "Nguồn và quyền sử dụng").** Ngày 29/11/2026, mã tại `95b58ea`, hai lượt thật qua chính lệnh `genvideo generate`, preset `final`: chữ → video 8 s (mã 0, 554,6 s gồm ~75 s mã hoá prompt mới; 1344×768, 24 fps, 2 kênh, 8,000 s) và ảnh → video 5 s với `--first-frame` (mã 0, 311,3 s; 1344×768, 24 fps, 2 kênh, 5,175 s); không kết nối mạng ra ngoài (lấy mẫu 5 s), không ghi ngoài thư mục engine. Lượt thứ ba, cũng ngày 29/11/2026: `--preset draft --seconds 5 --first-frame --last-frame` (task fl2va; mã 0, 252 s, engine 245,8 s; 960×544, 24 fps, 2 kênh, 5,175 s; khung đầu và cuối khớp ảnh vào; không kết nối mạng ra ngoài; thư mục tạm đã dọn). **Chưa chạy thật qua lệnh:** preset `quality` (BENCH đo engine trực tiếp).
 
 ## Khi nào dùng engine nào
 
@@ -126,7 +126,7 @@ python -m video_studio genvideo generate --preset final --prompt-file <trạm>/p
   --first-frame <trạm>/proj/S03-first.png --seconds 8 --seed 1247 --scene-id S03 --out <trạm>/proj/genvideo --json
 ```
 
-- `--preset draft|final|quality` (mặc định `final`), `--seconds` nguyên trong khoảng của preset (mặc định là mức tối đa), `--seed` (mặc định 1247), `--scene-id` (mặc định `clip`), `--timeout` giây 60–14400 (mặc định 2400), `--first-frame`, `--last-frame` (chưa chạy thật qua lệnh; BENCH đo engine trực tiếp).
+- `--preset draft|final|quality` (mặc định `final`), `--seconds` nguyên trong khoảng của preset (mặc định là mức tối đa), `--seed` (mặc định 1247), `--scene-id` (mặc định `clip`), `--timeout` giây 60–14400 (mặc định 2400), `--first-frame`, `--last-frame`. Preset `quality` chưa chạy thật qua lệnh (BENCH đo engine trực tiếp).
 - File ra chỉ có một: `<out>/<scene-id>-<seed>.mp4`. File đã có thì lệnh dừng mã 2; đổi `--scene-id` hoặc `--seed`.
 
 ### Ba preset
