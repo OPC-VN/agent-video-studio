@@ -1,0 +1,254 @@
+{
+  "duration": 44,
+  "width": 720,
+  "height": 1280,
+  "fps": 30,
+  "project": [
+    105.85,
+    21.02
+  ],
+  "radiusMeters": 260,
+  "tileUrl": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/{z}/{y}/{x}.jpg",
+  "tileMaxZoom": 14,
+  "borderFile": null,
+  "islands": [],
+  "camera": [
+    [
+      0,
+      107.4,
+      15.4,
+      4.65,
+      0,
+      0
+    ],
+    [
+      2.4,
+      107.2,
+      16,
+      4.9,
+      0,
+      -3
+    ],
+    [
+      3.9,
+      105.85,
+      20.6,
+      9.25,
+      5,
+      0
+    ],
+    [
+      6.2,
+      105.85,
+      21.016,
+      13.6,
+      22,
+      1
+    ],
+    [
+      9.5,
+      105.85,
+      21.017,
+      14.05,
+      39,
+      5
+    ],
+    [
+      12,
+      105.85,
+      21.017,
+      14.18,
+      46,
+      9
+    ],
+    [
+      17.6,
+      105.85,
+      21.017,
+      14.15,
+      57,
+      27
+    ],
+    [
+      21,
+      105.85,
+      21.017,
+      13.87,
+      52,
+      18
+    ],
+    [
+      27,
+      105.85,
+      21.017,
+      13.73,
+      45,
+      7
+    ],
+    [
+      31.1,
+      105.849,
+      21.019,
+      13.6,
+      35,
+      3
+    ],
+    [
+      33.6,
+      105.87,
+      21.036,
+      12.45,
+      10,
+      -3
+    ],
+    [
+      37.8,
+      105.871,
+      21.036,
+      12.55,
+      7,
+      -9
+    ],
+    [
+      41.2,
+      105.85,
+      21.017,
+      13.8,
+      45,
+      6
+    ],
+    [
+      44,
+      105.85,
+      21.017,
+      14.12,
+      54,
+      16
+    ]
+  ],
+  "beats": [
+    {
+      "id": "b1",
+      "start": 0,
+      "end": 6,
+      "kind": "hook",
+      "text": "Điền nguyên văn câu đọc của nhịp đã chốt.",
+      "tag": "BẢN ĐỒ KHU VỰC",
+      "title": "QUY MÔ ĐỊA ĐIỂM",
+      "line": "ĐIỀN TỪ KHÓA CỦA NHỊP"
+    },
+    {
+      "id": "b2",
+      "start": 6,
+      "end": 12,
+      "kind": "location",
+      "text": "Điền nguyên văn câu đọc của nhịp đã chốt.",
+      "tag": "BẢN ĐỒ KHU VỰC",
+      "title": "ĐỊA ĐIỂM MẪU",
+      "line": "ĐIỀN TỪ KHÓA CỦA NHỊP"
+    },
+    {
+      "id": "b3",
+      "start": 12,
+      "end": 18,
+      "kind": "orbit",
+      "text": "Điền nguyên văn câu đọc của nhịp đã chốt.",
+      "tag": "BẢN ĐỒ KHU VỰC",
+      "title": "MỘT GÓC NHÌN",
+      "line": "ĐIỀN TỪ KHÓA CỦA NHỊP"
+    },
+    {
+      "id": "b4",
+      "start": 18,
+      "end": 26,
+      "kind": "numbers",
+      "text": "Điền nguyên văn câu đọc của nhịp đã chốt.",
+      "tag": "BẢN ĐỒ KHU VỰC",
+      "title": "BA MỐC CHÍNH",
+      "line": "ĐIỀN TỪ KHÓA CỦA NHỊP"
+    },
+    {
+      "id": "b5",
+      "start": 26,
+      "end": 32,
+      "kind": "evidence",
+      "text": "Điền nguyên văn câu đọc của nhịp đã chốt.",
+      "tag": "BẢN ĐỒ KHU VỰC",
+      "title": "NGUỒN SỐ LIỆU",
+      "line": "ĐIỀN TỪ KHÓA CỦA NHỊP"
+    },
+    {
+      "id": "b6",
+      "start": 32,
+      "end": 39,
+      "kind": "route",
+      "text": "Điền nguyên văn câu đọc của nhịp đã chốt.",
+      "tag": "BẢN ĐỒ KHU VỰC",
+      "title": "TUYẾN KẾT NỐI",
+      "line": "ĐIỀN TỪ KHÓA CỦA NHỊP"
+    },
+    {
+      "id": "b7",
+      "start": 39,
+      "end": 44,
+      "kind": "cta",
+      "text": "Điền nguyên văn câu đọc của nhịp đã chốt.",
+      "tag": "BẢN ĐỒ KHU VỰC",
+      "title": "BẠN NGHĨ SAO?",
+      "line": "ĐIỀN TỪ KHÓA CỦA NHỊP"
+    }
+  ],
+  "branding": {
+    "project": "TÊN CHỦ ĐỀ",
+    "place": "ĐỊA DANH · TỈNH / THÀNH",
+    "site": "Tên điểm ghim",
+    "siteLabel": "Phạm vi minh họa"
+  },
+  "hook": {
+    "value": "48",
+    "unit": "HA",
+    "label": "SỐ LIỆU GIẢ LẬP"
+  },
+  "stats": [
+    {
+      "value": "48",
+      "unit": "ha",
+      "label": "Diện tích"
+    },
+    {
+      "value": "120",
+      "unit": "tỷ",
+      "label": "Mức đầu tư"
+    },
+    {
+      "value": "01/2026",
+      "unit": "",
+      "label": "Khởi công"
+    }
+  ],
+  "sources": [
+    {
+      "name": "NGUỒN 1",
+      "title": "Tiêu đề bài nguồn",
+      "value": "48",
+      "detail": "Số liệu giả lập để kiểm bố cục"
+    },
+    {
+      "name": "NGUỒN 2",
+      "title": "Tiêu đề bài nguồn",
+      "value": "120",
+      "detail": "Số liệu giả lập để kiểm bố cục"
+    },
+    {
+      "name": "NGUỒN 3",
+      "title": "Tiêu đề bài nguồn",
+      "value": "01/2026",
+      "detail": "Số liệu giả lập để kiểm bố cục"
+    }
+  ],
+  "cta": {
+    "question": "Bạn muốn xem khu vực nào tiếp theo?",
+    "button": "Bình luận nhé!"
+  },
+  "attribution": "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2025)."
+}

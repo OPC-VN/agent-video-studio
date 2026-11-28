@@ -1,0 +1,59 @@
+* { box-sizing:border-box }
+html,body { margin:0; width:100%; height:100%; background:#0a151c; overflow:hidden }
+body { font-family:Arial,sans-serif; color:#fff; -webkit-font-smoothing:antialiased }
+#map-short { width:100%; height:100%; position:relative; overflow:hidden; isolation:isolate }
+#satellite,.shade,.zoom-flash { position:absolute; inset:0; width:100%; height:100% }
+#satellite { object-fit:cover }
+.shade { background:linear-gradient(180deg,rgba(3,12,19,.94),rgba(4,14,22,.65) 18%,transparent 39%,transparent 54%,rgba(3,10,17,.52) 70%,rgba(3,10,17,.97) 99%);pointer-events:none }
+.zoom-flash { pointer-events:none; background:radial-gradient(ellipse at center,transparent 12%,rgba(183,223,255,.22) 78%,#d7eaff 100%); opacity:0 }
+.title-band { position:absolute; left:80px; right:80px; top:146px; text-align:center }
+.identity { display:inline-flex; align-items:center; gap:13px; background:#0b202d; padding:14px 24px; border:1px solid #396376; border-radius:8px; font-size:22px; font-weight:700; letter-spacing:.16em;color:#bfe8fa }
+.node-mark { width:12px; height:12px; border:2px solid #3dd6f5; transform:rotate(45deg) }
+.hook { margin-top:30px; color:#ffc83d }
+.hook-value { font-size:clamp(108px,20vw,216px); line-height:1.07; font-weight:950; letter-spacing:-.09em; padding-right:.09em; white-space:nowrap; text-shadow:0 5px 30px #101a22 }
+.hook-unit { font-size:67px; margin-top:4px; font-weight:900; line-height:1.12; letter-spacing:.2em; padding-left:.2em }
+.hook-label { margin-top:11px; color:#fff0bf; font-size:20px; letter-spacing:.19em; font-weight:700 }
+.headline { position:absolute; inset:108px 0 auto; margin:0 }
+.headline-tag { color:#83dafd; font-size:24px; font-weight:800; letter-spacing:.2em }
+h1 { margin:12px auto 0; color:#fff; font-size:66px; font-weight:950; line-height:1.06; letter-spacing:-.055em; text-shadow:0 5px 20px #041019; max-width:930px }
+.pin,.site-label,.route-point,.viewer,.island-label { position:absolute; pointer-events:none }
+.pin { width:80px; height:104px; margin-left:-40px; margin-top:-98px; filter:drop-shadow(0 0 13px #eca725) }
+.pin svg { width:80px; height:104px; fill:#ffc83d }
+.pin svg circle { fill:#382807 }
+.pulse { position:absolute; width:112px; height:50px; bottom:-20px; left:-16px; border:5px solid #ffc83d; border-radius:50% }
+.site-label,.island-label { white-space:nowrap; background:#091e29ee; border:1px solid #547684; padding:8px 13px; border-radius:7px; color:#d4f1ff; font-size:22px; font-weight:750 }
+.site-label { color:#ffe1a0; border-color:#ffc83d88 }
+.island-label { font-size:17px;letter-spacing:.06em }
+.route-point { white-space:nowrap; display:flex;align-items:center;gap:7px;color:#d8f8ff; font-size:24px; font-weight:800 }
+.route-point i { width:21px; height:21px; border-radius:50%; border:5px solid #3dd6f5; background:#0c2735; box-shadow:0 0 16px #3dd6f5 }
+.route-point span { padding:9px 12px; border:1px solid #3dd6f5; border-radius:7px; background:#0a2130ee }
+.viewer svg { height:65px; width:46px; fill:none; stroke:white; stroke-width:4; stroke-linecap:round; display:block }
+.viewer span { color:#fff; background:#101a21; padding:3px 8px }
+.card-band { position:absolute; top:1245px; left:80px; right:80px; border-radius:20px; min-height:200px }
+.location,.route-card { display:flex;align-items:center;gap:28px; padding:30px 40px; background:linear-gradient(120deg,#0a2537 0%,#091d28 100%); border:1px solid #497288 }
+.location small,.route-card small { display:block; color:#83dafd; font-size:21px; font-weight:800; letter-spacing:.2em }
+.location b,.location div>span { display:block; margin-top:9px }
+.location b { font-size:41px;letter-spacing:-.02em }
+.location div>span { color:#b9d6df; font-size:27px }
+.mini-map { width:142px; height:142px; border-radius:50%; border:2px solid #54849b; background:repeating-radial-gradient(circle at center,#183243 0 18px,#3a6275 19px,#183243 21px 37px); flex:none; display:grid; place-items:center }
+.mini-pin { width:19px; height:19px; border-radius:50%; background:#ffc83d; box-shadow:0 0 0 8px #ffc83d40 }
+.stats { display:grid; grid-template-columns:repeat(3,1fr); align-items:stretch; gap:12px }
+.stat { min-width:0; padding:27px 13px 25px; display:flex; align-items:center; flex-direction:column; justify-content:center; background:#0e2230; border:1px solid #396175; border-radius:15px }
+.stat strong { font-size:53px; color:#ffc83d; line-height:1.1; letter-spacing:-.065em; white-space:nowrap; font-variant-numeric:tabular-nums }
+.stat small { color:#9ecddb; font-size:24px; margin-top:4px }
+.stat span { color:#eff8fc; font-size:22px; margin-top:9px; text-align:center }
+.source { background:#f2ecde; color:#162632; padding:26px 32px; border-radius:15px; box-shadow:0 16px 40px #0008; border-left:8px solid #ffc83d }
+.source small,.source strong,.source span { display:block }
+.source small { color:#1b4a64; font-size:19px;font-weight:900;letter-spacing:.15em }
+.source strong { margin:12px 0 11px; font-size:32px; font-weight:800 }
+.source mark { display:inline-block; max-width:100%; position:relative; font-size:44px; font-weight:900; background:linear-gradient(0deg,transparent 7%,#ffc83d 8% 87%,transparent 88%); padding:0 9px; color:#172a36 }
+.source span { margin-top:9px; font-size:22px }
+.route-card { display:grid; gap:7px; grid-template-columns:1fr auto; align-items:center }
+.route-card strong { grid-row:1/3; grid-column:2; color:#3dd6f5; font-size:65px; letter-spacing:-.05em;white-space:nowrap }
+.route-card span { font-size:31px; font-weight:800 }
+.cta { background:#ffc83d; color:#12212a; text-align:center; padding:36px 30px; font-size:53px; font-weight:900; box-shadow:0 12px 40px #0008 }
+.cta span { display:inline-block; background:#13222b; color:#fff3c9; padding:13px 23px; border-radius:8px; margin-top:19px; font-size:27px; font-weight:750 }
+.line { position:absolute; top:1615px; left:80px; right:80px; text-align:center; color:#c4edff; font-size:28px; font-weight:800; letter-spacing:.06em; line-height:1.22; min-height:39px;text-shadow:0 4px 10px #02080e }
+.bottom { position:absolute; top:1751px; left:80px; right:80px; text-align:center; color:#bad6df; font-size:19px; letter-spacing:.05em }
+.progress { margin:22px auto 0; width:320px; height:4px; background:#82adbf44; border-radius:2px; overflow:hidden }
+.progress>div { background:#ffc83d; height:100%; width:0 }

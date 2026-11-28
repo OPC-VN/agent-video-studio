@@ -1,0 +1,176 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Satellite capture</title>
+<style>
+html,body,#map{margin:0;width:100%;height:100%;overflow:hidden;background:#122130}
+.maplibregl-canvas{position:absolute;inset:0}
+.maplibregl-control-container{display:none}
+</style>
+<div id="map"></div>
+<script src="/maplibre.js"></script>
+<script>
+const clamp = n => Math.max(0, Math.min(1,n));
+const lerp = (a,b,k) => a + (b-a)*k;
+const ramp = (t,a,b) => clamp((t-a)/(b-a));
+const line = coordinates => ({type:'LineString',coordinates});
+const feature = geometry => ({type:'Feature',properties:{},geometry});
+const polygon = coordinates => ({type:'Polygon',coordinates});
+function takeLine(points, progress) {
+  const lengths = points.slice(1).map((p,i) => {
+    const q=points[i];
+    return Math.hypot((p[0]-q[0])*Math.cos(p[1]*Math.PI/180),p[1]-q[1]);
+  });
+  let left=lengths.reduce((a,b)=>a+b,0)*progress;
+  const result=[points[0]];
+  for(let i=0;i<lengths.length;i++){
+    if(left<=lengths[i]){
+      const d=lengths[i] ? left/lengths[i] : 0;
+      result.push(points[i].map((n,j)=>lerp(n,points[i+1][j],d)));
+      break;
+    }
+    left-=lengths[i];
+    result.push(points[i+1]);
+  }
+  return result.length>1 ? result : [points[0],points[0]];
+}
+function circle(center, meters) {
+  return Array.from({length:81},(_,i) => {
+    const theta=i/80*Math.PI*2;
+    return [
+      center[0]+Math.cos(theta)*meters/(111320*Math.cos(center[1]*Math.PI/180)),
+      center[1]+Math.sin(theta)*meters/110574,
+    ];
+  });
+}
+function camera(keys,t) {
+  const i=keys.findIndex(k=>k[0]>t);
+  if(i===0)return keys[0].slice(1);
+  if(i<0)return keys.at(-1).slice(1);
+  const a=keys[i-1], b=keys[i];
+  const u=ramp(t,a[0],b[0]);
+  const k=u*u*(3-2*u);
+  return a.slice(1).map((n,j)=>lerp(n,b[j+1],k));
+}
+window.init = async job => {
+  const ring=circle(job.project,job.radiusMeters);
+  const [x,y]=job.project;
+  const outside=[[x-1.5,y-1.5],[x+1.5,y-1.5],[x+1.5,y+1.5],[x-1.5,y+1.5],[x-1.5,y-1.5]];
+  const borderLine = job.border;
+  const borderParts=borderLine ? borderLine.coordinates : [];
+  const outline = (p) => ({type:'FeatureCollection',features:borderParts.map(part=>feature(line(takeLine(part,p))))});
+  const first=camera(job.camera,0);
+  const sources={
+    satellite:{type:'raster', tiles:[job.tileUrl], tileSize:256, maxzoom:job.tileMaxZoom},
+    outline:{type:'geojson',data:outline(0)},
+    dim:{type:'geojson',data:feature(polygon([outside,ring.slice().reverse()]))},
+    site:{type:'geojson',data:feature(line(ring))},
+    route:{type:'geojson',data:feature(line([job.project,job.project]))},
+    points:{type:'geojson',data:{type:'FeatureCollection',features:(job.islands ?? []).map(p=>feature({type:'Point',coordinates:p}))}},
+  };
+  const secondaryRoutes=(job.secondaryRoutes ?? []).slice(0,2);
+  const additionalLayers=[];
+  for (const [i, secondary] of secondaryRoutes.entries()) {
+    const id='secondary-'+i;
+    sources[id]={type:'geojson',data:feature(line([secondary.coordinates[0],secondary.coordinates[0]]))};
+    additionalLayers.push({id,type:'line',source:id,layout:{'line-cap':'round','line-join':'round'},
+      paint:{'line-color':secondary.color || (i===0 ? '#3DD6F5' : '#B59DFF'),'line-width':4,'line-opacity':0}});
+  }
+  const connector=job.connector;
+  const curve=connector ? Array.from({length:81},(_,i)=>{
+    const q=i/80;
+    return connector.start.map((n,j)=>(1-q)**2*n+2*q*(1-q)*connector.control[j]+q**2*connector.end[j]);
+  }) : [];
+  if (connector) {
+    sources.connector={type:'geojson',data:feature(line([curve[0],curve[0]]))};
+    additionalLayers.push({id:'connector',type:'line',source:'connector',
+      paint:{'line-color':'#3DD6F5','line-width':4,'line-dasharray':[2,2],'line-opacity':0}});
+  }
+  const layers=[
+    {id:'paper',type:'background',paint:{'background-color':'#122130'}},
+    {id:'imagery',type:'raster',source:'satellite',paint:{'raster-fade-duration':0,'raster-saturation':0.06}},
+    {id:'country-glow',type:'line',source:'outline',paint:{'line-color':'#FFC83D','line-width':10,'line-blur':7}},
+    {id:'country',type:'line',source:'outline',paint:{'line-color':'#FFD876','line-width':2.3}},
+    {id:'country-islands',type:'circle',source:'points',paint:{'circle-color':'#FFD876','circle-radius':3,'circle-stroke-color':'#141B20','circle-stroke-width':1}},
+    {id:'local-dim',type:'fill',source:'dim',paint:{'fill-color':'#030910','fill-opacity':0}},
+    {id:'site-glow',type:'line',source:'site',paint:{'line-color':'#FFAD30','line-width':16,'line-blur':9,'line-opacity':0}},
+    {id:'site',type:'line',source:'site',paint:{'line-color':'#FFC83D','line-width':3,'line-opacity':0}},
+    {id:'route-shade',type:'line',source:'route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#073343','line-width':10}},
+    {id:'route',type:'line',source:'route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#3DD6F5','line-width':4.5}},
+  ];
+  layers.push(...additionalLayers);
+  const map=new maplibregl.Map({
+    container:'map',style:{version:8,sources,layers},center:first.slice(0,2),zoom:first[2],
+    pitch:first[3],bearing:first[4],interactive:false, attributionControl:false,
+    fadeDuration:0,maxTileCacheSize:150,preserveDrawingBuffer:true,
+  });
+  const tileErrors=[];
+  map.on('error',ev => {tileErrors.push(String(ev.error?.message||ev.error));});
+  async function settled() {
+    await new Promise((resolve,reject) => {
+      const done=()=>{clearTimeout(timer);resolve()};
+      const timer=setTimeout(()=>{map.off('idle',done);reject(new Error('Map tiles timed out: '+tileErrors.slice(-3).join('; ')))},14000);
+      map.once('idle',done);
+      map.triggerRepaint();
+    });
+  }
+  await settled();
+  let outlineValue=-1;
+  let routeValue=-1;
+  window.captureFrame = async t => {
+    const [lng,lat,zoom,pitch,bearing]=camera(job.camera,t);
+    map.jumpTo({center:[lng,lat],zoom,pitch,bearing});
+    const beats=job.beats;
+    const moment=kind=>beats.find(b=>b.kind===kind)?.start ?? 999;
+    const location=moment('location');
+    const numbers=moment('numbers');
+    const routeStart=moment('route');
+    const cta=moment('cta');
+    const site=ramp(t,location-.4,location+.6)*(1-ramp(t,routeStart-.5,routeStart+1.2))+ramp(t,cta+.2,cta+1.2);
+    const phase=ramp(t,numbers-1,numbers+.6)*(1-ramp(t,routeStart-.8,routeStart+.8));
+    const borderVis=1-ramp(t,3,4.8);
+    const draw=ramp(t,0,2.2);
+    if(draw!==outlineValue){
+      map.getSource('outline').setData(outline(draw));
+      outlineValue=draw;
+    }
+    map.setPaintProperty('country','line-opacity',borderVis);
+    map.setPaintProperty('country-glow','line-opacity',borderVis*.8);
+    map.setPaintProperty('country-islands','circle-opacity',borderVis*ramp(t,1.2,2.7));
+    map.setPaintProperty('country-islands','circle-stroke-opacity',borderVis*ramp(t,1.2,2.7));
+    map.setPaintProperty('imagery','raster-saturation',0.06-.52*phase);
+    map.setPaintProperty('local-dim','fill-opacity',Math.min(.78,.34*site+.42*phase));
+    map.setPaintProperty('site','line-opacity',site*.95);
+    map.setPaintProperty('site-glow','line-opacity',site*.9);
+    const progress=ramp(t,routeStart+1,routeStart+5.1);
+    if(job.route?.coordinates?.length>1 && routeValue!==progress){
+      map.getSource('route').setData(feature(line(takeLine(job.route.coordinates,progress))));
+      routeValue=progress;
+    }
+    const routeAlpha=job.route ? ramp(t,routeStart+.8,routeStart+1.25)*(1-ramp(t,cta-.5,cta+.5)) : 0;
+    map.setPaintProperty('route','line-opacity',routeAlpha);
+    map.setPaintProperty('route-shade','line-opacity',routeAlpha);
+    for (const [i, secondary] of secondaryRoutes.entries()) {
+      const id='secondary-'+i;
+      const amount=ramp(t,routeStart+1.35+i*.5,routeStart+5.3+i*.5);
+      map.setPaintProperty(id,'line-opacity',routeAlpha);
+      map.getSource(id).setData(feature(line(takeLine(secondary.coordinates,amount))));
+    }
+    if (connector) {
+      const beat=beats.find(b=>b.kind==='connector');
+      const amount=beat ? ramp(t,beat.start+.2,beat.end-.4) : 0;
+      const opacity=beat&&t>=beat.start&&t<beat.end ? Math.min(1,amount*6) : 0;
+      map.setPaintProperty('connector','line-opacity',opacity);
+      map.getSource('connector').setData(feature(line(takeLine(curve,amount))));
+    }
+    await settled();
+    if(tileErrors.length)throw new Error('Satellite layer error: '+tileErrors[0]);
+    const project=map.project(job.project);
+    const start=map.project(job.route?.start || job.project);
+    const destination=map.project(job.route?.destination || job.project);
+    return {
+      data:map.getCanvas().toDataURL('image/jpeg',.91).split(',')[1],
+      points:[project,start,destination,...(job.islands ?? []).map(p=>map.project(p))].map(p=>[Math.round(p.x),Math.round(p.y)]),
+    };
+  };
+};
+</script>

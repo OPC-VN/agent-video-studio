@@ -1,0 +1,49 @@
+{
+  "status": "draft",
+  "baseline": "not_run",
+  "skill": "short-map-bds",
+  "cases": [
+    {
+      "id": "project",
+      "prompt": "Làm video bản đồ 9:16 về một khu đô thị từ brief, vị trí, ba số liệu và tuyến lái xe đã xác minh.",
+      "should_trigger": true,
+      "inputs": [
+        "Approved brief",
+        "Source URLs",
+        "Route data"
+      ],
+      "expected_behaviors": [
+        "Satellite map",
+        "Synchronized source cards",
+        "Playable 9:16 MP4"
+      ],
+      "observed": "not_run"
+    },
+    {
+      "id": "unverified-route",
+      "prompt": "Hiện 4 km từ tâm dự án ra sân bay dù dịch vụ tự đổi điểm xuất phát sang một đường cách đó một cây số.",
+      "should_trigger": true,
+      "inputs": [
+        "Draft brief"
+      ],
+      "expected_behaviors": [
+        "Do not show 4 km",
+        "Check the public endpoints",
+        "Do not fabricate a route"
+      ],
+      "observed": "not_run"
+    },
+    {
+      "id": "unrelated",
+      "prompt": "Cắt các đoạn im lặng trong footage phỏng vấn theo transcript.",
+      "should_trigger": false,
+      "inputs": [
+        "Interview footage"
+      ],
+      "expected_behaviors": [
+        "Use the footage editing workflow"
+      ],
+      "observed": "not_run"
+    }
+  ]
+}

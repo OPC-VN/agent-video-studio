@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Moving map short</title>
+<link rel="stylesheet" href="style.css">
+<script src="gsap.min.js"></script>
+</head>
+<body>
+<div id="map-short" data-composition-id="map-short" data-width="1080" data-height="1920" data-start="0" data-duration="__DURATION__">
+  <video id="satellite" class="clip" src="map.mp4" data-start="0" data-duration="__DURATION__" data-track-index="0" muted playsinline></video>
+  <audio id="mix" class="clip" src="mix.wav" data-start="0" data-duration="__DURATION__" data-track-index="1"></audio>
+  <div class="shade"></div>
+  <div class="zoom-flash" id="flash"></div>
+  <header class="title-band">
+    <div class="identity"><span class="node-mark"></span><span id="identity"></span></div>
+    <div class="hook" id="hook"><div class="hook-value" id="hookValue"></div><div class="hook-unit" id="hookUnit"></div><div class="hook-label" id="hookLabel"></div></div>
+    <div class="headline" id="headline"><div class="headline-tag" id="tag"></div><h1 id="title"></h1></div>
+  </header>
+  <div class="pin" id="pin"><div class="pulse"></div><div class="pin-icon"><svg viewBox="0 0 48 62" aria-hidden="true"><path d="M24 1C11 1 1 11 1 25c0 16 23 35 23 35s23-19 23-35C47 11 37 1 24 1Z"/><circle cx="24" cy="24" r="8"/></svg></div></div>
+  <div id="siteLabel" class="site-label"></div>
+  <div id="island1" class="island-label">HOÀNG SA</div><div id="island2" class="island-label">TRƯỜNG SA</div>
+  <div id="origin" class="route-point"><i></i><span></span></div>
+  <div id="dest" class="route-point"><i></i><span></span></div>
+  <div id="viewer" class="viewer"><svg viewBox="0 0 48 70" aria-hidden="true"><circle cx="24" cy="10" r="7"/><path d="M24 19v23m-14-11 14-9 14 9M24 42 13 62m11-20 11 20"/></svg><span>Bạn</span></div>
+  <section id="location" class="card-band location"><div class="mini-map"><div class="mini-pin"></div></div><div><small>VỊ TRÍ</small><b id="place"></b><span id="site"></span></div></section>
+  <section id="stats" class="card-band stats"></section>
+  <section id="source" class="card-band source"><small id="sourceName"></small><strong id="sourceTitle"></strong><mark id="sourceValue"></mark><span id="sourceDetail"></span></section>
+  <section id="routeCard" class="card-band route-card"><small>ĐƯỜNG HIỆN HỮU</small><strong id="routeDistance"></strong><span id="routeLabel"></span></section>
+  <section id="cta" class="card-band cta"><div id="question"></div><span id="button"></span></section>
+  <div id="line" class="line"></div>
+  <div class="bottom"><span id="mapNote"></span><div class="progress"><div id="progress"></div></div></div>
+</div>
+<script src="data.js"></script>
+<script src="scene.js"></script><script>window.__timelines = window.__timelines || {}; window.__timelines["map-short"] = window.createMapTimeline();</script>
+</body>
+</html>
