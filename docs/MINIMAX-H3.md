@@ -2,13 +2,13 @@
 
 Sinh cảnh minh hoạ 4–8 giây từ chữ, hoặc từ chữ + ảnh khung đầu/cuối, bằng model MiniMax-H3 chạy qua engine FreeVideo ngay trên GPU NVIDIA của máy. Clip ra có hình 24 fps và âm thanh stereo do model tạo.
 
-> **Trạng thái:** chạy qua `video-studio genvideo` (`doctor`, `plan`, `generate`). Engine và model nằm ngoài Git, ở runtime OpcOS; chưa có receipt `opcos-runtime`, cài theo các bước dưới. **Đầu ra chỉ dùng nội bộ cho tới khi chủ máy quyết CQ2** (giấy phép đầu ra, xem mục "Nguồn và quyền sử dụng"). Chưa có lần render thật nào đi qua chính lệnh `genvideo`: lệnh mới được kiểm bằng test với engine giả; các số đo dưới đây lấy từ chạy engine trực tiếp.
+> **Trạng thái:** chạy qua `video-studio genvideo` (`doctor`, `plan`, `generate`). Engine và model nằm ngoài Git, ở runtime OpcOS; chưa có receipt `opcos-runtime`, cài theo các bước dưới. **Đầu ra chỉ dùng nội bộ cho tới khi chủ máy quyết CQ2 (quyết định giấy phép đầu ra của chủ máy; xem mục "Nguồn và quyền sử dụng").** Ngày 29/11/2026, mã tại `95b58ea`, hai lượt thật qua chính lệnh `genvideo generate`, preset `final`: chữ → video 8 s (mã 0, 554,6 s gồm ~75 s mã hoá prompt mới; 1344×768, 24 fps, 2 kênh, 8,000 s) và ảnh → video 5 s với `--first-frame` (mã 0, 311,3 s; 1344×768, 24 fps, 2 kênh, 5,175 s); không kết nối mạng ra ngoài (lấy mẫu 5 s), không ghi ngoài thư mục engine. **Chưa chạy thật qua lệnh:** `--last-frame`, preset `draft`, preset `quality` (BENCH đo engine trực tiếp cho draft/quality).
 
 ## Khi nào dùng engine nào
 
 | Việc | Dùng | Ghi chú |
 |---|---|---|
-| Cảnh minh hoạ sinh bằng AI từ chữ/ảnh: b-roll, cảnh mở, cảnh chuyển, ảnh tĩnh → chuyển động | `video-studio genvideo` (tài liệu này) | 4–8 s mỗi clip, ~8 phút mỗi clip trên máy 12 GB VRAM |
+| Cảnh minh hoạ sinh bằng AI từ chữ/ảnh: b-roll, cảnh mở, cảnh chuyển, ảnh tĩnh → chuyển động | `video-studio genvideo` (tài liệu này) | 4–8 s mỗi clip, khoảng 8–9,5 phút mỗi clip `final` (prompt mới cộng ~75 s) trên máy 12 GB VRAM |
 | Mặt người thật nói theo WAV | `video-studio avatar` ([LatentSync](LATENTSYNC.md), [MuseTalk](MUSETALK.md)), skill `avatar-create` | `genvideo` **không** dựng mặt người thật; model cấm mạo danh khi chưa có đồng ý |
 | Bản tin, đồ hoạ chữ/số, bố cục chính xác | `render` (HyperFrames) | tất định, nhanh, không cần GPU lớn |
 | Cắt, ghép, chỉnh footage quay thật | `edit` (skill `video-edit`) | |
@@ -126,7 +126,7 @@ python -m video_studio genvideo generate --preset final --prompt-file <trạm>/p
   --first-frame <trạm>/proj/S03-first.png --seconds 8 --seed 1247 --scene-id S03 --out <trạm>/proj/genvideo --json
 ```
 
-- `--preset draft|final|quality` (mặc định `final`), `--seconds` nguyên trong khoảng của preset (mặc định là mức tối đa), `--seed` (mặc định 1247), `--scene-id` (mặc định `clip`), `--timeout` giây 60–14400 (mặc định 2400), `--first-frame`, `--last-frame`.
+- `--preset draft|final|quality` (mặc định `final`), `--seconds` nguyên trong khoảng của preset (mặc định là mức tối đa), `--seed` (mặc định 1247), `--scene-id` (mặc định `clip`), `--timeout` giây 60–14400 (mặc định 2400), `--first-frame`, `--last-frame` (chưa chạy thật qua lệnh; BENCH đo engine trực tiếp).
 - File ra chỉ có một: `<out>/<scene-id>-<seed>.mp4`. File đã có thì lệnh dừng mã 2; đổi `--scene-id` hoặc `--seed`.
 
 ### Ba preset
@@ -147,8 +147,8 @@ python -m video_studio genvideo generate --preset final --prompt-file <trạm>/p
 ### Quy trình nháp → bản thật
 
 1. `genvideo doctor` (`ram_ok` phải `true`), rồi `genvideo plan --preset final`.
-2. `generate --preset draft`: xem bố cục, chuyển động, tiếng; sửa prompt hoặc đổi seed rồi lặp.
-3. Đạt thì `generate --preset final` cùng prompt và seed. Đây là lượt sinh mới ở 1344×768, bố cục có thể khác bản nháp đôi chút.
+2. `generate --preset draft --out <project>/genvideo/draft`: xem bố cục, chuyển động, tiếng; sửa prompt thì **đổi `--seed`** cho lượt nháp kế (file nháp cùng tên đã có thì lệnh dừng mã 2).
+3. Đạt thì `generate --preset final --out <project>/genvideo` cùng prompt, dùng seed của nháp đạt. Đây là lượt sinh mới ở 1344×768, bố cục có thể khác bản nháp đôi chút.
 4. Nghiệm thu (mục dưới), rồi bàn giao cho `video-edit` hoặc HyperFrames.
 
 ### Tránh hết bộ nhớ (OOM)
@@ -188,7 +188,8 @@ Với `--json`, dòng cuối stdout là một object. Lỗi có dạng `{"ok": f
   - V.3: không dùng clip sinh ra để huấn luyện model AI khác.
   - IV.2: sản phẩm hoặc dịch vụ thương mại dùng H3 phải hiển thị "MiniMax H3" trên giao diện. IV.1: doanh thu năm trên 20 triệu USD cần xin phép riêng.
 - Bộ mã hoá chữ và upscaler là bản cộng đồng, license của từng repo kiểm riêng.
-- **Đầu ra chỉ dùng nội bộ cho tới khi chủ máy quyết CQ2.** Kết quả `generate` mang dòng `license_note` nhắc điều này.
+- **Đầu ra chỉ dùng nội bộ cho tới khi chủ máy quyết CQ2 (quyết định giấy phép đầu ra).** Kết quả `generate` mang dòng `license_note` nhắc điều này.
+  - V.2/V.5: cho bên thứ ba (ví dụ học viên) dùng tính năng sinh phải có điều khoản ràng buộc và biện pháp chặn lạm dụng; đợt này không làm.
 - Model, prompt, ảnh và clip giữ ngoài Git.
 
 ## Gỡ

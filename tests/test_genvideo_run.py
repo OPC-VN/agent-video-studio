@@ -321,7 +321,7 @@ def test_success_moves_only_the_mp4_and_reports_it(rig, capsys):
                                   "height": 768, "fps": 24.0, "audio_channels": 2}
     assert data["scene_id"] == "S03" and data["preset"] == "final" and data["seed"] == 99
     assert data["inputs"]["prompt_sha256"] and data["inputs"]["last_frame_sha256"] is None
-    assert data["license_note"] == "MiniMax H3 Community License — internal use until CQ2"
+    assert data["license_note"] == "MiniMax H3 Community License — internal use until the owner decides the output licence (CQ2)"
     assert data["engine"]["contract"] == "1.0.0" and "total" in data["timings"]
     text = json.dumps(data).replace("\\\\", "\\")
     assert str(rig.engine) not in text and str(rig.runtime) not in text

@@ -22,7 +22,7 @@ DEFAULT_TIMEOUT = 2400
 IDLE_SECONDS = 900
 TAIL_CHARS = 400
 LOCAL = "[local path]"
-LICENSE_NOTE = "MiniMax H3 Community License — internal use until CQ2"
+LICENSE_NOTE = "MiniMax H3 Community License — internal use until the owner decides the output licence (CQ2)"
 BUSY_PHRASE = "already using this installation/gpu lock"
 OOM_PHRASES = ("out of memory", "outofmemory")
 

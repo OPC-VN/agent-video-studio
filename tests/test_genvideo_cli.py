@@ -87,9 +87,22 @@ def test_plan_describes_each_preset(rig, capsys, preset, width, height, seconds,
     assert (data["preset"], data["width"], data["height"], data["seconds"]) == (preset, width, height, seconds)
     assert data["two_pass"] is True and data["base_steps"] == 8 and data["refine_steps"] == 3
     assert data["upscale_factor"] == upscale and data["fits"] is True
+    assert data["gpu"]["vram_gib"] == 12.0 and data["measured_on"] == "RTX 4070 12 GB, RAM 64 GB"
     assert data["expected_seconds"] == expected and data["source"] == "BENCH.md 2026-11-28"
     assert data["new_prompt_extra_seconds"] == 75
     assert rig.calls == []
+
+
+def test_plan_fits_false_when_vram_below_threshold(rig, capsys, monkeypatch):
+    monkeypatch.setattr(genvideo, "gpu_info", lambda: {"name": "Small GPU", "vram_gib": 8.0, "vram_free_gib": 7.0})
+    rc, data = call(capsys, "plan")
+    assert rc == 0 and data["fits"] is False and "VRAM" in data["reason"] and data["gpu"]["name"] == "Small GPU"
+
+
+def test_plan_fits_null_when_gpu_unreadable(rig, capsys, monkeypatch):
+    monkeypatch.setattr(genvideo, "gpu_info", lambda: None)
+    rc, data = call(capsys, "plan")
+    assert rc == 0 and data["fits"] is None and data["reason"] and "gpu" not in data
 
 
 def test_plan_default_is_final_and_needs_no_engine(rig, capsys, monkeypatch, tmp_path):

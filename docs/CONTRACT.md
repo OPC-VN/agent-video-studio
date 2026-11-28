@@ -164,7 +164,7 @@ Mã thoát:
 Dòng JSON cuối khi thành công:
 
 - `doctor`: `ok`, `engine` (`freevideo`, `commit`, `lock_match`, `prepared_format`), `gpu` (`name`, `vram_gib`, `vram_free_gib`), `ram_gib`, `ram_available_gib`, `ram_ok`, `models_ok`, `ffmpeg`, `contract`.
-- `plan`: `ok`, `preset`, `width`, `height`, `seconds`, `two_pass`, `base_steps`, `refine_steps`, `upscale_factor`, `fits`, `ram_available_gib`, `expected_seconds`, `source`, `new_prompt_extra_seconds`.
+- `plan`: `ok`, `preset`, `width`, `height`, `seconds`, `two_pass`, `base_steps`, `refine_steps`, `upscale_factor`, `fits`, `measured_on`, `ram_available_gib`, `expected_seconds`, `source`, `new_prompt_extra_seconds`; khi đọc được GPU có thêm `gpu` (`name`, `vram_gib`). `fits`: `true` khi VRAM ≥ 11,5 GiB (và RAM trống đạt ngưỡng), `false` khi VRAM thấp hơn, `null` khi không đọc được GPU; hai trường hợp sau kèm `reason`. `measured_on` = `RTX 4070 12 GB, RAM 64 GB` (máy đã đo). RAM thấp vẫn mã 2.
 - `generate`: `ok`, `out`, `scene_id`, `preset`, `seed`, `seconds`, `outputs` (một phần tử `{"kind": "genvideo", "path", "duration", "width", "height", "fps", "audio_channels"}`), `inputs` (`prompt_sha256`, `first_frame_sha256`, `last_frame_sha256`), `engine_argv` (đường máy đã che), `timings` (`total`, `engine`), `engine` (`freevideo`, `contract`), `license_note`.
 
 Lỗi mang thêm `hint`: `{"ok": false, "code": 3, "error": "…", "hint": "docs/MINIMAX-H3.md"}`. File ra chỉ là

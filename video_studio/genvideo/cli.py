@@ -34,14 +34,31 @@ def _doctor(_args):
             "ram_ok": ram["ok"], "models_ok": True, "ffmpeg": True, "contract": genvideo.CONTRACT}
 
 
+MIN_VRAM_GIB = 11.5
+MEASURED_ON = "RTX 4070 12 GB, RAM 64 GB"
+
+
 def _plan(args):
     spec = presets.resolve(args.preset, args.seconds)
     ram = genvideo.require_ram()
-    return {"preset": spec["name"], "width": spec["width"], "height": spec["height"], "seconds": spec["seconds"],
-            "two_pass": True, "base_steps": presets.BASE_STEPS, "refine_steps": presets.REFINE_STEPS,
-            "upscale_factor": spec["upscale_factor"], "fits": True, "ram_available_gib": ram["available"],
-            "expected_seconds": spec["expected_seconds"], "source": presets.SOURCE,
-            "new_prompt_extra_seconds": presets.NEW_PROMPT_EXTRA_SECONDS}
+    gpu = genvideo.gpu_info()
+    reason = None
+    if gpu is None:
+        fits, reason = None, "GPU not readable (not Windows or no nvidia-smi); cannot judge whether it fits."
+    elif gpu["vram_gib"] < MIN_VRAM_GIB:
+        fits, reason = False, f"GPU VRAM {gpu['vram_gib']} GiB is below the {MIN_VRAM_GIB} GiB the clips were measured on."
+    else:
+        fits = True
+    result = {"preset": spec["name"], "width": spec["width"], "height": spec["height"], "seconds": spec["seconds"],
+              "two_pass": True, "base_steps": presets.BASE_STEPS, "refine_steps": presets.REFINE_STEPS,
+              "upscale_factor": spec["upscale_factor"], "fits": fits, "measured_on": MEASURED_ON,
+              "ram_available_gib": ram["available"], "expected_seconds": spec["expected_seconds"],
+              "source": presets.SOURCE, "new_prompt_extra_seconds": presets.NEW_PROMPT_EXTRA_SECONDS}
+    if gpu is not None:
+        result["gpu"] = {"name": gpu["name"], "vram_gib": gpu["vram_gib"]}
+    if reason:
+        result["reason"] = reason
+    return result
 
 
 def _generate(args):

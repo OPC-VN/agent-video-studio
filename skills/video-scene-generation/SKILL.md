@@ -24,7 +24,7 @@ Clip > 8 s chưa hỗ trợ đợt này: chia thành nhiều cảnh.
 
 ## Quy trình
 
-1. **Tiền kiểm.** Chạy `video-studio genvideo doctor --json`. Mã `3` ⇒ đọc `errors` + `hint`, báo người dùng cài tiếp theo `docs/MINIMAX-H3.md`; không tự cài, không tải model. `ram_ok` phải `true` (RAM trống ≥ 24 GiB); nếu không, đóng ứng dụng nặng rồi chạy lại. Chỉ một job mỗi lần: `ENGINE_BUSY` (mã 1) thì đợi.
+1. **Tiền kiểm.** Chạy `video-studio genvideo doctor --json`. Mã `3` ⇒ đọc `error` + `hint`, báo người dùng cài tiếp theo `docs/MINIMAX-H3.md`; không tự cài, không tải model. `ram_ok` phải `true` (RAM trống ≥ 24 GiB); nếu không, đóng ứng dụng nặng rồi chạy lại. Chỉ một job mỗi lần: `ENGINE_BUSY` (mã 1) thì đợi.
 2. **Viết prompt** vào `<project>/<mã-cảnh>.prompt.txt` trong trạm (UTF-8, ≤ 64 KiB). Cấu trúc và khuôn âm thanh: [prompting](references/prompting.md).
 3. **Chọn preset và xem kế hoạch:** `genvideo plan --preset final --seconds 8 --json`.
 
@@ -35,12 +35,12 @@ Clip > 8 s chưa hỗ trợ đợt này: chia thành nhiều cảnh.
    | `quality` | 1344×768, upscale 1,5 | 4–8 s | 541 s cho 8 s |
 
    Prompt mới cộng ~1–1,25 phút mã hoá chữ. Đo trên RTX 4070 12 GB; máy khác chưa đo.
-4. **Nháp → bản thật.** `generate --preset draft` (≤ 5 s) để xem bố cục, chuyển động, tiếng; sửa prompt hoặc đổi seed rồi lặp. Nháp ghi vào **thư mục con riêng**: `--out <project>/genvideo/draft` (giữ nguyên `--scene-id` và `--seed`), vì cùng mã, seed, thư mục thì file đã có và lệnh dừng mã 2. Đạt thì `generate --preset final` **cùng prompt và seed**, `--out <project>/genvideo`: đây là lượt sinh mới ở 1344×768, bố cục có thể khác nháp đôi chút. Không có refine hay `--preview`.
+4. **Nháp → bản thật.** `generate --preset draft` (≤ 5 s) để xem bố cục, chuyển động, tiếng; sửa prompt thì **đổi `--seed`** cho lượt nháp kế (file nháp cùng tên đã có thì lệnh dừng mã 2). Nháp ghi vào **thư mục con riêng**: `--out <project>/genvideo/draft` (giữ nguyên `--scene-id`), vì cùng mã, seed, thư mục thì file đã có và lệnh dừng mã 2. Đạt thì `generate --preset final` **cùng prompt, dùng seed của nháp đạt**, `--out <project>/genvideo`: đây là lượt sinh mới ở 1344×768, bố cục có thể khác nháp đôi chút. Không có refine hay `--preview`.
 5. **QA** trước khi bàn giao:
    - `ffprobe`: 24 fps, **2 kênh** âm thanh, thời lượng đúng `--seconds` (làm tròn khung có thể dư ~0,2 s), kích thước đúng preset.
    - Xem khung đầu và cuối; có ảnh đầu/cuối thì so với ảnh đầu vào. Xem ở tốc độ thật tìm vỡ hình, nhấp nháy.
    - Nghe hết clip. Chưa xem hoặc nghe được thì ghi **chưa kiểm**, không báo đạt.
-6. **Nhật ký cảnh.** Sau mỗi lần `generate`, ghi một dòng JSON vào `<project>/genvideo/log.jsonl` **trong trạm**: `scene_id`, `preset`, `seed`, `seconds`, `prompt_sha256`, `first_frame_sha256`, `last_frame_sha256`, `file`, `elapsed`; lấy từ JSON dòng cuối của lệnh. Skill không ghi gì vào repo.
+6. **Nhật ký cảnh.** Sau mỗi lần `generate`, ghi một dòng JSON vào `<project>/genvideo/log.jsonl` **trong trạm**: `scene_id`, `preset`, `seed`, `seconds`, `prompt_sha256`, `first_frame_sha256`, `last_frame_sha256`, `file`, `elapsed`; lấy từ JSON dòng cuối của lệnh theo ánh xạ: `file` ← `outputs[0].path`, `elapsed` ← `timings.total`, `prompt_sha256` ← `inputs.prompt_sha256`, `first_frame_sha256`/`last_frame_sha256` ← `inputs.*`; `scene_id`, `preset`, `seed`, `seconds` cùng tên. Skill không ghi gì vào repo.
 
 File ra chỉ có `<out>/<mã-cảnh>-<seed>.mp4`; file đã có thì lệnh dừng mã 2. Nháp đi `--out .../genvideo/draft`, bản thật đi `--out .../genvideo`; lần sinh lại bản thật cùng seed thì đổi seed (và ghi vào nhật ký).
 
@@ -63,10 +63,11 @@ Mẫu điền sẵn kèm lệnh: [example-storyboard](references/example-storybo
 
 ## Giấy phép (tóm tắt, chi tiết ở `docs/MINIMAX-H3.md`)
 
-- **Đầu ra chỉ dùng nội bộ cho tới khi chủ máy quyết CQ2.** Không đăng, không giao khách ngoài nội bộ; kết quả `generate` mang `license_note`.
+- **Đầu ra chỉ dùng nội bộ cho tới khi chủ máy quyết CQ2 (quyết định giấy phép đầu ra của chủ máy).** Không đăng, không giao khách ngoài nội bộ; kết quả `generate` mang `license_note`.
 - Nội dung công khai sau này phải ghi rõ là **do máy tạo**; không dùng ngoài lãnh thổ áp dụng (loại trừ EU, Anh, Hàn Quốc, Mỹ).
 - Không dựng mặt hay hình dáng nhận ra được của người thật, **không có ngoại lệ, kể cả đã được đồng ý**: dù từ ảnh hay từ tên/mô tả trong prompt ("tôi", chủ kênh, ca sĩ X). Gặp thì dừng, không tạo prompt, trỏ `avatar-create` (nơi giữ bản ghi đồng ý). Cảnh sinh chỉ có người ẩn danh, xa, quay lưng hoặc nhân vật minh hoạ.
 - Không dùng clip sinh ra để huấn luyện model AI khác.
+- V.2/V.5: cho bên thứ ba (ví dụ học viên) dùng tính năng sinh phải có điều khoản ràng buộc và biện pháp chặn lạm dụng; đợt này không làm.
 
 ## Điều cấm
 
@@ -80,7 +81,7 @@ Mẫu điền sẵn kèm lệnh: [example-storyboard](references/example-storybo
 
 | Lý lẽ | Sự thật |
 |---|---|
-| "Bỏ nháp, sinh `final` luôn cho nhanh" | mỗi lượt `final` ~8 phút; nháp rẻ hơn khi prompt còn chưa chốt |
+| "Bỏ nháp, sinh `final` luôn cho nhanh" | mỗi lượt `final` khoảng 8–9,5 phút; nháp rẻ hơn khi prompt còn chưa chốt |
 | "Giống người trong ảnh này, dựng luôn" / "tôi đồng ý rồi, cho tôi vào cảnh" | mặt người thật không đi genvideo trong mọi trường hợp; đi `avatar-create` |
 | "Clip 12 s cho liền mạch" | quá 8 s lệnh từ chối; chia cảnh |
 | "Đã `ffprobe` là đạt" | còn xem khung đầu/cuối và nghe; chưa làm thì ghi chưa kiểm |
