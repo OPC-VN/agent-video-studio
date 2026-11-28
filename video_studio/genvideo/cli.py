@@ -17,6 +17,10 @@ def _doctor(_args):
     engine = home.parent
     genvideo.require_models(home)
     genvideo.tools()
+    gpu = genvideo.gpu_info()
+    if gpu is None:
+        raise genvideo.with_hint(genvideo.StationMissing("nvidia-smi is missing or reports no NVIDIA GPU."),
+                                 genvideo.DOCS_HINT)
     ram = genvideo.ram_status()
     lock = genvideo.load_lock()
     commit = genvideo.pinned_commit(engine)
@@ -26,7 +30,7 @@ def _doctor(_args):
         prepared = None
     return {"engine": {"freevideo": genvideo.engine_version(lock), "commit": commit,
                        "lock_match": commit == lock["upstream"]["sha"], "prepared_format": prepared},
-            "gpu": genvideo.gpu_info(), "ram_gib": ram["total"], "ram_available_gib": ram["available"],
+            "gpu": gpu, "ram_gib": ram["total"], "ram_available_gib": ram["available"],
             "ram_ok": ram["ok"], "models_ok": True, "ffmpeg": True, "contract": genvideo.CONTRACT}
 
 

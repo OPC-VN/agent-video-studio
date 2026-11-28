@@ -50,17 +50,20 @@ def build_argv(python, entry, home, spec, prompt, out, seed, task=None, media_js
 
 def _variants(path):
     text = str(path)
-    return {text, text.replace("\\", "/"), text.replace("/", "\\")} if text else set()
+    if not text:
+        return set()
+    back = text.replace("/", "\\")
+    return {text, text.replace("\\", "/"), back, back.replace("\\", "\\\\")}
 
 
 def redactor(privates):
     """-> function replacing every private path (both slash styles, longest first) by `[local path]`."""
     needles = sorted({v for p in privates for v in _variants(p)}, key=len, reverse=True)
+    flags = re.IGNORECASE if os.name == "nt" else 0
+    pattern = re.compile("|".join(re.escape(n) for n in needles), flags) if needles else None
 
     def redact(text):
-        for needle in needles:
-            text = text.replace(needle, LOCAL)
-        return text
+        return pattern.sub(LOCAL, text) if pattern else text
 
     return redact
 

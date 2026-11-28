@@ -49,10 +49,10 @@ def test_doctor_low_ram_is_reported_not_fatal(rig, capsys, monkeypatch):
     assert rc == 0 and data["ram_ok"] is False
 
 
-def test_doctor_without_gpu_tool_has_null_gpu(rig, capsys, monkeypatch):
+def test_doctor_without_nvidia_gpu_is_exit_3(rig, capsys, monkeypatch):
     monkeypatch.setattr(genvideo, "gpu_info", lambda: None)
     rc, data = call(capsys, "doctor")
-    assert rc == 0 and data["gpu"] is None
+    assert rc == 3 and data["code"] == 3 and data["hint"]
 
 
 def test_doctor_bad_ram_override_is_exit_2(rig, capsys, monkeypatch):

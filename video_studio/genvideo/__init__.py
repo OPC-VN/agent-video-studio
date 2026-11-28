@@ -21,7 +21,9 @@ DOCS_HINT = "docs/MINIMAX-H3.md"
 RAM_ENV = "VIDEO_STUDIO_GENVIDEO_MIN_FREE_RAM_GIB"
 MIN_FREE_RAM_GIB = 24.0
 ENV_WHITELIST = ("SystemRoot", "WINDIR", "PATH", "PATHEXT", "USERNAME", "NUMBER_OF_PROCESSORS",
-                 "PROCESSOR_ARCHITECTURE")
+                 "PROCESSOR_ARCHITECTURE",
+                 "SystemDrive", "ComSpec", "ProgramData", "ProgramFiles", "ProgramFiles(x86)", "ProgramW6432",
+                 "CUDA_PATH")
 REQUIRED_FILES = (
     "models/encoder/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
     "models/vdn/latent_upscaler/minimax_h3_latent_upscaler_3d_conv_v1_fp16.safetensors",

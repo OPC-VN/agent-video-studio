@@ -71,10 +71,16 @@ def test_child_env_is_built_from_a_whitelist_and_never_leaks_tokens(rig, capsys,
     for name in ("GH_TOKEN", "GITHUB_TOKEN", "HF_TOKEN", "HUGGING_FACE_HUB_TOKEN", "HF_ENDPOINT", "AWS_SECRET",
                  "HF_TOKEN_PATH"):
         monkeypatch.setenv(name, "sentinel-secret")
+    extra_ok = {"SystemDrive": "C:", "ComSpec": "cmd.exe", "ProgramData": "pd", "ProgramFiles": "pf",
+                "ProgramFiles(x86)": "pf86", "ProgramW6432": "pf64", "CUDA_PATH": "cuda"}
+    for name, value in extra_ok.items():
+        monkeypatch.setenv(name, value)
     gen(rig, capsys)
     env, engine = rig.calls[0].env, rig.engine
+    assert {k: env.get(k) for k in extra_ok} == extra_ok
     from_os = {"SystemRoot", "WINDIR", "PATH", "PATHEXT", "USERNAME", "NUMBER_OF_PROCESSORS",
-               "PROCESSOR_ARCHITECTURE"}
+               "PROCESSOR_ARCHITECTURE", "SystemDrive", "ComSpec", "ProgramData", "ProgramFiles",
+               "ProgramFiles(x86)", "ProgramW6432", "CUDA_PATH"}
     render = {"FREEVIDEO_HOME", "FREEVIDEO_AGENT", "FREEVIDEO_RUNTIME_ALIAS", "HOME", "USERPROFILE",
               "LOCALAPPDATA", "APPDATA", "TEMP", "TMP", "TORCH_HOME", "XDG_CACHE_HOME", "PIP_CACHE_DIR", "HF_HOME",
               "TRITON_CACHE_DIR", "CUDA_CACHE_PATH", "TORCHINDUCTOR_CACHE_DIR", "HF_HUB_OFFLINE",
@@ -325,3 +331,16 @@ def test_success_moves_only_the_mp4_and_reports_it(rig, capsys):
 def test_default_scene_id_is_clip(rig, capsys):
     rc, data = gen(rig, capsys)
     assert data["scene_id"] == "clip" and Path(data["outputs"][0]["path"]).name == "clip-1247.mp4"
+
+
+def test_redactor_handles_repr_doubled_backslashes_and_case(rig):
+    from video_studio.genvideo.run import redactor
+    target = str(rig.engine / "home" / "machine.json")
+    redact = redactor([rig.engine])
+    text = str(FileNotFoundError(2, "No such file", target))
+    cleaned = redact(text)
+    assert "[local path]" in cleaned
+    assert rig.engine.parent.name not in cleaned and "freevideo-h3" not in cleaned
+    assert "freevideo-h3" not in redact(repr(target)) and "freevideo-h3" not in redact(target.replace("\\", "/"))
+    if os.name == "nt":
+        assert "freevideo-h3" not in redact(target.upper())
