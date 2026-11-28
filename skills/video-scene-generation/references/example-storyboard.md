@@ -23,7 +23,13 @@ overall_soundscape: Lapping water, distant boat engines, soft chatter of vendors
 non_diegetic_music: A calm traditional zither melody.
 ```
 
-Lệnh (nháp trước bằng `--preset draft --seconds 5`, đạt rồi chạy bản thật):
+Nháp trước (ra `<project>/genvideo/draft/S01-1247.mp4`), đạt rồi chạy bản thật:
+
+```
+video-studio genvideo generate --scene-id S01 --seed 1247 --preset draft --seconds 5 --prompt-file <project>/S01.prompt.txt --out <project>/genvideo/draft --json
+```
+
+Bản thật:
 
 ```
 video-studio genvideo generate --scene-id S01 --seed 1247 --preset final --seconds 8 --prompt-file <project>/S01.prompt.txt --out <project>/genvideo --json

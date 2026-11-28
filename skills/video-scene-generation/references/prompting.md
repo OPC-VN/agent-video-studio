@@ -25,7 +25,7 @@ non_diegetic_music: <nhạc nền mô tả: một giai điệu đàn tranh êm�
 
 - **Ảnh đầu** (`--first-frame`): prompt mô tả **điều xảy ra tiếp theo**, không mô tả lại ảnh. Khung đầu được giữ đúng.
 - **Ảnh cuối** (`--last-frame`): chỉ dùng khi điểm đến cần chính xác; prompt mô tả đường đi.
-- Ảnh phải nằm trong trạm (png/jpg/jpeg/webp) và là ảnh người dùng được phép dùng. Ảnh có mặt người thật thì dừng, đi `avatar-create`.
+- Ảnh phải nằm trong trạm (png/jpg/jpeg/webp) và là ảnh người dùng được phép dùng. Ảnh có mặt người thật thì dừng, đi `avatar-create`. Prompt chữ cũng không được nhắm một người thật ("tôi", chủ kênh, ca sĩ X) dù đã đồng ý: dừng và đi `avatar-create`.
 
 ## Lỗi thường gặp
 

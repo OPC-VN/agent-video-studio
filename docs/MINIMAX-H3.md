@@ -121,7 +121,7 @@ Engine không tự cập nhật: lối `managed` mà studio gọi không nạp m
 python -m video_studio genvideo doctor --json
 python -m video_studio genvideo plan --preset final --seconds 8 --json
 python -m video_studio genvideo generate --preset draft --prompt-file <trạm>/proj/S03.prompt.txt `
-  --first-frame <trạm>/proj/S03-first.png --seconds 5 --seed 1247 --scene-id S03 --out <trạm>/proj/genvideo --json
+  --first-frame <trạm>/proj/S03-first.png --seconds 5 --seed 1247 --scene-id S03 --out <trạm>/proj/genvideo/draft --json
 python -m video_studio genvideo generate --preset final --prompt-file <trạm>/proj/S03.prompt.txt `
   --first-frame <trạm>/proj/S03-first.png --seconds 8 --seed 1247 --scene-id S03 --out <trạm>/proj/genvideo --json
 ```
