@@ -81,6 +81,7 @@ Trên máy có `OPCOS_WORKSPACES`, `--mode embedded --yes` chọn trạm trong r
 - **Avatar nói** (mặt người dùng hoặc người đã đồng ý nói theo WAV mới; mở bài, kết bài, khung góc xen slide; hồ sơ avatar dùng lại): đọc skill `avatar-create` TRƯỚC, kể cả khi chỉ cần một lệnh `video-studio avatar`. Skill sở hữu cổng đồng ý, lối đi optimize → render → qa và hồ sơ trong trạm.
 - **Có footage quay thật**: `edit` → đọc skill `video-edit` trước khi cắt; quy trình là hỏi →
   chốt → dựng, không phải một nút bấm.
+- **Cảnh minh hoạ sinh bằng AI từ chữ hoặc ảnh** (b-roll, cảnh mở, cảnh chuyển, ảnh tĩnh → chuyển động): `video-studio genvideo` — `doctor` → `plan` → `generate --preset draft` xem thử → `generate --preset final` cùng prompt và seed; chi tiết, số đo và giấy phép ở `docs/MINIMAX-H3.md`. Giới hạn: clip 4–8 s, ~8 phút mỗi clip, chỉ Windows + GPU NVIDIA, đầu ra chỉ dùng nội bộ cho tới khi chủ máy quyết giấy phép. Mặt người thật nói theo giọng vẫn đi `avatar-create`, không đi `genvideo`.
 - **Cần xử lý một vùng hoặc logo nhìn thấy trong video đã có**: đọc skill `video-cleanup`; chọn
   ROI, thời gian và method rõ ràng, xem preview, rồi apply ra file mới và verify manifest.
 - **"Làm video giống video này" (link hoặc tệp mẫu)**: đọc `video-reference-analysis` → `video-remix-brief` → `render`/`edit`; quy trình ở `docs/reference-to-remix.md`. Chỉ tải khi người dùng nói đúng URL; ý tưởng, hook, lịch đăng thì sang `agent-marketing-team`; nhân bản người trong mẫu thì từ chối.

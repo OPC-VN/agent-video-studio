@@ -141,6 +141,36 @@ phải chẵn). Input không bị sửa. Apply tạo `<output>.cleanup.json` ch�
 offset, geometry và color metadata từ hai file hiện tại. `technical_checks` PASS không đồng
 nghĩa `visual_review` PASS; trạng thái hình/tiếng vẫn `NOT_CHECKED` tới khi có người xem clip.
 
+### Sinh clip cục bộ (`genvideo`)
+
+`genvideo` chỉ chạy trên Windows có GPU NVIDIA, cần engine FreeVideo + model MiniMax-H3 trong runtime OpcOS (cài theo
+[`MINIMAX-H3.md`](MINIMAX-H3.md)); không cần Node hay HyperFrames. Ba lệnh con, đều nhận `--json`:
+
+```powershell
+video-studio genvideo doctor --json
+video-studio genvideo plan --preset final --seconds 8 --json
+video-studio genvideo generate --preset final --prompt-file <trạm>/p.txt --out <trạm>/clips `
+  --scene-id S03 --seed 1247 [--first-frame a.png] [--last-frame b.png] [--seconds 8] [--timeout 2400] --json
+```
+
+Mã thoát:
+
+| Mã | Khi nào |
+|---|---|
+| `1` | engine bận (`ENGINE_BUSY`), hết bộ nhớ (OOM), quá hạn `--timeout` hoặc engine im lặng quá lâu, engine hỏng khác — chạy lại được |
+| `2` | đường dẫn ngoài trạm, preset hoặc `--seconds` ngoài khoảng (draft 4–5, final/quality 4–8), `--seed`/`--scene-id`/`--timeout` sai, RAM trống dưới ngưỡng (24 GiB, đổi bằng `VIDEO_STUDIO_GENVIDEO_MIN_FREE_RAM_GIB`), file đích đã có |
+| `3` | không phải Windows hoặc không có NVIDIA, thiếu engine, model hoặc ffmpeg/ffprobe |
+
+Dòng JSON cuối khi thành công:
+
+- `doctor`: `ok`, `engine` (`freevideo`, `commit`, `lock_match`, `prepared_format`), `gpu` (`name`, `vram_gib`, `vram_free_gib`), `ram_gib`, `ram_available_gib`, `ram_ok`, `models_ok`, `ffmpeg`, `contract`.
+- `plan`: `ok`, `preset`, `width`, `height`, `seconds`, `two_pass`, `base_steps`, `refine_steps`, `upscale_factor`, `fits`, `ram_available_gib`, `expected_seconds`, `source`, `new_prompt_extra_seconds`.
+- `generate`: `ok`, `out`, `scene_id`, `preset`, `seed`, `seconds`, `outputs` (một phần tử `{"kind": "genvideo", "path", "duration", "width", "height", "fps", "audio_channels"}`), `inputs` (`prompt_sha256`, `first_frame_sha256`, `last_frame_sha256`), `engine_argv` (đường máy đã che), `timings` (`total`, `engine`), `engine` (`freevideo`, `contract`), `license_note`.
+
+Lỗi mang thêm `hint`: `{"ok": false, "code": 3, "error": "…", "hint": "docs/MINIMAX-H3.md"}`. File ra chỉ là
+`<out>/<scene-id>-<seed>.mp4`; lệnh không ghi đè. Giấy phép model giới hạn nơi hiển thị đầu ra; đầu ra chỉ dùng nội bộ
+cho tới khi chủ máy quyết (xem `MINIMAX-H3.md`).
+
 ### Video mẫu (`reference`)
 
 `reference` đọc một video mẫu để lấy cấu trúc và nhịp, giữ hồ sơ quyền và kiểm tài sản của bản

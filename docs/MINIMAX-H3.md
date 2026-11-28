@@ -1,0 +1,159 @@
+# MiniMax-H3 (FreeVideo) sinh clip cục bộ trên Windows (thử nghiệm)
+
+Sinh cảnh minh hoạ 4–8 giây từ chữ, hoặc từ chữ + ảnh khung đầu/cuối, bằng model MiniMax-H3 chạy qua engine FreeVideo ngay trên GPU NVIDIA của máy. Clip ra có hình 24 fps và âm thanh stereo do model tạo.
+
+> **Trạng thái:** chạy qua `video-studio genvideo` (`doctor`, `plan`, `generate`). Engine và model nằm ngoài Git, ở runtime OpcOS; chưa có receipt `opcos-runtime`, cài theo các bước dưới. **Đầu ra chỉ dùng nội bộ cho tới khi chủ máy quyết CQ2** (giấy phép đầu ra, xem mục "Nguồn và quyền sử dụng"). Chưa có lần render thật nào đi qua chính lệnh `genvideo`: lệnh mới được kiểm bằng test với engine giả; các số đo dưới đây lấy từ chạy engine trực tiếp.
+
+## Khi nào dùng engine nào
+
+| Việc | Dùng | Ghi chú |
+|---|---|---|
+| Cảnh minh hoạ sinh bằng AI từ chữ/ảnh: b-roll, cảnh mở, cảnh chuyển, ảnh tĩnh → chuyển động | `video-studio genvideo` (tài liệu này) | 4–8 s mỗi clip, ~8 phút mỗi clip trên máy 12 GB VRAM |
+| Mặt người thật nói theo WAV | `video-studio avatar` ([LatentSync](LATENTSYNC.md), [MuseTalk](MUSETALK.md)), skill `avatar-create` | `genvideo` **không** dựng mặt người thật; model cấm mạo danh khi chưa có đồng ý |
+| Bản tin, đồ hoạ chữ/số, bố cục chính xác | `render` (HyperFrames) | tất định, nhanh, không cần GPU lớn |
+| Cắt, ghép, chỉnh footage quay thật | `edit` (skill `video-edit`) | |
+
+`genvideo` sinh footage; bàn giao file cho `edit` hoặc một composition HyperFrames như footage thường.
+
+## Bố trí
+
+Gọi `<E>` = `<OPCOS_RUNTIME>/engines/agent-video-studio/freevideo-h3`.
+
+| Nơi | Thành phần |
+|---|---|
+| Repo Agent Video Studio | Tài liệu này, `video_studio/genvideo/` (lệnh), `video_studio/locks/freevideo-h3.json` (lock: SHA, cờ cài, biến môi trường, revision 5 repo model) |
+| `<E>/src` | Mã FreeVideo ghim commit `a26e1ecf003702e6b098a9cc21b1cdd3d428ef9b` (tag v0.6.15), bỏ `docs/` và `.github/` |
+| `<E>/home` | Phần FreeVideo tự quản: uv + CPython, môi trường Python (torch 2.13.0+cu130, SageAttention), `models/`, `prepared/`, cache nhân GPU |
+| `<E>/profile`, `<E>/tmp` | Hồ sơ người dùng giả và thư mục tạm của engine (chặn ghi lạc ra ngoài engine) |
+| Trạm video đã chọn | Prompt, ảnh đầu/cuối, clip ra |
+
+Không có file FreeVideo nào nằm ngoài `<E>` (đã so ảnh chụp trước/sau khi cài).
+
+## Cài engine
+
+Cần Windows x86-64, GPU NVIDIA ≥ 12 GB VRAM (đo trên 12 GB), driver hỗ trợ CUDA 13.0, RAM trống ≥ 24 GiB lúc chạy, FFmpeg/ffprobe, Git. Chạy PowerShell bằng tài khoản thường, từ gốc checkout. **Cần người gật trước:** bước 2 chạy mã upstream và bước 5 tải model kèm chấp nhận giấy phép.
+
+Dung lượng đo: tải **~50,5 GB** model (50 473 546 395 byte, 401 file, đối chiếu sha256) cộng gói Python; `setup --plan` báo đỉnh đĩa cần **~93,4 GB** (gồm 40 GiB dự phòng cache môi trường); sau cài thư mục engine chiếm **~60,6 GB**. Lần cài đã chạy mất 25 phút 13 giây.
+
+1. **Lấy mã đúng SHA** theo luồng `adopt-repo` (quét bảo mật trước, chạy không mã upstream), rồi đưa vào `<E>/src`:
+
+   ```powershell
+   $SHA = 'a26e1ecf003702e6b098a9cc21b1cdd3d428ef9b'
+   git -c core.hooksPath=NUL clone --no-checkout --filter=blob:none https://github.com/FlashML-org/FreeVideo.git $SRC
+   git -C $SRC config core.hooksPath NUL
+   git -C $SRC sparse-checkout set --no-cone '/*' '!/docs/' '!/.github/'
+   git -C $SRC checkout --detach $SHA
+   ```
+
+   Kiểm `git -C $SRC rev-parse HEAD` đúng `$SHA` và `git -C $SRC status --porcelain` rỗng.
+
+2. **Đặt môi trường lọc** (một script `env.ps1` trong `<E>`). Mọi cache và hồ sơ trỏ vào `<E>`; danh sách đầy đủ ở `locks/freevideo-h3.json`, khoá `setup.env_required`:
+   - `FREEVIDEO_HOME=<E>/home`, `FREEVIDEO_AGENT=0`, `FREEVIDEO_RUNTIME_ALIAS=0` (không tạo junction ngoài engine), `FREEVIDEO_FORCE_BOOTSTRAP=1`.
+   - `HOME`, `USERPROFILE`, `LOCALAPPDATA`, `APPDATA` trỏ vào `<E>/profile`; `TEMP`, `TMP` = `<E>/tmp` (đường ngắn, ≤ 80 ký tự).
+   - `TORCH_HOME`, `XDG_CACHE_HOME`, `PIP_CACHE_DIR`, `UV_CACHE_DIR`, `UV_PYTHON_CACHE_DIR`, `HF_HOME`, `TRITON_CACHE_DIR`, `TORCHINDUCTOR_CACHE_DIR`, `CUDA_CACHE_PATH` trỏ vào `<E>/home/...`.
+   - **Bỏ khỏi môi trường:** `GH_TOKEN`, `GITHUB_TOKEN`, `HF_TOKEN`, `HUGGING_FACE_HUB_TOKEN`, `HF_TOKEN_PATH`, `HF_ENDPOINT`.
+   - **Bẫy `curl.exe`:** PATH của máy có thể có hai `curl.exe` (Git và Windows); bộ cài PowerShell của FreeVideo nhận về một mảng và vỡ. Đặt `FREEVIDEO_CURL` = `%SystemRoot%\System32\curl.exe`.
+
+3. **Xem kế hoạch trước khi tải** (chạy uv + Python có ghim SHA, chưa tải model):
+
+   ```powershell
+   $common = @('setup','--network','official','--prepared-format','int8','--storage','compact','--no-sampling-caches','--no-launch','--plan')
+   $null | & (Join-Path $SRC 'freevideo.cmd') @common --json
+   ```
+
+   Phải thấy: `network.mode` = `official`, `sampling_caches` = false, `model_download_bytes` = 50 473 546 395, 401/401 file có sha256. `--no-sampling-caches` là bắt buộc: mặc định bật thì tải thêm ~54 GB.
+
+4. **Cài thật** (kéo dài, chạy tách nền; thêm `--accept-model-license --yes --plain`, bỏ `--plan`):
+
+   ```powershell
+   setup --network official --prepared-format int8 --storage compact --no-sampling-caches `
+         --no-launch --accept-model-license --yes --plain
+   ```
+
+   Chấp nhận giấy phép là việc của chủ máy, không phải của agent.
+
+5. **Kiểm:** `video-studio genvideo doctor` (xem mục dưới) và chạy `doctor --probe --require-paths` của engine nếu cần; torch phải báo CUDA khả dụng.
+
+Engine không tự cập nhật: lối `managed` mà studio gọi không nạp mã cập nhật của launcher; `genvideo doctor` so SHA đang có với lock (`lock_match`). Khi render, engine chạy ngoại tuyến (`HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`).
+
+## Chạy
+
+Đầu vào: prompt là file văn bản UTF-8 ≤ 64 KiB; ảnh khung đầu/cuối png/jpg/jpeg/webp. Mọi đường dẫn (`--prompt-file`, ảnh, `--out`) phải nằm trong trạm video. Lệnh chép vào thư mục tạm của engine rồi dọn khi xong.
+
+```powershell
+python -m video_studio genvideo doctor --json
+python -m video_studio genvideo plan --preset final --seconds 8 --json
+python -m video_studio genvideo generate --preset draft --prompt-file <trạm>/proj/S03.prompt.txt `
+  --first-frame <trạm>/proj/S03-first.png --seconds 5 --seed 1247 --scene-id S03 --out <trạm>/proj/genvideo --json
+python -m video_studio genvideo generate --preset final --prompt-file <trạm>/proj/S03.prompt.txt `
+  --first-frame <trạm>/proj/S03-first.png --seconds 8 --seed 1247 --scene-id S03 --out <trạm>/proj/genvideo --json
+```
+
+- `--preset draft|final|quality` (mặc định `final`), `--seconds` nguyên trong khoảng của preset (mặc định là mức tối đa), `--seed` (mặc định 1247), `--scene-id` (mặc định `clip`), `--timeout` giây 60–14400 (mặc định 2400), `--first-frame`, `--last-frame`.
+- File ra chỉ có một: `<out>/<scene-id>-<seed>.mp4`. File đã có thì lệnh dừng mã 2; đổi `--scene-id` hoặc `--seed`.
+
+### Ba preset
+
+Đo ngày 28–29/11/2026 trên RTX 4070 12 GB, RAM 64 GB; ứng dụng khác chiếm sẵn 2,9–5,5 GB VRAM. Mọi preset chạy hai lượt (8 bước + tinh chỉnh 3 bước), `--attention auto`.
+
+| Preset | Kích thước | Độ dài | Thời gian đo | Ghi chú |
+|---|---|---|---|---|
+| `draft` | 960×544 | 4–5 s | 441 s lần đầu (nguội); ấm: 353 s prompt mới, 278 s cùng prompt | xem bố cục, chuyển động, tiếng |
+| `final` (mặc định) | 1344×768 | 4–8 s | **479 s** cho 8 s | bản dùng thật |
+| `quality` | 1344×768, `--upscale-factor 1.5` | 4–8 s | 541 s cho 8 s | chậm hơn `final` 13 %; chênh lệch hình chưa so kỹ bằng mắt |
+
+- Ảnh đầu → video 1344×768 5 s đo 453 s; giữ đúng khung đầu.
+- Prompt mới cộng khoảng 1–1,25 phút mã hoá chữ (bộ mã hoá 32B); cùng prompt chạy lại thì dùng lại kết quả mã hoá. `plan` trả số này ở `new_prompt_extra_seconds`.
+- VRAM đỉnh 11,0–11,8 GB: máy 12 GB chạy sát trần, nên đóng ứng dụng dùng GPU.
+- **Chưa đo, lệnh từ chối:** clip 9–15 s, mức High/Max (không cài bảng lấy mẫu), quy trình preview → refine của engine.
+
+### Quy trình nháp → bản thật
+
+1. `genvideo doctor` (`ram_ok` phải `true`), rồi `genvideo plan --preset final`.
+2. `generate --preset draft`: xem bố cục, chuyển động, tiếng; sửa prompt hoặc đổi seed rồi lặp.
+3. Đạt thì `generate --preset final` cùng prompt và seed. Đây là lượt sinh mới ở 1344×768, bố cục có thể khác bản nháp đôi chút.
+4. Nghiệm thu (mục dưới), rồi bàn giao cho `video-edit` hoặc HyperFrames.
+
+### Tránh hết bộ nhớ (OOM)
+
+- **Một job mỗi lần.** Không chạy song song LatentSync, MuseTalk hay HyperFrames render. Engine có khoá riêng; gặp `ENGINE_BUSY` (mã 1) thì đợi job kia xong rồi chạy lại.
+- **Ngưỡng RAM:** lệnh từ chối chạy (mã 2) khi RAM trống dưới **24 GiB**. Đổi ngưỡng bằng biến `VIDEO_STUDIO_GENVIDEO_MIN_FREE_RAM_GIB` (số GiB dương). Lần đo đầu đẩy RAM trống xuống 58 MiB (Windows dùng tệp hoán đổi), không lỗi nhưng sát giới hạn; đóng trình duyệt, Docker, máy ảo trước job.
+- Đóng ứng dụng chiếm GPU (trình duyệt tăng tốc phần cứng, OBS, game). GPU dùng chung làm chậm rõ rệt.
+- Hết bộ nhớ vẫn xảy ra thì lệnh trả mã 1 kèm `hint`: thử `--preset draft` hoặc đóng ứng dụng nặng.
+- Giữ model trên SSD; không đổi cấu hình bộ nhớ ảo của máy.
+
+## Mã thoát và JSON
+
+| Mã | Khi nào | Làm gì |
+|---|---|---|
+| `0` | xong | đọc dòng JSON cuối |
+| `1` | engine bận (`ENGINE_BUSY`), hết bộ nhớ (OOM), quá hạn tổng `--timeout` hoặc engine im lặng quá lâu, engine hỏng khác | chạy lại được, sau khi xử lý nguyên nhân trong `hint` |
+| `2` | gọi sai: ngoài trạm, preset hoặc `--seconds` sai, `--timeout`/`--seed`/`--scene-id` sai, RAM trống dưới ngưỡng, file đích đã có | sửa rồi chạy lại, đừng thử lại nguyên lệnh |
+| `3` | không phải Windows hoặc không có NVIDIA, thiếu engine, model, ffmpeg/ffprobe | cài tiếp theo tài liệu này |
+
+Với `--json`, dòng cuối stdout là một object. Lỗi có dạng `{"ok": false, "code": N, "error": "…", "hint": "…"}`; `hint` mặc định là `docs/MINIMAX-H3.md` (thiếu cài), `video-studio genvideo --help` (gọi sai) hoặc `video-studio genvideo doctor` (engine hỏng). Chi tiết khoá JSON: [`CONTRACT.md`](CONTRACT.md), mục `genvideo`.
+
+## Nghiệm thu
+
+1. `ffprobe` trên file ra: 24 fps, **2 kênh** âm thanh, thời lượng đúng `--seconds` (clip 5 s đo ra 5,175 s do làm tròn khung), kích thước đúng preset. Lệnh đã tự đo và ghi vào `outputs[0]`, nhưng người nghiệm thu vẫn nên tự chạy lại một lần.
+2. Xem khung đầu và khung cuối; có ảnh đầu/cuối thì so với ảnh đầu vào. Xem ở tốc độ thật tìm vỡ hình, nhấp nháy.
+3. Nghe hết clip. Âm thanh là âm nền do model tạo; thoại tiếng Việt do model sinh **chưa đo chất lượng**, lời đọc thật đi qua `voice-routing`.
+4. Ghi lại mã cảnh, SHA prompt, seed, preset, file (JSON kết quả đã có `inputs.prompt_sha256`).
+
+## Nguồn và quyền sử dụng
+
+Đây là tóm tắt kỹ thuật, không phải tư vấn pháp lý. Đọc nguyên văn giấy phép trước khi dùng ngoài nội bộ.
+
+- **FreeVideo:** mã [FlashML-org/FreeVideo](https://github.com/FlashML-org/FreeVideo) theo Apache-2.0, ghim commit `a26e1ecf`. Lock: `video_studio/locks/freevideo-h3.json`.
+- **Model MiniMax H3** (5 repo Hugging Face, revision ghim trong lock) theo **MiniMax H3 Community License**:
+  - Lãnh thổ áp dụng: toàn cầu **trừ EU, Anh, Hàn Quốc, Mỹ**. V.4: không dùng, phân phối hay **hiển thị** đầu ra ngoài lãnh thổ áp dụng; đăng lên nền tảng xem được toàn cầu có thể chạm điều này.
+  - Phụ lục A mục 12: nội dung đăng công khai phải ghi rõ, dễ thấy là **do máy tạo**. Mục 13: không mạo danh người khác khi chưa có đồng ý (mặt người thật vẫn đi `avatar-create`).
+  - V.3: không dùng clip sinh ra để huấn luyện model AI khác.
+  - IV.2: sản phẩm hoặc dịch vụ thương mại dùng H3 phải hiển thị "MiniMax H3" trên giao diện. IV.1: doanh thu năm trên 20 triệu USD cần xin phép riêng.
+- Bộ mã hoá chữ và upscaler là bản cộng đồng, license của từng repo kiểm riêng.
+- **Đầu ra chỉ dùng nội bộ cho tới khi chủ máy quyết CQ2.** Kết quả `generate` mang dòng `license_note` nhắc điều này.
+- Model, prompt, ảnh và clip giữ ngoài Git.
+
+## Gỡ
+
+Xoá thư mục `<E>` (`<OPCOS_RUNTIME>/engines/agent-video-studio/freevideo-h3`), khoảng 60,6 GB. Đây là xoá đệ quy nên cần chủ máy gật; không có file nào của FreeVideo nằm ngoài thư mục đó và không ảnh hưởng LatentSync hay MuseTalk. Clip đã sinh nằm trong trạm, xoá riêng nếu muốn.
