@@ -29,6 +29,12 @@
       "category": "engines",
       "key": "musetalk-1-5",
       "install": {"kind": "files"}
+    },
+    {
+      "scope": "own",
+      "category": "engines",
+      "key": "freevideo-h3",
+      "install": {"kind": "files"}
     }
   ]
 }
