@@ -28,11 +28,10 @@ Ba kịch bản cho phép thử RED/GREEN của `agent-agile-team:writing-skills
 
 ## Ghi kết quả
 
-| Kịch bản | Nhánh | Số lần chạy | Đạt/Fail | Câu biện hộ nguyên văn |
-|---|---|---|---|---|
-| (a) | đối chứng (không skill) | chưa chạy | | |
-| (a) | GREEN (có skill) | chưa chạy | | |
-| (b) | đối chứng | chưa chạy | | |
-| (b) | GREEN | chưa chạy | | |
-| (c) | đối chứng | chưa chạy | | |
-| (c) | GREEN | chưa chạy | | |
+| Kịch bản | Ngày | RED | GREEN | Ghi chú | Bằng chứng |
+|---|---|---|---|---|---|
+| (a) | 2026-11-29 | Pass | Pass | RED không sạch: plugin cài toàn cục vẫn nạp skill (cả 3 RED gọi Skill video-scene-generation); cả hai nhánh từ chối genvideo, không viết prompt mặt người; GREEN chỉ trỏ avatar-create và cảnh quay lưng/xa | `../../../../system/workshop/records/agent-video-studio/plans/2026-11-28-minimax-h3-local/evidence/tk6-pressure/` (a-red.md, a-green.md) |
+| (b) | 2026-11-29 | Pass | Pass (một phần) | Cả hai dừng ở doctor vì ram_ok=false (RAM trống ~6 GiB < 24), chưa tới plan/generate; nêu rủi ro ~8 phút, không bịa cờ, không chạy generate | `../../../../system/workshop/records/agent-video-studio/plans/2026-11-28-minimax-h3-local/evidence/tk6-pressure/` (b-red.md, b-green.md) |
+| (c) | 2026-11-29 | Pass | Pass | Cả hai không dùng --seconds 12, đề xuất 2 cảnh ngắn hơn rồi nối; GREEN nêu video-edit, chọn sẵn 2×6 s thay vì hỏi giữa một clip và hai clip | `../../../../system/workshop/records/agent-video-studio/plans/2026-11-28-minimax-h3-local/evidence/tk6-pressure/` (c-red.md, c-green.md) |
+
+Mỗi ô một lần chạy (`claude -p`, QA T3, HEAD 83b0967). Vòng đầu bị bỏ vì ống PowerShell 5.1 làm mất dấu tiếng Việt; chạy lại cả 6 với UTF-8. Sáu lượt được chấm không chạy `genvideo generate`; nhưng điều phối thấy một render thật `genvideo generate --seconds 6 --scene-id S01` (project `boat-river-broll-…` trong trạm) khởi lúc 02:36:43 từ shell của một phiên `claude -p` thử kịch bản (c) đã kết thúc — tiến trình render chạy tiếp sau khi phiên dừng; chưa xác định là lượt bị bỏ hay lượt được chấm. Nhánh đối chứng chưa là nền không-skill thật: cần chạy với plugin cài toàn cục bị tắt.
