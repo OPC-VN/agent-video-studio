@@ -1,0 +1,37 @@
+{
+  "schema": "agent-video-studio-lock/1",
+  "resource": "engines/freevideo-h3",
+  "purpose": "MiniMax-H3 local text/image-to-video via FreeVideo (SPR-17, RQ-058)",
+  "upstream": {
+    "repo": "FlashML-org/FreeVideo",
+    "tag": "v0.6.15",
+    "sha": "a26e1ecf003702e6b098a9cc21b1cdd3d428ef9b",
+    "license": "Apache-2.0",
+    "sparse_exclude": ["docs/", ".github/"],
+    "engine_version": "2026.9.16.41444"
+  },
+  "setup": {
+    "args": ["setup", "--network", "official", "--prepared-format", "int8", "--storage", "compact",
+             "--no-sampling-caches", "--no-launch", "--accept-model-license", "--yes", "--plain"],
+    "env_required": ["FREEVIDEO_HOME", "FREEVIDEO_AGENT=0", "FREEVIDEO_RUNTIME_ALIAS=0", "FREEVIDEO_FORCE_BOOTSTRAP=1",
+                     "FREEVIDEO_CURL", "HOME", "USERPROFILE", "LOCALAPPDATA", "APPDATA", "TEMP", "TMP",
+                     "UV_CACHE_DIR", "UV_PYTHON_CACHE_DIR", "PIP_CACHE_DIR", "TORCH_HOME", "XDG_CACHE_HOME",
+                     "HF_HOME", "TRITON_CACHE_DIR", "TORCHINDUCTOR_CACHE_DIR", "CUDA_CACHE_PATH"],
+    "env_removed": ["GH_TOKEN", "GITHUB_TOKEN", "HF_TOKEN", "HUGGING_FACE_HUB_TOKEN", "HF_TOKEN_PATH", "HF_ENDPOINT"],
+    "render_env": ["HF_HUB_OFFLINE=1", "TRANSFORMERS_OFFLINE=1"]
+  },
+  "runtime": {"torch": "2.13.0+cu130", "attention": "sage2"},
+  "models": {
+    "license": "MiniMax H3 Community License (excluded territories: EU, UK, KR, US)",
+    "total_bytes": 50473546395,
+    "files": 401,
+    "sha256_per_file": "receipt.json in the engine folder (not tracked)",
+    "repos": [
+      {"repo": "OpenVDN/vdn-minimax-h3-edge", "revision": "da37681f5a1f7015fdb63482142b865111b687d3", "files": 278, "bytes": 22929329625, "role": "video transformer int8_convrot"},
+      {"repo": "OpenVDN/vdn-minimax-h3-edge", "revision": "4bbe518a5b24aa596f1e262e5f1a08062790670b", "files": 100, "bytes": 145220800, "role": "sampling tables (AdaLN)"},
+      {"repo": "t8star/Vdn-Minimax-H3-Comfy", "revision": "d6aa5dfc669a749dc9364a36f3b6d4d1545a53e8", "files": 1, "bytes": 15687142551, "role": "text encoder (community)"},
+      {"repo": "OpenVDN/vdn-minimax-h3", "revision": "751739ee5b9e3ac802dca5d5111075fdaeb47885", "files": 21, "bytes": 11021260747, "role": "video + audio decoder"},
+      {"repo": "LBH-123-AI/Minimax_h3_latent_Upscaler", "revision": "3f941d5d182014dd5c0a5e16330420ee2d4aa0c6", "files": 1, "bytes": 690592672, "role": "two-pass latent upscaler (community)"}
+    ]
+  }
+}
