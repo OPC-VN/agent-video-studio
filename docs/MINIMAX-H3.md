@@ -31,14 +31,18 @@ Không có file FreeVideo nào nằm ngoài `<E>` (đã so ảnh chụp trước
 
 ## Cài engine
 
-Cần Windows x86-64, GPU NVIDIA ≥ 12 GB VRAM (đo trên 12 GB), driver hỗ trợ CUDA 13.0, RAM trống ≥ 24 GiB lúc chạy, FFmpeg/ffprobe, Git. Chạy PowerShell bằng tài khoản thường, từ gốc checkout. **Cần người gật trước:** bước 2 chạy mã upstream và bước 5 tải model kèm chấp nhận giấy phép.
+Cần Windows x86-64, GPU NVIDIA ≥ 12 GB VRAM (đo trên 12 GB), driver hỗ trợ CUDA 13.0, RAM trống ≥ 24 GiB lúc chạy, FFmpeg/ffprobe, Git. Chạy PowerShell bằng tài khoản thường, từ gốc checkout. **Cần người gật trước:** bước 1 và 3 (lấy và chạy mã upstream), bước 4 (tải model kèm chấp nhận giấy phép).
 
 Dung lượng đo: tải **~50,5 GB** model (50 473 546 395 byte, 401 file, đối chiếu sha256) cộng gói Python; `setup --plan` báo đỉnh đĩa cần **~93,4 GB** (gồm 40 GiB dự phòng cache môi trường); sau cài thư mục engine chiếm **~60,6 GB**. Lần cài đã chạy mất 25 phút 13 giây.
 
-1. **Lấy mã đúng SHA** theo luồng `adopt-repo` (quét bảo mật trước, chạy không mã upstream), rồi đưa vào `<E>/src`:
+1. **Lấy mã đúng SHA** theo luồng `adopt-repo` (quét bảo mật trước, chưa chạy mã upstream), rồi đưa vào `<E>/src`. `$E` là thư mục engine, `$SRC` là mã nguồn trong đó:
 
    ```powershell
+   $E   = Join-Path $env:OPCOS_ROOT 'runtime/engines/agent-video-studio/freevideo-h3'
+   $SRC = Join-Path $E 'src'
    $SHA = 'a26e1ecf003702e6b098a9cc21b1cdd3d428ef9b'
+   New-Item -ItemType Directory -Force $E, (Join-Path $E 'home'), (Join-Path $E 'tmp'), `
+     (Join-Path $E 'profile/AppData/Local'), (Join-Path $E 'profile/AppData/Roaming') | Out-Null
    git -c core.hooksPath=NUL clone --no-checkout --filter=blob:none https://github.com/FlashML-org/FreeVideo.git $SRC
    git -C $SRC config core.hooksPath NUL
    git -C $SRC sparse-checkout set --no-cone '/*' '!/docs/' '!/.github/'
@@ -47,30 +51,63 @@ Dung lượng đo: tải **~50,5 GB** model (50 473 546 395 byte, 401 file, đ�
 
    Kiểm `git -C $SRC rev-parse HEAD` đúng `$SHA` và `git -C $SRC status --porcelain` rỗng.
 
-2. **Đặt môi trường lọc** (một script `env.ps1` trong `<E>`). Mọi cache và hồ sơ trỏ vào `<E>`; danh sách đầy đủ ở `locks/freevideo-h3.json`, khoá `setup.env_required`:
-   - `FREEVIDEO_HOME=<E>/home`, `FREEVIDEO_AGENT=0`, `FREEVIDEO_RUNTIME_ALIAS=0` (không tạo junction ngoài engine), `FREEVIDEO_FORCE_BOOTSTRAP=1`.
-   - `HOME`, `USERPROFILE`, `LOCALAPPDATA`, `APPDATA` trỏ vào `<E>/profile`; `TEMP`, `TMP` = `<E>/tmp` (đường ngắn, ≤ 80 ký tự).
-   - `TORCH_HOME`, `XDG_CACHE_HOME`, `PIP_CACHE_DIR`, `UV_CACHE_DIR`, `UV_PYTHON_CACHE_DIR`, `HF_HOME`, `TRITON_CACHE_DIR`, `TORCHINDUCTOR_CACHE_DIR`, `CUDA_CACHE_PATH` trỏ vào `<E>/home/...`.
-   - **Bỏ khỏi môi trường:** `GH_TOKEN`, `GITHUB_TOKEN`, `HF_TOKEN`, `HUGGING_FACE_HUB_TOKEN`, `HF_TOKEN_PATH`, `HF_ENDPOINT`.
-   - **Bẫy `curl.exe`:** PATH của máy có thể có hai `curl.exe` (Git và Windows); bộ cài PowerShell của FreeVideo nhận về một mảng và vỡ. Đặt `FREEVIDEO_CURL` = `%SystemRoot%\System32\curl.exe`.
-
-3. **Xem kế hoạch trước khi tải** (chạy uv + Python có ghim SHA, chưa tải model):
+2. **Tạo môi trường lọc** `<E>/env.ps1`. Mọi cache và hồ sơ trỏ vào `<E>`, token bị bỏ, `FREEVIDEO_CURL` tránh bẫy hai `curl.exe` (PATH của máy có thể có cả bản của Git lẫn bản của Windows; bộ cài PowerShell của FreeVideo nhận về một mảng và vỡ). Danh sách biến khớp `locks/freevideo-h3.json`, khoá `setup.env_required`/`env_removed`:
 
    ```powershell
+   @'
+   $E = $PSScriptRoot
+   $FVH = Join-Path $E 'home'; $PRF = Join-Path $E 'profile'; $TMPD = Join-Path $E 'tmp'
+   foreach ($n in 'GH_TOKEN','GITHUB_TOKEN','HF_TOKEN','HUGGING_FACE_HUB_TOKEN','HF_TOKEN_PATH','HF_ENDPOINT') {
+       Remove-Item "Env:$n" -ErrorAction SilentlyContinue
+   }
+   $env:FREEVIDEO_HOME = $FVH
+   $env:FREEVIDEO_AGENT = '0'
+   $env:FREEVIDEO_RUNTIME_ALIAS = '0'
+   $env:FREEVIDEO_FORCE_BOOTSTRAP = '1'
+   $env:FREEVIDEO_CURL = Join-Path $env:SystemRoot 'System32/curl.exe'
+   $env:HOME = $PRF; $env:USERPROFILE = $PRF
+   $env:LOCALAPPDATA = Join-Path $PRF 'AppData/Local'; $env:APPDATA = Join-Path $PRF 'AppData/Roaming'
+   $env:TEMP = $TMPD; $env:TMP = $TMPD
+   $env:UV_CACHE_DIR = Join-Path $FVH 'downloads/uv-cache'
+   $env:UV_PYTHON_CACHE_DIR = Join-Path $FVH 'downloads/uv-python-cache'
+   $env:PIP_CACHE_DIR = Join-Path $FVH 'downloads/pip-cache'
+   $env:TORCH_HOME = Join-Path $FVH 'torch-home'
+   $env:XDG_CACHE_HOME = Join-Path $FVH 'xdg-cache'
+   $env:HF_HOME = Join-Path $FVH 'downloads/huggingface'
+   $env:TRITON_CACHE_DIR = Join-Path $FVH 'kernel-cache/triton'
+   $env:TORCHINDUCTOR_CACHE_DIR = Join-Path $FVH 'kernel-cache/inductor'
+   $env:CUDA_CACHE_PATH = Join-Path $FVH 'kernel-cache/cuda'
+   '@ | Set-Content (Join-Path $E 'env.ps1') -Encoding utf8
+   ```
+
+   `TEMP`/`TMP` phải ngắn (≤ 80 ký tự), nếu không bước git của FreeVideo dời nháp ra ngoài engine. **Phải nạp file này (`. (Join-Path $E 'env.ps1')`) trong cùng phiên PowerShell trước bước 3 và bước 4**; chạy bộ cài mà chưa nạp thì nó dùng hồ sơ và token thật của người dùng. Lúc render, lệnh `genvideo` tự đặt môi trường của nó (thêm `HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`).
+
+3. **Xem kế hoạch trước khi tải** (tải và chạy uv + Python có ghim SHA, chưa tải model):
+
+   ```powershell
+   . (Join-Path $E 'env.ps1')
    $common = @('setup','--network','official','--prepared-format','int8','--storage','compact','--no-sampling-caches','--no-launch','--plan')
    $null | & (Join-Path $SRC 'freevideo.cmd') @common --json
    ```
 
    Phải thấy: `network.mode` = `official`, `sampling_caches` = false, `model_download_bytes` = 50 473 546 395, 401/401 file có sha256. `--no-sampling-caches` là bắt buộc: mặc định bật thì tải thêm ~54 GB.
 
-4. **Cài thật** (kéo dài, chạy tách nền; thêm `--accept-model-license --yes --plain`, bỏ `--plan`):
+4. **Cài thật** (tải model, kéo dài ~25 phút; chạy tách nền). Chấp nhận giấy phép là việc của chủ máy, không phải của agent. Tạo `<E>/install.ps1` nạp `env.ps1` rồi chạy đủ cờ, sau đó khởi động tách nền:
 
    ```powershell
-   setup --network official --prepared-format int8 --storage compact --no-sampling-caches `
-         --no-launch --accept-model-license --yes --plain
+   @'
+   $E = $PSScriptRoot
+   . (Join-Path $E 'env.ps1')
+   $SRC = Join-Path $E 'src'
+   $args5 = @('setup','--network','official','--prepared-format','int8','--storage','compact',
+              '--no-sampling-caches','--no-launch','--accept-model-license','--yes','--plain')
+   $null | & (Join-Path $SRC 'freevideo.cmd') @args5 *> (Join-Path $E 'install.log')
+   "exit: $LASTEXITCODE" | Set-Content (Join-Path $E 'install.status') -Encoding utf8
+   '@ | Set-Content (Join-Path $E 'install.ps1') -Encoding utf8
+   Start-Process powershell.exe -WindowStyle Hidden -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File',(Join-Path $E 'install.ps1')
    ```
 
-   Chấp nhận giấy phép là việc của chủ máy, không phải của agent.
+   Xong khi `install.status` ghi `exit: 0`; log ở `install.log`.
 
 5. **Kiểm:** `video-studio genvideo doctor` (xem mục dưới) và chạy `doctor --probe --require-paths` của engine nếu cần; torch phải báo CUDA khả dụng.
 
