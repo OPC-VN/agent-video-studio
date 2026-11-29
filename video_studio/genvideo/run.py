@@ -22,7 +22,8 @@ DEFAULT_TIMEOUT = 2400
 IDLE_SECONDS = 900
 TAIL_CHARS = 400
 LOCAL = "[local path]"
-LICENSE_NOTE = ("MiniMax H3 Community License — public posting allowed within the licence's territory limits (V.4): "
+LICENSE_NOTE = ("MiniMax H3 Community License — public posting allowed, global platforms included without geo-blocking "
+                "(owner decision 2026-11-29, accepting the V.4 territory risk: EU, UK, KR, US excluded by the licence): "
                 "label it as AI-generated, never impersonate real people or brands; third-party use of generation "
                 "(V.2/V.5) is not set up")
 SHORT_TOLERANCE = 0.5

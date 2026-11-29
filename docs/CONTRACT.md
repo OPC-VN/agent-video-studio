@@ -170,8 +170,8 @@ Dòng JSON cuối khi thành công:
 Lỗi lúc chạy mang thêm `hint`: `{"ok": false, "code": 3, "error": "…", "hint": "docs/MINIMAX-H3.md"}`. Lỗi cú pháp tham
 số (argparse) không có `hint`: chỉ `{"ok": false, "code": 2, "error": "…"}`. File ra chỉ là `<out>/<scene-id>-<seed>.mp4`
 (clip bị từ chối: `<scene-id>-<seed>.rejected.mp4`); lệnh không ghi đè file đích. Giấy phép model giới hạn nơi hiển thị
-đầu ra: đầu ra đăng công khai được trong giới hạn lãnh thổ (V.4), ghi rõ do máy tạo, không mạo danh người hay thương
-hiệu; cho bên thứ ba dùng tính năng sinh chưa thiết lập (xem `MINIMAX-H3.md`).
+đầu ra (V.4 loại trừ EU, Anh, Hàn, Mỹ); chủ máy quyết 29/11/2026: đăng công khai được, kể cả nền tảng toàn cầu không chặn vùng
+(chấp nhận rủi ro V.4), ghi rõ do máy tạo, không mạo danh người hay thương hiệu; cho bên thứ ba dùng tính năng sinh chưa thiết lập (xem `MINIMAX-H3.md`).
 
 ### Video mẫu (`reference`)
 

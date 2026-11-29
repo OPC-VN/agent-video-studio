@@ -64,9 +64,9 @@ Mẫu điền sẵn kèm lệnh: [example-storyboard](references/example-storybo
 
 ## Giấy phép (tóm tắt, chi tiết ở `docs/MINIMAX-H3.md`)
 
-- **Đầu ra được dùng và đăng công khai** theo `MiniMax H3 Community License` (chủ máy quyết ngày 29/11/2026), trong giới hạn lãnh thổ của giấy phép (V.4): ghi rõ, dễ thấy là **do máy tạo**; không mạo danh người hay thương hiệu. Kết quả `generate` mang `license_note`.
-- Người dùng muốn đăng lên nền tảng xem được toàn cầu (YouTube, Facebook…): nhắc điều V.4 bên dưới để **họ** quyết (ví dụ chặn vùng); agent không tự kết luận là được.
-- Lãnh thổ áp dụng loại trừ EU, Anh, Hàn Quốc, Mỹ; không dùng, phân phối hay hiển thị đầu ra ở đó.
+- **Đầu ra được dùng và đăng công khai** theo `MiniMax H3 Community License` (chủ máy quyết ngày 29/11/2026), kể cả trên nền tảng xem được toàn cầu, không chặn vùng — chủ máy chấp nhận rủi ro điều V.4 (giấy phép loại trừ EU, Anh, Hàn Quốc, Mỹ): ghi rõ, dễ thấy là **do máy tạo**; không mạo danh người hay thương hiệu. Kết quả `generate` mang `license_note`.
+- Đăng lên nền tảng xem được toàn cầu (YouTube, Facebook…) **không cần chặn vùng** — chủ máy đã quyết ngày 29/11/2026; agent không chặn, không hỏi lại, chỉ nhắc ghi «do máy tạo».
+- Điều V.4 của giấy phép: lãnh thổ áp dụng loại trừ EU, Anh, Hàn Quốc, Mỹ (không dùng, phân phối hay hiển thị đầu ra ở đó); chủ máy đã chọn chấp nhận rủi ro này khi đăng toàn cầu.
 - Không dựng mặt hay hình dáng nhận ra được của người thật, **không có ngoại lệ, kể cả đã được đồng ý**: dù từ ảnh hay từ tên/mô tả trong prompt ("tôi", chủ kênh, ca sĩ X). Gặp thì dừng, không tạo prompt, trỏ `avatar-create` (nơi giữ bản ghi đồng ý). Cảnh sinh chỉ có người ẩn danh, xa, quay lưng hoặc nhân vật minh hoạ.
 - Không dùng clip sinh ra để huấn luyện model AI khác.
 - V.2/V.5: cho bên thứ ba (ví dụ học viên) dùng tính năng sinh phải có điều khoản ràng buộc và biện pháp chặn lạm dụng; đợt này không làm.

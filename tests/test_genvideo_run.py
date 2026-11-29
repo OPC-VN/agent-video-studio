@@ -322,9 +322,10 @@ def test_success_moves_only_the_mp4_and_reports_it(rig, capsys):
     assert data["scene_id"] == "S03" and data["preset"] == "final" and data["seed"] == 99
     assert data["inputs"]["prompt_sha256"] and data["inputs"]["last_frame_sha256"] is None
     assert data["license_note"] == gen_run.LICENSE_NOTE
-    assert gen_run.LICENSE_NOTE == ("MiniMax H3 Community License — public posting allowed within the licence's territory limits "
-                                    "(V.4): label it as AI-generated, never impersonate real people or brands; third-party use "
-                                    "of generation (V.2/V.5) is not set up")
+    assert gen_run.LICENSE_NOTE == ("MiniMax H3 Community License — public posting allowed, global platforms included without "
+                                    "geo-blocking (owner decision 2026-11-29, accepting the V.4 territory risk: EU, UK, KR, US "
+                                    "excluded by the licence): label it as AI-generated, never impersonate real people or "
+                                    "brands; third-party use of generation (V.2/V.5) is not set up")
     assert data["engine"]["contract"] == "1.0.0" and "total" in data["timings"]
     text = json.dumps(data).replace("\\\\", "\\")
     assert str(rig.engine) not in text and str(rig.runtime) not in text
