@@ -2,7 +2,7 @@
 
 Sinh cảnh minh hoạ 4–8 giây từ chữ, hoặc từ chữ + ảnh khung đầu/cuối, bằng model MiniMax-H3 chạy qua engine FreeVideo ngay trên GPU NVIDIA của máy. Clip ra có hình 24 fps và âm thanh stereo do model tạo.
 
-> **Trạng thái:** chạy qua `video-studio genvideo` (`doctor`, `plan`, `generate`). Engine và model nằm ngoài Git, ở runtime OpcOS; chưa có receipt `opcos-runtime`, cài theo các bước dưới. **Đầu ra chỉ dùng nội bộ cho tới khi chủ máy quyết CQ2 (quyết định giấy phép đầu ra của chủ máy; xem mục "Nguồn và quyền sử dụng").** Ngày 29/11/2026, mã tại `95b58ea`, hai lượt thật qua chính lệnh `genvideo generate`, preset `final`: chữ → video 8 s (mã 0, 554,6 s gồm ~75 s mã hoá prompt mới; 1344×768, 24 fps, 2 kênh, 8,000 s) và ảnh → video 5 s với `--first-frame` (mã 0, 311,3 s; 1344×768, 24 fps, 2 kênh, 5,175 s); không kết nối mạng ra ngoài (lấy mẫu 5 s), không ghi ngoài thư mục engine. Lượt thứ ba, cũng ngày 29/11/2026: `--preset draft --seconds 5 --first-frame --last-frame` (task fl2va; mã 0, 252 s, engine 245,8 s; 960×544, 24 fps, 2 kênh, 5,175 s; khung đầu và cuối khớp ảnh vào; không kết nối mạng ra ngoài; thư mục tạm đã dọn). **Chưa chạy thật qua lệnh:** preset `quality` (BENCH đo engine trực tiếp).
+> **Trạng thái:** chạy qua `video-studio genvideo` (`doctor`, `plan`, `generate`). Engine và model nằm ngoài Git, ở runtime OpcOS; chưa có receipt `opcos-runtime`, cài theo các bước dưới. **Đầu ra được dùng và đăng công khai trong giới hạn lãnh thổ của giấy phép, ghi rõ do máy tạo** (chủ máy quyết 29/11/2026; xem mục "Nguồn và quyền sử dụng"). Ngày 29/11/2026, mã tại `95b58ea`, hai lượt thật qua chính lệnh `genvideo generate`, preset `final`: chữ → video 8 s (mã 0, 554,6 s gồm ~75 s mã hoá prompt mới; 1344×768, 24 fps, 2 kênh, 8,000 s) và ảnh → video 5 s với `--first-frame` (mã 0, 311,3 s; 1344×768, 24 fps, 2 kênh, 5,175 s); không kết nối mạng ra ngoài (chu kỳ lấy mẫu đặt 5 s, thực đạt ~12–13 s/mẫu), không ghi ngoài thư mục engine. Lượt thứ ba, cũng ngày 29/11/2026: `--preset draft --seconds 5 --first-frame --last-frame` (task fl2va; JSON `ok: true` — mã 0 suy ra, vì vỏ chạy không thu được mã thoát; 252 s, engine 245,8 s; 960×544, 24 fps, 2 kênh, 5,175 s; khung đầu và cuối khớp ảnh vào; không kết nối mạng ra ngoài; thư mục tạm đã dọn). **Chưa chạy thật qua lệnh:** preset `quality` (BENCH đo engine trực tiếp).
 
 ## Khi nào dùng engine nào
 
@@ -38,16 +38,21 @@ Dung lượng đo: tải **~50,5 GB** model (50 473 546 395 byte, 401 file, đ�
 1. **Lấy mã đúng SHA** theo luồng `adopt-repo` (quét bảo mật trước, chưa chạy mã upstream), rồi đưa vào `<E>/src`. `$E` là thư mục engine, `$SRC` là mã nguồn trong đó:
 
    ```powershell
-   $E   = Join-Path $env:OPCOS_ROOT 'runtime/engines/agent-video-studio/freevideo-h3'
-   $SRC = Join-Path $E 'src'
-   $SHA = 'a26e1ecf003702e6b098a9cc21b1cdd3d428ef9b'
-   New-Item -ItemType Directory -Force $E, (Join-Path $E 'home'), (Join-Path $E 'tmp'), `
-     (Join-Path $E 'profile/AppData/Local'), (Join-Path $E 'profile/AppData/Roaming') | Out-Null
-   git -c core.hooksPath=NUL clone --no-checkout --filter=blob:none https://github.com/FlashML-org/FreeVideo.git $SRC
-   git -C $SRC config core.hooksPath NUL
-   git -C $SRC sparse-checkout set --no-cone '/*' '!/docs/' '!/.github/'
-   git -C $SRC checkout --detach $SHA
+   $RT = if ($env:OPCOS_RUNTIME) { $env:OPCOS_RUNTIME } elseif ($env:OPCOS_ROOT) { Join-Path $env:OPCOS_ROOT 'runtime' }
+   if ($RT) {
+     $E   = Join-Path $RT 'engines/agent-video-studio/freevideo-h3'
+     $SRC = Join-Path $E 'src'
+     $SHA = 'a26e1ecf003702e6b098a9cc21b1cdd3d428ef9b'
+     New-Item -ItemType Directory -Force $E, (Join-Path $E 'home'), (Join-Path $E 'tmp'), `
+       (Join-Path $E 'profile/AppData/Local'), (Join-Path $E 'profile/AppData/Roaming') | Out-Null
+     git -c core.hooksPath=NUL clone --no-checkout --filter=blob:none https://github.com/FlashML-org/FreeVideo.git $SRC
+     git -C $SRC config core.hooksPath NUL
+     git -C $SRC sparse-checkout set --no-cone '/*' '!/docs/' '!/.github/'
+     git -C $SRC checkout --detach $SHA
+   } else { Write-Warning 'Đặt OPCOS_RUNTIME hoặc OPCOS_ROOT rồi chạy lại.' }
    ```
+
+   Gốc runtime theo cùng luật với lệnh `genvideo`: `OPCOS_RUNTIME`, nếu trống thì `OPCOS_ROOT/runtime`; cả hai trống thì khối không clone gì. Khối `if` không mở phạm vi mới nên `$E`, `$SRC` còn dùng được ở các bước sau.
 
    Kiểm `git -C $SRC rev-parse HEAD` đúng `$SHA` và `git -C $SRC status --porcelain` rỗng.
 
@@ -85,10 +90,17 @@ Dung lượng đo: tải **~50,5 GB** model (50 473 546 395 byte, 401 file, đ�
 3. **Xem kế hoạch trước khi tải** (tải và chạy uv + Python có ghim SHA, chưa tải model):
 
    ```powershell
-   . (Join-Path $E 'env.ps1')
-   $common = @('setup','--network','official','--prepared-format','int8','--storage','compact','--no-sampling-caches','--no-launch','--plan')
-   $null | & (Join-Path $SRC 'freevideo.cmd') @common --json
+   try { $ErrorActionPreference = 'Stop'; . (Join-Path $E 'env.ps1') }
+   catch { Write-Warning "Nạp env.ps1 lỗi: $_" }
+   finally { $ErrorActionPreference = 'Continue' }
+   if ($env:USERPROFILE -eq (Join-Path $E 'profile') -and
+       $env:CUDA_CACHE_PATH -eq (Join-Path (Join-Path $E 'home') 'kernel-cache/cuda')) {
+     $common = @('setup','--network','official','--prepared-format','int8','--storage','compact','--no-sampling-caches','--no-launch','--plan')
+     $null | & (Join-Path $SRC 'freevideo.cmd') @common --json
+   } else { Write-Warning 'env.ps1 chưa nạp đúng — không chạy bộ cài.' }
    ```
+
+   Dán vào console thì PowerShell chạy từng câu lệnh, nên lời gọi bộ cài nằm trong `if`: chỉ chạy khi `env.ps1` đã đặt tới biến cuối (`CUDA_CACHE_PATH`) và hồ sơ đã trỏ vào `<E>`. `Stop` chỉ bật quanh lúc nạp: trên PowerShell 5.1, dòng stderr của lệnh native thành lỗi khi `Stop` đang bật.
 
    Phải thấy: `network.mode` = `official`, `sampling_caches` = false, `model_download_bytes` = 50 473 546 395, 401/401 file có sha256. `--no-sampling-caches` là bắt buộc: mặc định bật thì tải thêm ~54 GB.
 
@@ -97,17 +109,24 @@ Dung lượng đo: tải **~50,5 GB** model (50 473 546 395 byte, 401 file, đ�
    ```powershell
    @'
    $E = $PSScriptRoot
-   . (Join-Path $E 'env.ps1')
+   $status = Join-Path $E 'install.status'
+   try { $ErrorActionPreference = 'Stop'; . (Join-Path $E 'env.ps1') }
+   catch { 'exit: env' | Set-Content $status -Encoding utf8; exit 1 }
+   $ErrorActionPreference = 'Continue'
+   if ($env:USERPROFILE -ne (Join-Path $E 'profile') -or
+       $env:CUDA_CACHE_PATH -ne (Join-Path (Join-Path $E 'home') 'kernel-cache/cuda')) {
+     'exit: env' | Set-Content $status -Encoding utf8; exit 1
+   }
    $SRC = Join-Path $E 'src'
    $args5 = @('setup','--network','official','--prepared-format','int8','--storage','compact',
               '--no-sampling-caches','--no-launch','--accept-model-license','--yes','--plain')
    $null | & (Join-Path $SRC 'freevideo.cmd') @args5 *> (Join-Path $E 'install.log')
-   "exit: $LASTEXITCODE" | Set-Content (Join-Path $E 'install.status') -Encoding utf8
+   "exit: $LASTEXITCODE" | Set-Content $status -Encoding utf8
    '@ | Set-Content (Join-Path $E 'install.ps1') -Encoding utf8
-   Start-Process powershell.exe -WindowStyle Hidden -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File',(Join-Path $E 'install.ps1')
+   Start-Process powershell.exe -WindowStyle Hidden -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File',('"{0}"' -f (Join-Path $E 'install.ps1'))
    ```
 
-   Xong khi `install.status` ghi `exit: 0`; log ở `install.log`.
+   Xong khi `install.status` ghi `exit: 0`; log ở `install.log`. `exit: env` nghĩa là nạp `env.ps1` lỗi hoặc thiếu biến: bộ cài chưa chạy, sửa `env.ps1` (bước 2) rồi chạy lại. Đường `install.ps1` được bọc ngoặc kép để thư mục có dấu cách vẫn chạy đúng. `tests/test_minimax_install_dryrun.py` chạy giả đúng hai script này (bộ cài giả, thư mục có dấu cách).
 
 5. **Kiểm:** `video-studio genvideo doctor` (xem mục dưới) và chạy `doctor --probe --require-paths` của engine nếu cần; torch phải báo CUDA khả dụng.
 
@@ -118,12 +137,13 @@ Engine không tự cập nhật: lối `managed` mà studio gọi không nạp m
 Đầu vào: prompt là file văn bản UTF-8 ≤ 64 KiB; ảnh khung đầu/cuối png/jpg/jpeg/webp. Mọi đường dẫn (`--prompt-file`, ảnh, `--out`) phải nằm trong trạm video. Lệnh chép vào thư mục tạm của engine rồi dọn khi xong.
 
 ```powershell
+$P = '<thư mục project trong trạm>'
 python -m video_studio genvideo doctor --json
 python -m video_studio genvideo plan --preset final --seconds 8 --json
-python -m video_studio genvideo generate --preset draft --prompt-file <trạm>/proj/S03.prompt.txt `
-  --first-frame <trạm>/proj/S03-first.png --seconds 5 --seed 1247 --scene-id S03 --out <trạm>/proj/genvideo/draft --json
-python -m video_studio genvideo generate --preset final --prompt-file <trạm>/proj/S03.prompt.txt `
-  --first-frame <trạm>/proj/S03-first.png --seconds 8 --seed 1247 --scene-id S03 --out <trạm>/proj/genvideo --json
+python -m video_studio genvideo generate --preset draft --prompt-file "$P/S03.prompt.txt" `
+  --first-frame "$P/S03-first.png" --seconds 5 --seed 1247 --scene-id S03 --out "$P/genvideo/draft" --json
+python -m video_studio genvideo generate --preset final --prompt-file "$P/S03.prompt.txt" `
+  --first-frame "$P/S03-first.png" --seconds 8 --seed 1247 --scene-id S03 --out "$P/genvideo" --json
 ```
 
 - `--preset draft|final|quality` (mặc định `final`), `--seconds` nguyên trong khoảng của preset (mặc định là mức tối đa), `--seed` (mặc định 1247), `--scene-id` (mặc định `clip`), `--timeout` giây 60–14400 (mặc định 2400), `--first-frame`, `--last-frame`. Preset `quality` chưa chạy thật qua lệnh (BENCH đo engine trực tiếp).
@@ -164,22 +184,26 @@ python -m video_studio genvideo generate --preset final --prompt-file <trạm>/p
 | Mã | Khi nào | Làm gì |
 |---|---|---|
 | `0` | xong | đọc dòng JSON cuối |
-| `1` | engine bận (`ENGINE_BUSY`), hết bộ nhớ (OOM), quá hạn tổng `--timeout` hoặc engine im lặng quá lâu, engine hỏng khác | chạy lại được, sau khi xử lý nguyên nhân trong `hint` |
+| `1` | engine bận (`ENGINE_BUSY`), hết bộ nhớ (OOM), quá hạn tổng `--timeout` hoặc engine im lặng quá lâu, engine hỏng khác; clip ra thiếu tiếng, ngắn hơn `--seconds` quá 0,5 s hoặc dài hơn quá 1 s (clip giữ lại dưới tên `<scene-id>-<seed>.rejected.mp4`); lỗi đọc/ghi file (thông điệp không kèm tên file) | chạy lại được, sau khi xử lý nguyên nhân trong `hint`; clip bị từ chối thì xem file `.rejected.mp4` và đổi `--seed` |
 | `2` | gọi sai: ngoài trạm, preset hoặc `--seconds` sai, `--timeout`/`--seed`/`--scene-id` sai, RAM trống dưới ngưỡng, file đích đã có | sửa rồi chạy lại, đừng thử lại nguyên lệnh |
-| `3` | không phải Windows hoặc không có NVIDIA, thiếu engine, model, ffmpeg/ffprobe | cài tiếp theo tài liệu này |
+| `3` | không phải Windows hoặc không có NVIDIA, thiếu engine, model, ffmpeg/ffprobe; `prepared_format` của engine khác bản ghim | cài tiếp theo tài liệu này; lệch định dạng xem mục dưới |
 
-Với `--json`, dòng cuối stdout là một object. Lỗi có dạng `{"ok": false, "code": N, "error": "…", "hint": "…"}`; `hint` mặc định là `docs/MINIMAX-H3.md` (thiếu cài), `video-studio genvideo --help` (gọi sai) hoặc `video-studio genvideo doctor` (engine hỏng). Chi tiết khoá JSON: [`CONTRACT.md`](CONTRACT.md), mục `genvideo`.
+### Lệch prepared_format
+
+`genvideo doctor` và `generate` dừng mã 3 khi `<E>/home/machine.json` ghi `prepared_format` khác `int8_convrot` (giá trị ghim trong lock; bộ cài ghi giá trị này khi chạy với `--prepared-format int8`). Engine đó được chuẩn bị bằng cờ khác: chạy lại bước 3–4 với đúng cờ ở trên. Không sửa tay `machine.json`.
+
+Với `--json`, dòng cuối stdout là một object. Lỗi lúc chạy có dạng `{"ok": false, "code": N, "error": "…", "hint": "…"}`; lỗi cú pháp tham số (argparse) chỉ có `ok`, `code`, `error`; `hint` mặc định là `docs/MINIMAX-H3.md` (thiếu cài), `video-studio genvideo --help` (gọi sai) hoặc `video-studio genvideo doctor` (engine hỏng). Chi tiết khoá JSON: [`CONTRACT.md`](CONTRACT.md), mục `genvideo`.
 
 ## Nghiệm thu
 
-1. `ffprobe` trên file ra: 24 fps, **2 kênh** âm thanh, thời lượng đúng `--seconds` (clip 5 s đo ra 5,175 s do làm tròn khung), kích thước đúng preset. Lệnh đã tự đo và ghi vào `outputs[0]`, nhưng người nghiệm thu vẫn nên tự chạy lại một lần.
+1. `ffprobe` trên file ra: 24 fps, **2 kênh** âm thanh, thời lượng đúng `--seconds` (clip 5 s đo ra 5,175 s do làm tròn khung), kích thước đúng preset. Lệnh đã tự đo, ghi vào `outputs[0]` và từ chối clip không có tiếng hoặc lệch độ dài (giữ dưới tên `.rejected.mp4`), nhưng người nghiệm thu vẫn nên tự chạy lại một lần.
 2. Xem khung đầu và khung cuối; có ảnh đầu/cuối thì so với ảnh đầu vào. Xem ở tốc độ thật tìm vỡ hình, nhấp nháy.
 3. Nghe hết clip. Âm thanh là âm nền do model tạo; thoại tiếng Việt do model sinh **chưa đo chất lượng**, lời đọc thật đi qua `voice-routing`.
 4. Ghi lại mã cảnh, SHA prompt, seed, preset, file (JSON kết quả đã có `inputs.prompt_sha256`).
 
 ## Nguồn và quyền sử dụng
 
-Đây là tóm tắt kỹ thuật, không phải tư vấn pháp lý. Đọc nguyên văn giấy phép trước khi dùng ngoài nội bộ.
+Đây là tóm tắt kỹ thuật, không phải tư vấn pháp lý. Đọc nguyên văn giấy phép trước khi đăng hay giao cho người khác.
 
 - **FreeVideo:** mã [FlashML-org/FreeVideo](https://github.com/FlashML-org/FreeVideo) theo Apache-2.0, ghim commit `a26e1ecf`. Lock: `video_studio/locks/freevideo-h3.json`.
 - **Model MiniMax H3** (5 repo Hugging Face, revision ghim trong lock) theo **MiniMax H3 Community License**:
@@ -188,7 +212,7 @@ Với `--json`, dòng cuối stdout là một object. Lỗi có dạng `{"ok": f
   - V.3: không dùng clip sinh ra để huấn luyện model AI khác.
   - IV.2: sản phẩm hoặc dịch vụ thương mại dùng H3 phải hiển thị "MiniMax H3" trên giao diện. IV.1: doanh thu năm trên 20 triệu USD cần xin phép riêng.
 - Bộ mã hoá chữ và upscaler là bản cộng đồng, license của từng repo kiểm riêng.
-- **Đầu ra chỉ dùng nội bộ cho tới khi chủ máy quyết CQ2 (quyết định giấy phép đầu ra).** Kết quả `generate` mang dòng `license_note` nhắc điều này.
+- **Đầu ra được dùng và đăng công khai** theo `MiniMax H3 Community License` (chủ máy quyết ngày 29/11/2026), trong giới hạn lãnh thổ của giấy phép (V.4): ghi rõ, dễ thấy là **do máy tạo**; không mạo danh người hay thương hiệu. Cho bên thứ ba dùng tính năng sinh (V.2/V.5) chưa thiết lập. Kết quả `generate` mang dòng `license_note` nhắc điều này.
   - V.2/V.5: cho bên thứ ba (ví dụ học viên) dùng tính năng sinh phải có điều khoản ràng buộc và biện pháp chặn lạm dụng; đợt này không làm.
 - Model, prompt, ảnh và clip giữ ngoài Git.
 

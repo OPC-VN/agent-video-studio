@@ -157,9 +157,9 @@ Mã thoát:
 
 | Mã | Khi nào |
 |---|---|
-| `1` | engine bận (`ENGINE_BUSY`), hết bộ nhớ (OOM), quá hạn `--timeout` hoặc engine im lặng quá lâu, engine hỏng khác — chạy lại được |
+| `1` | engine bận (`ENGINE_BUSY`), hết bộ nhớ (OOM), quá hạn `--timeout` hoặc engine im lặng quá lâu, engine hỏng khác; clip ra thiếu tiếng, ngắn hơn `--seconds` quá 0,5 s hoặc dài hơn quá 1 s (clip giữ dưới tên `<scene-id>-<seed>.rejected.mp4`, `hint` nêu tên file); lỗi đọc/ghi file (chỉ loại lỗi, `errno`, `strerror`, không tên file) — chạy lại được |
 | `2` | đường dẫn ngoài trạm, preset hoặc `--seconds` ngoài khoảng (draft 4–5, final/quality 4–8), `--seed`/`--scene-id`/`--timeout` sai, RAM trống dưới ngưỡng (24 GiB, đổi bằng `VIDEO_STUDIO_GENVIDEO_MIN_FREE_RAM_GIB`), file đích đã có |
-| `3` | không phải Windows hoặc không có NVIDIA, thiếu engine, model hoặc ffmpeg/ffprobe |
+| `3` | không phải Windows hoặc không có NVIDIA, thiếu engine, model hoặc ffmpeg/ffprobe; `prepared_format` trong `machine.json` của engine khác `int8_convrot` của lock |
 
 Dòng JSON cuối khi thành công:
 
@@ -167,9 +167,11 @@ Dòng JSON cuối khi thành công:
 - `plan`: `ok`, `preset`, `width`, `height`, `seconds`, `two_pass`, `base_steps`, `refine_steps`, `upscale_factor`, `fits`, `measured_on`, `ram_available_gib`, `expected_seconds`, `source`, `new_prompt_extra_seconds`; khi đọc được GPU có thêm `gpu` (`name`, `vram_gib`). `fits`: `true` khi VRAM ≥ 11,5 GiB (và RAM trống đạt ngưỡng), `false` khi VRAM thấp hơn, `null` khi không đọc được GPU; hai trường hợp sau kèm `reason`. `measured_on` = `RTX 4070 12 GB, RAM 64 GB` (máy đã đo). RAM thấp vẫn mã 2.
 - `generate`: `ok`, `out`, `scene_id`, `preset`, `seed`, `seconds`, `outputs` (một phần tử `{"kind": "genvideo", "path", "duration", "width", "height", "fps", "audio_channels"}`), `inputs` (`prompt_sha256`, `first_frame_sha256`, `last_frame_sha256`), `engine_argv` (đường máy đã che), `timings` (`total`, `engine`), `engine` (`freevideo`, `contract`), `license_note`.
 
-Lỗi mang thêm `hint`: `{"ok": false, "code": 3, "error": "…", "hint": "docs/MINIMAX-H3.md"}`. File ra chỉ là
-`<out>/<scene-id>-<seed>.mp4`; lệnh không ghi đè. Giấy phép model giới hạn nơi hiển thị đầu ra; đầu ra chỉ dùng nội bộ
-cho tới khi chủ máy quyết (xem `MINIMAX-H3.md`).
+Lỗi lúc chạy mang thêm `hint`: `{"ok": false, "code": 3, "error": "…", "hint": "docs/MINIMAX-H3.md"}`. Lỗi cú pháp tham
+số (argparse) không có `hint`: chỉ `{"ok": false, "code": 2, "error": "…"}`. File ra chỉ là `<out>/<scene-id>-<seed>.mp4`
+(clip bị từ chối: `<scene-id>-<seed>.rejected.mp4`); lệnh không ghi đè file đích. Giấy phép model giới hạn nơi hiển thị
+đầu ra: đầu ra đăng công khai được trong giới hạn lãnh thổ (V.4), ghi rõ do máy tạo, không mạo danh người hay thương
+hiệu; cho bên thứ ba dùng tính năng sinh chưa thiết lập (xem `MINIMAX-H3.md`).
 
 ### Video mẫu (`reference`)
 
