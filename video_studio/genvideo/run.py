@@ -173,7 +173,13 @@ def _deliver(staged_out: Path, target: Path, out_dir: Path, ffprobe, seconds: in
         check_clip(info, seconds)
     except EngineError as exc:
         rejected = rejected_name(target)
-        os.replace(target, rejected)
+        try:
+            os.replace(target, rejected)
+        except OSError:
+            # e.g. an older rejected clip is open in a player: never leave a refused clip under the real name
+            target.unlink(missing_ok=True)
+            raise genvideo.with_hint(exc, f"Không giữ được {rejected.name} (file cũ đang mở?); đóng file đó, "
+                                          "đổi --seed rồi chạy lại.") from None
         raise genvideo.with_hint(exc, f"Xem {rejected.name} trong --out; đổi --seed rồi chạy lại.") from None
     return info
 
@@ -184,10 +190,12 @@ def generate(prompt_file, out, preset=None, seconds=None, seed=DEFAULT_SEED, sce
     spec = presets.resolve(preset, seconds)
     check_options(seed, scene_id, timeout)
     root = common.station()
-    out_dir = common.inside(out, root)
-    privates = [root, out_dir, Path(os.path.expanduser("~")), os.environ.get("USERPROFILE", "")]
+    privates = [root, Path(os.path.expanduser("~")), os.environ.get("USERPROFILE", "")]
     redact = redactor(privates)
     try:
+        out_dir = common.inside(out, root)
+        privates.append(out_dir)
+        redact = redactor(privates)
         return _generate(spec, root, out_dir, prompt_file, first_frame, last_frame, seed, scene_id, timeout,
                          started, privates)
     except OSError as exc:

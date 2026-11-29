@@ -52,7 +52,7 @@ Dung lượng đo: tải **~50,5 GB** model (50 473 546 395 byte, 401 file, đ�
    } else { Write-Warning 'Đặt OPCOS_RUNTIME hoặc OPCOS_ROOT rồi chạy lại.' }
    ```
 
-   Gốc runtime theo cùng luật với lệnh `genvideo`: `OPCOS_RUNTIME`, nếu trống thì `OPCOS_ROOT/runtime`; cả hai trống thì khối không clone gì. Khối `if` không mở phạm vi mới nên `$E`, `$SRC` còn dùng được ở các bước sau.
+   Gốc runtime theo hai bước đầu của luật mà lệnh `genvideo` dùng: `OPCOS_RUNTIME`, nếu trống thì `OPCOS_ROOT/runtime` (lệnh còn một bước lùi nữa, `~/OpcOS/runtime` khi có `~/OpcOS/paths.json`; khối này không dùng bước đó); cả hai trống thì khối không clone gì. Khối `if` không mở phạm vi mới nên `$E`, `$SRC` còn dùng được ở các bước sau.
 
    Kiểm `git -C $SRC rev-parse HEAD` đúng `$SHA` và `git -C $SRC status --porcelain` rỗng.
 
@@ -100,7 +100,7 @@ Dung lượng đo: tải **~50,5 GB** model (50 473 546 395 byte, 401 file, đ�
    } else { Write-Warning 'env.ps1 chưa nạp đúng — không chạy bộ cài.' }
    ```
 
-   Dán vào console thì PowerShell chạy từng câu lệnh, nên lời gọi bộ cài nằm trong `if`: chỉ chạy khi `env.ps1` đã đặt tới biến cuối (`CUDA_CACHE_PATH`) và hồ sơ đã trỏ vào `<E>`. `Stop` chỉ bật quanh lúc nạp: trên PowerShell 5.1, dòng stderr của lệnh native thành lỗi khi `Stop` đang bật.
+   Mở phiên PowerShell mới cho bước 3–4 thì đặt lại biến trước, không chạy lại cả khối bước 1 (nó clone lại): chạy riêng dòng `$RT = …` của bước 1, rồi `$E = Join-Path $RT 'engines/agent-video-studio/freevideo-h3'` và `$SRC = Join-Path $E 'src'`. Dán vào console thì PowerShell chạy từng câu lệnh, nên lời gọi bộ cài nằm trong `if`: chỉ chạy khi `env.ps1` đã đặt tới biến cuối (`CUDA_CACHE_PATH`) và hồ sơ đã trỏ vào `<E>`. `Stop` chỉ bật quanh lúc nạp: trên PowerShell 5.1, dòng stderr của lệnh native thành lỗi khi `Stop` đang bật.
 
    Phải thấy: `network.mode` = `official`, `sampling_caches` = false, `model_download_bytes` = 50 473 546 395, 401/401 file có sha256. `--no-sampling-caches` là bắt buộc: mặc định bật thì tải thêm ~54 GB.
 
@@ -128,7 +128,7 @@ Dung lượng đo: tải **~50,5 GB** model (50 473 546 395 byte, 401 file, đ�
 
    Xong khi `install.status` ghi `exit: 0`; log ở `install.log`. `exit: env` nghĩa là nạp `env.ps1` lỗi hoặc thiếu biến: bộ cài chưa chạy, sửa `env.ps1` (bước 2) rồi chạy lại. Đường `install.ps1` được bọc ngoặc kép để thư mục có dấu cách vẫn chạy đúng. `tests/test_minimax_install_dryrun.py` chạy giả đúng hai script này (bộ cài giả, thư mục có dấu cách).
 
-5. **Kiểm:** `video-studio genvideo doctor` (xem mục dưới) và chạy `doctor --probe --require-paths` của engine nếu cần; torch phải báo CUDA khả dụng.
+5. **Kiểm** trong một phiên PowerShell mới (phiên của bước 3 đã mang `HOME`/`USERPROFILE` của engine): `video-studio genvideo doctor` (xem mục dưới) và chạy `doctor --probe --require-paths` của engine nếu cần; torch phải báo CUDA khả dụng.
 
 Engine không tự cập nhật: lối `managed` mà studio gọi không nạp mã cập nhật của launcher; `genvideo doctor` so SHA đang có với lock (`lock_match`). Khi render, engine chạy ngoại tuyến (`HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`).
 
@@ -147,7 +147,7 @@ python -m video_studio genvideo generate --preset final --prompt-file "$P/S03.pr
 ```
 
 - `--preset draft|final|quality` (mặc định `final`), `--seconds` nguyên trong khoảng của preset (mặc định là mức tối đa), `--seed` (mặc định 1247), `--scene-id` (mặc định `clip`), `--timeout` giây 60–14400 (mặc định 2400), `--first-frame`, `--last-frame`. Cả ba preset đã chạy thật qua lệnh (`quality`: 434,7 s cho 8 s, ngày 29/11/2026).
-- File ra chỉ có một: `<out>/<scene-id>-<seed>.mp4`. File đã có thì lệnh dừng mã 2; đổi `--scene-id` hoặc `--seed`.
+- File ra chỉ có một: `<out>/<scene-id>-<seed>.mp4` (clip bị lệnh từ chối nằm dưới tên `<scene-id>-<seed>.rejected.mp4`, xem bảng mã thoát). File đích đã có thì lệnh dừng mã 2; đổi `--scene-id` hoặc `--seed`.
 
 ### Ba preset
 

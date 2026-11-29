@@ -98,3 +98,33 @@ def test_guide_blocks_keep_the_installer_behind_a_check():
     text = DOC.read_text(encoding="utf-8")
     assert "$ErrorActionPreference = 'Continue'" in text
     assert "if ($RT)" in text and "OPCOS_RUNTIME" in text
+
+
+def step3_block() -> str:
+    """The console block of step 3 (plan before download), dedented as a reader copies it."""
+    text = DOC.read_text(encoding="utf-8")
+    blocks = re.findall(r"```powershell\n(.*?)\n[ \t]*```", text, re.S)
+    found = [b for b in blocks if "env.ps1 chưa nạp đúng" in b and "--plan" in b]
+    assert len(found) == 1, "expected one step-3 block in the install guide"
+    return textwrap.dedent(found[0]) + "\n"
+
+
+def run_step3(tmp_path: Path, env_body: str) -> Path:
+    engine = make_engine(tmp_path, env_body)
+    script = engine.parent / "step3.ps1"
+    script.write_text(f"$E = '{engine}'\n$SRC = Join-Path $E 'src'\n" + step3_block(), encoding="utf-8-sig")
+    subprocess.run([POWERSHELL, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", str(script)],
+                   capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120,
+                   stdin=subprocess.DEVNULL)
+    return engine
+
+
+@pytest.mark.parametrize("env_body", ["throw 'broken env'\n", "$x = 1\n"])
+def test_step3_block_does_not_run_the_installer_without_env(tmp_path, env_body):
+    engine = run_step3(tmp_path, env_body)
+    assert not (engine / "marker.txt").exists()
+
+
+def test_step3_block_runs_the_installer_with_the_real_env(tmp_path):
+    engine = run_step3(tmp_path, here_string("env.ps1"))
+    assert (engine / "marker.txt").exists()

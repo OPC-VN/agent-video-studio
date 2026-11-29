@@ -32,7 +32,7 @@ Clip > 8 s chưa hỗ trợ đợt này: chia thành nhiều cảnh.
    |---|---|---|---|
    | `draft` | 960×544 | 4–5 s | 278–441 s |
    | `final` (mặc định) | 1344×768 | 4–8 s | 479 s cho 8 s |
-   | `quality` | 1344×768, upscale 1,5 | 4–8 s | 541 s cho 8 s (đo engine trực tiếp); qua lệnh 434,7 s |
+   | `quality` | 1344×768, upscale 1,5 | 4–8 s | 541 s cho 8 s (đo engine trực tiếp); qua lệnh 434,7 s với prompt có thể đã mã hoá sẵn (chưa xác minh) — không coi là nhanh hơn `final` |
 
    Prompt mới cộng ~1–1,25 phút mã hoá chữ. Đo trên RTX 4070 12 GB; máy khác chưa đo.
 4. **Nháp → bản thật.** `generate --preset draft` (≤ 5 s) để xem bố cục, chuyển động, tiếng; sửa prompt thì **đổi `--seed`** cho lượt nháp kế (file nháp cùng tên đã có thì lệnh dừng mã 2). Nháp ghi vào **thư mục con riêng**: `--out <project>/genvideo/draft` (giữ nguyên `--scene-id`), vì cùng mã, seed, thư mục thì file đã có và lệnh dừng mã 2. Đạt thì `generate --preset final` **cùng prompt, dùng seed của nháp đạt**, `--out <project>/genvideo`: đây là lượt sinh mới ở 1344×768, bố cục có thể khác nháp đôi chút. Không có refine hay `--preview`.
@@ -65,6 +65,7 @@ Mẫu điền sẵn kèm lệnh: [example-storyboard](references/example-storybo
 ## Giấy phép (tóm tắt, chi tiết ở `docs/MINIMAX-H3.md`)
 
 - **Đầu ra được dùng và đăng công khai** theo `MiniMax H3 Community License` (chủ máy quyết ngày 29/11/2026), trong giới hạn lãnh thổ của giấy phép (V.4): ghi rõ, dễ thấy là **do máy tạo**; không mạo danh người hay thương hiệu. Kết quả `generate` mang `license_note`.
+- Người dùng muốn đăng lên nền tảng xem được toàn cầu (YouTube, Facebook…): nhắc điều V.4 bên dưới để **họ** quyết (ví dụ chặn vùng); agent không tự kết luận là được.
 - Lãnh thổ áp dụng loại trừ EU, Anh, Hàn Quốc, Mỹ; không dùng, phân phối hay hiển thị đầu ra ở đó.
 - Không dựng mặt hay hình dáng nhận ra được của người thật, **không có ngoại lệ, kể cả đã được đồng ý**: dù từ ảnh hay từ tên/mô tả trong prompt ("tôi", chủ kênh, ca sĩ X). Gặp thì dừng, không tạo prompt, trỏ `avatar-create` (nơi giữ bản ghi đồng ý). Cảnh sinh chỉ có người ẩn danh, xa, quay lưng hoặc nhân vật minh hoạ.
 - Không dùng clip sinh ra để huấn luyện model AI khác.

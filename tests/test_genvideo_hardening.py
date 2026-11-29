@@ -196,3 +196,33 @@ def test_redactor_keeps_four_slash_styles():
         assert "Probe" not in redact(text), text
     if os.name == "nt":
         assert "Probe" not in redact("c:\\w\\probe\\a")
+
+
+# ── review round 1 (SPR-18 RF11, RF12) ──────────────────────────────────────────────────
+
+def test_out_check_oserror_is_filtered(rig, capsys, monkeypatch):
+    from video_studio.avatar import common
+    bad = str(rig.station / "out<x")
+
+    def inside(path, root):
+        raise OSError(22, "The filename, directory name, or volume label syntax is incorrect", bad)
+
+    monkeypatch.setattr(common, "inside", inside)
+    rc, data, err = gen(rig, capsys)
+    assert rc == 1 and data["code"] == 1 and "errno 22" in data["error"]
+    assert str(rig.station) not in data["error"] and "out<x" not in data["error"]
+    assert "Traceback" not in err and str(rig.station) not in err
+
+
+def test_rejected_rename_failure_keeps_reason_and_removes_target(rig, capsys, monkeypatch):
+    set_probe(monkeypatch, audio_channels=0)
+
+    def locked(src, dst):
+        raise PermissionError(13, "The process cannot access the file", str(dst))
+
+    monkeypatch.setattr(gen_run.os, "replace", locked)
+    out = rig.station / "out"
+    rc, data, _ = gen(rig, capsys)
+    assert rc == 1 and "no audio stream" in data["error"]
+    assert not (out / "clip-1247.mp4").exists()
+    assert "rejected" in data["hint"] and str(rig.station) not in data["hint"]
