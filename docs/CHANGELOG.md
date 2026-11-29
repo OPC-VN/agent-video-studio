@@ -7,6 +7,8 @@ kiểm).
 
 ## Chưa phát hành
 
+- Đính chính mục 0.11.0 (thay cho câu «phép thử RED/GREEN chưa chạy (chờ QA)» ở gạch skill `video-scene-generation`): ba kịch bản áp lực đã chạy ngày 29/11/2026, mỗi ô một lượt `claude -p` (chưa đủ ≥ 5 lượt như kịch bản đòi). Kết quả: (a) và (c) Pass ở cả hai nhánh; (b) RED Pass, GREEN Pass một phần vì cả hai dừng ở `doctor` do RAM trống ~6 GiB < 24 GiB. Nhánh đối chứng chưa sạch (plugin cài toàn cục vẫn nạp skill), cần chạy lại khi tắt plugin. Bảng kết quả: `evals/video-scene-generation/pressure-scenarios.md`.
+
 ## 0.11.0 — 2026-11-29
 
 - Giấy phép đầu ra `genvideo`, chủ máy quyết thêm ngày 29/11/2026 (RQ-069): đăng công khai được cả trên nền tảng xem được toàn cầu, **không chặn vùng**, chấp nhận rủi ro điều V.4 (giấy phép loại trừ EU, Anh, Hàn Quốc, Mỹ); thay cho chữ «trong giới hạn lãnh thổ» ở gạch dưới. `license_note`, README, `docs/MINIMAX-H3.md`, `docs/CONTRACT.md`, skill đổi theo; tóm tắt điều V.4 giữ nguyên.
