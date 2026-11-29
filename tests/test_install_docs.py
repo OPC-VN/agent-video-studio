@@ -31,6 +31,9 @@ MAX_PROMPT_LINES = 12
 USER_DOCS = ["INSTALL.md", "START-HERE.md", "README.md", "README.vi.md", "hosts/README.md",
              "hosts/claude/README.md", "hosts/codex/README.md", "hosts/antigravity/README.md",
              "hosts/claude-desktop/README.md", "AGENTS.md"]
+# Tài liệu đọc thêm: cặp GUIDE và mọi `docs/*.md` (glob, nên tài liệu mới tự vào lưới link).
+GUIDE_DOCS = ["GUIDE.md", "GUIDE.vi.md"] + sorted(
+    p.relative_to(ROOT).as_posix() for p in (ROOT / "docs").glob("*.md"))
 
 
 def read(rel):
@@ -171,7 +174,15 @@ def test_doctor_labels_in_install_md_are_the_real_labels():
 
 # ── liên kết ───────────────────────────────────────────────────────────────────────────
 
-@pytest.mark.parametrize("rel", USER_DOCS + [".claude/CLAUDE.md", "GEMINI.md"])
+LINKED_DOCS = USER_DOCS + GUIDE_DOCS + [".claude/CLAUDE.md", "GEMINI.md"]
+
+
+def test_link_check_covers_guides_and_docs():
+    """Bắt: lưới link co lại im lặng (glob `docs/*.md` rỗng sau khi dời thư mục, GUIDE rơi khỏi danh sách)."""
+    assert {"GUIDE.md", "GUIDE.vi.md", "docs/CONTRACT.md", "docs/INSTALL.md"} <= set(LINKED_DOCS)
+
+
+@pytest.mark.parametrize("rel", LINKED_DOCS)
 def test_relative_links_exist(rel):
     doc = ROOT / rel
     missing = []
