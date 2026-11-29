@@ -2,7 +2,7 @@
 
 Sinh cảnh minh hoạ 4–8 giây từ chữ, hoặc từ chữ + ảnh khung đầu/cuối, bằng model MiniMax-H3 chạy qua engine FreeVideo ngay trên GPU NVIDIA của máy. Clip ra có hình 24 fps và âm thanh stereo do model tạo.
 
-> **Trạng thái:** chạy qua `video-studio genvideo` (`doctor`, `plan`, `generate`). Engine và model nằm ngoài Git, ở runtime OpcOS; chưa có receipt `opcos-runtime`, cài theo các bước dưới. **Đầu ra được dùng và đăng công khai trong giới hạn lãnh thổ của giấy phép, ghi rõ do máy tạo** (chủ máy quyết 29/11/2026; xem mục "Nguồn và quyền sử dụng"). Ngày 29/11/2026, mã tại `95b58ea`, hai lượt thật qua chính lệnh `genvideo generate`, preset `final`: chữ → video 8 s (mã 0, 554,6 s gồm ~75 s mã hoá prompt mới; 1344×768, 24 fps, 2 kênh, 8,000 s) và ảnh → video 5 s với `--first-frame` (mã 0, 311,3 s; 1344×768, 24 fps, 2 kênh, 5,175 s); không kết nối mạng ra ngoài (chu kỳ lấy mẫu đặt 5 s, thực đạt ~12–13 s/mẫu), không ghi ngoài thư mục engine. Lượt thứ ba, cũng ngày 29/11/2026: `--preset draft --seconds 5 --first-frame --last-frame` (task fl2va; JSON `ok: true` — mã 0 suy ra, vì vỏ chạy không thu được mã thoát; 252 s, engine 245,8 s; 960×544, 24 fps, 2 kênh, 5,175 s; khung đầu và cuối khớp ảnh vào; không kết nối mạng ra ngoài; thư mục tạm đã dọn). **Chưa chạy thật qua lệnh:** preset `quality` (BENCH đo engine trực tiếp).
+> **Trạng thái:** chạy qua `video-studio genvideo` (`doctor`, `plan`, `generate`). Engine và model nằm ngoài Git, ở runtime OpcOS; chưa có receipt `opcos-runtime`, cài theo các bước dưới. **Đầu ra được dùng và đăng công khai trong giới hạn lãnh thổ của giấy phép, ghi rõ do máy tạo** (chủ máy quyết 29/11/2026; xem mục "Nguồn và quyền sử dụng"). Ngày 29/11/2026, mã tại `95b58ea`, hai lượt thật qua chính lệnh `genvideo generate`, preset `final`: chữ → video 8 s (mã 0, 554,6 s gồm ~75 s mã hoá prompt mới; 1344×768, 24 fps, 2 kênh, 8,000 s) và ảnh → video 5 s với `--first-frame` (mã 0, 311,3 s; 1344×768, 24 fps, 2 kênh, 5,175 s); không kết nối mạng ra ngoài (chu kỳ lấy mẫu đặt 5 s, thực đạt ~12–13 s/mẫu), không ghi ngoài thư mục engine. Lượt thứ ba, cũng ngày 29/11/2026: `--preset draft --seconds 5 --first-frame --last-frame` (task fl2va; JSON `ok: true` — mã 0 suy ra, vì vỏ chạy không thu được mã thoát; 252 s, engine 245,8 s; 960×544, 24 fps, 2 kênh, 5,175 s; khung đầu và cuối khớp ảnh vào; không kết nối mạng ra ngoài; thư mục tạm đã dọn). Lượt thứ tư, 29/11/2026, mã tại `4dff183`: `--preset quality --seconds 8` (mã 0, 434,7 s; 1344×768, 24 fps, 2 kênh, 8,000 s; không kết nối mạng ra ngoài, 73 mẫu, thực đạt ~6 s/mẫu; prompt trùng ví dụ trong skill nên có thể đã có sẵn kết quả mã hoá chữ — chưa xác minh). Cả ba preset đã chạy thật qua lệnh.
 
 ## Khi nào dùng engine nào
 
@@ -146,7 +146,7 @@ python -m video_studio genvideo generate --preset final --prompt-file "$P/S03.pr
   --first-frame "$P/S03-first.png" --seconds 8 --seed 1247 --scene-id S03 --out "$P/genvideo" --json
 ```
 
-- `--preset draft|final|quality` (mặc định `final`), `--seconds` nguyên trong khoảng của preset (mặc định là mức tối đa), `--seed` (mặc định 1247), `--scene-id` (mặc định `clip`), `--timeout` giây 60–14400 (mặc định 2400), `--first-frame`, `--last-frame`. Preset `quality` chưa chạy thật qua lệnh (BENCH đo engine trực tiếp).
+- `--preset draft|final|quality` (mặc định `final`), `--seconds` nguyên trong khoảng của preset (mặc định là mức tối đa), `--seed` (mặc định 1247), `--scene-id` (mặc định `clip`), `--timeout` giây 60–14400 (mặc định 2400), `--first-frame`, `--last-frame`. Cả ba preset đã chạy thật qua lệnh (`quality`: 434,7 s cho 8 s, ngày 29/11/2026).
 - File ra chỉ có một: `<out>/<scene-id>-<seed>.mp4`. File đã có thì lệnh dừng mã 2; đổi `--scene-id` hoặc `--seed`.
 
 ### Ba preset
@@ -157,7 +157,7 @@ python -m video_studio genvideo generate --preset final --prompt-file "$P/S03.pr
 |---|---|---|---|---|
 | `draft` | 960×544 | 4–5 s | 441 s lần đầu (nguội); ấm: 353 s prompt mới, 278 s cùng prompt | xem bố cục, chuyển động, tiếng |
 | `final` (mặc định) | 1344×768 | 4–8 s | **479 s** cho 8 s | bản dùng thật |
-| `quality` | 1344×768, `--upscale-factor 1.5` | 4–8 s | 541 s cho 8 s | chậm hơn `final` 13 %; chênh lệch hình chưa so kỹ bằng mắt |
+| `quality` | 1344×768, `--upscale-factor 1.5` | 4–8 s | 541 s cho 8 s (engine trực tiếp); qua lệnh 434,7 s (29/11, prompt có thể đã mã hoá sẵn) | chậm hơn `final` 13 % khi đo cùng điều kiện; chênh lệch hình chưa so kỹ bằng mắt |
 
 - Ảnh đầu → video 1344×768 5 s đo 453 s; giữ đúng khung đầu.
 - Prompt mới cộng khoảng 1–1,25 phút mã hoá chữ (bộ mã hoá 32B); cùng prompt chạy lại thì dùng lại kết quả mã hoá. `plan` trả số này ở `new_prompt_extra_seconds`.

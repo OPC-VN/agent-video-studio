@@ -32,7 +32,7 @@ Clip > 8 s chưa hỗ trợ đợt này: chia thành nhiều cảnh.
    |---|---|---|---|
    | `draft` | 960×544 | 4–5 s | 278–441 s |
    | `final` (mặc định) | 1344×768 | 4–8 s | 479 s cho 8 s |
-   | `quality` | 1344×768, upscale 1,5 | 4–8 s | 541 s cho 8 s (đo engine trực tiếp; chưa chạy thật qua lệnh) |
+   | `quality` | 1344×768, upscale 1,5 | 4–8 s | 541 s cho 8 s (đo engine trực tiếp); qua lệnh 434,7 s |
 
    Prompt mới cộng ~1–1,25 phút mã hoá chữ. Đo trên RTX 4070 12 GB; máy khác chưa đo.
 4. **Nháp → bản thật.** `generate --preset draft` (≤ 5 s) để xem bố cục, chuyển động, tiếng; sửa prompt thì **đổi `--seed`** cho lượt nháp kế (file nháp cùng tên đã có thì lệnh dừng mã 2). Nháp ghi vào **thư mục con riêng**: `--out <project>/genvideo/draft` (giữ nguyên `--scene-id`), vì cùng mã, seed, thư mục thì file đã có và lệnh dừng mã 2. Đạt thì `generate --preset final` **cùng prompt, dùng seed của nháp đạt**, `--out <project>/genvideo`: đây là lượt sinh mới ở 1344×768, bố cục có thể khác nháp đôi chút. Không có refine hay `--preview`.
