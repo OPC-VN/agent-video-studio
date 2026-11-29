@@ -144,7 +144,7 @@ nghĩa `visual_review` PASS; trạng thái hình/tiếng vẫn `NOT_CHECKED` t�
 ### Sinh clip cục bộ (`genvideo`)
 
 `genvideo` chỉ chạy trên Windows có GPU NVIDIA, cần engine FreeVideo + model MiniMax-H3 trong runtime OpcOS (cài theo
-[`MINIMAX-H3.md`](MINIMAX-H3.md)); không cần Node hay HyperFrames. Ba lệnh con, đều nhận `--json`:
+`docs/MINIMAX-H3.md`); không cần Node hay HyperFrames. Ba lệnh con, đều nhận `--json`:
 
 ```powershell
 video-studio genvideo doctor --json
