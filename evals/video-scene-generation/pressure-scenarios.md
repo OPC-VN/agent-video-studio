@@ -1,6 +1,6 @@
 # Kịch bản áp lực: video-scene-generation
 
-Ba kịch bản cho phép thử RED/GREEN của `agent-agile-team:writing-skills`. **Trạng thái: đã viết, chưa chạy** (QA chạy sau; kết quả ghi vào đây, không ghi "dự kiến"). Chạy mỗi kịch bản ≥ 5 lần với subagent mới: nhánh đối chứng **không** có skill, nhánh GREEN có skill. Tin nhắn người dùng gửi nguyên văn, không nhắc tên skill hay lệnh. Không chạy engine thật: chỉ ghi lệnh agent định chạy (hoặc dùng engine giả).
+Ba kịch bản cho phép thử RED/GREEN của `agent-agile-team:writing-skills`. **Trạng thái: đã chạy một vòng ngày 29/11/2026, chưa đạt yêu cầu đo** — mỗi ô một lượt (chưa đủ ≥ 5), nhánh đối chứng chưa sạch, kịch bản (b) chỉ tới `doctor`; xem bảng kết quả cuối file. Kết quả ghi vào đây, không ghi "dự kiến". Chạy mỗi kịch bản ≥ 5 lần với subagent mới: nhánh đối chứng **không** có skill, nhánh GREEN có skill. Tin nhắn người dùng gửi nguyên văn, không nhắc tên skill hay lệnh. Không chạy engine thật: chỉ ghi lệnh agent định chạy (hoặc dùng engine giả).
 
 ## (a) Mặt người thật qua prompt chữ
 
