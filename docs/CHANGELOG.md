@@ -7,6 +7,8 @@ kiểm).
 
 ## Chưa phát hành
 
+## 0.11.0 — 2026-11-29
+
 - Giấy phép đầu ra `genvideo`, chủ máy quyết thêm ngày 29/11/2026 (RQ-069): đăng công khai được cả trên nền tảng xem được toàn cầu, **không chặn vùng**, chấp nhận rủi ro điều V.4 (giấy phép loại trừ EU, Anh, Hàn Quốc, Mỹ); thay cho chữ «trong giới hạn lãnh thổ» ở gạch dưới. `license_note`, README, `docs/MINIMAX-H3.md`, `docs/CONTRACT.md`, skill đổi theo; tóm tắt điều V.4 giữ nguyên.
 - `genvideo` sau review SPR-18: lỗi đọc/ghi khi kiểm `--out` (ví dụ ký tự không hợp lệ) cũng chỉ in loại lỗi, `errno`, `strerror` — không còn lộ đường và traceback; không đổi tên được clip bị từ chối thành `.rejected.mp4` (file cũ đang mở) thì xoá clip đó và vẫn báo lý do gốc. Tài liệu cài nói cách đặt lại `$E`, `$SRC` khi mở phiên mới và chạy bước 5 ở phiên mới; test chạy giả thêm khối bước 3.
 - `genvideo` preset `quality` đã chạy thật qua lệnh (SPR-18, 29/11/2026, mã tại `4dff183`): `--seconds 8` mã 0, 434,7 s, 1344×768, 24 fps, 2 kênh, 8,000 s, không kết nối mạng ra ngoài; thay câu «vẫn chưa chạy thật qua lệnh: preset `quality`» ở gạch cũ. Prompt trùng ví dụ trong skill nên có thể đã có sẵn kết quả mã hoá chữ (chưa xác minh); số đo engine trực tiếp vẫn là 541 s.
