@@ -20,7 +20,7 @@
     "env_removed": ["GH_TOKEN", "GITHUB_TOKEN", "HF_TOKEN", "HUGGING_FACE_HUB_TOKEN", "HF_TOKEN_PATH", "HF_ENDPOINT"],
     "render_env": ["HF_HUB_OFFLINE=1", "TRANSFORMERS_OFFLINE=1"]
   },
-  "runtime": {"torch": "2.13.0+cu130", "attention": "sage2"},
+  "runtime": {"torch": "2.13.0+cu130", "attention": "sage2", "prepared_format": "int8_convrot"},
   "models": {
     "license": "MiniMax H3 Community License (excluded territories: EU, UK, KR, US)",
     "total_bytes": 50473546395,

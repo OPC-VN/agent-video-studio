@@ -22,7 +22,17 @@ DEFAULT_TIMEOUT = 2400
 IDLE_SECONDS = 900
 TAIL_CHARS = 400
 LOCAL = "[local path]"
-LICENSE_NOTE = "MiniMax H3 Community License — internal use until the owner decides the output licence (CQ2)"
+LICENSE_NOTE = ("MiniMax H3 Community License — public posting allowed within the licence's territory limits (V.4): "
+                "label it as AI-generated, never impersonate real people or brands; third-party use of generation "
+                "(V.2/V.5) is not set up")
+SHORT_TOLERANCE = 0.5
+LONG_TOLERANCE = 1.0
+DRIVE_ONLY = re.compile(r"^[A-Za-z]:$")
+# A private path counts only as a whole component: not glued to a name character before or after it
+# (`...\\Probe2` is not `...\\Probe`; a final "." that ends a sentence still closes it).
+BEFORE = r"(?<!\w)"
+AFTER = r"(?![\w-]|\.\w)"
+AFTER_DRIVE = r"(?=[\\/])"
 BUSY_PHRASE = "already using this installation/gpu lock"
 OOM_PHRASES = ("out of memory", "outofmemory")
 
@@ -49,18 +59,29 @@ def build_argv(python, entry, home, spec, prompt, out, seed, task=None, media_js
 
 
 def _variants(path):
-    text = str(path)
+    text = str(path).rstrip("\\/")
     if not text:
         return set()
     back = text.replace("/", "\\")
     return {text, text.replace("\\", "/"), back, back.replace("\\", "\\\\")}
 
 
+def _needle(text):
+    after = AFTER_DRIVE if DRIVE_ONLY.match(text) else AFTER
+    return BEFORE + re.escape(text) + after
+
+
 def redactor(privates):
-    """-> function replacing every private path (both slash styles, longest first) by `[local path]`."""
+    """-> function replacing every private path by `[local path]`.
+
+    Four spellings per path (as given, forward slashes, backslashes, and the doubled backslashes of a Python
+    repr such as an OSError message), longest first, case-insensitive on Windows. A trailing separator is
+    dropped so `D:\\` or a profile ending in a slash still matches; a path matches only as whole components,
+    so `...\\Probe2` is left alone when `...\\Probe` is private (a drive root needs a separator after it).
+    """
     needles = sorted({v for p in privates for v in _variants(p)}, key=len, reverse=True)
     flags = re.IGNORECASE if os.name == "nt" else 0
-    pattern = re.compile("|".join(re.escape(n) for n in needles), flags) if needles else None
+    pattern = re.compile("|".join(_needle(n) for n in needles), flags) if needles else None
 
     def redact(text):
         return pattern.sub(LOCAL, text) if pattern else text
@@ -115,16 +136,69 @@ def _engine_failure(completed, redact):
     return EngineError(f"FreeVideo failed (exit {completed.code}): {tail}")
 
 
+def check_clip(info: dict, seconds: int) -> None:
+    """Refuse a clip without sound or whose length is outside [seconds - 0.5, seconds + 1.0] (frame rounding adds ~0.2 s)."""
+    if int(info.get("audio_channels") or 0) < 1:
+        raise EngineError("The generated clip has no audio stream.")
+    duration = float(info.get("duration") or 0)
+    if duration <= 0:
+        raise EngineError("The generated clip duration could not be read.")
+    low, high = seconds - SHORT_TOLERANCE, seconds + LONG_TOLERANCE
+    if not low <= duration <= high:
+        raise EngineError(f"The generated clip lasts {duration:.3f}s but {seconds}s was requested "
+                          f"(allowed {low:g}-{high:g}s).")
+
+
+def rejected_name(target: Path) -> Path:
+    """`<scene>-<seed>.mp4` -> `<scene>-<seed>.rejected.mp4`, next to it."""
+    return target.with_name(f"{target.stem}.rejected{target.suffix}")
+
+
+def _file_error(exc: OSError, redact) -> EngineError:
+    """An OSError without its file names (only type, errno, strerror), still passed through the path filter."""
+    text = f"A file operation failed ({type(exc).__name__}, errno {exc.errno}): {exc.strerror or 'unknown error'}"
+    return EngineError(redact(text))
+
+
+def _deliver(staged_out: Path, target: Path, out_dir: Path, ffprobe, seconds: int) -> dict:
+    """Move the clip to `--out`, probe and check it. A failed check keeps it as `.rejected.mp4`; a failed probe removes it."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    shutil.move(str(staged_out), str(target))
+    try:
+        info = probe_output(ffprobe, target)
+    except BaseException:
+        target.unlink(missing_ok=True)
+        raise
+    try:
+        check_clip(info, seconds)
+    except EngineError as exc:
+        rejected = rejected_name(target)
+        os.replace(target, rejected)
+        raise genvideo.with_hint(exc, f"Xem {rejected.name} trong --out; đổi --seed rồi chạy lại.") from None
+    return info
+
+
 def generate(prompt_file, out, preset=None, seconds=None, seed=DEFAULT_SEED, scene_id=DEFAULT_SCENE,
              first_frame=None, last_frame=None, timeout=DEFAULT_TIMEOUT) -> dict:
     started = time.monotonic()
     spec = presets.resolve(preset, seconds)
     check_options(seed, scene_id, timeout)
     root = common.station()
+    out_dir = common.inside(out, root)
+    privates = [root, out_dir, Path(os.path.expanduser("~")), os.environ.get("USERPROFILE", "")]
+    redact = redactor(privates)
+    try:
+        return _generate(spec, root, out_dir, prompt_file, first_frame, last_frame, seed, scene_id, timeout,
+                         started, privates)
+    except OSError as exc:
+        raise _file_error(exc, redact) from None
+
+
+def _generate(spec, root, out_dir, prompt_file, first_frame, last_frame, seed, scene_id, timeout, started,
+              privates) -> dict:
     prompt = media.check_prompt(prompt_file, root)
     first = media.check_image(first_frame, root) if first_frame else None
     last = media.check_image(last_frame, root) if last_frame else None
-    out_dir = common.inside(out, root)
     if out_dir.exists() and not out_dir.is_dir():
         raise ContractError("--out must be a directory.")
     target = out_dir / f"{scene_id}-{seed}.mp4"
@@ -140,12 +214,18 @@ def generate(prompt_file, out, preset=None, seconds=None, seed=DEFAULT_SEED, sce
         raise genvideo.with_hint(StationMissing("nvidia-smi is missing or reports no GPU."),
                                  genvideo.DOCS_HINT)
     genvideo.require_ram()
+    redact = redactor([engine, *privates])
+    inputs = {"prompt_sha256": common.sha256(prompt),
+              "first_frame_sha256": common.sha256(first) if first else None,
+              "last_frame_sha256": common.sha256(last) if last else None}
 
-    tmp_root = engine / "tmp"
-    tmp_root.mkdir(parents=True, exist_ok=True)
-    work = tmp_root / f"genvideo-{uuid.uuid4().hex[:8]}"
-    work.mkdir()
-    redact = redactor([engine, root, out_dir, Path(os.path.expanduser("~")), os.environ.get("USERPROFILE", "")])
+    try:
+        tmp_root = engine / "tmp"
+        tmp_root.mkdir(parents=True, exist_ok=True)
+        work = tmp_root / f"genvideo-{uuid.uuid4().hex[:8]}"
+        work.mkdir()
+    except OSError as exc:
+        raise _file_error(exc, redact) from None
     try:
         staged_prompt = work / "prompt.txt"
         shutil.copyfile(prompt, staged_prompt)
@@ -159,13 +239,9 @@ def generate(prompt_file, out, preset=None, seconds=None, seed=DEFAULT_SEED, sce
             raise failure
         if not staged_out.is_file() or staged_out.stat().st_size == 0:
             raise EngineError("FreeVideo did not produce a video.")
-        out_dir.mkdir(parents=True, exist_ok=True)
-        shutil.move(str(staged_out), str(target))
-        try:
-            info = probe_output(ffprobe, target)
-        except BaseException:
-            target.unlink(missing_ok=True)
-            raise
+        info = _deliver(staged_out, target, out_dir, ffprobe, spec["seconds"])
+    except OSError as exc:
+        raise _file_error(exc, redact) from None
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
@@ -173,9 +249,7 @@ def generate(prompt_file, out, preset=None, seconds=None, seed=DEFAULT_SEED, sce
     return {
         "out": str(out_dir), "scene_id": scene_id, "preset": spec["name"], "seed": seed, "seconds": spec["seconds"],
         "outputs": [{"kind": "genvideo", "path": str(target), **info}],
-        "inputs": {"prompt_sha256": common.sha256(prompt),
-                   "first_frame_sha256": common.sha256(first) if first else None,
-                   "last_frame_sha256": common.sha256(last) if last else None},
+        "inputs": inputs,
         "engine_argv": [LOCAL if redact(item) != item else item for item in argv],
         "timings": {"total": round(time.monotonic() - started, 1),
                     "engine": round(completed.elapsed_seconds, 1)},

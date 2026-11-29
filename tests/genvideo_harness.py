@@ -60,12 +60,16 @@ def rig(tmp_path, monkeypatch):
     monkeypatch.setattr(genvideo, "ram_gib", lambda: (63.8, 40.0))
     monkeypatch.setattr(genvideo, "gpu_info", lambda: {"name": "Fake GPU", "vram_gib": 12.0, "vram_free_gib": 9.0})
     monkeypatch.setattr(genvideo._env, "musetalk_ffmpeg_tools", lambda: ("ffmpeg", "ffprobe"))
-    monkeypatch.setattr(gen_run, "probe_output", lambda ffprobe, path: {
-        "duration": 8.0, "width": 1344, "height": 768, "fps": 24.0, "audio_channels": 2})
-
     state = SimpleNamespace(
         station=station, engine=engine, runtime=runtime, calls=[], tmp_seen=[], media_seen=[],
         outcome=lambda argv: WorkerOutcome(0, 1.5, None, "", ""), writes_output=True, raises=None)
+
+    def fake_probe(ffprobe, path):
+        # The clip lasts what the last engine call asked for, like the real engine (8 s -> 8.000 s).
+        seconds = float(flag(state.calls[-1].argv, "--seconds")) if state.calls else 8.0
+        return {"duration": seconds, "width": 1344, "height": 768, "fps": 24.0, "audio_channels": 2}
+
+    monkeypatch.setattr(gen_run, "probe_output", fake_probe)
 
     def fake_run(argv, env, directory, *, total=3600, idle=300, cwd=None):
         state.calls.append(SimpleNamespace(argv=list(argv), env=dict(env), directory=directory,

@@ -18,6 +18,7 @@ RESOURCE = "freevideo-h3"
 LOCK_NAME = "freevideo-h3.json"
 CONTRACT = API_VERSION
 DOCS_HINT = "docs/MINIMAX-H3.md"
+PREPARED_FORMAT_HINT = "docs/MINIMAX-H3.md#lệch-prepared_format"
 RAM_ENV = "VIDEO_STUDIO_GENVIDEO_MIN_FREE_RAM_GIB"
 MIN_FREE_RAM_GIB = 24.0
 ENV_WHITELIST = ("SystemRoot", "WINDIR", "PATH", "PATHEXT", "USERNAME", "NUMBER_OF_PROCESSORS",
@@ -93,7 +94,27 @@ def missing_files(home: Path) -> list:
     return missing
 
 
+def expected_prepared_format() -> str:
+    """Weight format the lock pins (`setup --prepared-format int8` records it as `int8_convrot` in machine.json)."""
+    return load_lock()["runtime"]["prepared_format"]
+
+
+def prepared_format_problem(home: Path):
+    """None when machine.json records the pinned weight format, otherwise a one-line explanation."""
+    expected = expected_prepared_format()
+    try:
+        found = json.loads((home / "machine.json").read_text(encoding="utf-8")).get("prepared_format")
+    except (OSError, ValueError, AttributeError):
+        return None  # missing or unreadable machine.json is reported by missing_files
+    if found == expected:
+        return None
+    return f"FreeVideo was prepared as {found if found else 'none'}; this build expects {expected} (prepared_format)."
+
+
 def require_models(home: Path):
+    problem = prepared_format_problem(home)
+    if problem:
+        raise with_hint(StationMissing(problem), PREPARED_FORMAT_HINT)
     missing = missing_files(home)
     if missing:
         raise with_hint(StationMissing(f"FreeVideo model files are missing: {', '.join(missing)}."), DOCS_HINT)
