@@ -87,18 +87,18 @@ def _layout_story_gaps(raw):
 
 
 def test_the_layout_release_block_tells_the_whole_story():
-    raw = (ROOT / "docs" / "CHANGELOG.md").read_text(encoding="utf-8")
+    raw = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     assert _layout_story_gaps(raw) == []
 
 
 def test_a_new_release_block_without_layout_sentences_is_not_a_gap():
-    raw = (ROOT / "docs" / "CHANGELOG.md").read_text(encoding="utf-8")
+    raw = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     mutated = ("## Chưa phát hành\n- chỉ có dòng này\n\n## 9.9.9 — 2099-01-01\n- không nói gì về trạm\n\n" + raw)
     assert _layout_story_gaps(mutated) == []
 
 
 def test_losing_the_layout_release_block_is_a_gap():
-    raw = (ROOT / "docs" / "CHANGELOG.md").read_text(encoding="utf-8")
+    raw = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     assert _layout_story_gaps(raw.replace("## 0.4.0", "## 0.3.9")) != []
 
 

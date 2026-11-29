@@ -9,6 +9,7 @@
   },
   "homepage": "https://github.com/OPC-VN/agent-video-studio",
   "license": "MIT",
+  "skills": "./skills/",
   "keywords": [
     "video",
     "hyperframes",

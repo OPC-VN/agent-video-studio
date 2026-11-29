@@ -153,7 +153,7 @@ always an exact version (never `latest`).
 - [docs/AGENT_VIDEO_GUIDE.md](docs/AGENT_VIDEO_GUIDE.md) — how an agent drives the whole thing.
 - [docs/CONTRACT.md](docs/CONTRACT.md) — the spec schema and the calling contract.
 - [docs/THEME-LIBRARY.md](docs/THEME-LIBRARY.md) — layout patterns and the hard rendering rules.
-- [docs/CHANGELOG.md](docs/CHANGELOG.md) — what changed in each release (Vietnamese).
+- [CHANGELOG.md](CHANGELOG.md) — what changed in each release (Vietnamese).
 
 ## Agent skills
 

@@ -56,4 +56,4 @@ Một shot Earth thử: tạo job 1 shot `kind:"still"` từ `earth_job.example.
 
 ## 5. Nâng bản / thay nguồn
 
-Đổi một thành phần → chạy lại bước 4 và một shot mẫu cho từng script, so ảnh với bản cũ. Cập nhật bảng ở đầu file này cùng `docs/CHANGELOG.md`.
+Đổi một thành phần → chạy lại bước 4 và một shot mẫu cho từng script, so ảnh với bản cũ. Cập nhật bảng ở đầu file này cùng `CHANGELOG.md`.

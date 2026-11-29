@@ -113,7 +113,7 @@ def test_skill_counts_in_docs_match_tree():
 
 # ── START-HERE + CHANGELOG ──────────────────────────────────────────────────────────────
 
-NEW_DOCS = ("START-HERE.md", "docs/CHANGELOG.md")
+NEW_DOCS = ("START-HERE.md", "CHANGELOG.md")
 
 
 @pytest.mark.parametrize("rel", NEW_DOCS)

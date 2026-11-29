@@ -86,7 +86,7 @@ mẫu `samples/news-mini/` nếu máy có đủ công cụ render.
 - Skill chưng cất từ upstream: đổi nội dung thì cập nhật hash trong `upstream.json`; job CI
   `upstream` so với manifest upstream thật.
 - Đổi phiên bản: năm chỗ cùng lúc (`pyproject.toml`, `video_studio/__init__.py`, ba manifest
-  plugin) và mục tương ứng trong `docs/CHANGELOG.md` — `tests/test_version_sync.py` kiểm.
+  plugin) và mục tương ứng trong `CHANGELOG.md` — `tests/test_version_sync.py` kiểm.
 
 ## 5. File nào host nào đọc
 

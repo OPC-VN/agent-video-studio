@@ -1,0 +1,9 @@
+{
+  "name": "Agent Video Studio",
+  "tagline": "Set up, check and drive a HyperFrames video station",
+  "languages": [
+    "en",
+    "vi"
+  ],
+  "publishable": false
+}

@@ -123,4 +123,4 @@ Chưa có repo giọng thì lệnh dừng mã 3 kèm lệnh cài — đó là k�
 ## Đọc thêm
 
 [README.vi.md](README.vi.md) · [hướng dẫn dùng](GUIDE.vi.md) · [hợp đồng lệnh và mã
-thoát](docs/CONTRACT.md) · [nhật ký thay đổi](docs/CHANGELOG.md)
+thoát](docs/CONTRACT.md) · [nhật ký thay đổi](CHANGELOG.md)

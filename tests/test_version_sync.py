@@ -2,7 +2,7 @@
 
 Bump phiên bản phải đổi đủ năm chỗ cùng lúc (`pyproject.toml`, `video_studio/__init__.py`, hai
 manifest Claude, một manifest Codex); lệch một chỗ thì marketplace, gói Python và ghi chú phát
-hành nói ba phiên bản khác nhau. `docs/CHANGELOG.md` có thể mở đầu bằng mục **Chưa phát hành**;
+hành nói ba phiên bản khác nhau. `CHANGELOG.md` có thể mở đầu bằng mục **Chưa phát hành**;
 mục CÓ SỐ đầu tiên phải là bản đang khai.
 """
 import json
@@ -12,7 +12,7 @@ from pathlib import Path
 from video_studio import __version__
 
 ROOT = Path(__file__).resolve().parent.parent
-CHANGELOG = ROOT / "docs" / "CHANGELOG.md"
+CHANGELOG = ROOT / "CHANGELOG.md"
 UNRELEASED = "Chưa phát hành"
 
 
@@ -50,7 +50,7 @@ def _headings():
 def test_changelog_first_numbered_entry_is_the_current_version():
     base = __version__.split(".dev")[0]
     numbered = [h for h in _headings() if re.match(r"\d+\.\d+\.\d+", h)]
-    assert numbered, "docs/CHANGELOG.md chưa có mục phiên bản nào"
+    assert numbered, "CHANGELOG.md chưa có mục phiên bản nào"
     assert numbered[0].split()[0] in (__version__, base), (
         f"mục có số đầu tiên của CHANGELOG là {numbered[0]!r}, gói đang là {__version__}")
 

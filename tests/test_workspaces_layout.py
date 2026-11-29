@@ -154,7 +154,7 @@ def _hidden_hits(root):
     bad, seen = [], 0
     for rel, text in _walk_text_files(root):
         seen += 1
-        if rel == "docs/CHANGELOG.md":
+        if rel == "CHANGELOG.md":
             text = _unreleased(text)            # bản đã phát hành giữ nguyên chữ
         for n, line in enumerate(text.splitlines(), 1):
             if HIDDEN.search(line):
@@ -349,7 +349,7 @@ def test_the_helper_for_the_hidden_folder_is_gone():
 
 
 def test_the_changelog_says_the_change_in_one_clean_sentence():
-    text = _layout_block((ROOT / "docs" / "CHANGELOG.md").read_text(encoding="utf-8"))
+    text = _layout_block((ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
     assert text, "CHANGELOG mất mục 0.4.0"
     assert "thư mục trạm cũ ẩn trong thư mục cá nhân không còn được tự nhận" in text.lower()
     assert "--station <đường>" in text

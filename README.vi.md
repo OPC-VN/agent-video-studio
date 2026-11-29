@@ -145,7 +145,7 @@ Hướng dẫn từng bước cho người dùng: [GUIDE.vi.md](GUIDE.vi.md).
 - [docs/AGENT_VIDEO_GUIDE.md](docs/AGENT_VIDEO_GUIDE.md) — agent lái trọn quy trình thế nào.
 - [docs/CONTRACT.md](docs/CONTRACT.md) — khuôn spec và hợp đồng gọi.
 - [docs/THEME-LIBRARY.md](docs/THEME-LIBRARY.md) — thư viện layout + luật cứng khi render.
-- [docs/CHANGELOG.md](docs/CHANGELOG.md) — mỗi bản phát hành đổi gì.
+- [CHANGELOG.md](CHANGELOG.md) — mỗi bản phát hành đổi gì.
 
 ## Skill cho agent
 
