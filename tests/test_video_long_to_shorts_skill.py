@@ -89,7 +89,7 @@ def test_layout_example_in_docs_passes_gap_scan_schema():
 
 
 def test_eval_cases_cover_trigger_offer_and_near_misses():
-    cases = json.loads((ROOT / "evals" / "video-long-to-shorts" / "cases.json").read_text(encoding="utf-8"))
+    cases = json.loads((ROOT / "tests" / "evals" / "video-long-to-shorts" / "cases.json").read_text(encoding="utf-8"))
     assert cases["skill_name"] == "video-long-to-shorts" and cases["baseline"] == "not_run"
     kinds = [(c["should_trigger"], c["kind"]) for c in cases["cases"]]
     assert sum(1 for trig, _ in kinds if trig) >= 4 and sum(1 for trig, _ in kinds if not trig) >= 2

@@ -43,7 +43,6 @@ ROOT_ENTRIES = {
     "README.vi.md",
     "START-HERE.md",
     "docs",
-    "evals",
     "hosts",
     "locks",
     "opcos-runtime.json",
