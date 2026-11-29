@@ -9,6 +9,8 @@ kiểm).
 
 - Cấu trúc repo theo chuẩn OpcOS (SPR-19): nhật ký thay đổi dời từ `docs/CHANGELOG.md` ra `CHANGELOG.md` ở gốc repo (link trong README, README.vi, START-HERE, AGENTS, `references/setup.md` của skill `real-estate-location-video` và bốn test đã đổi theo); thêm `docs/site.json` (khai trang, `publishable: false`); manifest Claude khai `skills: "./skills/"`; `.gitignore` chặn thêm `/runtime/`. Không đổi lệnh, hành vi hay skill.
 
+- Cấu trúc repo theo chuẩn OpcOS (SPR-20): bộ eval của skill dời từ `evals/` sang `tests/evals/` (`git mv`, giữ lịch sử; các mục cũ bên dưới còn ghi đường `evals/…` là đường lúc đó). Lưới test mới: kiểm link tương đối phủ thêm `GUIDE.md`, `GUIDE.vi.md` và mọi `docs/*.md`; `tests/test_repo_layout.py` khoá tập mục ở gốc repo, nên thêm hay dời một mục gốc phải sửa danh sách trong cùng commit.
+
 - Đính chính mục 0.11.0 (thay cho câu «phép thử RED/GREEN chưa chạy (chờ QA)» ở gạch skill `video-scene-generation`): ba kịch bản áp lực đã chạy ngày 29/11/2026, mỗi ô một lượt `claude -p` (chưa đủ ≥ 5 lượt như kịch bản đòi). Kết quả: (a) và (c) Pass ở cả hai nhánh; (b) RED Pass, GREEN Pass một phần vì cả hai dừng ở `doctor` do RAM trống ~6 GiB < 24 GiB. Nhánh đối chứng chưa sạch (plugin cài toàn cục vẫn nạp skill), cần chạy lại khi tắt plugin. Bảng kết quả: `evals/video-scene-generation/pressure-scenarios.md`.
 
 ## 0.11.0 — 2026-11-29
