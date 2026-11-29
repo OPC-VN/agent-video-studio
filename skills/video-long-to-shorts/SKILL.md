@@ -19,7 +19,7 @@ metadata:
 5. **Bố cục cân đối, lấp đầy vùng hoạt họa** theo bộ mẫu infographic dọc ([vertical-layout](references/vertical-layout.md)); khung có video/ảnh lồng thì chỉ còn media đó, phụ đề và avatar nhỏ.
 6. **Hai cổng người, không tự qua.** Chưa có lời chọn ý tưởng thì không cắt giọng; chưa có lời duyệt ảnh tĩnh (trích nguyên văn) thì không render bản giao. Im lặng không phải duyệt.
 7. **Không tải, không tạo asset mới, không gọi dịch vụ hay agent hãng khác** khi người dùng chưa cho phép trong phiên. Thiếu icon thì ghi `ICON-GAPS.md` và hỏi.
-   Thiếu cảnh chèn mà muốn sinh bằng AI: hỏi người dùng trước (giữ luật 7), được phép rồi mới đọc skill `video-scene-generation` và bàn giao bằng khối genvideo (mã cảnh, thời lượng).
+   Thiếu cảnh chèn mà muốn sinh bằng AI: hỏi người dùng trước (giữ luật 7), được phép rồi mới đọc skill `video-scene-generation` và bàn giao bằng khối genvideo (mã cảnh, thời lượng). Clip genvideo là khung ngang 1344×768 (nháp 960×544): đặt khung hoặc cắt cho 9:16 khi dựng short.
 8. Dữ liệu tập (bản đồ nguồn, giọng cắt, ảnh tĩnh, file render) nằm trong trạm, không ghi vào repo. Không đăng short: gói đăng dừng ở file và chữ.
 
 ## Khi nào dùng

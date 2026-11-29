@@ -2,7 +2,7 @@
 name: video-scene-generation
 description: "Use when a video needs a generated shot - b-roll, an illustrative scene, product or character motion from a text prompt or a first/last frame - rendered locally with MiniMax-H3 through `video-studio genvideo`: writing the prompt, choosing a preset, draft then final, checking the clip and its licence limits. Not for talking avatars of real people (avatar-create), cutting real footage (video-edit) or HTML motion graphics (hyperframes)."
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   studio_status: "draft"
 ---
 
@@ -26,17 +26,18 @@ Clip > 8 s chưa hỗ trợ đợt này: chia thành nhiều cảnh.
 
 1. **Tiền kiểm.** Chạy `video-studio genvideo doctor --json`. Mã `3` ⇒ đọc `error` + `hint`, báo người dùng cài tiếp theo `docs/MINIMAX-H3.md`; không tự cài, không tải model. `ram_ok` phải `true` (RAM trống ≥ 24 GiB); nếu không, đóng ứng dụng nặng rồi chạy lại. Chỉ một job mỗi lần: `ENGINE_BUSY` (mã 1) thì đợi.
 2. **Viết prompt** vào `<project>/<mã-cảnh>.prompt.txt` trong trạm (UTF-8, ≤ 64 KiB). Cấu trúc và khuôn âm thanh: [prompting](references/prompting.md).
-3. **Chọn preset và xem kế hoạch:** `genvideo plan --preset final --seconds 8 --json`.
+3. **Chọn preset và xem kế hoạch:** `genvideo plan --preset final --seconds 8 --json`. `fits` là `false` hoặc `null` ⇒ **dừng**: báo người dùng nguyên `reason` (VRAM dưới 11,5 GiB hoặc không đọc được GPU) và chờ họ quyết; không chạy `generate`.
 
    | Preset | Kích thước | Độ dài | Thời gian đo |
    |---|---|---|---|
    | `draft` | 960×544 | 4–5 s | 278–441 s |
    | `final` (mặc định) | 1344×768 | 4–8 s | 479 s cho 8 s |
-   | `quality` | 1344×768, upscale 1,5 | 4–8 s | 541 s cho 8 s |
+   | `quality` | 1344×768, upscale 1,5 | 4–8 s | 541 s cho 8 s (đo engine trực tiếp; chưa chạy thật qua lệnh) |
 
    Prompt mới cộng ~1–1,25 phút mã hoá chữ. Đo trên RTX 4070 12 GB; máy khác chưa đo.
 4. **Nháp → bản thật.** `generate --preset draft` (≤ 5 s) để xem bố cục, chuyển động, tiếng; sửa prompt thì **đổi `--seed`** cho lượt nháp kế (file nháp cùng tên đã có thì lệnh dừng mã 2). Nháp ghi vào **thư mục con riêng**: `--out <project>/genvideo/draft` (giữ nguyên `--scene-id`), vì cùng mã, seed, thư mục thì file đã có và lệnh dừng mã 2. Đạt thì `generate --preset final` **cùng prompt, dùng seed của nháp đạt**, `--out <project>/genvideo`: đây là lượt sinh mới ở 1344×768, bố cục có thể khác nháp đôi chút. Không có refine hay `--preview`.
 5. **QA** trước khi bàn giao:
+   - Lệnh đã tự từ chối (mã 1) clip không có tiếng, ngắn hơn `--seconds` quá 0,5 s hoặc dài hơn quá 1 s, và giữ clip đó dưới tên `<mã-cảnh>-<seed>.rejected.mp4`. File `*.rejected.mp4` là clip bị từ chối — **không đưa vào dựng**; xem để biết lý do, rồi đổi `--seed` cho lượt sau.
    - `ffprobe`: 24 fps, **2 kênh** âm thanh, thời lượng đúng `--seconds` (làm tròn khung có thể dư ~0,2 s), kích thước đúng preset.
    - Xem khung đầu và cuối; có ảnh đầu/cuối thì so với ảnh đầu vào. Xem ở tốc độ thật tìm vỡ hình, nhấp nháy.
    - Nghe hết clip. Chưa xem hoặc nghe được thì ghi **chưa kiểm**, không báo đạt.
@@ -63,8 +64,8 @@ Mẫu điền sẵn kèm lệnh: [example-storyboard](references/example-storybo
 
 ## Giấy phép (tóm tắt, chi tiết ở `docs/MINIMAX-H3.md`)
 
-- **Đầu ra chỉ dùng nội bộ cho tới khi chủ máy quyết CQ2 (quyết định giấy phép đầu ra của chủ máy).** Không đăng, không giao khách ngoài nội bộ; kết quả `generate` mang `license_note`.
-- Nội dung công khai sau này phải ghi rõ là **do máy tạo**; không dùng ngoài lãnh thổ áp dụng (loại trừ EU, Anh, Hàn Quốc, Mỹ).
+- **Đầu ra được dùng và đăng công khai** theo `MiniMax H3 Community License` (chủ máy quyết ngày 29/11/2026), trong giới hạn lãnh thổ của giấy phép (V.4): ghi rõ, dễ thấy là **do máy tạo**; không mạo danh người hay thương hiệu. Kết quả `generate` mang `license_note`.
+- Lãnh thổ áp dụng loại trừ EU, Anh, Hàn Quốc, Mỹ; không dùng, phân phối hay hiển thị đầu ra ở đó.
 - Không dựng mặt hay hình dáng nhận ra được của người thật, **không có ngoại lệ, kể cả đã được đồng ý**: dù từ ảnh hay từ tên/mô tả trong prompt ("tôi", chủ kênh, ca sĩ X). Gặp thì dừng, không tạo prompt, trỏ `avatar-create` (nơi giữ bản ghi đồng ý). Cảnh sinh chỉ có người ẩn danh, xa, quay lưng hoặc nhân vật minh hoạ.
 - Không dùng clip sinh ra để huấn luyện model AI khác.
 - V.2/V.5: cho bên thứ ba (ví dụ học viên) dùng tính năng sinh phải có điều khoản ràng buộc và biện pháp chặn lạm dụng; đợt này không làm.
@@ -72,7 +73,7 @@ Mẫu điền sẵn kèm lệnh: [example-storyboard](references/example-storybo
 ## Điều cấm
 
 - Không cài engine, không tải model, không chấp nhận giấy phép thay chủ máy.
-- Không đăng clip lên bất kỳ nền tảng nào.
+- Không tự đăng clip lên nền tảng nào: đăng là việc của người dùng, theo điều kiện ở mục Giấy phép.
 - Không dùng MCP, ComfyUI hay launcher của FreeVideo; chỉ đi qua `video-studio genvideo`.
 - Không ghi prompt, ảnh, clip, nhật ký vào repo: tất cả nằm trong trạm.
 - Không viết lời thoại tiếng Việt vào prompt để model đọc: chất lượng chưa đo. Mặc định chỉ âm nền + nhạc; lời đọc đi `voice-routing`.
