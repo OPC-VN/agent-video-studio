@@ -14,7 +14,7 @@ Trang dưới đây liệt kê tài liệu sâu hơn trong thư mục `docs/`.
 
 ## Dùng và tích hợp
 
-- [AGENT_VIDEO_GUIDE.md](AGENT_VIDEO_GUIDE.md) — agent lái trọn quy trình: kiểm máy, dựng trạm, render từ spec, lồng tiếng, xem trước, sửa footage.
+- [cli-guide.md](../skills/video-routing/references/cli-guide.md) — thuộc skill `video-routing`: agent lái trọn quy trình: kiểm máy, dựng trạm, render từ spec, lồng tiếng, xem trước, sửa footage.
 - [CONTRACT.md](CONTRACT.md) — khuôn spec và hợp đồng gọi lệnh, mã thoát cho pipeline và agent khác.
 - [reference-to-remix.md](reference-to-remix.md) — từ một video mẫu tới video mới dựng bằng tư liệu của mình.
 

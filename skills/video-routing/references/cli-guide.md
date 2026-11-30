@@ -1,9 +1,3 @@
----
-title: Agent guide
-summary: How an agent drives this studio end to end - check the machine, lay out a station, render from a spec, narrate, preview, edit existing footage, and clean up a region - with the failure modes that matter.
-audience: agents (and humans reading over their shoulder)
----
-
 # Hướng dẫn cho agent — dựng video bằng `video-studio`
 
 Hai mảnh ghép:
@@ -95,25 +89,11 @@ soi bằng một bản khác là soi một video khác.
 
 ## F. Chỉnh một vùng trong video đã có: `cleanup`
 
-```powershell
-video-studio cleanup inspect --input input.mp4 --json
-video-studio cleanup preview --input input.mp4 --out .\preview --name preview.mp4 `
-  --method delogo --roi 536,290,76,40 --start 0 --end 4 --json
-video-studio cleanup apply --input input.mp4 --out .\cleaned --name cleaned.mp4 `
-  --method delogo --roi 536,290,76,40 --start 0 --end 4 --json
-video-studio cleanup verify --input input.mp4 --out .\cleaned --name cleaned.mp4 --json
-```
-
-ROI là `x,y,width,height` pixel từ góc trên trái; cả bốn giá trị cần chẵn để giữ đúng vị trí
-trên chroma 4:2:0. `delogo` cần lề ít nhất một pixel với cạnh khung. `--start`/`--end` tính theo
-giây từ đầu video. Các method: `delogo` nội suy lân cận, `blur` làm mờ, `cover` che màu đặc, `crop` bỏ phần
-ngoài ROI và đổi kích thước cả video. Che hoặc crop không khôi phục nền. Apply không ghi đè file
-có sẵn và tạo sidecar `<tên.mp4>.cleanup.json`.
-
-Phase 1 chỉ nhận MP4 SDR `yuv420p`, CFR đã quét PTS, không rotation metadata, có start time đo
-được. HDR, VFR, rotation và pixel format khác bị từ chối. Audio được copy packet và kiểm hash;
-verify đo lại hai file hiện tại. `technical_checks` phải PASS; `visual_review` và `overall` vẫn
-`NOT_CHECKED` cho tới khi người xem kiểm video và tiếng. Chi tiết: skill `video-cleanup`.
+Bốn bước `inspect` → `preview` → `apply` → `verify`, chỉ cần ffmpeg/ffprobe (không HyperFrames,
+Node, Chromium hay trạm). Lệnh mẫu đủ cờ, quy ước ROI, điều kiện Phase 1 và mã thoát:
+`docs/CONTRACT.md` mục «Cleanup video local». Che hoặc crop
+không khôi phục nền; `visual_review` và `overall` vẫn `NOT_CHECKED` cho tới khi người xem kiểm
+video và tiếng. Quy trình đầy đủ: skill `video-cleanup`.
 
 ## G. Cắt footage quay thật: `edit`
 
@@ -153,16 +133,10 @@ video-studio reference audit --spec FILE                        # spec/EDL chỉ
 
 ## H. Biến môi trường
 
-| Biến | Nghĩa |
-|---|---|
-| `VIDEO_STATION` | gốc trạm video (tên cũ `VIDEO_ROOT` còn đọc được, kèm cảnh báo) |
-| `HYPERFRAMES_VERSION` | bản engine — **phải là `x.y.z`**; `latest`/`^`/`~` bị từ chối bằng mã 2 |
-| `HYPERFRAMES_WORKDIR` | thư mục chứa project render |
-| `NODE_DIR`, `FFMPEG_DIR` | nơi có node/npx và ffmpeg/ffprobe nếu chúng không trên PATH |
-| `VIDEO_FONT` | font đứng đầu stack chữ |
-| `CHROME_BIN` | Chrome cho công cụ chụp ảnh ngoài HyperFrames |
-| `VOICE_STATION` | trạm giọng (lồng tiếng, filler); tên cũ `OMNIVOICE_DIR` trỏ thư mục engine |
-| `VIDEO_STUDIO_REPO` | chỉ thẳng bản clone repo (khi không cài `-e`) |
+Bảng đủ (`VIDEO_STATION`, `HYPERFRAMES_VERSION`, `HYPERFRAMES_WORKDIR`, `NODE_DIR`, `FFMPEG_DIR`,
+`VIDEO_FONT`, `CHROME_BIN`, `VOICE_STATION`) ở
+`docs/CONTRACT.md` mục 3 «Biến môi trường». Thêm một biến chỉ
+dùng khi không cài `-e`: `VIDEO_STUDIO_REPO` chỉ thẳng bản clone repo.
 
 ## I. Bốn chỗ hay hỏng
 

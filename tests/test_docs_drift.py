@@ -148,6 +148,7 @@ def test_guide_runs_the_sample_the_way_expected_md_does(rel):
 # CŨ của từng bản, nên có quyền chép câu cũ.
 STALE_DOCS = ("README.md", "README.vi.md", "GUIDE.md", "GUIDE.vi.md", "START-HERE.md",
               "INSTALL.md", "docs/WORKSPACE.md", "skills/video-routing/SKILL.md",
+              "skills/video-routing/references/cli-guide.md",
               "docs/index.html", "docs/install/index.html")
 # (câu sai, vì sao sai). Từ 0.2.2 `init` KHÔNG tự nhận một trạm tình cờ có sẵn ở thư mục cá nhân
 # (nay còn không dò nó nữa): `--yes` không bao giờ hỏi (ra trạm OpcOS nếu máy đặt `OPCOS_WORKSPACES`,

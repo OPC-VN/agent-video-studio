@@ -141,7 +141,7 @@ Hướng dẫn từng bước cho người dùng: [GUIDE.vi.md](GUIDE.vi.md).
 - [Trang giới thiệu](https://ducnguyen.vn/agent-video-studio/) — nó làm gì, cài thế nào, quy tắc.
 - [GUIDE.vi.md](GUIDE.vi.md) — cài tay trên Windows hoặc macOS (Node, ffmpeg, font, **cài vào venv nào**), bài mẫu nên dựng trước, và cách dùng hằng ngày.
 - [docs/WORKSPACE.md](docs/WORKSPACE.md) — trạm, hai chế độ cài, thứ gì xoá được.
-- [docs/AGENT_VIDEO_GUIDE.md](docs/AGENT_VIDEO_GUIDE.md) — agent lái trọn quy trình thế nào.
+- [skills/video-routing/references/cli-guide.md](skills/video-routing/references/cli-guide.md) — agent lái trọn quy trình thế nào (thuộc skill `video-routing`).
 - [docs/CONTRACT.md](docs/CONTRACT.md) — khuôn spec và hợp đồng gọi.
 - [docs/THEME-LIBRARY.md](docs/THEME-LIBRARY.md) — thư viện layout + luật cứng khi render.
 - [CHANGELOG.md](CHANGELOG.md) — mỗi bản phát hành đổi gì.

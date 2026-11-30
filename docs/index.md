@@ -14,7 +14,7 @@ This page lists the deeper documents in the `docs/` folder; they are written in 
 
 ## Use and integration
 
-- [AGENT_VIDEO_GUIDE.md](AGENT_VIDEO_GUIDE.md) — how an agent drives the whole flow: check the machine, set up a station, render from a spec, narrate, preview, edit footage.
+- [cli-guide.md](../skills/video-routing/references/cli-guide.md) — part of the `video-routing` skill: how an agent drives the whole flow: check the machine, set up a station, render from a spec, narrate, preview, edit footage.
 - [CONTRACT.md](CONTRACT.md) — the spec schema, the calling contract and exit codes for pipelines and other agents.
 - [reference-to-remix.md](reference-to-remix.md) — from a reference video to a new one built from your own material.
 

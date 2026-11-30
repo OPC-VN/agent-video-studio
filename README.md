@@ -149,7 +149,7 @@ always an exact version (never `latest`).
 - [Website](https://ducnguyen.vn/agent-video-studio/) — what it does, how to install, the rules.
 - [GUIDE.md](GUIDE.md) — installing by hand on Windows or macOS (Node, ffmpeg, fonts, *which venv to install into*), the sample to render first, and day-to-day use.
 - [docs/WORKSPACE.md](docs/WORKSPACE.md) — the station, the two install modes, what is safe to delete.
-- [docs/AGENT_VIDEO_GUIDE.md](docs/AGENT_VIDEO_GUIDE.md) — how an agent drives the whole thing.
+- [skills/video-routing/references/cli-guide.md](skills/video-routing/references/cli-guide.md) — how an agent drives the whole thing (part of the `video-routing` skill).
 - [docs/CONTRACT.md](docs/CONTRACT.md) — the spec schema and the calling contract.
 - [docs/THEME-LIBRARY.md](docs/THEME-LIBRARY.md) — layout patterns and the hard rendering rules.
 - [CHANGELOG.md](CHANGELOG.md) — what changed in each release (Vietnamese).
