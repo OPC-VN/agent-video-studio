@@ -27,7 +27,7 @@
     "skills/video-cleanup/SKILL.md": "cc4cc6d50906a29acf8e01fe0abb03a4727e178b5d6d75b644b07df2bb0c18fe",
     "skills/video-edit/SKILL.md": "95d5ca1d27d8cc0f81f9524b6598a4eafb4105a4749c5d446327bbe4c57d056e",
     "skills/video-edit/references/ffmpeg-tool-index.md": "cbfd580a5d7b3360cd5583f9332690f5c0b422bd187dc0f36d4f775dac1cd0eb",
-    "skills/video-library/SKILL.md": "1f2b8c9759856cdd41bd06e5437d0b38d7f351358a79a0d9adf85c559c7801f0",
+    "skills/video-library/SKILL.md": "9dc27ce531d4b2305c3a8ba88188cdabd126704d73f3e2c8476d8ac42c431d81",
     "skills/video-library/assets/effect-library/distribution-rights.json": "b6d44d83b1f46c960945743165ff87be3e13f01a85e572952ea4f26ac713898c",
     "skills/video-library/assets/effect-library/entries.json": "5060ed902451c3a829204f36c75e4d73900830c45b6b07b43baea93b943483c4",
     "skills/video-library/assets/gsap-recipes/core-draw.js": "6d6ccfd499b14c6160af703582263e04cf3ad65c51973e3f2bdebceda4ddfb2d",
@@ -315,7 +315,8 @@
     "skills/video-library/references/effect-sources.md": "f32aafa89d1e43b484b60ee6f1460b69b7929bab17da830711ec2ed6d50fb491",
     "skills/video-library/references/gsap-core-draw.md": "31139ac1ff8717570b94c0567f2d87aa3e10f5061b9a832fcbca3c90c0b4e38c",
     "skills/video-library/references/gsap-recipes.md": "86797aab8d50537fa558f337cba8ff3519264ebf48a445fbadfc671a56cec24b",
-    "skills/video-library/references/library-map.md": "0ab7aa8d6e49c9e975d7c367d12a9885a65769a8c4da5a1e26525dc26778875a",
+    "skills/video-library/references/library-map.md": "1f06e85f0edf4915073820b981c3b3553566970c9fed9898bdce8d0ceffa1593",
+    "skills/video-library/references/library-upkeep.md": "c8ea60ad6b4855f2abea091500c1b627119f718f2a1958aee6afa99ba5aad4fe",
     "skills/video-library/references/line-art-motion.md": "a4a8a0ace075749d5f4f1981fcc8b555db0c05202c4931afd4bbee97b6185f8f",
     "skills/video-library/references/line-art-motion/component-cards.md": "fad53117614e6d986f2ec0a6a8cc562fb8ead066749f8a2f9fe31caec9354efb",
     "skills/video-library/references/line-art-motion/gait.md": "ccd168cca99bcc3947d393b047cb0ca648d274d7ed52f505c44caba0e3152604",
@@ -333,7 +334,9 @@
     "skills/video-library/references/photo-ambient-effects/overlay-recipes.md": "fe3739e675edbace044d33e8f406ae06d224ecae84e9d591b6ff38819df5f9f8",
     "skills/video-library/references/photo-ambient-effects/provenance-and-coverage.md": "705f81eb622e0d25ab7fd3e245263ed6f30698c5175c69f21da14212e13a79ad",
     "skills/video-library/references/photo-ambient-effects/runtime-and-gif.md": "577fdcb1e44323f36dee1dc7eff157d9cfa27ba6c559c7ec7878bf7506b1f052",
+    "skills/video-library/references/search-cli.md": "491226daab1b72b5aa6735393ff35d85f6c67aa58e70d8a494f5481554918819",
     "skills/video-library/references/template-contract.md": "605281f28157088304e3ad6c19c7d5d6884f3e66c04b903a3d4f244c32d82757",
+    "skills/video-library/references/topstory-image-right.md": "e97f8b377b5c89a19d4e76ec86c1b5a6b14ed6f0deb9146d88b28471b9b9d03a",
     "skills/video-mimic/references/video-reference-analysis.md": "eaf08e3fee49d4ed618c7ba053fa6a14f6277ba44178e31dfd11bf4b1ecd3b38",
     "skills/video-mimic/references/video-reference-analysis/beat-map.md": "0d33525eefff38bb26f7aeae21cafd84f67496db9ccee6c621e943daf1f3b752",
     "skills/video-mimic/references/video-reference-analysis/transcript.md": "72d0576a590590bab76ba5187f8597db17997021da9e3e073b691fa2b8c26d43",
@@ -789,6 +792,9 @@
     "skills/video-library/references/template-contract.md",
     "skills/vlog-design/references/text-and-infographic-motion.md",
     "upstream.json",
-    "skills/video-library/references/library-map.md"
+    "skills/video-library/references/library-map.md",
+    "skills/video-library/references/search-cli.md",
+    "skills/video-library/references/topstory-image-right.md",
+    "skills/video-library/references/library-upkeep.md"
   ]
 }

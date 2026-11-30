@@ -1,143 +1,94 @@
 ---
 name: video-library
-description: Use when creating a video and looking for, selecting, advising on, reusing or preserving video layouts, motion references, prompts, components, media or online library links. Look up the station layout catalog first, otherwise the repo catalog; check provenance, permissions and evidence. Record eligible reusable patterns only within the authorized project scope; requests for advice only remain read-only. Not for rendering, narration or footage editing.
+description: "Find a video style, effect or asset: look up, choose, advise on, reuse or save small video building blocks - layouts and templates, motion references (Prompt Motion), effect components and presets, GSAP recipes, lyric typography A/B/C and line icons, seekable ink line-art characters, still-photo ambient overlays (sun rays, lens flare, dust, fireflies), online library links. Station catalog first, otherwise the repo catalog; check provenance, rights and evidence; save reusable patterns only where writing is allowed. Not for running the whole video process (video-routing), learning a sample video (video-mimic), rendering, narration or footage editing."
 ---
 
-# Chọn template trước, sáng tác sau
+# Tìm thành phần trước, sáng tác sau
+
+Skill chính thứ ba của bộ video: thư viện thành phần nhỏ. `video-routing` dẫn quy trình và gọi skill này ở bước chọn
+phong cách; `video-mimic` học video mẫu rồi gửi pattern về đây. Skill này **tìm và giữ** thành phần, không dựng video.
 
 ## Catalog nào là nguồn sự thật — tìm theo thứ tự
 
 1. **Catalog của trạm:** `THEME-LIBRARY.md` ở gốc trạm video (trạm = `VIDEO_STATION`, hoặc
-   `studio.local.json`; `video-studio doctor` in đường trạm đang dùng). Nếu file này có thì
-   **đó là nguồn duy nhất** — trạm là nơi thư viện sống và lớn lên theo từng đợt dựng của người
-   dùng.
-2. **Không có catalog ở trạm** → lùi về `docs/THEME-LIBRARY.md` trong repo này (bản gốc dùng
-   chung, chưng cất từ bộ template của repo).
+   `studio.local.json`; `video-studio doctor` in đường trạm đang dùng). Có file này thì **đó là nguồn duy nhất** —
+   trạm là nơi thư viện sống và lớn lên theo từng đợt dựng.
+2. **Không có catalog ở trạm** → lùi về `docs/THEME-LIBRARY.md` trong repo (bản gốc dùng chung).
 
-Đọc file đó — **không làm theo trí nhớ**, vì thư viện đổi theo từng đợt dựng và trí nhớ thì không.
-Không trộn hai catalog trong cùng một video, và **không sửa nội dung catalog khi chỉ đang tra**.
+Đọc file đó — **không làm theo trí nhớ**, vì thư viện đổi theo từng đợt dựng. Không trộn hai catalog trong cùng một
+video, và **không sửa catalog khi chỉ đang tra**.
 
-## Tham chiếu chuyển động sau khi chọn layout
+## Bảng tình huống tìm kiếm
 
-Khi lập hoặc đổi các beat, sau khi chọn layout trong catalog đang dùng, tra
-[`assets/prompt-motion/INDEX.md`](assets/prompt-motion/INDEX.md)
-để chọn cách chuyển động phù hợp với từng beat. Thư viện này bổ sung cách chuyển động, không
-thay catalog layout của trạm và không mang tier S/A. Lọc vai trò và fullscreen/panel trước,
-rồi xếp hạng theo `ratio_fit` của tỷ lệ đầu ra; với lớp phủ dùng `overlay_alternative.possible`.
-Đừng đọc thẳng `index.json` (≈1,8 MB): lọc bằng `python scripts/motion_find.py` ở gốc repo
-(vd. `--role explain --ratio 16:9 --coverage partial --individual --q "so do"`), mỗi entry một
-dòng có mã, ý chính, link nguồn và file.
-Không loại mọi mẫu ngang chỉ vì cần dựng dọc. Mở file theo mã `PM-<slug>` rồi đưa mã, tên và link nguồn vào đề xuất
-phân cảnh cho người dùng. Kích thước và thời lượng khuyến nghị là phân tích, tách khỏi dữ kiện
-nguồn; mọi bản chuyển thể vẫn cần dựng và kiểm hình ảnh.
+| Cần tìm | Mở | Lệnh / bộ lọc |
+|---|---|---|
+| layout, template theo vai trò cảnh và tỷ lệ | catalog ở trên (§1 bảng chọn nhanh) | đọc catalog; `--layout` |
+| cách chuyển động cho từng beat | [Prompt Motion INDEX](assets/prompt-motion/INDEX.md) | `python scripts/motion_find.py --role explain --ratio 16:9` |
+| hiệu ứng, component, preset có sẵn | [library-map.md](references/library-map.md), [effect-sources.md](references/effect-sources.md) | `python -m video_studio.effect_library --q "tu khoa" --kind component` |
+| chữ chạy theo lời, icon nét vẽ, phổ âm thanh | [lyric-video-effects.md](references/lyric-video-effects.md) | `--q lyric` |
+| nhân vật, vật nét mực chuyển động thủ tục, tua được | [line-art-motion.md](references/line-art-motion.md) | `--q line-art` |
+| ảnh tĩnh có tia nắng, lens flare, bụi, đom đóm | [photo-ambient-effects.md](references/photo-ambient-effects.md) | `--q "sun rays"` |
+| công thức GSAP (draw, morph, split text, flip…) | [gsap-recipes.md](references/gsap-recipes.md) | `--q gsap` |
+| prompt, asset, thư viện online, nguồn mới | [effect-sources.md](references/effect-sources.md) | thẻ liên kết `reference_only` |
 
-Khi cần prompt, asset, liên kết tham khảo, thư viện online hoặc component mới, tra thêm
-[bản đồ nguồn](references/effect-sources.md). Đây là điểm vào chung: catalog layout vẫn thuộc
-trạm hoặc repo theo thứ tự trên; mỗi nguồn chuyên đề giữ dữ liệu gốc và quyền riêng. Nêu ID hoặc
-đường nguồn, quyền, mức kiểm và giới hạn trong tư vấn. Không nhầm link với quyền sao chép.
+Đừng đọc thẳng `index.json` (≈1,8 MB): lọc bằng `motion_find.py` (mỗi entry một dòng: mã `PM-*`, ý chính, link nguồn,
+file). Lọc vai trò và fullscreen/panel trước, rồi xếp theo `ratio_fit` của tỷ lệ đầu ra; không loại mẫu ngang chỉ vì
+cần dựng dọc. Đưa mã, tên và link nguồn vào đề xuất phân cảnh. Kết quả máy tìm chỉ là metadata: nêu ID, nguồn, quyền,
+mức kiểm và giới hạn; link không phải quyền sao chép; `pass` là khai báo, không thay kiểm chứng.
 
-Tra hợp nhất offline bằng `python -m video_studio.effect_library --q "tu khoa"` từ gốc plugin
-chứa skill đang nạp (có thể ở cache); xác định gốc và đường project/station theo
-[hướng dẫn chạy](references/effect-sources.md). Nếu thiếu plugin, báo và dừng; không tự cài.
-thêm `--station <đường-trạm>` nếu muốn tra trạm đã chọn. Lọc bằng `--kind`, `--role`, `--ratio`,
-`--runtime`, `--technique`, `--rights`, `--maturity` và `--check render=pass` (có thể lặp `--check`);
-kết quả JSON rỗng có mã thoát 1, lỗi dữ liệu mã 2. CLI trả envelope; đọc `row["entry"]` và
-xem cách lấy đủ tại [effect-sources.md](references/effect-sources.md).
-`pass` chỉ là khai báo kèm bằng chứng,
-không thay việc kiểm chứng bằng chứng đó.
-Khi muốn xem thêm reference chưa rõ tỷ lệ, kết hợp `--ratio 16:9 --include-unknown-ratio`;
-chưa rõ không có nghĩa là đã tương thích. `--runtime` lọc metadata, không chứng minh engine đã cài.
-CLI không tự suy trạm. Kết quả chỉ là metadata; kiểm quyền, hash và runtime trước khi dùng.
-Windows hỗ trợ `capture`, `materialize` và `materialize-repo` một file.
-Thêm `--layout` để tra một phần catalog layout; `--layout-station <trạm>` cho phép tra layout
-riêng khi trạm chưa có entries, hoặc `--station` chọn cùng trạm cho cả hai. Chỉ mục layout chỉ
-gồm hàng một ID ở mục 2–5 và 8; bỏ hàng ghép và media tự do. Tỷ lệ chỉ lấy từ ID ghi rõ ở bảng
-§1; vai trò và kỹ thuật chưa có metadata. Xem catalog gốc khi cần đầy đủ. `--origin` và
-`--coverage` lọc nguồn/vùng; truy vấn có một số đồng nghĩa Việt–Anh, không hiểu tự do mọi câu.
-Không tìm thấy thì báo không thấy, có thể tự thiết kế nhưng không tự đặt ID như thể đã có trong
-thư viện. Nếu lưu ý tưởng do mình tạo, dùng `reference`, `reference_only`, `owned`, source đúng
-`urn:avs:idea:<ID>` và thẻ metadata ngắn không có nội dung riêng; URN là mã định danh, không
-phải chứng cứ quyền hay file. Chỉ capture khi trạm đã được cho phép ghi và kiểm tìm lại.
-Riêng lệnh capture/materialize trả mã 3: có thể đã ghi nhưng báo kết quả thất bại; kiểm thực tế
-trạm hoặc đích trước khi thử lại. Không diễn giải mã này thành thiếu công cụ rồi chạy lại ngay.
-Lệnh `materialize-template` cho template nhiều file đã có giao diện nhưng hiện **bị chặn ghi**:
-Windows chưa chứng minh được quyền riêng và hoàn tác đúng đối tượng; tổ hợp no-recall với tạo mới
-cũng chưa được chứng minh hoặc được Windows chấp nhận. macOS/Linux chủ động chặn khi chưa chứng
-minh được thao tác an toàn. Không coi đây là tính năng đã dùng được. Xem
-[hợp đồng và cách xử lý lỗi](references/effect-sources.md#template-nhiều-file); metadata không
-tự chứng minh bản quyền.
+## Skill engine và máy tạo nội dung được gọi
+
+Thư viện chọn thành phần; dựng thì chuyển:
+
+| Việc sau khi chọn | Skill |
+|---|---|
+| viết composition HyperFrames từ thành phần đã chọn | `hyperframes` |
+| khối dựng sẵn có tên (CRT, glitch, chart, terminal…) | `hyperframes-registry` |
+| luật chuyển động, blueprint, runtime GSAP/Lottie/Three.js | `hyperframes-animation` |
+| motion graphic ngắn không lời (count-up, lower-third, logo) | `motion-graphics` |
+| ảnh, âm thanh, SFX, cue | `media-use` |
+| cảnh quay sinh bằng máy (b-roll, cảnh minh hoạ) | `video-scene-generation` |
+| infographic tĩnh hoặc động | `infographic-production` |
 
 ## Template tin tức không đi qua thư viện motion
 
-Các template `news`, `news-weekly`, `topstory` và `repo-today` của `video-studio render` tự dựng
-bố cục và chuyển động riêng; chúng **không** đọc catalog layout hay thư viện motion ở trên. Muốn
-áp motion từng cảnh thì dựng một project HyperFrames tuỳ biến (`index.html` + `assets/`) rồi dựng
-bằng `video-studio render --project-dir <thư mục> --out <thư mục ra>`: lệnh kiểm `check --strict`
-và render bằng engine ghim trên bản chép cô lập; project có `.npmrc`, `package.json` hay
-`node_modules/` bị từ chối (mã 2).
-
-### Top Story có ảnh phải và infographic dưới tiêu đề
-
-Khi brief yêu cầu ảnh cố định bên phải, chọn `top_story.visual_layout: image-right` cho cả Full và Short.
-Storyboard có mở, các chương và kết. Mỗi cảnh ghi riêng:
-
-- **Cột trái:** tiêu đề, ngay dưới là 2–4 hành động ngắn. Mỗi hành động có một icon đúng nghĩa.
-  Tham chiếu [mẫu infographic Vlog Design](../vlog-design/references/text-and-infographic-motion.md)
-  để chọn luồng quy trình, timeline, so sánh hoặc biểu đồ. HyperFrames lần lượt hiện thẻ và tạo
-  chuyển động icon theo nhịp. GIF, khi có, là tham chiếu hoặc nguồn thiết kế chuyển động.
-- **Cột phải:** một ảnh tĩnh cục bộ liên quan trực tiếp tới cảnh, giữ nguyên tỷ lệ và có credit.
-  Nếu thiếu, sai chủ đề, trùng hoặc không có căn cứ dùng, tìm lại ảnh theo thực thể và hành động.
-  Giữ ở bước chuẩn bị nếu vẫn thiếu ảnh. Cột này dành riêng cho ảnh.
-- **Kiểm trước và sau render:** cả Full/Short đều phải có hai cột cùng lúc. Kiểm ảnh nhận ra được,
-  thẻ hành động đọc rõ, phụ đề nằm ngoài hai cột. Với khung dọc, rút mô tả trước khi giảm cỡ chữ.
-
-Hợp đồng spec và ví dụ trường dữ liệu ở `docs/TOPSTORY_IMAGE_RIGHT.md` trong repo Video Studio.
+Các template `news`, `news-weekly`, `topstory` và `repo-today` của `video-studio render` tự dựng bố cục và chuyển động;
+chúng **không** đọc catalog layout hay thư viện motion ở trên. Muốn áp motion từng cảnh thì dựng project HyperFrames
+tuỳ biến (`index.html` + `assets/`) rồi `video-studio render --project-dir <thư mục> --out <thư mục ra>` (kiểm
+`check --strict`, render bằng engine ghim trên bản chép cô lập; project có `.npmrc`, `package.json` hay `node_modules/`
+bị từ chối, mã 2). Top Story ảnh phải: [topstory-image-right.md](references/topstory-image-right.md).
 
 ## Quy trình bốn bước
 
-Với lyric video, sau layout hãy tra `references/lyric-video-effects.md`
-cho preset chữ A/B/C và kiểm nét script. Với ảnh tĩnh có lớp phủ chuyển động, tra
-`references/photo-ambient-effects.md`. Đây là reference chuyên đề,
-không tự thêm style ngoài bộ người dùng đã duyệt.
-
-1. **Phân loại TỪNG đoạn nội dung theo việc nó làm**. Các loại gồm mở màn/hook · con số chủ đạo ·
-   N điểm · quy trình/chuỗi sự kiện · so sánh A-B · xếp hạng. Các loại khác gồm phát ngôn ·
-   demo sản phẩm/clip nguồn · mặt trái/cảnh báo · chốt hạ · kết + kêu gọi.
-2. **Tra bảng chọn nhanh** (§1 của catalog) → lấy template **tier cao nhất** khớp việc đó VÀ khớp
-   tỉ lệ khung (16:9 hay 9:16 — hai cột khác nhau, đừng lấy nhầm). Template tier `NEW` mới có mô
-   tả giải phẫu, chưa có code: dựng theo mô tả rồi ghi nguồn code vào catalog.
-3. **Chọn một hệ màu theo thương hiệu** (§9 nếu catalog có) và **không trộn hai hệ** trong một
-   video.
+1. **Phân loại từng đoạn nội dung theo việc nó làm.** Loại mở và giữa: mở màn/hook · con số chủ đạo · N điểm ·
+   quy trình/chuỗi sự kiện · so sánh A-B · xếp hạng. Loại khác: phát ngôn · demo/clip nguồn · cảnh báo · chốt hạ ·
+   kết + kêu gọi.
+2. **Tra bảng chọn nhanh** (§1 của catalog) → template **tier cao nhất** khớp việc đó VÀ khớp tỷ lệ khung (16:9 hay
+   9:16 — hai cột khác nhau). Tier `NEW` mới có mô tả, chưa có code: dựng theo mô tả rồi ghi nguồn code vào catalog.
+3. **Chọn một hệ màu theo thương hiệu** (§9 nếu có), **không trộn hai hệ** trong một video.
 4. **Tuân luật cứng** (§6). Vi phạm luật cứng là video **hỏng**, không phải video xấu.
 
-## Nghĩa vụ giữ thư viện còn sống
-
-Áp cho catalog **đang dùng**, trong phạm vi người dùng đã giao quyền ghi:
-
-- Khi tạo được pattern hoặc tìm được tài nguyên hữu ích có thể dùng lại, chủ động bổ sung entry và
-  index vào thư viện phù hợp trong phạm vi project được giao, kèm nguồn và trạng thái kiểm. Lưu tại
-  trạm được chọn khi có quyền ghi và đủ quyền sử dụng; không cần hỏi lại chỉ vì thao tác capture.
-  Đưa vào repo phải qua kiểm quyền, dữ liệu riêng và review. Chỉ tra cứu thì không ghi.
-- Capture component hoặc prompt mới: điền `description` ngắn về mục đích, đầu vào/đầu ra, tham số,
-  cách dùng và giới hạn; ghi “chưa biết” nếu chưa xác minh. Giữ nguồn và trạng thái kiểm riêng;
-  thẻ cũ thiếu `description` vẫn hợp lệ.
-- Dựng xong một pattern đang ở tier `NEW` → đề xuất đổi tier (S/A), trỏ tới nguồn code và ghi
-  bằng chứng; chỉ cập nhật catalog khi được giao quyền ghi.
-- Khi đang dựng video trong phạm vi được ghi trạm và phát hiện nguồn online mới hữu ích để tái dùng,
-  lập thẻ liên kết `reference_only` kèm nguồn, quyền và trạng thái kiểm; kiểm tìm lại qua chỉ mục
-  chung. Nếu chưa rõ quyền, giữ `unknown` và chỉ lưu metadata liên kết, không chép nội dung nguồn.
-  Việc chưng cất, đóng gói hoặc phân phối nội dung vẫn cần kiểm quyền và phạm vi riêng.
-- Sửa một template theo yêu cầu riêng của một số báo thì **đừng** sửa vào thư viện: thư viện là
-  cái dùng lại được, không phải nhật ký của một số báo.
+Với lyric video và ảnh tĩnh có lớp phủ, sau layout mở reference chuyên đề ở bảng trên; không tự thêm style ngoài bộ
+người dùng đã duyệt.
 
 ## Ba luật hay bị quên nhất
 
-- **Cấm lặp vô hạn** (`repeat: -1`): tiến trình render phình tới khi chết, và chết sau vài phút
-  chứ không chết ngay.
-- **Tái lập được:** mọi phần tử định thời có `data-start`/`data-duration`; timeline `paused`
-  đăng ký vào `window.__timelines`; không `Date.now()`, không `Math.random()`.
-- **Ghim một bản engine cụ thể.** Xem trước và render thật phải cùng một bản, nếu không thì thứ
-  soi trên trình duyệt không phải thứ sẽ ra video.
+- **Cấm lặp vô hạn** (`repeat: -1`): tiến trình render phình tới khi chết, sau vài phút chứ không ngay.
+- **Tái lập được:** phần tử định thời có `data-start`/`data-duration`; timeline `paused` đăng ký vào
+  `window.__timelines`; không `Date.now()`, không `Math.random()`.
+- **Ghim một bản engine.** Xem trước và render thật phải cùng một bản.
 
-Hai luật nữa thuộc về nội dung và được catalog nêu chi tiết: chữ phụ đề tô **từ khoá**, và bản
-công khai **không lộ tên công cụ nội bộ**.
+## Reference — khi nào đọc
+
+| Reference | Khi nào đọc |
+|---|---|
+| [library-map.md](references/library-map.md) | chưa biết loại thành phần nằm đâu, tìm bằng trục nào |
+| [search-cli.md](references/search-cli.md) | chạy máy tìm, `capture`/`materialize`, gặp mã thoát 1/2/3 |
+| [effect-sources.md](references/effect-sources.md) | cần nguồn, quyền, cách tiếp nhận nguồn mới |
+| [library-upkeep.md](references/library-upkeep.md) | dựng xong pattern dùng lại được, định ghi catalog |
+| [template-contract.md](references/template-contract.md) | dùng template nhiều file |
+| [gsap-recipes.md](references/gsap-recipes.md), [gsap-core-draw.md](references/gsap-core-draw.md) | dùng công thức GSAP |
+| [lyric-video-effects.md](references/lyric-video-effects.md) | chữ lyric, icon nét vẽ, phổ âm thanh |
+| [line-art-motion.md](references/line-art-motion.md) | nét mực thủ tục |
+| [photo-ambient-effects.md](references/photo-ambient-effects.md) | lớp phủ ảnh tĩnh |
+| [topstory-image-right.md](references/topstory-image-right.md) | Top Story ảnh phải |

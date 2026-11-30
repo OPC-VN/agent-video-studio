@@ -17,7 +17,7 @@ plugin; link chỉ trỏ file trong skill này.
 | layout, template | layout theo vai trò, tỷ lệ, tier | `THEME-LIBRARY.md` của trạm; thiếu thì `docs/THEME-LIBRARY.md` | đọc catalog; `--layout` của máy tìm |
 | thẻ motion (`reference`) | 240 thẻ Prompt Motion `PM-*`, có nguồn và trạng thái kiểm | [Prompt Motion](../assets/prompt-motion/INDEX.md) | `python scripts/motion_find.py --role … --ratio …` |
 | hiệu ứng, component, preset | 30 mục `VE-*` của catalog repo (`reference` 16, `preset` 9, `component` 5) | `assets/effect-library/entries.json`; nguồn: [effect-sources.md](effect-sources.md) | `python -m video_studio.effect_library --q … --kind …` |
-| công thức GSAP | draw, morph, motion path, split text, flip, ease, scramble, seek-check | `assets/gsap-recipes/`; [gsap-recipes.md](gsap-recipes.md), [gsap-core-draw.md](gsap-core-draw.md) | máy tìm, `--technique gsap` |
+| công thức GSAP | draw, morph, motion path, split text, flip, ease, scramble, seek-check | `assets/gsap-recipes/`; [gsap-recipes.md](gsap-recipes.md), [gsap-core-draw.md](gsap-core-draw.md) | máy tìm, `--q gsap` |
 | template nhiều file | contract, materialize vào project | [template-contract.md](template-contract.md) | `python -m video_studio.effect_library materialize-template --id … --into …` |
 | chữ lyric, icon nét vẽ, phổ âm thanh | preset A/B/C, `soft-rise`/`focus-in`, motion families, script ink, audio visualizer | [lyric-video-effects.md](lyric-video-effects.md), `assets/lyric-video-effects/` | máy tìm, `--q lyric` |
 | nét mực thủ tục | nhân vật đi bộ, vật treo theo gió, cảnh mực ngày–đêm, tua được | [line-art-motion.md](line-art-motion.md), `assets/line-art-motion/` | máy tìm, `--q line-art` |
@@ -31,7 +31,7 @@ trạm khi có `--station`. Bốn trục thường dùng ứng với cờ có s�
 | Trục | Cờ | Ví dụ |
 |---|---|---|
 | loại | `--kind reference\|preset\|component` | `--kind component` |
-| phong cách | `--q`, `--technique`, `--role` | `--q "nét mực"`, `--technique draw` |
+| phong cách | `--q`, `--technique`, `--role` | `--q "nét mực"`, `--technique stroke` |
 | tỷ lệ khung | `--ratio 16:9\|9:16\|1:1` (`--include-unknown-ratio` nếu cần) | `--ratio 9:16` |
 | engine dựng | `--runtime` (khớp token runtime, không kiểm đã cài) | `--runtime hyperframes` |
 
