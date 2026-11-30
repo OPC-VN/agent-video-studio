@@ -1,0 +1,240 @@
+"""Lưới cho bảng tình huống của `video-routing` và bố cục skill của RQ-081 (SPR-24 trở đi).
+
+Bốn thứ được canh ở đây, vì cả bốn đều hỏng **im lặng** khi gộp, đổi tên hay thêm skill:
+
+1. **Bảng tình huống phủ đủ cây skill, theo hai chiều.** Skill có trên đĩa mà không có dòng trong
+   bảng thì agent không được dẫn tới; tên trong bảng mà không còn trên đĩa thì agent bị dẫn vào ngõ cụt.
+2. **Trần kích thước.** Thân `SKILL.md` (bỏ frontmatter, cùng cách đo ST3 của `studio.py check`) của
+   skill chính ≤ 8.192 B; skill tự viết khác vượt trần phải nằm trong danh sách nợ và không được to thêm.
+3. **Không có `SKILL.md` lồng.** `scripts/skill_counts.py` đếm mọi `SKILL.md` bằng `rglob`, nên một
+   reference đặt tên `SKILL.md` làm sai số đếm skill ở tài liệu.
+4. **Skill đã gộp đi hẳn, không để lại tên trần.** Tên cũ đọc từ dòng «Gộp từ skill `<cũ>`» ở đầu file
+   đích, nên test không phải chép tên cũ (dò tên cũ chính là việc của test).
+
+Định nghĩa skill: thư mục trong `skills/` **có** `SKILL.md` (sau `git mv` có thể còn thư mục chỉ có
+`__pycache__`).
+"""
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+SKILLS = ROOT / "skills"
+ROUTING = SKILLS / "video-routing" / "SKILL.md"
+BODY_MAX = 8192
+
+# Skill chính và sprint đưa vào (PLAN RQ-081 mục 6). Skill chưa có thì ca của nó bỏ qua, ghi lý do;
+# sau SPR-29 không còn ca bỏ qua nào.
+CORE_SKILLS = {
+    "video-routing": "SPR-24",
+    "video-mimic": "SPR-25",
+    "video-library": "SPR-26",
+    "video-kit": "SPR-29",
+}
+
+# Nợ trần (DN12): skill tự viết, chưa là skill chính, thân `SKILL.md` đang vượt 8.192 B (hoặc sát trần).
+# Số = byte thân đo lúc ghi nợ; không được to thêm. Trả nợ ở RQ sau; gỡ dòng khi skill bị gộp hay đổi tên.
+# Đo trên `main` 3552bf7 (30/11/2026), cùng cách đo của `_body_bytes`.
+SIZE_DEBT = {
+    "video-remix-brief": 10317,          # gộp vào video-routing ở SPR-24 TK3 (gỡ dòng ở TK3)
+    "video-theme-library": 11577,       # thành skill chính `video-library` ở SPR-26
+    "video-long-to-shorts": 9370,
+    "land-plot-map-video": 9213,         # vào kit `real-estate` ở SPR-29
+    "real-estate-location-video": 8725,  # vào kit `real-estate` ở SPR-29
+    "video-scene-generation": 8598,
+    "video-edit": 8237,
+    "avatar-create": 7877,               # dưới trần theo thân; PLAN ghi nợ theo cả file (8.417 B)
+    "video-reverse-engineer": 7342,      # phòng hờ; thành `video-mimic` ở SPR-25
+}
+
+# File đích của skill đã gộp → sprint gộp. Tên skill cũ đọc từ dòng «Gộp từ skill `<cũ>`» đầu file.
+MERGED_INTO = {
+    "skills/video-routing/references/storyboard-general.md": "SPR-24",
+    "skills/video-routing/references/storyboard-remix.md": "SPR-24",
+}
+MERGED_LINE = re.compile(r"^Gộp từ skill `([a-z0-9-]+)` \(RQ-081\)")
+
+# Nơi dò tên trần của skill đã gộp (SC4). CHANGELOG là lịch sử, được giữ tên cũ.
+SCAN_DIRS = ("skills", "video_studio", "scripts", "tests", "docs", "templates", "samples")
+SCAN_ROOT_FILES = ("README.md", "README.vi.md", "GUIDE.md", "GUIDE.vi.md", "AGENTS.md", "INSTALL.md",
+                   "ECOSYSTEM.md", "NOTICE", "upstream.json", ".env.example", "opcos-runtime.json")
+TEXT_SUFFIXES = {".md", ".py", ".json", ".jsonl", ".js", ".mjs", ".cjs", ".html", ".css", ".txt",
+                 ".yaml", ".yml", ".toml", ".ps1", ".sh", ""}
+
+
+def _skill_names():
+    return sorted(p.parent.name for p in SKILLS.glob("*/SKILL.md"))
+
+
+def _distilled():
+    data = json.loads((ROOT / "upstream.json").read_text(encoding="utf-8"))
+    return set(data["sources"]["hyperframes-skills"]["skills"])
+
+
+def _body_bytes(path: Path) -> int:
+    """Byte của thân `SKILL.md`: bỏ khối frontmatter `---` đầu file (giống ST3 của `studio.py check`)."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    start = 0
+    if lines and lines[0].strip() == "---":
+        for i in range(1, len(lines)):
+            if lines[i].strip() == "---":
+                start = i + 1
+                break
+    return len("\n".join(lines[start:]).encode("utf-8"))
+
+
+def _routing_table():
+    """Các dòng của bảng tình huống: bảng đầu tiên có cột tiêu đề «Skill vào».
+
+    Trả về danh sách dict `{cột: ô}`; báo lỗi rõ khi chưa có bảng.
+    """
+    lines = ROUTING.read_text(encoding="utf-8").splitlines()
+    for i, line in enumerate(lines):
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if line.lstrip().startswith("|") and "Skill vào" in cells:
+            header = cells
+            rows = []
+            for row in lines[i + 2:]:
+                if not row.lstrip().startswith("|"):
+                    break
+                vals = [c.strip() for c in row.strip().strip("|").split("|")]
+                rows.append(dict(zip(header, vals)))
+            return rows
+    pytest.fail("video-routing/SKILL.md chưa có bảng tình huống (bảng có cột «Skill vào»)")
+
+
+def _tokens(cell: str):
+    return re.findall(r"`([^`]+)`", cell or "")
+
+
+def _table_skills():
+    return {t for row in _routing_table() for t in _tokens(row.get("Skill vào"))}
+
+
+def test_every_skill_listed_in_routing_table():
+    """Mọi skill có dòng trong cột «Skill vào». Một dòng `hyperframes` gom 20 skill HyperFrames chủ đề."""
+    listed = _table_skills()
+    covered = set(listed)
+    if "hyperframes" in listed:
+        covered |= _distilled()
+    missing = [n for n in _skill_names() if n not in covered]
+    assert missing == [], f"skill chưa có dòng trong bảng tình huống của video-routing: {missing}"
+
+
+def test_every_name_in_table_exists():
+    names = set(_skill_names())
+    ghost = sorted(t for t in _table_skills() if t not in names)
+    assert ghost == [], f"bảng tình huống trỏ skill không có trên đĩa: {ghost}"
+
+
+def test_routing_table_links_resolve():
+    """Link markdown trong `video-routing/SKILL.md` trỏ file có thật **trong** thư mục skill (ST6),
+    và mỗi tên file `.md` ở cột «Đọc tiếp» có thật trong một skill của cột «Skill vào» cùng dòng."""
+    text = ROUTING.read_text(encoding="utf-8")
+    folder = ROUTING.parent.resolve()
+    bad = []
+    for link in re.findall(r"\]\(([^)#\s]+)(?:#[^)]*)?\)", text):
+        if "://" in link:
+            continue
+        target = (ROUTING.parent / link).resolve()
+        if folder not in target.parents or not target.is_file():
+            bad.append(link)
+    assert bad == [], f"link gãy hoặc ra ngoài thư mục skill: {bad}"
+    stale = []
+    for row in _routing_table():
+        homes = [SKILLS / s for s in _tokens(row.get("Skill vào")) if (SKILLS / s).is_dir()]
+        for name in _tokens(row.get("Đọc tiếp")):
+            if not name.endswith(".md") or "/" in name or "<" in name:
+                continue
+            if not any(any(h.rglob(name)) for h in homes):
+                stale.append(f"{name} ({', '.join(_tokens(row.get('Skill vào')))})")
+    assert stale == [], f"«Đọc tiếp» nêu file không có trong skill của dòng: {stale}"
+
+
+@pytest.mark.parametrize("name", sorted(CORE_SKILLS))
+def test_core_skill_size(name):
+    path = SKILLS / name / "SKILL.md"
+    if not path.is_file():
+        pytest.skip(f"skill chính {name} chưa có (đưa vào ở {CORE_SKILLS[name]})")
+    size = _body_bytes(path)
+    assert size <= BODY_MAX, f"thân {name}/SKILL.md {size} B > {BODY_MAX} B; dời chi tiết xuống references/"
+
+
+def test_self_authored_size_debt():
+    """Skill tự viết chưa là skill chính: thân ≤ 8.192 B, hoặc có tên trong `SIZE_DEBT` và không to thêm."""
+    own = [n for n in _skill_names() if n not in _distilled() and n not in CORE_SKILLS]
+    over = {}
+    for name in own:
+        size = _body_bytes(SKILLS / name / "SKILL.md")
+        limit = max(BODY_MAX, SIZE_DEBT.get(name, 0))
+        if size > limit:
+            over[name] = (size, limit)
+    assert over == {}, f"thân SKILL.md vượt trần/nợ (byte, giới hạn): {over}"
+    stale = sorted(n for n in SIZE_DEBT if n not in own)
+    assert stale == [], f"SIZE_DEBT còn tên không phải skill tự viết đang có (gỡ dòng): {stale}"
+
+
+def test_no_skill_md_inside_references():
+    nested = sorted(str(p.relative_to(ROOT)).replace("\\", "/")
+                    for p in SKILLS.rglob("SKILL.md") if p.parent.parent != SKILLS)
+    assert nested == [], f"file tên SKILL.md nằm sâu hơn skills/<tên>/ (skill_counts đếm nhầm): {nested}"
+
+
+def _merged():
+    """`[(tên cũ, đường đích, sprint)]`; lỗi rõ khi đích chưa có hoặc thiếu dòng «Gộp từ»."""
+    out, problems = [], []
+    for rel, sprint in MERGED_INTO.items():
+        path = ROOT / rel
+        if not path.is_file():
+            problems.append(f"{rel}: chưa có ({sprint})")
+            continue
+        first = next((ln for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip()), "")
+        m = MERGED_LINE.match(first)
+        if not m:
+            problems.append(f"{rel}: dòng đầu không phải «Gộp từ skill `<cũ>` (RQ-081)»")
+            continue
+        out.append((m.group(1), rel, sprint))
+    return out, problems
+
+
+def test_merged_skills_gone():
+    merged, problems = _merged()
+    assert problems == [], problems
+    alive = [f"{old} → {rel}" for old, rel, _ in merged if (SKILLS / old / "SKILL.md").exists()]
+    assert alive == [], f"skill đã gộp vẫn còn thư mục skill: {alive}"
+    assert len({old for old, _, _ in merged}) == len(merged), "hai file đích ghi cùng một skill cũ"
+
+
+def _scan_files():
+    for rel in SCAN_ROOT_FILES:
+        if (ROOT / rel).is_file():
+            yield ROOT / rel
+    for d in SCAN_DIRS:
+        for p in (ROOT / d).rglob("*"):
+            if p.is_file() and p.suffix.lower() in TEXT_SUFFIXES and "__pycache__" not in p.parts \
+                    and "node_modules" not in p.parts:
+                yield p
+
+
+def test_merged_names_have_no_bare_mentions():
+    """SC4: tên trần của skill đã gộp không còn ngoài CHANGELOG và chính dòng «Gộp từ»."""
+    merged, problems = _merged()
+    assert problems == [], problems
+    olds = [old for old, _, _ in merged]
+    if not olds:
+        return
+    pat = re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, olds)) + r")(?![\w-])")
+    hits = []
+    for path in _scan_files():
+        if path.resolve() == Path(__file__).resolve():
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (UnicodeDecodeError, OSError):
+            continue
+        for no, line in enumerate(text.splitlines(), 1):
+            if pat.search(line) and not MERGED_LINE.match(line):
+                hits.append(f"{path.relative_to(ROOT).as_posix()}:{no}")
+    assert hits == [], f"còn tên trần của skill đã gộp: {hits[:40]}"
