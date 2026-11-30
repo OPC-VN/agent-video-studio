@@ -4,7 +4,7 @@
 > Mô hình chính là "bộ lệnh" của rea-video. Đảo ngược một video nghĩa là dịch từng cảnh (shot) thành một tập lệnh sinh hoặc render code kiểm soát được nhất trong năng lực hiện tại của mô hình.
 > Đây là sổ tay bộ lệnh đó: có dữ liệu, kiểm chứng được, có ngày xác minh, và sẽ lỗi thời.
 
-Bảng tổng hợp dễ đọc cho người: [MATRIX.md](MATRIX.md), sinh tự động bằng script.
+Bảng tổng hợp dễ đọc cho người: [MATRIX.md](nang-luc-matrix.md), sinh tự động bằng script.
 
 ## Cấu trúc ba tầng
 

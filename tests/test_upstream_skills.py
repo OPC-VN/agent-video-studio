@@ -1,4 +1,4 @@
-"""Cổng cho bộ skill HyperFrames đã chưng cất (`skills/hyperframes/`) và sổ nguồn `upstream.json`.
+"""Cổng cho 21 skill HyperFrames đã chưng cất (phẳng ở `skills/<tên>/`) và sổ nguồn `upstream.json`.
 
 Ba thứ được canh ở đây, vì cả ba đều hỏng **im lặng**:
 
@@ -17,9 +17,12 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILLS = ROOT / "skills" / "hyperframes"
+SKILLS = ROOT / "skills"
 UPSTREAM = ROOT / "upstream.json"
 SOURCE_KEY = "hyperframes-skills"
+# Dòng nguồn neo của skill distill — cùng định nghĩa với `doctor.skills_check` (RF7): không dò
+# chuỗi con, vì skill tự viết cũng có thể nhắc hay link tới `heygen-com/hyperframes`.
+SOURCE_LINE = re.compile(r"^> \*\*Nguồn:\*\* `heygen-com/hyperframes`", re.MULTILINE)
 
 
 def _sok():
@@ -27,15 +30,24 @@ def _sok():
 
 
 def _names():
-    return sorted(p.parent.name for p in SKILLS.glob("*/SKILL.md"))
+    """Skill distill trên đĩa: `skills/<n>/SKILL.md` có dòng nguồn neo `heygen-com/hyperframes`."""
+    return sorted(p.parent.name for p in SKILLS.glob("*/SKILL.md")
+                  if SOURCE_LINE.search(p.read_text(encoding="utf-8")))
 
 
 def test_upstream_json_and_tree_agree():
     src = _sok()
-    assert sorted(src["skills"]) == _names(), "upstream.json lệch với cây skills/hyperframes/"
+    assert sorted(src["skills"]) == _names(), "upstream.json lệch với các skill distill trong skills/"
     assert src["distilled"] == len(_names())
     assert src["upstream_total"] == len(_names()), \
         "distill một tập con thì phải ghi rõ tổng upstream là bao nhiêu"
+
+
+def test_every_entry_path_is_flat():
+    """Skill distill nằm phẳng `skills/<tên>/` như cây upstream, không lồng dưới thư mục nhóm."""
+    src = _sok()
+    lech = {name: rec["path"] for name, rec in src["skills"].items() if rec["path"] != f"skills/{name}"}
+    assert lech == {}, f"path trong upstream.json không phẳng: {lech}"
 
 
 def test_source_pins_an_exact_version_not_a_moving_ref():
@@ -109,7 +121,8 @@ def test_no_binary_or_reference_tree_was_copied():
         "music-to-video/references/lyric-workflow.md",
     }
     extra = set()
-    for path in SKILLS.rglob("*"):
+    # Chỉ quét thư mục của skill distill, không quét 19 skill tự viết (RF3).
+    for path in (p for name in _names() for p in (SKILLS / name).rglob("*")):
         if not path.is_file() or path.name == "SKILL.md":
             continue
         # Bytecode là sản phẩm tạm của Python, không phải tài nguyên phân phối.
@@ -136,20 +149,64 @@ def test_notice_covers_every_distilled_source():
         assert must in notice, f"NOTICE thiếu: {must}"
 
 
+def _fake_repo(tmp_path, monkeypatch, real, names, own=()):
+    """Repo giả phẳng: mỗi skill distill có dòng nguồn neo; skill tự viết `own` chỉ link upstream."""
+    from video_studio import doctor
+    fake_repo = tmp_path / "repo"
+    for n in names:
+        d = fake_repo / "skills" / n
+        d.mkdir(parents=True)
+        (d / "SKILL.md").write_text(
+            f"---\nname: {n}\n---\n\n> **Nguồn:** `heygen-com/hyperframes` · `skills/{n}/SKILL.md`\n",
+            encoding="utf-8")
+    for n in own:
+        d = fake_repo / "skills" / n
+        d.mkdir(parents=True)
+        (d / "SKILL.md").write_text(
+            f"---\nname: {n}\n---\n\nXem [upstream](https://github.com/heygen-com/hyperframes).\n"
+            "> Nguồn ý tưởng: `heygen-com/hyperframes`.\n", encoding="utf-8")
+    (fake_repo / "upstream.json").write_text(json.dumps(real), encoding="utf-8")
+    monkeypatch.setattr(doctor._env, "package_repo", lambda: str(fake_repo))
+    return fake_repo
+
+
 def test_doctor_sees_the_drift(tmp_path, monkeypatch):
-    """Đột biến: bỏ một skill khỏi sổ thì `doctor` phải kêu, không được im."""
+    """Đột biến: một skill bỏ khỏi sổ và một mục sổ không có trên đĩa thì `doctor` phải kêu đúng tên."""
     from video_studio import doctor
     assert doctor.skills_check()["level"] == "ok"
 
     real = json.loads(UPSTREAM.read_text(encoding="utf-8"))
-    real["sources"][SOURCE_KEY]["skills"].pop(sorted(real["sources"][SOURCE_KEY]["skills"])[0])
-    fake_repo = tmp_path / "repo"
-    (fake_repo / "skills" / "hyperframes").mkdir(parents=True)
-    for n in _names():
-        d = fake_repo / "skills" / "hyperframes" / n
-        d.mkdir()
-        (d / "SKILL.md").write_text("x", encoding="utf-8")
-    (fake_repo / "upstream.json").write_text(json.dumps(real), encoding="utf-8")
-    monkeypatch.setattr(doctor._env, "package_repo", lambda: str(fake_repo))
+    listed = real["sources"][SOURCE_KEY]["skills"]
+    on_disk = sorted(listed)
+    dropped = on_disk[0]
+    listed.pop(dropped)
+    listed["ghost-skill"] = {"path": "skills/ghost-skill"}
+    _fake_repo(tmp_path, monkeypatch, real, on_disk, own=("own-skill",))
     c = doctor.skills_check()
-    assert c["level"] == "warn" and "chưa ghi nguồn" in c["detail"]
+    assert c["level"] == "warn"
+    assert "thiếu trên đĩa ['ghost-skill']" in c["detail"], c["detail"]
+    assert f"chưa ghi nguồn ['{dropped}']" in c["detail"], c["detail"]
+
+
+def test_doctor_ignores_own_skill_linking_upstream(tmp_path, monkeypatch):
+    """Skill tự viết nhắc/link `heygen-com/hyperframes` không phải skill distill (RF7)."""
+    from video_studio import doctor
+    real = json.loads(UPSTREAM.read_text(encoding="utf-8"))
+    names = sorted(real["sources"][SOURCE_KEY]["skills"])
+    _fake_repo(tmp_path, monkeypatch, real, names, own=("own-skill", "photo-ambient-effects"))
+    c = doctor.skills_check()
+    assert c["level"] == "ok", c
+    assert f"{len(names)} skill distill" in c["detail"]
+
+
+def test_doctor_survives_unreadable_skill(tmp_path, monkeypatch):
+    """`SKILL.md` không đọc được (byte hỏng) thì `doctor` bỏ qua file đó, không ném lỗi (RF7)."""
+    from video_studio import doctor
+    real = json.loads(UPSTREAM.read_text(encoding="utf-8"))
+    names = sorted(real["sources"][SOURCE_KEY]["skills"])
+    fake_repo = _fake_repo(tmp_path, monkeypatch, real, names)
+    broken = fake_repo / "skills" / "broken-skill"
+    broken.mkdir()
+    (broken / "SKILL.md").write_bytes(b"\xff\xfe> **Ngu\xe1")
+    c = doctor.skills_check()
+    assert c["level"] == "ok", c
