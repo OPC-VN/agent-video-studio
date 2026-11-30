@@ -24,7 +24,7 @@ Kết thúc bằng bản tóm tắt: đường dẫn repo, trạm, từng dòng 
 cần làm tiếp.
 ```
 
-Tab chat của Claude Desktop không chạy được lệnh — dùng tab Code của ứng dụng, hoặc tự cài theo mục 3 ([vì sao](hosts/claude-desktop/README.md)).
+Tab chat của Claude Desktop không chạy được lệnh — dùng tab Code của ứng dụng, hoặc tự cài theo mục 3 ([vì sao](#claude-desktop-tab-chat)).
 
 ## 2. Chuẩn bị máy
 
@@ -205,6 +205,117 @@ cache, venv và cây `.git` của bản vendored không bao giờ vào gói. B�
 
 `import` **không đè** file đã có: nó bỏ qua và in tên ra, để bạn nhìn rồi quyết. Muốn đè thật thì
 thêm `--overwrite`. Máy mới nên `video-studio init --station <trạm>` trước, rồi mới `import`.
+
+## 12. Ứng dụng AI (host)
+
+"Host" là ứng dụng chạy AI agent. Repo này **không có MCP server**: mọi việc đi qua lệnh
+`video-studio` trong terminal, nên cách cài giống nhau cho mọi host có công cụ chạy lệnh. Cách dễ
+nhất: dán prompt ở mục 1 (bản gốc trong [INSTALL.md](INSTALL.md#prompt-copy-dán)) vào ứng dụng bạn
+đang dùng.
+
+| Bạn dùng | Chạy được `video-studio` | Đọc hướng dẫn từ | Hướng dẫn |
+|---|---|---|---|
+| Claude Code (terminal, IDE, tab Code của ứng dụng Claude) | Có | `.claude/CLAUDE.md` → `AGENTS.md` | [Claude Code](#claude-code) |
+| Codex (CLI và desktop) | Có | `AGENTS.md` | [Codex](#codex) |
+| Google Antigravity | Có | `GEMINI.md` → `AGENTS.md` | [Antigravity](#google-antigravity) |
+| Claude Desktop, tab chat | **Không** | — | [Claude Desktop](#claude-desktop-tab-chat) |
+
+### Host thấy skill bằng cách nào
+
+Nguồn duy nhất của 40 skill là [`skills/`](skills/) trong repo; **không** có bản chép nào trong
+trạm. Có ba đường, mức kiểm khác nhau — nói thẳng để bạn không tưởng một đường chưa ai thử là đã
+chạy:
+
+| Đường | Cách | Trạng thái |
+|---|---|---|
+| Adapter ở gốc repo | Mở **thư mục repo** trong host. `.claude/skills/<tên>/SKILL.md` (Claude Code) và `.agents/skills/<tên>/SKILL.md` (Codex, Antigravity) chỉ mang `name` + `description` và trỏ agent về skill gốc trong `skills/` | Cùng khuôn đang dùng ở repo dữ liệu anh em; lượt nạp trên từng host thật của repo này chưa được ghi lại |
+| Đọc thẳng từ repo | Bảo agent: "đọc `skills/video-routing/SKILL.md` rồi làm theo" | Chạy với mọi host đọc được file — đường dự phòng khi host không tự thấy adapter |
+| Manifest plugin | `.claude-plugin/` và `.codex-plugin/` ở gốc repo | **Chưa kiểm** trên host thật |
+
+Adapter do `python scripts/build_host_adapters.py` sinh từ `skills/`; `--check` báo lệch và
+`tests/test_host_adapters.py` đỏ khi quên sinh lại. Sau `git pull`, mở lại host để đọc nội dung
+skill mới. Trạm dựng bằng bản trước 0.2.0 còn bản chép cũ: `video-studio init --station <trạm>
+--migrate` gỡ chúng (có nhật ký, `--undo` trả về).
+
+### Không có cấu hình host nào bị sửa
+
+Bộ cài không ghi vào file cấu hình của host (`~/.claude.json`, `~/.codex/config.toml`,
+`~/.gemini/…`). `video-studio uninstall` vì thế cũng không có gì để gỡ ở phía host; nó chỉ gỡ phần
+bộ cài đã đặt vào trạm và repo, và giữ nguyên trạm.
+
+### Claude Code
+
+Muốn agent cài giúp: dán prompt ở mục 1 vào Claude Code (terminal, IDE, hoặc tab Code của ứng dụng
+Claude). Tự cài: [mục 3](#3-cài-tay). Cách cài giống nhau trên Windows và macOS — chỉ khác đường gọi
+`.venv` (`.\.venv\Scripts\video-studio` hay `.venv/bin/video-studio`).
+
+Claude Code đọc [`.claude/CLAUDE.md`](.claude/CLAUDE.md), file này nạp [`AGENTS.md`](AGENTS.md)
+bằng dòng `@../AGENTS.md` (đường tính từ file chứa dòng `@`) — ranh giới mã/dữ liệu và luật dựng
+video nằm ở đó. Mở **thư mục repo** làm thư mục làm việc.
+
+**Skill:** cách chắc chắn là bảo Claude "đọc `skills/video-routing/SKILL.md` rồi làm theo" — skill
+định tuyến chỉ sang skill còn lại. Khi mở thư mục repo, Claude Code còn thấy adapter
+`.claude/skills/` ở gốc repo, trỏ về từng skill gốc ([cách hoạt động](#host-thấy-skill-bằng-cách-nào)).
+Manifest `.claude-plugin/` có trong repo nhưng chưa kiểm trên Claude Code thật.
+
+**Kiểm sau khi cài:** nhờ Claude chạy `video-studio doctor` và chép nguyên các dòng. `render` luôn
+`NOT_CHECKED` cho tới khi dựng bài mẫu [`samples/news-mini`](samples/news-mini/EXPECTED.md).
+
+Bộ cài không sửa cấu hình của Claude Code. Gỡ: `video-studio uninstall` (giữ trạm).
+
+### Codex
+
+Muốn agent cài giúp: dán prompt ở mục 1 vào Codex (CLI hoặc ứng dụng desktop — hai bản dùng chung
+một cấu hình). Tự cài: [mục 3](#3-cài-tay).
+
+Codex đọc thẳng [`AGENTS.md`](AGENTS.md) ở gốc repo. Mở **thư mục repo** làm project; Codex
+desktop sẽ hỏi tin cậy (trust) thư mục — bấm đồng ý để agent chạy được lệnh trong đó.
+
+**Sandbox:** sandbox của Codex có thể chặn `winget`/`brew`, chặn mạng (lúc `pip install`, lúc
+HyperFrames tải Chromium) hoặc chặn ghi ra ngoài thư mục project (trạm ngoài repo). Khi bị chặn,
+**không** đổi thiết lập sandbox để lách: đưa đúng lệnh cho người dùng tự chạy trong terminal
+thường rồi dán kết quả lại. Trạm mặc định `workspaces/` nằm trong repo nên không cần ghi ra ngoài.
+
+**Skill:** cách chắc chắn là bảo Codex "đọc `skills/video-routing/SKILL.md` rồi làm theo". Khi mở
+thư mục repo, Codex còn thấy adapter `.agents/skills/` ở gốc repo, trỏ về từng skill gốc
+([cách hoạt động](#host-thấy-skill-bằng-cách-nào)). Manifest `.codex-plugin/` có trong repo nhưng
+chưa kiểm trên Codex thật.
+
+**Kiểm sau khi cài:** `video-studio doctor`, chép nguyên các dòng; bài mẫu
+[`samples/news-mini`](samples/news-mini/EXPECTED.md) nếu máy đủ công cụ render.
+
+Bộ cài không sửa `~/.codex/config.toml`. Gỡ: `video-studio uninstall` (giữ trạm).
+
+### Google Antigravity
+
+Muốn agent cài giúp: dán prompt ở mục 1 vào Antigravity. Tự cài: [mục 3](#3-cài-tay).
+
+Antigravity đọc [`GEMINI.md`](GEMINI.md), file này trỏ sang [`AGENTS.md`](AGENTS.md).
+Mở **thư mục repo** làm workspace.
+
+**Skill:** cách chắc chắn là bảo agent "đọc `skills/video-routing/SKILL.md` rồi làm theo". Khi mở
+thư mục repo, adapter `.agents/skills/` ở gốc repo trỏ về từng skill gốc
+([cách hoạt động](#host-thấy-skill-bằng-cách-nào)).
+
+**Kiểm sau khi cài:** `video-studio doctor`, chép nguyên các dòng; bài mẫu
+[`samples/news-mini`](samples/news-mini/EXPECTED.md) nếu máy đủ công cụ render.
+
+Chưa có lượt cài nào trên Antigravity được ghi lại — nếu bạn là người đầu tiên, báo lại những dòng
+`doctor` giúp repo cập nhật mục này. Bộ cài không sửa cấu hình của Antigravity. Gỡ:
+`video-studio uninstall` (giữ trạm).
+
+### Claude Desktop (tab chat)
+
+Tab chat của Claude Desktop **không chạy được lệnh**, và repo này không có MCP server để gắn vào
+đó — nên tab chat không cài hay dùng được Agent Video Studio.
+
+Hai cách thay thế:
+
+- Dùng **tab Code** của chính ứng dụng Claude (là Claude Code): làm theo [Claude Code](#claude-code).
+- Dùng [Codex](#codex) hoặc [Antigravity](#google-antigravity).
+
+Muốn chỉ hỏi đáp trong tab chat: tự cài theo [mục 3](#3-cài-tay) trong terminal, rồi dán kết quả
+`video-studio doctor` vào chat để được giải thích.
 
 ## Đọc thêm
 

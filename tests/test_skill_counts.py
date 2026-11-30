@@ -22,7 +22,8 @@ def make_tree(root):
         "AGENTS.md": "cộng 27 skill\n27 skill (6 của repo + 21 chưng cất\n",
         "README.md": f"**27 skills**: six written for this repo ({names}) and **21 distilled; sees all 27.",
         "README.vi.md": f"**27 skill**: sáu skill của chính repo này ({names}) và **21 skill chưng cất; đủ 27 skill.",
-        "hosts/README.md": "của 27 skill",
+        "GUIDE.vi.md": "Nguồn duy nhất của 27 skill",
+        "GUIDE.md": "The single source of the 27 skills",
         "docs/index.html": 'data-to="27">27</b> skill cho agent\n27 skill = 6 skill của chính repo này + 21 skill chưng cất',
     }
     for name, content in files.items():
@@ -59,16 +60,18 @@ def test_unknown_word_errors():
 def test_check_reports_each_stale_file(tmp_path):
     make_tree(tmp_path)
     errors = counts.check(tmp_path)
-    for rel in ("AGENTS.md", "README.md", "README.vi.md", "hosts/README.md", "docs/index.html"):
+    for rel in ("AGENTS.md", "README.md", "README.vi.md", "GUIDE.vi.md", "GUIDE.md", "docs/index.html"):
         assert any(rel in error and "cây có" in error for error in errors)
-    (tmp_path / "hosts/README.md").write_text("missing", encoding="utf-8")
+    (tmp_path / "GUIDE.vi.md").write_text("missing", encoding="utf-8")
     assert any("không tìm thấy câu nêu số skill" in e for e in counts.check(tmp_path))
 
 
-def test_write_fixes_four_files_and_never_touches_agents(tmp_path, capsys):
+def test_write_fixes_five_files_and_never_touches_agents(tmp_path, capsys):
     make_tree(tmp_path)
     before = (tmp_path / "AGENTS.md").read_bytes()
-    assert set(counts.write(tmp_path)) == {"README.md", "README.vi.md", "hosts/README.md", "docs/index.html"}
+    assert set(counts.write(tmp_path)) == {"README.md", "README.vi.md", "GUIDE.vi.md", "GUIDE.md", "docs/index.html"}
+    assert "của 11 skill" in (tmp_path / "GUIDE.vi.md").read_text(encoding="utf-8")
+    assert "of the 11 skills" in (tmp_path / "GUIDE.md").read_text(encoding="utf-8")
     assert (tmp_path / "AGENTS.md").read_bytes() == before
     assert "nine written" in (tmp_path / "README.md").read_text(encoding="utf-8")
     assert "chín skill" in (tmp_path / "README.vi.md").read_text(encoding="utf-8")

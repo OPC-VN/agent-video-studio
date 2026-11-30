@@ -39,7 +39,6 @@ agent-video-studio/
 ├─ skills/                skill của repo và skill chưng cất từ HyperFrames trong skills/hyperframes/ (số đếm: `python scripts/skill_counts.py --check`)
 ├─ templates/             seed project HyperFrames + cây mẫu của một trạm mới
 ├─ samples/news-mini/     bài mẫu + kết quả kỳ vọng (EXPECTED.md)
-├─ hosts/                 hướng dẫn riêng từng ứng dụng AI
 ├─ .claude/skills/ · .agents/skills/   adapter host trỏ về skills/ (sinh, không sửa tay)
 ├─ scripts/               vỏ tiện ích (.ps1 cho Windows, .sh cho macOS), build_host_adapters.py
 ├─ tests/ · .github/      pytest, CI Windows + macOS
@@ -92,7 +91,7 @@ mẫu `samples/news-mini/` nếu máy có đủ công cụ render.
 
 | Host | File hướng dẫn | Skill | Ghi chú |
 |---|---|---|---|
-| Claude Code | `.claude/CLAUDE.md` (`@../AGENTS.md`) → trỏ về đây | adapter `.claude/skills/` ở gốc repo → `skills/` | [hosts/claude](hosts/claude/README.md) |
-| Codex CLI / desktop | `AGENTS.md` (file này) | adapter `.agents/skills/` ở gốc repo → `skills/` | [hosts/codex](hosts/codex/README.md) |
-| Antigravity | `GEMINI.md` → trỏ về đây | adapter `.agents/skills/` ở gốc repo → `skills/` | [hosts/antigravity](hosts/antigravity/README.md) |
-| Claude Desktop (tab chat) | — | — | Không chạy được lệnh; [hosts/claude-desktop](hosts/claude-desktop/README.md) |
+| Claude Code | `.claude/CLAUDE.md` (`@../AGENTS.md`) → trỏ về đây | adapter `.claude/skills/` ở gốc repo → `skills/` | [GUIDE.vi.md › Claude Code](GUIDE.vi.md#claude-code) |
+| Codex CLI / desktop | `AGENTS.md` (file này) | adapter `.agents/skills/` ở gốc repo → `skills/` | [GUIDE.vi.md › Codex](GUIDE.vi.md#codex) |
+| Antigravity | `GEMINI.md` → trỏ về đây | adapter `.agents/skills/` ở gốc repo → `skills/` | [GUIDE.vi.md › Antigravity](GUIDE.vi.md#google-antigravity) |
+| Claude Desktop (tab chat) | — | — | Không chạy được lệnh; [GUIDE.vi.md › Claude Desktop](GUIDE.vi.md#claude-desktop-tab-chat) |

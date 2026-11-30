@@ -28,9 +28,7 @@ COPIES = {
 }
 PAGE = "docs/install/index.html"
 MAX_PROMPT_LINES = 12
-USER_DOCS = ["INSTALL.md", "GUIDE.vi.md", "GUIDE.md", "README.md", "README.vi.md", "hosts/README.md",
-             "hosts/claude/README.md", "hosts/codex/README.md", "hosts/antigravity/README.md",
-             "hosts/claude-desktop/README.md", "AGENTS.md"]
+USER_DOCS = ["INSTALL.md", "GUIDE.vi.md", "GUIDE.md", "README.md", "README.vi.md", "AGENTS.md"]
 # Tài liệu đọc thêm: cặp GUIDE và mọi `docs/*.md` (glob, nên tài liệu mới tự vào lưới link).
 GUIDE_DOCS = ["GUIDE.md", "GUIDE.vi.md"] + sorted(
     p.relative_to(ROOT).as_posix() for p in (ROOT / "docs").glob("*.md"))
@@ -221,10 +219,29 @@ def test_claude_md_lives_in_dot_claude_and_imports_agents_md():
     assert "@../AGENTS.md" in read(".claude/CLAUDE.md").splitlines()
 
 
-@pytest.mark.parametrize("host", ["claude", "codex", "claude-desktop", "antigravity"])
-def test_every_host_has_a_page_and_is_listed(host):
-    assert (ROOT / "hosts" / host / "README.md").is_file()
-    assert f"({host}/README.md)" in read("hosts/README.md")
+# Trang `hosts/<host>/README.md` cũ đã gộp thành mục «Ứng dụng AI» của cặp GUIDE (SPR-21).
+# (host, tiêu đề mục trong GUIDE.vi.md, tiêu đề mục trong GUIDE.md) — neo GitHub sinh từ tiêu đề.
+HOST_SECTIONS = [
+    ("claude", "### Claude Code", "### Claude Code"),
+    ("codex", "### Codex", "### Codex"),
+    ("claude-desktop", "### Claude Desktop (tab chat)", "### Claude Desktop (chat tab)"),
+    ("antigravity", "### Google Antigravity", "### Google Antigravity"),
+]
+
+
+def _anchor(heading):
+    """Neo GitHub của một tiêu đề: chữ thường, bỏ dấu câu (giữ chữ có dấu), khoảng trắng → '-'."""
+    text = heading.lstrip("#").strip().lower()
+    return "#" + re.sub(r"[^\w\- ]", "", text).replace(" ", "-")
+
+
+@pytest.mark.parametrize("host,vi,en", HOST_SECTIONS, ids=[h[0] for h in HOST_SECTIONS])
+def test_every_host_has_a_guide_section_and_is_listed(host, vi, en):
+    """Bắt: một host rơi khỏi mục «Ứng dụng AI», hoặc bảng chọn host trỏ neo không có thật."""
+    for rel, heading in (("GUIDE.vi.md", vi), ("GUIDE.md", en)):
+        text = read(rel)
+        assert heading in text.splitlines(), f"{rel} thiếu mục {heading!r}"
+        assert f"]({_anchor(heading)})" in text, f"bảng host của {rel} chưa trỏ {_anchor(heading)}"
 
 
 # ── trang /install/ của website ────────────────────────────────────────────────────────

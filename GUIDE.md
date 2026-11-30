@@ -26,7 +26,7 @@ Finish with a summary: repo path, station, every doctor line, software added, an
 do next.
 ```
 
-The Claude Desktop chat tab cannot run commands — use the app's Code tab, or install by hand as in section 3 ([why](hosts/claude-desktop/README.md)).
+The Claude Desktop chat tab cannot run commands — use the app's Code tab, or install by hand as in section 3 ([why](#claude-desktop-chat-tab)).
 
 ## 2. Prepare the machine
 
@@ -219,6 +219,125 @@ to pack the whole station.
 `import` never overwrites: it skips existing files and prints their names so you decide. Pass
 `--overwrite` when you really mean it. On a new machine run `video-studio init --station <dir>`
 first, then `import`.
+
+## 12. AI apps (hosts)
+
+A "host" is the app that runs an AI agent. This repo has **no MCP server**: everything goes through
+the `video-studio` command in a terminal, so installing works the same in every host that has a
+command tool. The easiest route: paste the prompt from section 1 (the original lives in
+[INSTALL.md](INSTALL.md#prompt-copy-dán)) into the app you use.
+
+| You use | Can run `video-studio` | Reads its instructions from | Guide |
+|---|---|---|---|
+| Claude Code (terminal, IDE, the Claude app's Code tab) | Yes | `.claude/CLAUDE.md` → `AGENTS.md` | [Claude Code](#claude-code) |
+| Codex (CLI and desktop) | Yes | `AGENTS.md` | [Codex](#codex) |
+| Google Antigravity | Yes | `GEMINI.md` → `AGENTS.md` | [Antigravity](#google-antigravity) |
+| Claude Desktop, chat tab | **No** | — | [Claude Desktop](#claude-desktop-chat-tab) |
+
+### How a host finds the skills
+
+The single source of the 40 skills is [`skills/`](skills/) in the repo; there is **no** copy in the
+station. There are three routes, each checked to a different degree — stated plainly so you do not
+assume a route nobody has tried already works:
+
+| Route | How | Status |
+|---|---|---|
+| Adapters at the repo root | Open the **repo folder** in the host. `.claude/skills/<name>/SKILL.md` (Claude Code) and `.agents/skills/<name>/SKILL.md` (Codex, Antigravity) carry only `name` + `description` and point the agent back to the real skill in `skills/` | Same pattern as the sibling data repo; a load on each real host has not been recorded for this repo yet |
+| Read straight from the repo | Tell the agent: "read `skills/video-routing/SKILL.md` and follow it" | Works in any host that can read files — the fallback when a host does not pick up the adapters |
+| Plugin manifest | `.claude-plugin/` and `.codex-plugin/` at the repo root | **Not checked** on a real host |
+
+`python scripts/build_host_adapters.py` generates the adapters from `skills/`; `--check` reports
+drift and `tests/test_host_adapters.py` goes red if you forget to regenerate. After `git pull`,
+reopen the host so it reads the new skill text. A station built by a release before 0.2.0 still
+holds old copies: `video-studio init --station <station> --migrate` removes them (with a log;
+`--undo` restores them).
+
+### No host configuration is changed
+
+The installer never writes to a host's configuration files (`~/.claude.json`,
+`~/.codex/config.toml`, `~/.gemini/…`). So `video-studio uninstall` has nothing to remove on the
+host side either; it removes only what the installer put into the station and the repo, and keeps
+the station.
+
+### Claude Code
+
+To let the agent install it: paste the section 1 prompt into Claude Code (terminal, IDE, or the
+Claude app's Code tab). To install yourself: [section 3](#3-install-by-hand). Installing is the
+same on Windows and macOS — only the `.venv` path differs (`.\.venv\Scripts\video-studio` or
+`.venv/bin/video-studio`).
+
+Claude Code reads [`.claude/CLAUDE.md`](.claude/CLAUDE.md), which loads [`AGENTS.md`](AGENTS.md)
+through the line `@../AGENTS.md` (the path is relative to the file holding the `@` line) — the
+code/data boundary and the video rules live there. Open the **repo folder** as the working folder.
+
+**Skills:** the sure way is to tell Claude "read `skills/video-routing/SKILL.md` and follow it" —
+the routing skill points to the others. With the repo folder open, Claude Code also sees the
+`.claude/skills/` adapters at the repo root, each pointing to its real skill
+([how it works](#how-a-host-finds-the-skills)). The `.claude-plugin/` manifest is in the repo but
+not checked on a real Claude Code.
+
+**Check after installing:** have Claude run `video-studio doctor` and copy every line. `render`
+stays `NOT_CHECKED` until you build the [`samples/news-mini`](samples/news-mini/EXPECTED.md) sample.
+
+The installer does not change Claude Code's configuration. To remove: `video-studio uninstall`
+(keeps the station).
+
+### Codex
+
+To let the agent install it: paste the section 1 prompt into Codex (CLI or the desktop app — both
+share one configuration). To install yourself: [section 3](#3-install-by-hand).
+
+Codex reads [`AGENTS.md`](AGENTS.md) at the repo root directly. Open the **repo folder** as the
+project; Codex desktop asks whether to trust the folder — accept so the agent can run commands in it.
+
+**Sandbox:** the Codex sandbox may block `winget`/`brew`, block the network (during `pip install`,
+or when HyperFrames downloads Chromium) or block writes outside the project folder (a station
+outside the repo). When it blocks, do **not** change the sandbox settings to get around it: hand
+the exact command to the user to run in an ordinary terminal and paste the result back. The
+default station `workspaces/` is inside the repo, so no outside writes are needed.
+
+**Skills:** the sure way is to tell Codex "read `skills/video-routing/SKILL.md` and follow it".
+With the repo folder open, Codex also sees the `.agents/skills/` adapters at the repo root, each
+pointing to its real skill ([how it works](#how-a-host-finds-the-skills)). The `.codex-plugin/`
+manifest is in the repo but not checked on a real Codex.
+
+**Check after installing:** `video-studio doctor`, copy every line; the
+[`samples/news-mini`](samples/news-mini/EXPECTED.md) sample if the machine has the render tools.
+
+The installer does not change `~/.codex/config.toml`. To remove: `video-studio uninstall` (keeps
+the station).
+
+### Google Antigravity
+
+To let the agent install it: paste the section 1 prompt into Antigravity. To install yourself:
+[section 3](#3-install-by-hand).
+
+Antigravity reads [`GEMINI.md`](GEMINI.md), which points to [`AGENTS.md`](AGENTS.md). Open the
+**repo folder** as the workspace.
+
+**Skills:** the sure way is to tell the agent "read `skills/video-routing/SKILL.md` and follow it".
+With the repo folder open, the `.agents/skills/` adapters at the repo root point to each real skill
+([how it works](#how-a-host-finds-the-skills)).
+
+**Check after installing:** `video-studio doctor`, copy every line; the
+[`samples/news-mini`](samples/news-mini/EXPECTED.md) sample if the machine has the render tools.
+
+No install on Antigravity has been recorded yet — if you are the first, report the `doctor` lines
+so the repo can update this section. The installer does not change Antigravity's configuration.
+To remove: `video-studio uninstall` (keeps the station).
+
+### Claude Desktop (chat tab)
+
+The Claude Desktop chat tab **cannot run commands**, and this repo has no MCP server to attach
+there — so the chat tab can neither install nor use Agent Video Studio.
+
+Two alternatives:
+
+- Use the Claude app's own **Code tab** (that is Claude Code): follow [Claude Code](#claude-code).
+- Use [Codex](#codex) or [Antigravity](#google-antigravity).
+
+For questions only in the chat tab: install by hand as in [section 3](#3-install-by-hand) in a
+terminal, then paste the `video-studio doctor` output into the chat for an explanation.
 
 ## Further reading
 

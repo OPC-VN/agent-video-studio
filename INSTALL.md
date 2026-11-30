@@ -31,7 +31,7 @@ agent đọc file này và làm lần lượt từ mục 0 đến mục 10. Ngư
 
 Repo này không có MCP server: mọi việc đi qua lệnh `video-studio` trong terminal, nên cách cài
 giống nhau cho mọi host; host chỉ khác ở chỗ đọc hướng dẫn và skill
-([hosts/README.md](hosts/README.md)).
+([GUIDE.vi.md mục 12](GUIDE.vi.md#12-ứng-dụng-ai-host)).
 
 **Phiên không có công cụ chạy lệnh** (tab chat của Claude Desktop): nói thẳng với người dùng rằng
 bạn không chạy được lệnh, rồi đưa hai lựa chọn: (a) mở Claude Code, Codex hoặc Antigravity và dán
@@ -270,7 +270,7 @@ nghị đổi tên thành `workspaces`; `init` mới không bao giờ tạo thư
 `workspaces` thắng.
 
 `init` không chép skill vào trạm: host đọc skill từ repo qua adapter `.claude/skills` /
-`.agents/skills` ở gốc repo, nên mở **thư mục repo** là đủ ([hosts/README.md](hosts/README.md)).
+`.agents/skills` ở gốc repo, nên mở **thư mục repo** là đủ ([GUIDE.vi.md mục 12](GUIDE.vi.md#host-thấy-skill-bằng-cách-nào)).
 
 Gọi lệnh qua `.venv` như mục 5 (`.\.venv\Scripts\video-studio` hoặc `.venv/bin/video-studio`).
 `init` không bao giờ đoán thay: thiếu lựa chọn khi không có người trả lời thì nó in bảng hai lựa
@@ -397,7 +397,7 @@ Dùng đúng khung này, lời thường, không rút gọn dòng doctor:
 - **Render hỏng giữa chừng (mã 1):** chạy lại một lần; vẫn hỏng thì chép 15 dòng log cuối cho
   người dùng và chạy `video-studio doctor --hf <bản>` như lời khuyên in ra.
 
-Chi tiết từng host: [hosts/README.md](hosts/README.md). Cập nhật: `video-studio update`
+Chi tiết từng host: [GUIDE.vi.md mục 12](GUIDE.vi.md#12-ứng-dụng-ai-host). Cập nhật: `video-studio update`
 (`git pull --ff-only`, không xoá gì).
 
 ## Prompt copy-dán

@@ -7,7 +7,8 @@ tới khi `ROOT_ENTRIES` được sửa trong CÙNG commit — tức là mọi t
 chủ đích và hiện ra trong diff, không lọt vào bằng một `git add` vô tình.
 
 Danh sách lấy từ `git ls-files --cached --others --exclude-standard` (giống các cổng phạm vi
-repo khác), nên thư mục bị `.gitignore` bỏ qua (`workspaces/`, `runtime/`, `.tmp/`) không tính.
+repo khác), nên thư mục bị `.gitignore` bỏ qua (`workspaces/`, `runtime/`, `.tmp/`) không tính. Còn file
+chưa track mà không bị bỏ qua thì CÓ tính: một file mới ở gốc làm test đỏ ngay, chưa cần `git add`.
 """
 import shutil
 import subprocess
@@ -19,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Mỗi tên một dòng để diff cho thấy đúng mục nào đổi. Ngoại lệ chuẩn v4 (giữ vì CLI, CI hay
 # prompt cài dùng lúc chạy): INSTALL.md, samples/, templates/, upstream.json, GEMINI.md, NOTICE,
-# LICENSE-APACHE. START-HERE.md và hosts/ sẽ gộp vào GUIDE ở sprint sau.
+# LICENSE-APACHE. hosts/ đã gộp vào GUIDE (SPR-21); START-HERE.md chỉ còn con trỏ một bản phát hành.
 ROOT_ENTRIES = {
     ".agents",
     ".claude",
@@ -43,7 +44,6 @@ ROOT_ENTRIES = {
     "README.vi.md",
     "START-HERE.md",
     "docs",
-    "hosts",
     "locks",
     "opcos-runtime.json",
     "plugin.json",
