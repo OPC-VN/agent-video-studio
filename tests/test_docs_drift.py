@@ -111,9 +111,10 @@ def test_skill_counts_in_docs_match_tree():
     assert skill_counts.check(ROOT) == []
 
 
-# ── START-HERE + CHANGELOG ──────────────────────────────────────────────────────────────
+# ── cặp GUIDE + CHANGELOG ──────────────────────────────────────────────────────────────
 
-NEW_DOCS = ("START-HERE.md", "CHANGELOG.md")
+# Cặp GUIDE nhận nội dung START-HERE.md (SPR-21); link của nó cũng nằm trong lưới test_install_docs.
+NEW_DOCS = ("GUIDE.vi.md", "GUIDE.md", "CHANGELOG.md")
 
 
 @pytest.mark.parametrize("rel", NEW_DOCS)
@@ -130,12 +131,13 @@ def test_relative_links_resolve(rel):
     assert not missing, f"{rel}: link tương đối gãy {missing}"
 
 
-def test_start_here_runs_the_sample_the_way_expected_md_does():
-    """START-HERE và EXPECTED.md in cùng MỘT lệnh bài mẫu — lệch là người mới chạy lệnh cũ."""
+@pytest.mark.parametrize("rel", ["GUIDE.vi.md", "GUIDE.md"])
+def test_guide_runs_the_sample_the_way_expected_md_does(rel):
+    """GUIDE và EXPECTED.md in cùng MỘT lệnh bài mẫu — lệch là người mới chạy lệnh cũ."""
     def cmd(rel):
         text = (ROOT / rel).read_text(encoding="utf-8")
         return [ln for ln in text.splitlines() if ln.startswith("video-studio render")]
-    assert cmd("START-HERE.md") == cmd("samples/news-mini/EXPECTED.md") != []
+    assert cmd(rel) == cmd("samples/news-mini/EXPECTED.md") != []
 
 
 

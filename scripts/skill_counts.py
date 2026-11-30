@@ -20,7 +20,8 @@ CLAIMS = [
     ("README.vi.md", r"(\w+(?: \w+)?) skill của chính repo", ("own",), True),
     ("README.vi.md", r"\*\*(\d+) skill chưng cất", ("upstream",), True),
     ("README.vi.md", r"đủ (\d+) skill", ("total",), True),
-    ("hosts/README.md", r"của (\d+) skill", ("total",), True),
+    ("GUIDE.vi.md", r"Nguồn duy nhất của (\d+) skill", ("total",), True),
+    ("GUIDE.md", r"single source of the (\d+) skills", ("total",), True),
     ("docs/index.html", r'data-to="(\d+)">(\d+)</b> skill cho agent', ("total", "total"), True),
     ("docs/index.html", r"(\d+) skill = (\d+) skill của chính repo này \+ (\d+) skill chưng cất", ("total", "own", "upstream"), True),
 ]
@@ -87,7 +88,7 @@ def write(root: Path) -> list[str]:
     own, upstream, total = count_skills(root)
     actual = {"own": own, "upstream": upstream, "total": total}
     changed = []
-    for rel in ("README.md", "README.vi.md", "hosts/README.md", "docs/index.html"):
+    for rel in ("README.md", "README.vi.md", "GUIDE.vi.md", "GUIDE.md", "docs/index.html"):
         path = root / rel
         text = path.read_text(encoding="utf-8")
         original = text
