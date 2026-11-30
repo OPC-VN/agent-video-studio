@@ -2,7 +2,7 @@ Gộp từ skill `line-art-motion` (RQ-081)
 
 # Hoạt họa nét mực thủ tục
 
-Dùng các module trong `assets/` cho cảnh SVG tự vẽ. Cấp cả `line-art.mjs` và module component cùng thư mục; mỗi component import helper tương đối. Công cụ materialize một file chưa tự cấp helper.
+Dùng các module trong `assets/line-art-motion/` của `video-library` cho cảnh SVG tự vẽ. Cấp cả `line-art.mjs` và module component cùng thư mục; mỗi component import helper tương đối. Công cụ materialize một file chưa tự cấp helper.
 
 Tạo DOM bằng `mount` một lần, sau đó gọi `render(t)` bằng thời gian tuyệt đối của timeline paused. Không đặt filter lên nền giấy; `ink-scene` yêu cầu nhóm nét có thuộc tính `data-ink-layer`. Nét vẽ dần nhận phần tử thực và thời điểm bắt đầu, thời lượng dương.
 

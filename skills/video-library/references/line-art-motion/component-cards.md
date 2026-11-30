@@ -10,7 +10,7 @@ Không component nào tự tạo timeline; GSAP core có thể cấp thời gian
 
 ## Lắp một cảnh SVG
 
-Chép `line-art.mjs` và ba module cần dùng từ `assets/` của skill vào cùng thư mục `assets/` trong project. `materialize-repo` chỉ cấp file component; không tự kèm helper. Ví dụ dưới cần GSAP core cục bộ đã được cấp hợp lệ và gốc composition HyperFrames có `data-composition-id="master"`, kích thước cùng thời lượng phù hợp. Nền giấy đặt ngoài `data-ink-layer`; mỗi walker và vật treo có nhóm `<g>` riêng vì component ghi transform hoặc thêm node vào nhóm đó.
+Chép `line-art.mjs` và ba module cần dùng từ `assets/line-art-motion/` của `video-library` vào cùng thư mục `assets/` trong project. `materialize-repo` chỉ cấp file component; không tự kèm helper. Ví dụ dưới cần GSAP core cục bộ đã được cấp hợp lệ và gốc composition HyperFrames có `data-composition-id="master"`, kích thước cùng thời lượng phù hợp. Nền giấy đặt ngoài `data-ink-layer`; mỗi walker và vật treo có nhóm `<g>` riêng vì component ghi transform hoặc thêm node vào nhóm đó.
 
 ```html
 <svg id="scene" width="320" height="180" xmlns="http://www.w3.org/2000/svg">

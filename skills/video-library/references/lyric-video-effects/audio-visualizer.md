@@ -1,6 +1,6 @@
 # Phổ tròn và nốt theo giọng
 
-`assets/audio-visualizer.js` vẽ trên một canvas riêng, nhận dữ liệu đã lưu và thời gian
+`assets/lyric-video-effects/audio-visualizer.js` vẽ trên một canvas riêng, nhận dữ liệu đã lưu và thời gian
 composition; không giải mã audio, không phân tích live và không tự xác minh cue. Nó là
 thành phần tùy chọn cho lyric video, không phải beat tracker hay công cụ nhận dạng giọng.
 
@@ -25,7 +25,7 @@ thành phần tùy chọn cho lyric video, không phải beat tracker hay công 
 
 ## Cách gắn
 
-Nạp `assets/audio-visualizer.js`, tạo canvas riêng và gọi một lần để nhận hàm vẽ. Canvas
+Nạp `assets/lyric-video-effects/audio-visualizer.js`, tạo canvas riêng và gọi một lần để nhận hàm vẽ. Canvas
 sẽ bị xóa và vẽ lại mỗi lần gọi; đừng dùng chung canvas chứa nội dung khác.
 
 ```js

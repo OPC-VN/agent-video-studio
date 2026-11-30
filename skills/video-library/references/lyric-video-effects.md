@@ -4,7 +4,7 @@ Gộp từ skill `lyric-video-effects` (RQ-081)
 
 Đầu vào: nhạc đã chọn, lời chuẩn và cue theo từ/cụm, vùng chữ, bộ style được duyệt.
 Đầu ra: bảng phân cảnh có mã motion, composition dùng cùng đồng hồ với nhạc, bằng chứng kiểm chữ
-trên MP4. Skill này bổ trợ workflow `music-to-video`; không thay bước phân tích nhạc hay duyệt storyboard.
+trên MP4. Reference này bổ trợ workflow `music-to-video`; không thay bước phân tích nhạc hay duyệt storyboard.
 Không dùng cho phụ đề người nói hoặc chép lời từ âm thanh chưa được căn thời gian.
 
 Trước khi tạo motion mới, tra `video-library` để tìm component, prompt, asset hoặc nguồn
