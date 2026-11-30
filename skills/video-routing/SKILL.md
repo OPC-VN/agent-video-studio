@@ -14,7 +14,7 @@ Chi tiết từng bước, đầu ra và các nhánh rút gọn: [`video-workflo
 1. **Brief:** mục tiêu người xem, nhóm sản phẩm ([`product-profiles.md`](references/product-profiles.md)), thương hiệu, thời lượng, khung hình, video mẫu nếu có. Thiếu thương hiệu thì hỏi, không bịa.
 2. **Storyboard:** từng cảnh có lời, hình, chuyển động, nguồn — [`storyboard-general.md`](references/storyboard-general.md); làm theo video mẫu đã phân tích thì [`storyboard-remix.md`](references/storyboard-remix.md).
 3. **Phong cách:** theme thương hiệu hay phong cách phim — [`style-choosing.md`](references/style-choosing.md); tra thư viện trước khi sáng tác.
-4. **Dựng:** skill của dòng tương ứng trong bảng dưới; composition HyperFrames thì sang `hyperframes`; render luôn qua `video-studio render`.
+4. **Dựng:** skill của dòng tương ứng trong bảng dưới; composition HyperFrames thì sang `hyperframes` và render qua `video-studio render`.
 5. **Kiểm:** xem và nghe bản encode thật, đối chiếu storyboard; lỗi chất lượng tra [`production-techniques.md`](references/production-techniques.md). `NOT_CHECKED` không phải PASS.
 6. **Bàn giao:** file trong `--out`, ghi phần chưa kiểm và quyền tài sản; vừa giao video dài thì hỏi có muốn làm short không.
 
@@ -44,7 +44,7 @@ Luật riêng từng việc (genvideo, avatar, cleanup, FFmpeg, bất động s�
 
 ## Phân vai với `hyperframes`
 
-`video-routing` lo từ brief tới storyboard và phong cách; khi storyboard đã chốt và việc là viết HTML, CSS, chuyển động của composition, `hyperframes` nhận việc. Engine dựng vẫn đi qua `video-studio render` (ghim bản HyperFrames cụ thể, không bao giờ `latest`).
+`video-routing` lo từ brief tới storyboard và phong cách; khi storyboard đã chốt và việc là viết HTML, CSS, chuyển động của composition, `hyperframes` nhận việc. Composition HyperFrames render qua `video-studio render` (ghim bản HyperFrames cụ thể, không bao giờ `latest`).
 
 ## Reference
 
@@ -67,6 +67,6 @@ Khuôn dùng chung ở `assets/`: `brief.md`, `treatment.md`, `storyboard.md`, `
 ## Luật cứng
 
 - Lệnh cần HyperFrames hay trạm: chạy `video-studio doctor --json` trước; mã `3` thì hướng dẫn người dùng cài, không tự cài khi chưa được giao. Trạm chọn tường minh, không đoán; máy có `OPCOS_WORKSPACES` mà muốn trạm trong repo thì `video-studio init --mode embedded --yes`.
-- Dừng hỏi người dùng ở các cổng duyệt của quy trình (brief, storyboard, phong cách, khung tĩnh); không tự dựng hết video khi chỉ được giao thiết kế.
+- Dừng đúng ở đầu ra được giao và ở các điểm duyệt đã định trong `video-workflow.md`; chỉ được giao thiết kế thì không tự dựng hết video.
 - Chỉ tải video mẫu khi người dùng nói đúng URL; không nhân bản người, giọng, khuôn mặt trong mẫu.
 - Lời đọc viết cho tai: trước khi soạn lời, đọc skill `voice-routing` của `agent-voice-studio`.

@@ -15,7 +15,7 @@ Not agent instructions. Bộ ca đo «agent vào đúng skill» cho RQ-081 (SC3)
 ## Cách chấm
 
 - Một lần chạy **đúng** khi trong các skill được gọi có ít nhất một skill thuộc cột «Skill đích» của ca đó.
-- Ca 1 ghi thêm skill nào được gọi trước giữa `video-routing` và `hyperframes`. `hyperframes` gọi trước (hoặc gọi mà không có `video-routing`) là **`hyperframes` thắng**; khi đo lại mà `hyperframes` thắng ca 1 thì dừng sprint và trình người dùng (PLAN RQ-081 TK5, RK4).
+- Ca 1 ghi thêm skill nào được gọi trước giữa `video-routing` và `hyperframes`. `hyperframes` gọi trước (hoặc gọi mà không có `video-routing`) là **`hyperframes` thắng** lượt đó. Khi đo lại mà số lượt `hyperframes` thắng ca 1 nhiều hơn mốc nền SPR-24 (1/3) thì dừng sprint và trình người dùng (PLAN RQ-081 TK5, RK4).
 - Điểm một mốc = số lần đúng / 36. Đo lại đạt khi điểm ≥ nền và không ca nào từ 3/3 rơi xuống 0/3 mà không có lý do ghi trong REPORT.
 - Cột «Skill đích» ghi tên skill **đang có** ở mốc đo. Khi một sprint gộp hay đổi tên skill, sprint đó sửa cột này trong cùng commit gộp (tên cũ thay bằng skill nhận nội dung) và ghi dòng lịch sử ở cuối file.
 
@@ -40,3 +40,4 @@ Not agent instructions. Bộ ca đo «agent vào đúng skill» cho RQ-081 (SC3)
 
 - SPR-24 (RQ-081) TK1: tạo bộ ca; mốc nền chấm theo cột lúc đó (hai skill storyboard còn là skill riêng, ở ca 2, 3, 4).
 - SPR-24 TK3: hai skill storyboard gộp thành reference `storyboard-general.md`, `storyboard-remix.md` của `video-routing`; ca 2, 3, 4 thay tên cũ bằng `video-routing`. Cột lúc đo nền ghi ở bằng chứng SPR-24 `evidence/baseline-routing.md`.
+- SPR-24 sau review: luật dừng ca 1 ghi rõ ngưỡng (nhiều hơn nền 1/3). Chưa đổi cột ca 2 (xem REPORT SPR-24, mục Cần quyết).

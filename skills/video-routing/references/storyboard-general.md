@@ -2,7 +2,7 @@ Gộp từ skill `video-storyboard-design` (RQ-081). Cửa vào: [`video-routing
 
 # Thiết kế storyboard video
 
-> Video **trộn** người dẫn/avatar + quay màn hình + hoạt họa (giảng dạy, vlog kiến thức, kể chuyện) có thư viện bố cục, chuyển chế độ và kiểm nhịp riêng: dùng skill `vlog-design`; skill này cho storyboard chung và một chế độ.
+> Video **trộn** người dẫn/avatar + quay màn hình + hoạt họa (giảng dạy, vlog kiến thức, kể chuyện) có thư viện bố cục, chuyển chế độ và kiểm nhịp riêng: dùng skill `vlog-design`; reference này cho storyboard chung và một chế độ.
 
 Tạo file storyboard từ [mẫu chung](../assets/storyboard.md) trong project/trạm được chọn. Đây là thiết kế để người hoặc agent dựng tiếp; không tự coi là spec, EDL, code hay video đã chạy. Nếu chỉ giao storyboard, dừng ở storyboard.
 

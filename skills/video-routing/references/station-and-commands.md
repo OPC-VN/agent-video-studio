@@ -1,6 +1,6 @@
 # Trạm và bảng lệnh
 
-## Bước 2 — trạm: `video-studio init`
+## Trạm: `video-studio init`
 
 Trạm là nơi chứa project, seed, skill cho agent, nháp, cache — **không** nằm trong git.
 
@@ -45,7 +45,7 @@ Trạm là nơi chứa project, seed, skill cho agent, nháp, cache — **không
 
 Lệnh "chưa có" trả mã `2` kèm lời báo — đừng thử lại, báo người dùng.
 
-## Bước 1 — chọn đúng tiền kiểm
+## Chọn đúng tiền kiểm
 
 - Các lệnh cần HyperFrames hoặc trạm: chạy `video-studio doctor --json` trước. Mã `3` ⇒ đọc
   `errors` + `hint`, hướng dẫn người dùng cài phần thiếu (Node ≥ 22, ffmpeg, trạm). Đừng tự cài
@@ -56,7 +56,7 @@ Lệnh "chưa có" trả mã `2` kèm lời báo — đừng thử lại, báo n
 - `--check-updates` chỉ **báo** bản HyperFrames mới; nâng bản là việc có chủ đích (render hồi quy
   trước, đổi `HYPERFRAMES_VERSION` sau). Không bao giờ dùng `latest`.
 
-## Bước 4 — lời đọc (narration) bằng giọng clone
+## Lời đọc (narration) bằng giọng clone
 
 Mọi video có giọng đọc cần lời viết cho **tai**, không chép văn viết. Trước khi soạn `narration`, `say`,
 `lead`, `intro`, `outro`, `narration_short` hay file `--text`, đọc skill `voice-routing` của repo

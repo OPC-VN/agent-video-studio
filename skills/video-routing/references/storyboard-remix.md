@@ -4,7 +4,7 @@ Gộp từ skill `video-remix-brief` (RQ-081). Cửa vào: [`video-routing`](../
 
 > **Kết luận:** giống cấu trúc và nhịp, khác mọi tư liệu; mọi tài sản có nguồn gốc ghi sổ.
 
-Skill này đi sau `video-reference-analysis`: có bản đồ beat (`reference-map.md`) rồi, nó biến
+Reference này đi sau `video-reference-analysis`: có bản đồ beat (`reference-map.md`) rồi, nó biến
 bản đồ cộng với nội dung và media **của người dùng** thành `brief.md`, `treatment.md` và một bản
 dựng. Học từ mẫu là học **cách kể**; không lấy **thứ đã quay, thu, vẽ** của mẫu. Phân tích mẫu
 thì dùng skill `video-reference-analysis`; chọn loại sản phẩm

@@ -7,7 +7,7 @@ kiểm).
 
 ## Chưa phát hành
 
-- Bố cục skill RQ-081, bước 1 (SPR-24): `video-routing` thành **cửa vào** của mọi việc làm video — mô tả mới «Make any video - start here: …», quy trình 6 bước (brief → storyboard → phong cách → dựng → kiểm → bàn giao), **bảng tình huống** chỉ việc nào đi skill nào, bảng reference có cột «Khi nào đọc», câu phân vai với `hyperframes`; thân `SKILL.md` từ 12.201 B xuống 6.905 B (trần 8.192 B). Chữ chi tiết cũ chép nguyên sang `references/routing-details.md` (mới) và `references/station-and-commands.md`; thêm `references/style-choosing.md` (theme thương hiệu hay phong cách phim). Còn **38 skill** (17 của repo + 21 chưng cất). Hai skill gộp thành reference của `video-routing`; tên cũ không còn là skill:
+- Bố cục skill RQ-081, bước 1 (SPR-24): `video-routing` thành **cửa vào** của mọi việc làm video — mô tả mới «Make any video - start here: …», quy trình 6 bước (brief → storyboard → phong cách → dựng → kiểm → bàn giao), **bảng tình huống** chỉ việc nào đi skill nào, bảng reference có cột «Khi nào đọc», câu phân vai với `hyperframes`; thân `SKILL.md` từ 12.200 B xuống 6.905 B (trần 8.192 B). Chữ chi tiết cũ chép nguyên sang `references/routing-details.md` (mới) và `references/station-and-commands.md`; thêm `references/style-choosing.md` (theme thương hiệu hay phong cách phim). Còn **38 skill** (17 của repo + 21 chưng cất). Hai skill gộp thành reference của `video-routing`; tên cũ không còn là skill:
 
   | Skill cũ | Nay ở |
   |---|---|

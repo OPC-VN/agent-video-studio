@@ -34,18 +34,18 @@ CORE_SKILLS = {
     "video-kit": "SPR-29",
 }
 
-# Nợ trần (DN12): skill tự viết, chưa là skill chính, thân `SKILL.md` đang vượt 8.192 B (hoặc sát trần).
-# Số = byte thân đo lúc ghi nợ; không được to thêm. Trả nợ ở RQ sau; gỡ dòng khi skill bị gộp hay đổi tên.
-# Đo trên `main` 3552bf7 (30/11/2026), cùng cách đo của `_body_bytes`.
+# Nợ trần (DN12): skill tự viết, chưa là skill chính, thân `SKILL.md` đang vượt 8.192 B.
+# Số = byte thân đo bằng `_body_bytes` trên `main` 3552bf7 (30/11/2026); là giới hạn cứng, không được to thêm.
+# Trả nợ ở RQ sau; gỡ dòng khi skill bị gộp, đổi tên hay xuống dưới trần.
+# PLAN còn ghi `avatar-create`, `video-reverse-engineer` theo cỡ cả file; đo theo thân thì hai skill này dưới
+# trần (7.876 B, 7.341 B) nên không vào nợ, chịu trần 8.192 B như mọi skill khác.
 SIZE_DEBT = {
-    "video-theme-library": 11577,       # thành skill chính `video-library` ở SPR-26
-    "video-long-to-shorts": 9370,
-    "land-plot-map-video": 9213,         # vào kit `real-estate` ở SPR-29
-    "real-estate-location-video": 8725,  # vào kit `real-estate` ở SPR-29
-    "video-scene-generation": 8598,
-    "video-edit": 8237,
-    "avatar-create": 7877,               # dưới trần theo thân; PLAN ghi nợ theo cả file (8.417 B)
-    "video-reverse-engineer": 7342,      # phòng hờ; thành `video-mimic` ở SPR-25
+    "video-theme-library": 11576,        # thành skill chính `video-library` ở SPR-26
+    "video-long-to-shorts": 9369,
+    "land-plot-map-video": 9212,         # vào kit `real-estate` ở SPR-29
+    "real-estate-location-video": 8724,  # vào kit `real-estate` ở SPR-29
+    "video-scene-generation": 8597,
+    "video-edit": 8236,
 }
 
 # File đích của skill đã gộp → sprint gộp. Tên skill cũ đọc từ dòng «Gộp từ skill `<cũ>`» đầu file.
@@ -167,12 +167,14 @@ def test_self_authored_size_debt():
     over = {}
     for name in own:
         size = _body_bytes(SKILLS / name / "SKILL.md")
-        limit = max(BODY_MAX, SIZE_DEBT.get(name, 0))
+        limit = SIZE_DEBT.get(name, BODY_MAX)
         if size > limit:
             over[name] = (size, limit)
     assert over == {}, f"thân SKILL.md vượt trần/nợ (byte, giới hạn): {over}"
     stale = sorted(n for n in SIZE_DEBT if n not in own)
     assert stale == [], f"SIZE_DEBT còn tên không phải skill tự viết đang có (gỡ dòng): {stale}"
+    paid = sorted(n for n in SIZE_DEBT if n in own and _body_bytes(SKILLS / n / "SKILL.md") <= BODY_MAX)
+    assert paid == [], f"SIZE_DEBT còn tên đã xuống dưới trần (gỡ dòng): {paid}"
 
 
 def test_no_skill_md_inside_references():

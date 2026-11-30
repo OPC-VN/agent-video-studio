@@ -25,6 +25,7 @@ CLAIMS = [
     ("GUIDE.md", r"single source of the (\d+) skills", ("total",), True),
     ("docs/index.html", r'data-to="(\d+)">(\d+)</b> skill cho agent', ("total", "total"), True),
     ("docs/index.html", r"(\d+) skill = (\d+) skill của chính repo này \+ (\d+) skill chưng cất", ("total", "own", "upstream"), True),
+    ("docs/index.html", r"thấy đủ (\d+) skill", ("total",), True),
 ]
 
 

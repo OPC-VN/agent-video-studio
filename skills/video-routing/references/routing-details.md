@@ -1,6 +1,6 @@
 # Ghi chú định tuyến chi tiết
 
-Chuyển từ thân `SKILL.md` của `video-routing` khi viết lại thành bảng tình huống (SPR-24, RQ-081); chữ giữ nguyên, chỉ sửa đường link cho đúng vị trí mới. Đọc khi bảng tình huống đã chỉ ra skill nhưng cần luật riêng của việc đó: nghiên cứu concept, thư viện, kỹ thuật sản xuất, FFmpeg, giới hạn genvideo, avatar, cleanup, bất động sản, infographic.
+Chuyển từ thân `SKILL.md` của `video-routing` khi viết lại thành bảng tình huống (SPR-24, RQ-081); chữ giữ nguyên trừ: đường link cho đúng vị trí mới, link sang skill khác thành tên trong dấu code, tên hai skill storyboard đã gộp thành tên reference (`storyboard-general.md`, `storyboard-remix.md`), tiêu đề «Bước 3 — chọn đúng việc» thành «Chọn đúng việc». Đọc khi bảng tình huống đã chỉ ra skill nhưng cần luật riêng của việc đó: nghiên cứu concept, thư viện, kỹ thuật sản xuất, FFmpeg, giới hạn genvideo, avatar, cleanup, bất động sản, infographic.
 
 ## Chọn hướng sản phẩm
 
