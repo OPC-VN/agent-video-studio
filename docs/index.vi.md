@@ -8,7 +8,7 @@ Trang dưới đây liệt kê tài liệu sâu hơn trong thư mục `docs/`.
 
 ## Cài đặt và trạm
 
-- [INSTALL.md](INSTALL.md) — Node, ffmpeg, font, **cài vào venv nào**, phần thêm cho lồng tiếng và cắt footage.
+- [Cài tay](../GUIDE.vi.md#3-cài-tay) — mục 3 của hướng dẫn: Node, ffmpeg, font, **cài vào venv nào**, phần thêm, chỗ khác của macOS, gỡ.
 - [WORKSPACE.md](WORKSPACE.md) — trạm chứa gì, hai chế độ cài (embedded, separate), thư mục nào xoá được, sao lưu gồm gì.
 - [Trang cài cho người dùng](install/index.html) — bản web của prompt nhờ AI cài và bảng đọc `doctor`.
 

@@ -178,7 +178,7 @@ LINKED_DOCS = list(dict.fromkeys(USER_DOCS + GUIDE_DOCS + [".claude/CLAUDE.md", 
 
 def test_link_check_covers_guides_and_docs():
     """Bắt: lưới link co lại im lặng (glob `docs/*.md` rỗng sau khi dời thư mục, GUIDE rơi khỏi danh sách)."""
-    assert {"GUIDE.md", "GUIDE.vi.md", "docs/CONTRACT.md", "docs/INSTALL.md"} <= set(LINKED_DOCS)
+    assert {"GUIDE.md", "GUIDE.vi.md", "docs/CONTRACT.md", "docs/WORKSPACE.md"} <= set(LINKED_DOCS)
 
 
 def _heading_anchors(path):

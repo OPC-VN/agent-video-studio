@@ -8,7 +8,7 @@ This page lists the deeper documents in the `docs/` folder; they are written in 
 
 ## Installation and the station
 
-- [INSTALL.md](INSTALL.md) — Node, ffmpeg, fonts, **which venv to install into**, and the extras for narration and footage editing.
+- [Install by hand](../GUIDE.md#3-install-by-hand) — the guide's section 3: Node, ffmpeg, fonts, **which venv to install into**, the extras, macOS notes, uninstalling.
 - [WORKSPACE.md](WORKSPACE.md) — what the station holds, the two install modes (embedded, separate), which folders are safe to delete, what a backup contains.
 - [Install page for users](install/index.html) — the web version of the AI install prompt and the `doctor` reading table.
 

@@ -4,8 +4,9 @@
 
 This repo builds videos for agents: from one JSON spec file to a 16:9 news video and a 9:16 short
 with HyperFrames, narrated through the voice repo `agent-voice-studio`. It runs on Windows and
-macOS; the framework (commands, station, tests) is checked on both, while real renders have
-measurements on Windows only.
+macOS; the framework (commands, station, tests) is checked on both; real renders have
+measurements on Windows, while the Mac has one sample render, made before the local-GSAP change
+([section 3](#platforms-what-has-really-run)).
 
 ## 1. Let an AI install it
 
@@ -30,17 +31,23 @@ The Claude Desktop chat tab cannot run commands — use the app's Code tab, or i
 
 ## 2. Prepare the machine
 
-| Needed | Windows | macOS |
-|---|---|---|
-| Git | `winget install Git.Git` | `brew install git` |
-| Python ≥ 3.10 | python.org or `winget install Python.Python.3.12` | `brew install python@3.12` |
-| Node ≥ 22 | `winget install OpenJS.NodeJS.LTS` | `brew install node` |
-| ffmpeg + ffprobe (built with libfreetype + libass) | `winget install Gyan.FFmpeg` | `brew install ffmpeg-full` (keg-only, found automatically — the core `ffmpeg` formula lacks `drawtext`/`subtitles`) |
-| Inter font | download from rsms.me/inter and install | `brew install --cask font-inter` |
+| Needed | Why | Windows | macOS |
+|---|---|---|---|
+| Git | to clone the repo | `winget install Git.Git` | `brew install git` |
+| Python ≥ 3.10 | this package itself | python.org or `winget install Python.Python.3.12` | `brew install python@3.12` — then call `python3.12` by name |
+| Node ≥ 22 | HyperFrames runs on Node; every release in use declares `engines.node >= 22` | `winget install OpenJS.NodeJS.LTS` | `brew install node` |
+| ffmpeg + ffprobe (built with libfreetype + libass) | muxing audio, loudness, cutting, burning subtitles (`subtitles`), text (`drawtext`) — a missing `ffprobe` fails halfway through, not at the start | `winget install Gyan.FFmpeg` | `brew install ffmpeg-full` — keg-only, `video-studio` finds `/opt/homebrew/opt/ffmpeg-full/bin` itself; `brew install ffmpeg` (core) **lacks** `drawtext`/`subtitles`, and `doctor` reports `[WARN] ffmpeg-filters` |
+| Inter font | the templates' default font stack | download from rsms.me/inter and install | `brew install --cask font-inter` |
 
-If a tool is not on PATH, set `NODE_DIR` / `FFMPEG_DIR` to the folder that holds it. Detailed
-install commands for each tool on each operating system:
-[docs/INSTALL.md](docs/INSTALL.md#1-thứ-phải-có-trước) (Vietnamese).
+`doctor` accepts the Inter font from **the system fonts or the HyperFrames font store**
+(`~/.cache/hyperframes/fonts/`) — a machine that has rendered with HyperFrames once usually has
+it already.
+
+If a tool is not on PATH, set `NODE_DIR` / `FFMPEG_DIR` (and `YTDLP_DIR` for yt-dlp, needed only
+by `reference fetch`) to the folder that holds it; for another font set `VIDEO_FONT`.
+
+HyperFrames' headless Chromium **downloads itself into the user cache** on the first run
+(`~/.cache/hyperframes`); for a machine without network at render time see section 4.
 
 ## 3. Install by hand
 
@@ -90,6 +97,138 @@ between machines, or the repo is your own public one): set `VIDEO_STATION` to th
 `video-studio init --station <folder>`. The two modes and how to choose: section 6; the station's
 folder tree: [docs/WORKSPACE.md](docs/WORKSPACE.md).
 
+### Which venv to install into
+
+This is the most important question of the whole install:
+
+| What you plan to do | Install into |
+|---|---|
+| Render **with narration** (every news template reads a voice-over) | **this repo's `.venv`** — clone `agent-voice-studio` next to this repo, then `pip install -e "../agent-voice-studio[engine]"` into that same `.venv` |
+| Render **silent** only, or just use `init`/`doctor`/`edit` | this repo's `.venv`, no voice repo needed |
+
+Narration goes through `import voice_studio` **inside the same process**: the voice model weighs
+gigabytes and loads once per video. With two different venvs there is no way to import it, and the
+error shows up halfway through a render, not at install time. The full commands for each operating
+system — torch for the right hardware, `voice-studio init --yes`, creating a default voice — are in
+[INSTALL.md section 5b](INSTALL.md#5b-lồng-tiếng-tuỳ-chọn-nặng--hỏi-trước). The **`-e`** is
+needed: the voice repo finds its station (`../agent-voice-studio/workspaces/`) through the clone.
+
+> **A deliberate exception:** this ecosystem's repo rules say "do not use `pip install -e`". Here
+> it is used, because the voice station and the video station are **two live clones** that must
+> share a venv and are still edited back and forth; a wheel install would mean repackaging after
+> every edit. In exchange, `video-studio update` is just `git pull --ff-only`, never `clean`.
+
+### Extras
+
+```
+pip install -e ".[voice]"   # narration + template renders (needs agent-voice-studio in the same venv)
+pip install -e ".[edit]"    # footage editing: faster-whisper, pillow, numpy… (heavy)
+pip install -e ".[test]"    # run the tests
+```
+
+`[voice]` declares a dependency on `agent-voice-studio`, which is **not on PyPI**: install the
+voice repo's clone first (`pip install -e "../agent-voice-studio[engine]"`, as in the table
+above); the extra then only checks it for you.
+
+### Setting up the station: every `init` flag
+
+```
+video-studio init                            # shows the two-option table and waits for your choice
+video-studio init --yes                      # never asks: <variable>/video when OPCOS_WORKSPACES is set, else the in-repo station
+video-studio init --mode separate            # pick the mode directly; asks for the station path if missing
+video-studio init --mode embedded --yes      # in-repo station, even on a machine that sets OPCOS_WORKSPACES
+video-studio init --station <station folder> # name a station directly (= separate, no question)
+video-studio init --non-interactive --yes    # CI / schedules: no questions and no guessing
+video-studio init --dry-run                  # print the plan, write nothing
+video-studio init --station <station> --migrate # adopt an old-layout station (section 7); --undo reverses it from the journal
+```
+
+How the mode is chosen without a flag, the `.env` of `embedded` mode, the station lookup order and
+when `init` exits with code 2: [docs/WORKSPACE.md](docs/WORKSPACE.md#hai-chế-độ-đặt-trạm)
+(Vietnamese).
+
+### Optional: the original `video-use` for footage editing
+
+`video-studio edit` already ships distilled helpers in the repo — this step is **not needed**.
+Install it only to track upstream, or when you need the speaker-aware ASR path:
+
+```
+pwsh -File scripts/install-video-use.ps1        # Windows
+sh scripts/install-video-use.sh                 # macOS / Linux
+video-studio init --station <station>           # records it in station.json
+video-studio edit --footage <dir> --out <dir> --backend vendored
+```
+
+On a machine with OpcOS the video-use venv lives at
+`$OPCOS_RUNTIME/venvs/agent-video-studio/video-use`, created by `install-video-use.ps1 -VenvOnly`
+(`install-video-use.sh --venv-only`; it calls `opcos-runtime ensure --repo-dir <repo>` per
+`opcos-runtime.json` when the tool exists). The package is installed **as a copy**, not `-e`.
+Without OpcOS the venv lives inside the station as before (`<station>/video-use/.venv`). The
+`video-use` source is still cloned inside the station until it moves to `plugins/vendor-video-use`.
+Only with OpcOS is the venv installed from the copy, so nothing is written into the clone; without
+OpcOS it is installed `-e` as before and does write into the clone. This need's package
+(`package: "@source"` in `opcos-runtime.json`) always comes from the `--source-dir
+venvs/video-use=<copy>` that `install-video-use` passes; calling `ensure` bare, without
+`--source-dir`, is wrong (it reports `RT_BAD_NEEDS`). `ensure` hashes the copy's folder tree
+(skipping `.git`, `__pycache__`, `*.egg-info`) and does not check git, so the copy carries no
+`.git`; new code in the clone ⇒ a new hash ⇒ reinstall (`--upgrade`). The `opcos-runtime` tool is
+looked up in `$OPCOS_ROOT/system/operations/runtime/` first, then
+`<parent of $OPCOS_RUNTIME>/system/operations/runtime/`. `-VenvOnly` neither clones nor calls git
+(it needs an existing `<station>/video-use` clone); `-PrintPlan` only prints the plan (`station=`,
+`venv=`, `clone=`, `installer=`) and exits without installing. The Windows venv also holds
+`nvidia-cublas-cu12`, `nvidia-cuda-nvrtc-cu12`, `nvidia-cudnn-cu12` (pinned in
+`locks/video-use-windows.txt`); without them GPU transcription silently falls back to CPU. Venv
+location order: `OPCOS_RUNTIME` → `OPCOS_ROOT/runtime` → `~/OpcOS/runtime` (when
+`~/OpcOS/paths.json` exists) → no OpcOS.
+
+### macOS: where it differs from Windows
+
+1. **`python3` is 3.9** on a new Mac (it comes with the Command Line Tools) — create the venv with
+   `python3.12`, not `python3`. Homebrew on Apple Silicon lives in `/opt/homebrew/bin`, which must
+   be on `PATH`; the user installs Homebrew from brew.sh — an agent does not run that installer for
+   them.
+2. **The agent's shell does not load `~/.zshrc`/`~/.zprofile`.** Variables or a `PATH` the user
+   set there may be invisible to the agent; check with `zsh -lic 'echo $VAR_NAME'` (or `$PATH`)
+   rather than `echo` in the agent's shell. Embedded users need no variable — `workspaces/`
+   resolves on its own.
+3. **No PowerShell by default** — the three `scripts/*.ps1` files are Windows conveniences; on
+   macOS call `video-studio …` directly (the video-use installer is `scripts/install-video-use.sh`).
+4. **The Chromium pinned to the engine version** is not in the cache yet ⇒ run
+   `npx --yes hyperframes@<pinned version> browser ensure` once (needs network). The repo has no
+   `browser` subcommand; `doctor` prints the exact `npx` command for the pinned version.
+5. **Transcribing on a CPU-only machine** (no CUDA) is much slower. Use a smaller model with
+   `VIDEO_WHISPER_MODEL=medium` if you only need timestamps to cut on.
+
+### Platforms: what has really run
+
+| Platform | Framework (CLI, station, tests) | Real renders |
+|---|---|---|
+| Windows | really run | really run |
+| macOS (Apple Silicon) | CI on every push: package install + full test suite | **the `news-mini` sample really ran before the local-GSAP change** (Mac mini M1, 30/09/2026, numbers in `samples/news-mini/EXPECTED.md`); the current build is not confirmed. CI **deliberately** installs no Node, HyperFrames, ffmpeg or models. The pinned HyperFrames (0.8.54) has not built a real `topstory` video yet |
+| Linux | CI runs the skill-versus-`upstream.json` gate | **not checked** |
+
+What is proven on every platform is the **framework**: commands run, the station is built
+correctly, the calling contract and exit codes hold. On a Mac the points above are where people
+trip most — run `browser ensure` (the `npx` form above) once, then `doctor --json`, before
+trusting any schedule.
+
+### Uninstalling
+
+```
+video-studio uninstall --dry-run     # preview what would be removed
+video-studio uninstall               # remove what the installer placed
+pip uninstall agent-video-studio     # then remove the package
+```
+
+`uninstall` removes only what `init` placed: `studio.local.json`, skills that a release before
+0.2.0 copied into the station (copies you edited are kept), `.env` if it still equals
+`.env.example`, and the `pre-commit` hook it installed itself. Removed items are **moved** into
+`<station>/.video-studio/runs/<id>/prev/`, never deleted outright; reinstalling just takes
+`video-studio init`.
+
+The station is **never touched**: it is your data. To delete it, delete the station folder —
+after `video-studio backup --out <file>.zip`.
+
 ## 4. Reading `doctor`
 
 Each line is one thing it checked. The exit code tells you what to do next:
@@ -99,6 +238,13 @@ Each line is one thing it checked. The exit code tells you what to do next:
 | `0` | Usable (possibly with warnings) | Go on to the sample |
 | `2` | Configuration is wrong | Read the error line and fix the configuration — installing more will not help |
 | `3` | A tool or the station is missing | Follow the `→` line under each error |
+
+Each line carries one of four labels: `PASS` (checked, fine) · `WARN` (an optional part is
+missing, not blocking) · `FAIL` (broken, non-zero exit) · `NOT_CHECKED` (**could not be checked** —
+no network, a prerequisite missing, or something doctor never does by itself). `NOT_CHECKED` is not
+an install error, but it is not a confirmation either: the `render` line always sits there, because
+only building the sample (section 5) proves the whole chain. In `doctor --json` those lines are in
+the `not_checked` list; use `--offline` when network calls are not allowed.
 
 HyperFrames downloads its Chromium on the first render; if the machine has no network at render
 time, run `npx --yes hyperframes@<pinned version> browser ensure` beforehand — the exact command
@@ -187,8 +333,8 @@ To inspect before rendering: `video-studio preview --project <name>` (Ctrl+C to 
 
 Narration needs the **voice repo (`agent-voice-studio`, cloned next to this one) installed with
 its `[engine]` extra into this repo's own `.venv`**, plus a default voice — see `INSTALL.md`
-section 5b and the "which venv" section of `docs/INSTALL.md`. That is the single most common
-mistake.
+section 5b and [section 3 "Which venv to install into"](#which-venv-to-install-into). That is the
+single most common mistake.
 
 ## 10. Updating, backing up, keeping your work safe
 

@@ -66,7 +66,8 @@ def test_page_command_table_is_complete():
     assert not thieu, f"bảng lệnh của trang thiếu lệnh: {sorted(thieu)}"
 
 
-@pytest.mark.parametrize("rel", READMES + ("docs/INSTALL.md", "docs/CONTRACT.md"))
+# docs/INSTALL.md đã gộp vào cặp GUIDE (SPR-23, DN2 = A): GUIDE mục 2–3 là chủ của cài tay.
+@pytest.mark.parametrize("rel", READMES + ("GUIDE.vi.md", "GUIDE.md", "docs/CONTRACT.md"))
 def test_docs_do_not_still_advertise_a_prerelease(rel):
     """Bỏ hậu tố `.dev` khi phát hành thì tài liệu cũng phải bỏ theo.
 
@@ -146,7 +147,7 @@ def test_guide_runs_the_sample_the_way_expected_md_does(rel):
 # Tài liệu người dùng và agent đọc để cài/dùng. CHANGELOG cố ý không nằm đây: nó kể lại hành vi
 # CŨ của từng bản, nên có quyền chép câu cũ.
 STALE_DOCS = ("README.md", "README.vi.md", "GUIDE.md", "GUIDE.vi.md", "START-HERE.md",
-              "INSTALL.md", "docs/INSTALL.md", "docs/WORKSPACE.md", "skills/video-routing/SKILL.md",
+              "INSTALL.md", "docs/WORKSPACE.md", "skills/video-routing/SKILL.md",
               "docs/index.html", "docs/install/index.html")
 # (câu sai, vì sao sai). Từ 0.2.2 `init` KHÔNG tự nhận một trạm tình cờ có sẵn ở thư mục cá nhân
 # (nay còn không dò nó nữa): `--yes` không bao giờ hỏi (ra trạm OpcOS nếu máy đặt `OPCOS_WORKSPACES`,

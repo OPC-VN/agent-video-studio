@@ -139,8 +139,7 @@ Hướng dẫn từng bước cho người dùng: [GUIDE.vi.md](GUIDE.vi.md).
 ## Tài liệu
 
 - [Trang giới thiệu](https://ducnguyen.vn/agent-video-studio/) — nó làm gì, cài thế nào, quy tắc.
-- [GUIDE.vi.md](GUIDE.vi.md) — bước đầu trên Windows hoặc macOS, bài mẫu nên dựng trước, và cách dùng hằng ngày.
-- [docs/INSTALL.md](docs/INSTALL.md) — Node, ffmpeg, font, và **cài vào venv nào**.
+- [GUIDE.vi.md](GUIDE.vi.md) — cài tay trên Windows hoặc macOS (Node, ffmpeg, font, **cài vào venv nào**), bài mẫu nên dựng trước, và cách dùng hằng ngày.
 - [docs/WORKSPACE.md](docs/WORKSPACE.md) — trạm, hai chế độ cài, thứ gì xoá được.
 - [docs/AGENT_VIDEO_GUIDE.md](docs/AGENT_VIDEO_GUIDE.md) — agent lái trọn quy trình thế nào.
 - [docs/CONTRACT.md](docs/CONTRACT.md) — khuôn spec và hợp đồng gọi.

@@ -204,17 +204,19 @@ def _init_flags():
     return sorted(set(re.findall(r'ap\.add_argument\("(--[a-z-]+)"', body)))
 
 
-def test_install_doc_names_every_init_flag():
-    """Cài sạch theo `docs/INSTALL.md` phải đủ để dùng `init` — cờ không có trong tài liệu là
-    cờ người cài không biết mà dùng, và `--mode`/`--yes` chính là hai cờ cứu phiên không có
-    terminal (CI, scheduled task) khỏi treo ở câu hỏi chế độ."""
-    doc = (ROOT / "docs" / "INSTALL.md").read_text(encoding="utf-8")
+@pytest.mark.parametrize("rel", ["GUIDE.vi.md", "GUIDE.md"])
+def test_install_doc_names_every_init_flag(rel):
+    """Cài sạch theo GUIDE mục 3 (chủ của cài tay từ SPR-23; trước đó là `docs/INSTALL.md`) phải
+    đủ để dùng `init` — cờ không có trong tài liệu là cờ người cài không biết mà dùng, và
+    `--mode`/`--yes` chính là hai cờ cứu phiên không có terminal (CI, scheduled task) khỏi treo ở
+    câu hỏi chế độ."""
+    doc = (ROOT / rel).read_text(encoding="utf-8")
     # Chỉ tính những dòng THẬT SỰ nói về lệnh init: `--yes` của `npx --yes` cũng là chuỗi
     # `--yes` trong file, và một cổng đếm chuỗi thô sẽ xanh trong khi tài liệu đã thiếu cờ.
     shown = "\n".join(ln for ln in doc.splitlines() if "video-studio init" in ln)
     # `--json` là cờ ra-máy-đọc, nói ở docs/CONTRACT.md chứ không phải tài liệu cài.
     missing = [f for f in _init_flags() if f != "--json" and f not in shown]
-    assert not missing, f"docs/INSTALL.md chưa nói tới cờ init: {missing}"
+    assert not missing, f"{rel} chưa nói tới cờ init: {missing}"
 
 
 def test_the_flag_reader_really_reads_the_parser():
