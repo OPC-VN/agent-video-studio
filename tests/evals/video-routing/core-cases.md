@@ -41,4 +41,4 @@ Not agent instructions. Bộ ca đo «agent vào đúng skill» cho RQ-081 (SC3)
 - SPR-24 (RQ-081) TK1: tạo bộ ca; mốc nền chấm theo cột lúc đó (hai skill storyboard còn là skill riêng, ở ca 2, 3, 4).
 - SPR-24 TK3: hai skill storyboard gộp thành reference `storyboard-general.md`, `storyboard-remix.md` của `video-routing`; ca 2, 3, 4 thay tên cũ bằng `video-routing`. Cột lúc đo nền ghi ở bằng chứng SPR-24 `evidence/baseline-routing.md`.
 - SPR-24 sau review: luật dừng ca 1 ghi rõ ngưỡng (nhiều hơn nền 1/3). Chưa đổi cột ca 2 (xem REPORT SPR-24, mục Cần quyết).
-- SPR-24 Cổng 2 (Đức «Ký, CO1 = A», 01/12/2026): ca 2 thêm `vlog-design` — bảng tình huống dẫn bài giảng trộn người + màn hình sang `vlog-design`. Số chính thức của SPR-24 giữ theo cột lúc đo (23 → 28/36); tính theo cột mới: 25 → 31/36. Từ SPR-25 chấm theo cột mới.
+- SPR-24 Cổng 2 (người dùng «Ký, CO1 = A», 01/12/2026): ca 2 thêm `vlog-design` — bảng tình huống dẫn bài giảng trộn người + màn hình sang `vlog-design`. Số chính thức của SPR-24 giữ theo cột lúc đo (23 → 28/36); tính theo cột mới: 25 → 31/36. Từ SPR-25 chấm theo cột mới.
