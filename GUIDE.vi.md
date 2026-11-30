@@ -4,7 +4,8 @@
 
 Repo này dựng video cho agent: từ một file spec JSON ra video bản tin 16:9 và short 9:16 bằng
 HyperFrames, có lồng tiếng qua repo giọng `agent-voice-studio`. Chạy trên Windows và macOS; bộ
-khung (lệnh, trạm, test) đã kiểm trên cả hai, render thật mới có số đo trên Windows.
+khung (lệnh, trạm, test) đã kiểm trên cả hai; render thật có số đo bài mẫu trên Windows và trên Mac,
+đều trước thay đổi GSAP cục bộ — chưa xác nhận bản hiện tại ([mục 3](#nền-tảng-cái-gì-đã-chạy-thật)).
 
 ## 1. Nhờ AI cài giúp
 
@@ -28,16 +29,23 @@ Tab chat của Claude Desktop không chạy được lệnh — dùng tab Code c
 
 ## 2. Chuẩn bị máy
 
-| Cần | Windows | macOS |
-|---|---|---|
-| Git | `winget install Git.Git` | `brew install git` |
-| Python ≥ 3.10 | python.org hoặc `winget install Python.Python.3.12` | `brew install python@3.12` |
-| Node ≥ 22 | `winget install OpenJS.NodeJS.LTS` | `brew install node` |
-| ffmpeg + ffprobe (có libfreetype + libass) | `winget install Gyan.FFmpeg` | `brew install ffmpeg-full` (keg-only, tự dò — không phải `ffmpeg` core) |
-| Font Inter | tải từ rsms.me/inter rồi Install | `brew install --cask font-inter` |
+| Cần | Vì sao | Windows | macOS |
+|---|---|---|---|
+| Git | clone repo | `winget install Git.Git` | `brew install git` |
+| Python ≥ 3.10 | chính package này | python.org hoặc `winget install Python.Python.3.12` | `brew install python@3.12` — rồi gọi đích danh `python3.12` |
+| Node ≥ 22 | HyperFrames chạy trên Node; mọi bản đang dùng đều khai `engines.node >= 22` | `winget install OpenJS.NodeJS.LTS` | `brew install node` |
+| ffmpeg + ffprobe (có libfreetype + libass) | ghép tiếng, chuẩn âm lượng, cắt đoạn, đốt phụ đề (`subtitles`), chữ (`drawtext`) — thiếu `ffprobe` là hỏng ở giữa chừng chứ không hỏng lúc bắt đầu | `winget install Gyan.FFmpeg` | `brew install ffmpeg-full` — keg-only, `video-studio` tự dò `/opt/homebrew/opt/ffmpeg-full/bin`; `brew install ffmpeg` (core) **thiếu** `drawtext`/`subtitles`, `doctor` báo `[WARN] ffmpeg-filters` |
+| Font Inter | stack chữ mặc định của template | tải từ rsms.me/inter rồi Install | `brew install --cask font-inter` |
 
-Công cụ không nằm trên PATH thì đặt `NODE_DIR` / `FFMPEG_DIR` trỏ tới thư mục chứa nó. Bảng lệnh
-cài chi tiết từng thứ cho từng hệ điều hành: [docs/INSTALL.md](docs/INSTALL.md#1-thứ-phải-có-trước).
+`doctor` nhận font Inter ở **font hệ thống hoặc kho font của HyperFrames**
+(`~/.cache/hyperframes/fonts/`) — máy đã render bằng HyperFrames một lần thì thường có sẵn, không
+phải cài lại.
+
+Công cụ không nằm trên PATH thì đặt `NODE_DIR` / `FFMPEG_DIR` (và `YTDLP_DIR` cho yt-dlp, chỉ
+`reference fetch` cần) trỏ tới thư mục chứa nó; font khác thì đặt `VIDEO_FONT`.
+
+Chromium headless của HyperFrames **tự tải về cache người dùng** ở lần chạy đầu
+(`~/.cache/hyperframes`); máy không có mạng lúc render thì xem mục 4.
 
 ## 3. Cài tay
 
@@ -85,6 +93,126 @@ Muốn đặt trạm ở chỗ khác (dùng chung giữa nhiều máy, hoặc re
 biến `VIDEO_STATION` trỏ thư mục đó, hoặc `video-studio init --station <thư mục>`. Hai chế độ và
 cách chọn: mục 6; cây thư mục của trạm: [docs/WORKSPACE.md](docs/WORKSPACE.md).
 
+### Cài vào venv nào
+
+Đây là câu hỏi quan trọng nhất của phần cài:
+
+| Bạn định làm gì | Cài vào đâu |
+|---|---|
+| Render **có lồng tiếng** (mọi template bản tin đều đọc lời dẫn) | **`.venv` của repo này** — clone `agent-voice-studio` cạnh repo này rồi `pip install -e "../agent-voice-studio[engine]"` vào chính `.venv` đó |
+| Chỉ render **câm**, hoặc chỉ dùng `init`/`doctor`/`edit` | `.venv` của repo này, không cần repo giọng |
+
+Lồng tiếng đi qua `import voice_studio` **trong cùng tiến trình**: model giọng nặng hàng GB, nạp
+một lần cho cả bài. Hai venv khác nhau thì không có đường nào để import, và lỗi sẽ hiện ra ở giữa
+lượt render chứ không phải lúc cài. Lệnh đầy đủ cho từng hệ điều hành — torch đúng phần cứng,
+`voice-studio init --yes`, tạo giọng mặc định — ở
+[INSTALL.md mục 5b](INSTALL.md#5b-lồng-tiếng-tuỳ-chọn-nặng--hỏi-trước). Cần **`-e`**: repo giọng
+tìm trạm của nó (`../agent-voice-studio/workspaces/`) qua bản clone.
+
+> **Ngoại lệ có chủ đích:** luật đẻ repo của hệ này nói "không dùng `pip install -e`". Ở đây
+> dùng, vì trạm giọng và trạm video là **hai bản clone sống động** phải cùng venv và còn được sửa
+> qua lại; cài bản wheel là mỗi lần sửa một lần đóng gói lại. Đổi lại: `video-studio update` chỉ
+> là `git pull --ff-only`, không bao giờ `clean`.
+
+### Phần phụ
+
+```
+pip install -e ".[voice]"   # lồng tiếng + render theo template (cần agent-voice-studio cùng venv)
+pip install -e ".[edit]"    # chỉnh footage: faster-whisper, pillow, numpy… (nặng)
+pip install -e ".[test]"    # chạy test
+```
+
+`[voice]` khai phụ thuộc `agent-voice-studio` **chưa có trên PyPI**: cài bản clone của repo giọng
+trước (`pip install -e "../agent-voice-studio[engine]"`, như bảng trên), rồi extras chỉ còn kiểm
+hộ bạn.
+
+### Dựng trạm: đủ các cờ của `init`
+
+```
+video-studio init                            # trình bảng hai lựa chọn rồi chờ bạn chọn
+video-studio init --yes                      # không hỏi: có OPCOS_WORKSPACES thì <biến>/video, không thì trạm trong repo
+video-studio init --mode separate            # chọn thẳng chế độ; thiếu đường trạm thì hỏi đường
+video-studio init --mode embedded --yes      # trạm trong repo, kể cả khi máy đặt OPCOS_WORKSPACES
+video-studio init --station <thư mục trạm>   # chỉ thẳng một trạm (= separate, không hỏi)
+video-studio init --non-interactive --yes    # CI / lịch chạy: không hỏi và không đoán
+video-studio init --dry-run                  # xem kế hoạch, không ghi gì
+video-studio init --station <trạm> --migrate # nhận trạm bố cục cũ (mục 7); --undo hoàn tác theo nhật ký
+```
+
+Luật chọn chế độ khi không có cờ, `.env` của chế độ `embedded`, thứ tự tìm trạm và khi nào `init`
+thoát mã 2: [docs/WORKSPACE.md](docs/WORKSPACE.md#hai-chế-độ-đặt-trạm).
+
+### Tuỳ chọn: bản `video-use` gốc cho việc chỉnh footage
+
+`video-studio edit` đã có bộ helper chưng cất sẵn trong repo — **không cần** bước này. Chỉ cài
+khi muốn bám bản upstream hoặc cần đường ASR có phân biệt người nói:
+
+```
+pwsh -File scripts/install-video-use.ps1        # Windows
+sh scripts/install-video-use.sh                 # macOS / Linux
+video-studio init --station <trạm>              # ghi lại vào station.json
+video-studio edit --footage <dir> --out <dir> --backend vendored
+```
+
+Máy có OpcOS: venv của video-use ở `$OPCOS_RUNTIME/venvs/agent-video-studio/video-use`, tạo bằng
+`install-video-use.ps1 -VenvOnly` (`install-video-use.sh --venv-only`; gọi `opcos-runtime ensure
+--repo-dir <repo>` theo `opcos-runtime.json` khi có công cụ). Gói được cài **sao chép**, không `-e`.
+Không có OpcOS: venv ở trong trạm như trước (`<trạm>/video-use/.venv`). Mã nguồn `video-use` vẫn
+clone trong trạm tới khi chuyển sang `plugins/vendor-video-use`. Chỉ khi máy có OpcOS, venv
+cài từ bản sao nên không ghi gì vào clone; không có OpcOS thì cài `-e` như cũ, có ghi vào clone.
+Gói của nhu cầu này (`package: "@source"` trong `opcos-runtime.json`) luôn đến từ `--source-dir
+venvs/video-use=<bản sao>` do `install-video-use` truyền; gọi `ensure` trần, không `--source-dir`, là sai (báo
+`RT_BAD_NEEDS`). `ensure` băm cây thư mục của bản sao (bỏ `.git`, `__pycache__`, `*.egg-info`) và không kiểm git, nên bản
+sao không mang `.git`; mã mới ở clone ⇒ băm đổi ⇒ cài lại (`--upgrade`). Công cụ `opcos-runtime` được tìm ở `$OPCOS_ROOT/system/operations/runtime/`
+trước, rồi `<cha của $OPCOS_RUNTIME>/system/operations/runtime/`. `-VenvOnly` không clone và không gọi git (cần clone `<trạm>/video-use` có sẵn); `-PrintPlan` chỉ in kế hoạch (`station=`, `venv=`, `clone=`, `installer=`) rồi thoát, không cài gì.
+Venv trên Windows có thêm `nvidia-cublas-cu12`, `nvidia-cuda-nvrtc-cu12`, `nvidia-cudnn-cu12` (cùng ghim trong
+`locks/video-use-windows.txt`); thiếu chúng thì bóc lời bằng GPU lặng lẽ rơi về CPU. Thứ tự tìm nơi đặt venv: `OPCOS_RUNTIME` → `OPCOS_ROOT/runtime` → `~/OpcOS/runtime` (khi có
+`~/OpcOS/paths.json`) → không có OpcOS.
+
+### macOS: những chỗ khác Windows
+
+1. **`python3` là 3.9** trên Mac mới (đi kèm Command Line Tools) — tạo venv bằng `python3.12`,
+   không bằng `python3`. Homebrew trên Apple Silicon nằm ở `/opt/homebrew/bin`, thư mục này phải có
+   trên `PATH`; Homebrew do người dùng tự cài theo brew.sh — agent không chạy lệnh cài đó thay họ.
+2. **Shell của agent không nạp `~/.zshrc`/`~/.zprofile`.** Biến môi trường hay `PATH` người dùng
+   đặt ở đó có thể vô hình với agent; kiểm bằng `zsh -lic 'echo $TÊN_BIẾN'` (hoặc `$PATH`) thay vì
+   `echo` trong shell của agent. Người dùng embedded không cần biến nào — `workspaces/` tự phân giải.
+3. **Không có PowerShell mặc định** — ba file `scripts/*.ps1` là vỏ tiện cho Windows; trên
+   macOS gọi thẳng `video-studio …` (bản cài video-use dùng `scripts/install-video-use.sh`).
+4. **Chromium ghim theo bản engine** chưa có sẵn trong cache ⇒ chạy
+   `npx --yes hyperframes@<bản ghim> browser ensure` một lần (cần mạng). Repo không có lệnh
+   con `browser` nào; `doctor` in đúng lệnh `npx` với bản đang ghim.
+5. **Bóc lời tại máy chạy CPU** (không có CUDA): chậm hơn nhiều. Dùng model nhỏ hơn bằng biến
+   `VIDEO_WHISPER_MODEL=medium` nếu chỉ cần mốc thời gian để cắt.
+
+### Nền tảng: cái gì đã chạy thật
+
+| Nền tảng | Bộ khung (CLI, trạm, test) | Render thật |
+|---|---|---|
+| Windows | đã chạy thật | đã chạy thật (số đo bài mẫu `news-mini` 29/09/2026, trước thay đổi GSAP cục bộ); chưa xác nhận bản hiện tại |
+| macOS (Apple Silicon) | CI chạy mỗi lần đẩy mã: cài gói + toàn bộ test | **bài mẫu `news-mini` đã chạy thật trước thay đổi GSAP cục bộ** (Mac mini M1, 30/09/2026, số đo ở `samples/news-mini/EXPECTED.md`); chưa xác nhận bản hiện tại. CI **cố ý** không cài Node, HyperFrames, ffmpeg hay model. Bản HyperFrames đang ghim (0.8.54) chưa dựng bài `topstory` thật nào |
+| Linux | CI chạy cổng đối chiếu skill với `upstream.json` | **chưa kiểm** |
+
+Thứ đã được chứng minh trên mọi nền tảng là **bộ khung**: lệnh chạy, trạm dựng đúng, hợp đồng gọi
+và mã thoát giữ nguyên. Trên Mac, các chỗ ở mục trên là chỗ dễ vấp nhất — chạy `browser ensure`
+(dạng `npx` ở trên) một lần rồi `doctor --json` trước khi tin vào bất cứ lịch chạy nào.
+
+### Gỡ
+
+```
+video-studio uninstall --dry-run     # xem trước sẽ gỡ gì
+video-studio uninstall               # gỡ phần bộ cài đã đặt
+pip uninstall agent-video-studio     # rồi mới gỡ package
+```
+
+`uninstall` chỉ gỡ thứ `init` đã đặt vào: `studio.local.json`, skill mà bản trước 0.2.0 đã chép
+vào trạm (bản bạn đã sửa thì giữ), `.env` nếu còn y hệt `.env.example`, và hook `pre-commit` do
+chính nó cài. Thứ bị gỡ được **dời** vào `<trạm>/.video-studio/runs/<id>/prev/`, không xoá thẳng;
+cài lại chỉ cần `video-studio init`.
+
+Trạm **không bị đụng tới**: nó là dữ liệu của bạn. Muốn xoá thì xoá thư mục trạm — sau khi đã
+`video-studio backup --out <file>.zip`.
+
 ## 4. Đọc kết quả `doctor`
 
 Mỗi dòng là một thứ đã kiểm. Mã thoát nói việc cần làm tiếp:
@@ -94,6 +222,13 @@ Mỗi dòng là một thứ đã kiểm. Mã thoát nói việc cần làm tiế
 | `0` | Dùng được (có thể kèm cảnh báo) | Sang bài mẫu |
 | `2` | Cấu hình sai | Đọc dòng lỗi, sửa cấu hình — cài thêm không chữa được |
 | `3` | Còn thiếu công cụ hoặc trạm | Làm theo dòng `→` dưới mỗi lỗi |
+
+Mỗi dòng mang một trong bốn nhãn: `PASS` (đã kiểm, đạt) · `WARN` (thiếu phần tuỳ chọn, không
+chặn) · `FAIL` (hỏng, mã ≠ 0) · `NOT_CHECKED` (**chưa kiểm được** — không mạng, thiếu thứ đứng
+trước, hoặc việc doctor không bao giờ tự làm). `NOT_CHECKED` không phải lỗi cài, nhưng cũng không
+phải xác nhận: dòng `render` luôn ở mức này, vì chỉ một lần dựng bài mẫu (mục 5) mới chứng minh
+được cả chuỗi. Trong `doctor --json`, các dòng đó nằm ở danh sách `not_checked`; `--offline` khi
+không được gọi mạng.
 
 Chromium của HyperFrames tải về lần đầu render; máy không có mạng lúc render thì chạy trước
 `npx --yes hyperframes@<bản ghim> browser ensure` — đúng lệnh `doctor` in ra. Muốn tắt telemetry
@@ -116,7 +251,9 @@ video-studio libs status
 ```
 
 Không có `--yes`, `fetch` chỉ in kế hoạch rồi thoát mã 2, không tự hỏi hoặc tải. Thiếu GSAP
-thì doctor báo WARN và render bản tin dừng mã 3; file lệch hash bị từ chối.
+thì doctor báo WARN và render bản tin dừng mã 3; file không đọc an toàn hoặc lệch hash bị doctor báo
+FAIL và từ chối sử dụng. GSAP không còn tải từ CDN khi render; HyperFrames, Chromium hoặc media vẫn có
+thể cần mạng.
 
 Lồng tiếng cần repo giọng `agent-voice-studio` clone **cạnh** repo này, cài `[engine]` vào
 **chính `.venv` của repo này**, cộng một giọng mặc định — lệnh cho từng hệ điều hành ở
@@ -140,15 +277,10 @@ Chưa có repo giọng thì lệnh dừng mã 3 kèm lệnh cài — đó là k�
   public của chính bạn. Đặt biến `VIDEO_STATION` trỏ vào trạm để mọi công cụ khác thấy.
 
 Trạm **đã được chọn** từ trước — biến `VIDEO_STATION`, hoặc lựa chọn `separate` đã ghi trong
-`studio.local.json` — thì `init` dùng tiếp như cũ, không hỏi. `--yes` không bao giờ hỏi. Máy đặt
-`OPCOS_WORKSPACES` thì `--yes` (và mọi lần chạy không người: pipe, `--non-interactive`) ra `<biến>/video`;
-chạy tương tác thì có đúng một câu (Enter nhận `<biến>/video`, hoặc gõ đường khác). Máy không đặt biến
-thì `--yes` ra `<repo>/workspaces`, còn `--non-interactive` thiếu `--yes`/`--mode` thì thoát mã 2. Muốn
-giữ trạm trong repo trên máy có `OPCOS_WORKSPACES`: `init --mode embedded --yes`. Trạm nhúng đã có dữ
-liệu mà chưa ghi lựa chọn thì thắng biến: được giữ (có người thì hỏi một câu "giữ hay chuyển"; gõ
-`chuyen` để dời vào `<biến>/video`). Trạm `<repo>/workspace` (số ít) của bản cũ vẫn được nhận, kèm một
-dòng nhắc đổi tên thành `workspaces`. Trỏ vào trạm khác thì dùng `init --station DIR` (hoặc
-`--migrate` với bố cục cũ).
+`studio.local.json` — thì `init` dùng tiếp như cũ, không hỏi; `--yes` không bao giờ hỏi. Luật đủ
+cho mọi trường hợp khác (máy đặt `OPCOS_WORKSPACES`, chạy không người, trạm nhúng đã có dữ liệu,
+trạm `workspace` số ít của bản cũ) và cây thư mục của trạm:
+[docs/WORKSPACE.md](docs/WORKSPACE.md#hai-chế-độ-đặt-trạm).
 
 ## 7. Nhận một trạm có sẵn
 
@@ -156,7 +288,8 @@ Trạm bố cục cũ (thư mục `news/`, `topstory/` nằm ngay ở gốc) chu
 
 1. `video-studio init --station <trạm> --migrate --dry-run` — đọc kế hoạch: dời gì, ghim gì, không
    đụng gì.
-2. Đồng ý thì chạy lại, bỏ `--dry-run`. Đóng trình duyệt/preview đang mở file trong trạm trước.
+2. Đồng ý thì chạy lại, bỏ `--dry-run`, ngoài giờ lịch render. Đóng trình duyệt/preview đang mở file trong trạm trước
+   (Windows không cho dời thư mục đang bị giữ).
 3. Không ưng: `video-studio init --station <trạm> --undo`.
 
 ## 8. Bản HyperFrames
@@ -176,8 +309,8 @@ Bản dùng để render luôn là một bản cụ thể (`HYPERFRAMES_VERSION`
 Muốn soi trước khi render: `video-studio preview --project <tên>` (Ctrl+C để dừng).
 
 Lồng tiếng cần **repo giọng (`agent-voice-studio`, clone cạnh repo này) cài `[engine]` vào chính
-`.venv` của repo này**, cộng một giọng mặc định — xem `INSTALL.md` mục 5b và `docs/INSTALL.md` mục
-"cài vào venv nào", đó là chỗ hay sai nhất.
+`.venv` của repo này**, cộng một giọng mặc định — xem `INSTALL.md` mục 5b và
+[mục 3 «Cài vào venv nào»](#cài-vào-venv-nào), đó là chỗ hay sai nhất.
 
 ## 10. Cập nhật, sao lưu, giữ đồ an toàn
 

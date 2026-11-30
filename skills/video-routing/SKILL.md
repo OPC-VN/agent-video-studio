@@ -63,6 +63,7 @@ Nhân vật hoặc vật nét mực chuyển động thủ tục, tua được: 
 ## Bước 2 — trạm: `video-studio init`
 
 Trước khi chọn trạm, cài, di trú hoặc tra lệnh, đọc [trạm và bảng lệnh](references/station-and-commands.md).
+Chi tiết từng lệnh, tiền kiểm, biến môi trường, chỗ hay hỏng: [cli-guide](references/cli-guide.md).
 Trên máy có `OPCOS_WORKSPACES`, `--mode embedded --yes` chọn trạm trong repo.
 
 ## Bước 3 — chọn đúng việc

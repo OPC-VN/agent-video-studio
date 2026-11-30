@@ -8,13 +8,13 @@ This page lists the deeper documents in the `docs/` folder; they are written in 
 
 ## Installation and the station
 
-- [INSTALL.md](INSTALL.md) — Node, ffmpeg, fonts, **which venv to install into**, and the extras for narration and footage editing.
+- [Install by hand](../GUIDE.md#3-install-by-hand) — the guide's section 3: Node, ffmpeg, fonts, **which venv to install into**, the extras, macOS notes, uninstalling.
 - [WORKSPACE.md](WORKSPACE.md) — what the station holds, the two install modes (embedded, separate), which folders are safe to delete, what a backup contains.
 - [Install page for users](install/index.html) — the web version of the AI install prompt and the `doctor` reading table.
 
 ## Use and integration
 
-- [AGENT_VIDEO_GUIDE.md](AGENT_VIDEO_GUIDE.md) — how an agent drives the whole flow: check the machine, set up a station, render from a spec, narrate, preview, edit footage.
+- [cli-guide.md](../skills/video-routing/references/cli-guide.md) — part of the `video-routing` skill: how an agent drives the whole flow: check the machine, set up a station, render from a spec, narrate, preview, edit footage.
 - [CONTRACT.md](CONTRACT.md) — the spec schema, the calling contract and exit codes for pipelines and other agents.
 - [reference-to-remix.md](reference-to-remix.md) — from a reference video to a new one built from your own material.
 

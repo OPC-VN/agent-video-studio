@@ -11,7 +11,7 @@ Engine dựng video cho agent: composition HTML/CSS/GSAP được
 [HyperFrames](https://github.com/heygen-com/hyperframes) render ra MP4, bọc trong một package
 Python cài được với một lệnh duy nhất, `video-studio`.
 
-> **Trạng thái: v0.8.2.** Bản này có bố cục trạm, lệnh kiểm máy, công cụ di trú,
+> **Trạng thái: v0.12.0.** Bản này có bố cục trạm, lệnh kiểm máy, công cụ di trú,
 > họ template bản tin, lồng tiếng, xem trước, chỉnh footage, và `export` / `import` để mang dữ
 > liệu trạm sang máy khác, cùng tính năng cleanup video local. Mọi lệnh trong bảng dưới đều đã có mã thật.
 
@@ -111,38 +111,18 @@ Kết thúc bằng bản tóm tắt: đường dẫn repo, trạm, từng dòng 
 cần làm tiếp.
 ```
 
-Hoặc tự cài ([GUIDE.vi.md](GUIDE.vi.md#3-cài-tay) có lệnh đúng cho Windows và macOS):
-
-```bash
-git clone https://github.com/OPC-VN/agent-video-studio
-cd agent-video-studio
-python3.12 -m venv .venv && . .venv/bin/activate   # Windows: py -3 -m venv .venv; .venv\Scripts\activate
-pip install -e ".[test]"
-video-studio init            # trình bảng hai lựa chọn rồi chờ bạn chọn; --station DIR = separate
-video-studio doctor          # sau init: chưa có trạm thì doctor mã 3, đúng thiết kế
-```
-
-Khi cần người chọn, `init` **trình bảng lựa chọn**, chứ không hỏi trống: `embedded` (trạm ở `<repo>/workspaces/`,
-biến cấu hình ở `<repo>/.env`) là **khuyến nghị** — khi máy chưa đặt `OPCOS_WORKSPACES`, bấm Enter là
-xong, không phải đặt biến môi trường nào, và `init` chép sẵn `.env.example` thành `.env` cho bạn điền.
-Chọn `separate` khi bạn dùng nhiều máy, rành kỹ thuật, hoặc repo này là bản public của chính bạn.
-Không có ai trả lời (CI, lịch chạy) và máy chưa đặt `OPCOS_WORKSPACES` thì `init` in bảng đó ra rồi
-**thoát mã 2 mà chưa ghi byte nào** — agent cài phải đưa bảng cho người dùng xem, không tự chọn im
-lặng. Máy đã đặt `OPCOS_WORKSPACES` thì chỗ đặt đã biết: `--yes` hay chạy không người dựng trạm
-`<biến>/video`.
-
-HyperFrames không phải phụ thuộc Python: nó chạy qua `npx hyperframes@$HYPERFRAMES_VERSION`,
-luôn là một bản cụ thể (không bao giờ `latest`).
-
-Hướng dẫn từng bước cho người dùng: [GUIDE.vi.md](GUIDE.vi.md).
+**Hoặc tự cài:** [GUIDE.vi.md mục 3](GUIDE.vi.md#3-cài-tay) có lệnh đúng cho Windows và macOS, cài
+vào venv nào, phần phụ và cách gỡ. `video-studio init` đặt trạm trong repo (`embedded`, khuyến
+nghị) trừ khi máy đặt `OPCOS_WORKSPACES`, biến `VIDEO_STATION` hay lựa chọn đã ghi, hoặc bạn truyền
+`--station`; luật đủ ở
+[docs/WORKSPACE.md](docs/WORKSPACE.md).
 
 ## Tài liệu
 
 - [Trang giới thiệu](https://ducnguyen.vn/agent-video-studio/) — nó làm gì, cài thế nào, quy tắc.
-- [GUIDE.vi.md](GUIDE.vi.md) — bước đầu trên Windows hoặc macOS, bài mẫu nên dựng trước, và cách dùng hằng ngày.
-- [docs/INSTALL.md](docs/INSTALL.md) — Node, ffmpeg, font, và **cài vào venv nào**.
+- [GUIDE.vi.md](GUIDE.vi.md) — cài tay trên Windows hoặc macOS (Node, ffmpeg, font, **cài vào venv nào**), bài mẫu nên dựng trước, và cách dùng hằng ngày.
 - [docs/WORKSPACE.md](docs/WORKSPACE.md) — trạm, hai chế độ cài, thứ gì xoá được.
-- [docs/AGENT_VIDEO_GUIDE.md](docs/AGENT_VIDEO_GUIDE.md) — agent lái trọn quy trình thế nào.
+- [skills/video-routing/references/cli-guide.md](skills/video-routing/references/cli-guide.md) — agent lái trọn quy trình thế nào (thuộc skill `video-routing`).
 - [docs/CONTRACT.md](docs/CONTRACT.md) — khuôn spec và hợp đồng gọi.
 - [docs/THEME-LIBRARY.md](docs/THEME-LIBRARY.md) — thư viện layout + luật cứng khi render.
 - [CHANGELOG.md](CHANGELOG.md) — mỗi bản phát hành đổi gì.

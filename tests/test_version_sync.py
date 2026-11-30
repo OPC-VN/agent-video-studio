@@ -1,8 +1,8 @@
 """Một số phiên bản cho mọi nơi khai phiên bản, và nhật ký thay đổi nói đúng số đó.
 
-Bump phiên bản phải đổi đủ năm chỗ cùng lúc (`pyproject.toml`, `video_studio/__init__.py`, hai
-manifest Claude, một manifest Codex); lệch một chỗ thì marketplace, gói Python và ghi chú phát
-hành nói ba phiên bản khác nhau. `CHANGELOG.md` có thể mở đầu bằng mục **Chưa phát hành**;
+Bump phiên bản phải đổi đủ mọi chỗ cùng lúc (`pyproject.toml`, `video_studio/__init__.py`,
+`plugin.json` gốc, hai manifest Claude, một manifest Codex); lệch một chỗ thì marketplace, gói
+Python và ghi chú phát hành nói ba phiên bản khác nhau. `CHANGELOG.md` có thể mở đầu bằng mục **Chưa phát hành**;
 mục CÓ SỐ đầu tiên phải là bản đang khai.
 """
 import json
@@ -28,8 +28,13 @@ def manifest_versions():
     found["video_studio/__init__.py"] = m.group(1) if m else None
     found[".claude-plugin/plugin.json"] = json.loads(_read(".claude-plugin/plugin.json")).get("version")
     found[".codex-plugin/plugin.json"] = json.loads(_read(".codex-plugin/plugin.json")).get("version")
+    # plugin.json ở gốc: bộ cài OpcOS nhận repo qua file này (opcos.psm1); trước SPR-23 lệch không ai báo.
+    found["plugin.json"] = json.loads(_read("plugin.json")).get("version")
     for p in json.loads(_read(".claude-plugin/marketplace.json")).get("plugins", []):
         found[f".claude-plugin/marketplace.json#{p.get('name')}"] = p.get("version")
+    # marketplace Codex cũng khai version (bump 0.12.0 ở SPR-23 chạm cả nó).
+    for p in json.loads(_read(".codex-plugin/marketplace.json")).get("plugins", []):
+        found[f".codex-plugin/marketplace.json#{p.get('name')}"] = p.get("version")
     return found
 
 
