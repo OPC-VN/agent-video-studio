@@ -90,7 +90,7 @@ Nhật ký 2 s **không thấy cơ chế chuyển** (blur 0.1 s, người co th�
 - Kiểm trước khi giao:
   - mã: mọi `XX-NN` được nhắc đều có định nghĩa (grep tiêu đề hoặc dòng in đậm);
   - danh tính: grep tên kênh/người/sản phẩm của bộ mẫu và đường dẫn máy; chạy `tests/test_no_identity_leak.py`;
-  - repo: `python scripts/build_host_adapters.py`, `python scripts/skill_counts.py --check`, `python -m pytest -q`;
+  - repo: `python scripts/skill_counts.py --check`, `python -m pytest -q`;
   - skill: `studio.py validate <skill> --require-evals` (skill `create-skill` của OpcOS).
 
 ## Lần sau làm gọn hơn

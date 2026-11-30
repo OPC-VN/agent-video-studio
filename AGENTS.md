@@ -19,11 +19,10 @@ vào phần mã được Git theo dõi — `tests/test_no_identity_leak.py` bắ
 Mọi thứ khác đi vào trạm: project đang dựng, spec và `brand.json` thật, footage, nháp, file render.
 
 Skill: nguồn DUY NHẤT là `skills/` trong repo, và skill **không** được chép vào trạm. Host thấy
-skill qua adapter `.claude/skills/<tên>/SKILL.md` và `.agents/skills/<tên>/SKILL.md` ở gốc repo —
-mỗi adapter chỉ mang `name` + `description` và trỏ về skill gốc. Thêm, xoá hay đổi mô tả skill thì
-chạy `python scripts/build_host_adapters.py` rồi commit cả adapter; `tests/test_host_adapters.py`
-đỏ khi adapter lệch nguồn. Trạm đời cũ còn bản chép thì `video-studio init --station DIR --migrate`
-gỡ chúng (có nhật ký, `--undo` trả về).
+skill qua manifest plugin (`.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` khai
+`"skills": "./skills/"`); Antigravity qua bộ cài OpcOS. Skill phẳng một cấp `skills/<tên>/SKILL.md`;
+không tạo `.claude/skills/`, `.agents/skills/` hay bản chép skill nào khác. Trạm đời cũ còn bản chép
+thì `video-studio init --station DIR --migrate` gỡ chúng (có nhật ký, `--undo` trả về).
 
 ## 1. Repo này là gì
 
@@ -36,11 +35,10 @@ cho agent. Bản tin 16:9 + short 9:16 từ một spec JSON, lồng tiếng qua 
 agent-video-studio/
 ├─ video_studio/          package: CLI, trạm, doctor, render, edit, narrate, uninstall
 │  └─ templates/news/        họ template bản tin (news, news-weekly, topstory, repo-today)
-├─ skills/                skill của repo và skill chưng cất từ HyperFrames trong skills/hyperframes/ (số đếm: `python scripts/skill_counts.py --check`)
+├─ skills/                skill của repo và 21 skill chưng cất từ HyperFrames (ghi nguồn ở `upstream.json`) (số đếm: `python scripts/skill_counts.py --check`)
 ├─ templates/             seed project HyperFrames + cây mẫu của một trạm mới
 ├─ samples/news-mini/     bài mẫu + kết quả kỳ vọng (EXPECTED.md)
-├─ .claude/skills/ · .agents/skills/   adapter host trỏ về skills/ (sinh, không sửa tay)
-├─ scripts/               vỏ tiện ích (.ps1 cho Windows, .sh cho macOS), build_host_adapters.py
+├─ scripts/               vỏ tiện ích (.ps1 cho Windows, .sh cho macOS)
 ├─ tests/ · .github/      pytest, CI Windows + macOS
 ├─ docs/                  tài liệu + trang giới thiệu (GitHub Pages)
 ├─ .claude-plugin/ · .codex-plugin/   manifest plugin
@@ -91,7 +89,7 @@ mẫu `samples/news-mini/` nếu máy có đủ công cụ render.
 
 | Host | File hướng dẫn | Skill | Ghi chú |
 |---|---|---|---|
-| Claude Code | `.claude/CLAUDE.md` (`@../AGENTS.md`) → trỏ về đây | adapter `.claude/skills/` ở gốc repo → `skills/` | [GUIDE.vi.md › Claude Code](GUIDE.vi.md#claude-code) |
-| Codex CLI / desktop | `AGENTS.md` (file này) | adapter `.agents/skills/` ở gốc repo → `skills/` | [GUIDE.vi.md › Codex](GUIDE.vi.md#codex) |
-| Antigravity | `GEMINI.md` → trỏ về đây | adapter `.agents/skills/` ở gốc repo → `skills/` | [GUIDE.vi.md › Antigravity](GUIDE.vi.md#google-antigravity) |
+| Claude Code | `.claude/CLAUDE.md` (`@../AGENTS.md`) → trỏ về đây | plugin (manifest) → `skills/` | [GUIDE.vi.md › Claude Code](GUIDE.vi.md#claude-code) |
+| Codex CLI / desktop | `AGENTS.md` (file này) | plugin (manifest) → `skills/` | [GUIDE.vi.md › Codex](GUIDE.vi.md#codex) |
+| Antigravity | `GEMINI.md` → trỏ về đây | bộ cài OpcOS → `skills/` | [GUIDE.vi.md › Antigravity](GUIDE.vi.md#google-antigravity) |
 | Claude Desktop (tab chat) | — | — | Không chạy được lệnh; [GUIDE.vi.md › Claude Desktop](GUIDE.vi.md#claude-desktop-tab-chat) |

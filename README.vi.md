@@ -172,13 +172,13 @@ harness đọc để định tuyến. Không file nhị phân nào của upstrea
 đây, và thư mục `references/` của upstream cũng không. Bản nguồn đã ghim của từng skill nằm ở
 [`upstream.json`](upstream.json); `video-studio doctor` đối chiếu sổ đó với cây trên đĩa.
 
-Skill **không** được chép vào trạm. Gốc repo có một adapter nhỏ cho mỗi skill ở `.claude/skills/`
-(Claude Code) và `.agents/skills/` (Codex, Antigravity): adapter chỉ mang `name` + `description`
-của skill và trỏ agent về bản gốc trong `skills/`. Mở thư mục repo trong host là thấy đủ 40 skill;
-`git pull` là có nội dung skill mới. Thêm, xoá hay đổi mô tả skill thì chạy
-`python scripts/build_host_adapters.py`; `tests/test_host_adapters.py` đỏ khi adapter lệch nguồn.
-Trạm dựng bằng bản cũ còn bản chép cùng `skills-lock.json`: `init --station DIR --migrate` **gỡ**
-chúng — bản cũ được lưu vào nhật ký của lần init nên `init --undo` trả lại được.
+Skill **không** được chép vào trạm. Mỗi skill nằm phẳng một cấp ở `skills/<tên>/SKILL.md`, và host
+đọc qua manifest plugin (`.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` khai
+`"skills": "./skills/"`). Cài plugin là host thấy đủ 40 skill dưới tên `agent-video-studio:<tên>`;
+chưa cài thì bảo agent đọc `skills/video-routing/SKILL.md`. Repo không giữ bản chép skill thứ hai —
+không `.claude/skills/`, không `.agents/skills/`. Trạm dựng bằng bản cũ còn bản chép cùng
+`skills-lock.json`: `init --station DIR --migrate` **gỡ** chúng — bản cũ được lưu vào nhật ký của
+lần init nên `init --undo` trả lại được.
 
 ## Quy tắc
 

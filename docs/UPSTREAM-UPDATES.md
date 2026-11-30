@@ -41,7 +41,7 @@ này đã được so với commit mới.
 5. **Triển khai và review.** Sửa phần tối thiểu trong nhánh riêng, giữ attribution hiện có;
    không thay nguồn video-use của helper edit chỉ vì bổ sung ý tưởng từ Hypit. Review độc lập
    và xử lý hết finding Chặn/Phải sửa trước khi nghiệm thu.
-6. **Kiểm đúng ảnh hưởng.** Routing: eval brief và host adapters. Cache: bytes/settings/model,
+6. **Kiểm đúng ảnh hưởng.** Routing: eval brief và danh mục skill của plugin. Cache: bytes/settings/model,
    output hỏng, bảo toàn cache cũ, concurrency/path. Caption: số/viết tắt, chữ hiển thị, anchors
    và monotonic timing. Thay hình/âm thanh: render mẫu có media thật rồi xem/nghe; không dùng
    contact sheet hoặc test giả để nhận toàn video đạt. Đổi engine pin cần render hồi quy riêng.

@@ -122,8 +122,8 @@ cài cùng venv **đã được chọn** (`studio.local.json` hoặc `workspaces
 Thư mục KHÁC ở gốc trạm (dự án riêng, bản vendored, nhạc, log cũ) **engine không bao giờ chạm
 tới** — `init` có một danh sách cho phép và một rào chắn trong mã để chặn cả lỗi lập trình.
 
-**Skill không nằm ở trạm.** Host đọc skill từ repo qua adapter `.claude/skills/` và
-`.agents/skills/` ở gốc repo (mỗi adapter trỏ về `skills/…/SKILL.md`). Trạm dựng bằng bản trước
+**Skill không nằm ở trạm.** Host đọc skill từ `skills/<tên>/SKILL.md` của repo qua plugin (manifest
+`.claude-plugin/`, `.codex-plugin/`); repo không có bản chép skill nào khác. Trạm dựng bằng bản trước
 0.2.0 còn bản chép ở `<trạm>/.claude/skills`, `<trạm>/.agents/skills` cùng `skills-lock.json`:
 `video-studio init --station <trạm> --migrate` gỡ chúng — chỉ skill trùng tên repo hoặc có trong
 `skills-lock.json`, skill riêng của bạn giữ nguyên — và dời bản cũ vào `.video-studio/runs/<id>/prev/`

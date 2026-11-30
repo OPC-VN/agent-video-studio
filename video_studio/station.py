@@ -8,8 +8,8 @@
     video-studio init --station DIR --undo          đảo lần init gần nhất theo nhật ký
 
 TRẠM là nơi chứa những gì của riêng người dùng (project đang dựng, seed, nháp, cache); repo
-chứa mã và skill. Skill KHÔNG được chép vào trạm: host đọc chúng từ repo qua adapter
-`.claude/skills` / `.agents/skills` ở gốc repo. Hai chế độ cài (F17):
+chứa mã và skill. Skill KHÔNG được chép vào trạm: host đọc chúng từ `skills/` của repo qua
+manifest plugin. Hai chế độ cài (F17):
 
     embedded   trạm = <repo>/workspaces/ (gitignore) — "mở một folder là thấy hết"; thư mục gốc
                cùng tên `workspaces` với khi cài cùng OpcOS (`<OPCOS_WORKSPACES>/video`), chỉ khác
@@ -593,9 +593,8 @@ def build_plan(st, mode, migrate, version):
         else:
             notes.append("repo chưa có templates/_seed/ — chưa dựng demo/ (seed project HyperFrames)")
 
-    # 5. skill KHÔNG ở trạm. Host đọc skill từ repo qua adapter `.claude/skills` và
-    # `.agents/skills` ở gốc repo (sinh bởi `scripts/build_host_adapters.py`) — một nguồn sự
-    # thật, `git pull` là thấy bản mới. Trạm đời cũ còn bản chép thì `--migrate` gỡ: skill trùng
+    # 5. skill KHÔNG ở trạm. Host đọc skill từ `skills/` của repo qua manifest plugin — một
+    # nguồn sự thật, không bản chép nào khác. Trạm đời cũ còn bản chép thì `--migrate` gỡ: skill trùng
     # tên repo, skill mà `skills-lock.json` kê (bộ cài skill đã đặt), rồi chính file khoá. Skill
     # riêng của người dùng (không trong repo, không trong khoá) để nguyên. Gỡ = dời vào `prev/`
     # của nhật ký, `--undo` trả lại từng byte.

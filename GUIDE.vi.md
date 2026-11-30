@@ -222,19 +222,18 @@ nhất: dán prompt ở mục 1 (bản gốc trong [INSTALL.md](INSTALL.md#promp
 ### Host thấy skill bằng cách nào
 
 Nguồn duy nhất của 40 skill là [`skills/`](skills/) trong repo; **không** có bản chép nào trong
-trạm. Có ba đường, mức kiểm khác nhau — nói thẳng để bạn không tưởng một đường chưa ai thử là đã
-chạy:
+trạm. Mỗi skill nằm phẳng một cấp ở `skills/<tên>/SKILL.md`. Có hai đường, mức kiểm khác nhau —
+nói thẳng để bạn không tưởng một đường chưa ai thử là đã chạy:
 
 | Đường | Cách | Trạng thái |
 |---|---|---|
-| Adapter ở gốc repo | Mở **thư mục repo** trong host. `.claude/skills/<tên>/SKILL.md` (Claude Code) và `.agents/skills/<tên>/SKILL.md` (Codex, Antigravity) chỉ mang `name` + `description` và trỏ agent về skill gốc trong `skills/` | Cùng khuôn đang dùng ở repo dữ liệu anh em; lượt nạp trên từng host thật của repo này chưa được ghi lại |
-| Đọc thẳng từ repo | Bảo agent: "đọc `skills/video-routing/SKILL.md` rồi làm theo" | Chạy với mọi host đọc được file — đường dự phòng khi host không tự thấy adapter |
-| Manifest plugin | `.claude-plugin/` và `.codex-plugin/` ở gốc repo | **Chưa kiểm** trên host thật |
+| **Cài plugin** (cách chính) | Manifest `.claude-plugin/plugin.json` và `.codex-plugin/plugin.json` khai `"skills": "./skills/"`. Claude Code: `claude plugin marketplace add <thư mục repo>` rồi `claude plugin install agent-video-studio@agent-video-studio`. Skill hiện dưới tên `agent-video-studio:<tên>` | Claude Code: nạp plugin từ thư mục repo thấy mọi skill dưới tên `agent-video-studio:<tên>`. Codex và Antigravity (qua bộ cài OpcOS): **chưa kiểm** trên bản cài thật |
+| Đọc thẳng từ repo (dự phòng) | Bảo agent: "đọc `skills/video-routing/SKILL.md` rồi làm theo" | Chạy với mọi host đọc được file — dùng khi chưa cài plugin |
 
-Adapter do `python scripts/build_host_adapters.py` sinh từ `skills/`; `--check` báo lệch và
-`tests/test_host_adapters.py` đỏ khi quên sinh lại. Sau `git pull`, mở lại host để đọc nội dung
-skill mới. Trạm dựng bằng bản trước 0.2.0 còn bản chép cũ: `video-studio init --station <trạm>
---migrate` gỡ chúng (có nhật ký, `--undo` trả về).
+Repo không có `.claude/skills/` hay `.agents/skills/`: mở thư mục repo mà **chưa cài plugin** thì
+host không tự thấy skill — cài plugin hoặc dùng đường dự phòng. Sau `git pull`, cài lại hay cập nhật
+plugin rồi mở lại host để đọc nội dung skill mới. Trạm dựng bằng bản trước 0.2.0 còn bản chép cũ:
+`video-studio init --station <trạm> --migrate` gỡ chúng (có nhật ký, `--undo` trả về).
 
 ### Không có cấu hình host nào bị sửa
 
@@ -253,9 +252,8 @@ bằng dòng `@../AGENTS.md` (đường tính từ file chứa dòng `@`) — ra
 video nằm ở đó. Mở **thư mục repo** làm thư mục làm việc.
 
 **Skill:** cách chắc chắn là bảo Claude "đọc `skills/video-routing/SKILL.md` rồi làm theo" — skill
-định tuyến chỉ sang skill còn lại. Khi mở thư mục repo, Claude Code còn thấy adapter
-`.claude/skills/` ở gốc repo, trỏ về từng skill gốc ([cách hoạt động](#host-thấy-skill-bằng-cách-nào)).
-Manifest `.claude-plugin/` có trong repo nhưng chưa kiểm trên Claude Code thật.
+định tuyến chỉ sang skill còn lại. Cài plugin thì Claude Code thấy mọi skill dưới tên
+`agent-video-studio:<tên>` ([cách hoạt động](#host-thấy-skill-bằng-cách-nào)).
 
 **Kiểm sau khi cài:** nhờ Claude chạy `video-studio doctor` và chép nguyên các dòng. `render` luôn
 `NOT_CHECKED` cho tới khi dựng bài mẫu [`samples/news-mini`](samples/news-mini/EXPECTED.md).
@@ -275,10 +273,9 @@ HyperFrames tải Chromium) hoặc chặn ghi ra ngoài thư mục project (tr�
 **không** đổi thiết lập sandbox để lách: đưa đúng lệnh cho người dùng tự chạy trong terminal
 thường rồi dán kết quả lại. Trạm mặc định `workspaces/` nằm trong repo nên không cần ghi ra ngoài.
 
-**Skill:** cách chắc chắn là bảo Codex "đọc `skills/video-routing/SKILL.md` rồi làm theo". Khi mở
-thư mục repo, Codex còn thấy adapter `.agents/skills/` ở gốc repo, trỏ về từng skill gốc
-([cách hoạt động](#host-thấy-skill-bằng-cách-nào)). Manifest `.codex-plugin/` có trong repo nhưng
-chưa kiểm trên Codex thật.
+**Skill:** cách chắc chắn là bảo Codex "đọc `skills/video-routing/SKILL.md` rồi làm theo". Manifest
+`.codex-plugin/` có trong repo nhưng chưa kiểm trên Codex thật
+([cách hoạt động](#host-thấy-skill-bằng-cách-nào)).
 
 **Kiểm sau khi cài:** `video-studio doctor`, chép nguyên các dòng; bài mẫu
 [`samples/news-mini`](samples/news-mini/EXPECTED.md) nếu máy đủ công cụ render.
@@ -292,8 +289,8 @@ Muốn agent cài giúp: dán prompt ở mục 1 vào Antigravity. Tự cài: [m
 Antigravity đọc [`GEMINI.md`](GEMINI.md), file này trỏ sang [`AGENTS.md`](AGENTS.md).
 Mở **thư mục repo** làm workspace.
 
-**Skill:** cách chắc chắn là bảo agent "đọc `skills/video-routing/SKILL.md` rồi làm theo". Khi mở
-thư mục repo, adapter `.agents/skills/` ở gốc repo trỏ về từng skill gốc
+**Skill:** cách chắc chắn là bảo agent "đọc `skills/video-routing/SKILL.md` rồi làm theo". Bộ cài
+OpcOS đưa skill của plugin sang Antigravity; đường này chưa kiểm trên Antigravity thật
 ([cách hoạt động](#host-thấy-skill-bằng-cách-nào)).
 
 **Kiểm sau khi cài:** `video-studio doctor`, chép nguyên các dòng; bài mẫu

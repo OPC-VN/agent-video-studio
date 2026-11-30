@@ -65,8 +65,8 @@ Các đường dưới đây tính từ **gốc repo Video Studio**, trừ khi n
 
 | Loại nội dung | Nơi đặt hoặc tìm | Điều cần ghi / giới hạn |
 |---|---|---|
-| Skill do Video Studio sở hữu | `skills/<tên>/SKILL.md`; tài liệu phụ trong `references/`, tài nguyên dùng chung trong `assets/` của skill sở hữu | Frontmatter tiếng Anh, nội dung tiếng Việt; không chép skill vào trạm. Nếu tạo hoặc đổi mô tả skill, sinh lại adapter bằng `scripts/build_host_adapters.py`. |
-| Adapter cho host | `.agents/skills/<tên>/SKILL.md` và `.claude/skills/<tên>/SKILL.md` | File sinh chỉ trỏ về skill gốc; không đặt implementation hay sửa tay adapter. |
+| Skill do Video Studio sở hữu | `skills/<tên>/SKILL.md`; tài liệu phụ trong `references/`, tài nguyên dùng chung trong `assets/` của skill sở hữu | Frontmatter tiếng Anh, nội dung tiếng Việt; không chép skill vào trạm. Skill mới đặt phẳng `skills/<tên>/SKILL.md`; không tạo adapter. |
+| Bản chép skill cho host | Không có: host đọc `skills/<tên>/SKILL.md` qua manifest plugin | Không tạo `.claude/skills/`, `.agents/skills/` hay bản chép skill nào khác trong repo. |
 | Skill upstream đã chưng cất | Skill đích thuộc repo này, ví dụ `skills/<tên>/SKILL.md` | Ghi repo, bản ghim, đường nguồn/đích và hash phù hợp trong `upstream.json`; giữ ghi công trong `NOTICE`. Không tự chép cả thư mục upstream. |
 | Tài liệu, mã hoặc asset upstream được phép đưa vào | Đặt trong skill hoặc module **sở hữu chức năng**, ví dụ tài liệu thư viện ở `skills/video-theme-library/references/`, asset hiệu ứng ở `skills/video-theme-library/assets/<nhóm>/` | Chỉ chép/chuyển thể phần được phép; ghi nguồn, giấy phép, thay đổi, hash và phụ thuộc; kiểm dữ liệu riêng và manifest phân phối. Chọn theo chức năng, không mặc định tạo một skill cho mỗi repo. |
 | Repo khác chỉ tham khảo | Metadata/link trong catalog hoặc tài liệu tham khảo; hồ sơ nguồn trong `upstream.json` khi schema phù hợp | Repo, skill và folder gốc vẫn thuộc repo khác. Link không cấp quyền chép; chưa có mã thì không gọi là tích hợp chạy được. |
