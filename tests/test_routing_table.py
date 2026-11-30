@@ -212,7 +212,7 @@ def _merged():
 def test_merged_skills_gone():
     merged, problems = _merged()
     assert problems == [], problems
-    alive = [f"{old} → {rel}" for old, rel, _ in merged if (SKILLS / old / "SKILL.md").exists()]
+    alive = [f"{old} → {rel}" for old, rel, _ in merged if not _skill_gone(SKILLS, old)]
     assert alive == [], f"skill đã gộp vẫn còn thư mục skill: {alive}"
     assert len({old for old, _, _ in merged}) == len(merged), "hai file đích ghi cùng một skill cũ"
 
@@ -240,7 +240,27 @@ def test_renamed_skill_in_place(new):
     merged, problems = _merged()
     olds = [old for old, r, _ in merged if r == rel]
     assert olds, f"{rel}: chưa có dòng «Gộp từ skill `<cũ>` (RQ-081)» ({sprint}); {problems}"
-    assert not (SKILLS / olds[0]).exists(), f"thư mục skill cũ {olds[0]} vẫn còn"
+    assert _skill_gone(SKILLS, olds[0]), f"skill cũ {olds[0]} vẫn còn (skills/{olds[0]}/SKILL.md)"
+
+
+def _skill_gone(skills: Path, name: str) -> bool:
+    """Skill `name` hết là skill: không còn `skills/<name>/SKILL.md`.
+
+    Theo định nghĩa skill ở đầu file, không xét thư mục: sau `git mv` thư mục cũ có thể còn `__pycache__`
+    không theo dõi (gặp trên checkout chính sau SPR-25, SPR-26 TK0).
+    """
+    return not (skills / name / "SKILL.md").exists()
+
+
+def test_skill_gone_ignores_leftover_pycache(tmp_path):
+    """Hồi quy SPR-26 TK0: thư mục skill cũ chỉ còn `__pycache__` → đã hết là skill; còn `SKILL.md` → chưa."""
+    leftover = tmp_path / "old-skill" / "assets" / "__pycache__"
+    leftover.mkdir(parents=True)
+    (leftover / "tool.cpython-312.pyc").write_bytes(b"pyc")
+    assert _skill_gone(tmp_path, "old-skill")
+    assert _skill_gone(tmp_path, "never-existed")
+    (tmp_path / "old-skill" / "SKILL.md").write_text("---\nname: old-skill\n---\n", encoding="utf-8")
+    assert not _skill_gone(tmp_path, "old-skill")
 
 
 MIMIC = SKILLS / "video-mimic" / "SKILL.md"
