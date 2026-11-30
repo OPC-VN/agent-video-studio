@@ -1,11 +1,11 @@
-"""rhythm_align.py (skill video-reverse-engineer): so mốc nhịp hai thư mục decompose. Không cần mạng."""
+"""rhythm_align.py (skill video-mimic): so mốc nhịp hai thư mục decompose. Không cần mạng."""
 import importlib.util
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 _spec = importlib.util.spec_from_file_location(
-    "rhythm_align", ROOT / "skills" / "video-reverse-engineer" / "assets" / "rhythm_align.py")
+    "rhythm_align", ROOT / "skills" / "video-mimic" / "assets" / "rhythm_align.py")
 ra = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(ra)
 

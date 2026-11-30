@@ -11,7 +11,7 @@ Chỉ điền sau khi đã đọc hết transcript và xem toàn bộ lưới kh
 | Beat | Thời điểm | Lời | Hình | Âm | Cắt/hiệu ứng | Việc làm cho người xem | Bằng chứng | Mã mẫu (nếu khớp) |
 |---|---|---|---|---|---|---|---|---|
 
-Cột «Mã mẫu»: tuỳ chọn; mã LY/TR/VO/MO/TX/IG/ST/AU theo `pattern-index.md` của skill `vlog-design`, hoặc `XX-NEW-n`. Dùng khi muốn gộp video này vào thư viện (skill `video-reverse-engineer`, `references/library-merge.md`).
+Cột «Mã mẫu»: tuỳ chọn; mã LY/TR/VO/MO/TX/IG/ST/AU theo `pattern-index.md` của skill `vlog-design`, hoặc `XX-NEW-n`. Dùng khi muốn gộp video này vào thư viện (skill `video-mimic`, `references/library-merge.md`).
 
 ## 3. Giả thuyết vì sao hiệu quả (chưa kiểm)
 

@@ -21,7 +21,7 @@ Quy trình đã chạy thật trên 5 video giảng dạy / kể chuyện (≈ 7
 ## Khi nào dùng, khi nào không
 
 - Dùng: có nhiều video mẫu dài (≥ 5 phút) cùng thể loại; mục tiêu là **ngữ pháp dựng** (bố cục, chuyển cảnh, cách vẽ ý) để làm loạt video của mình.
-- Không dùng: chỉ cần phục dựng **một** video ngắn → `decompose` + `review` ở SKILL.md và `copy-pipeline.md`; chỉ cần bản đồ beat một video → skill `video-reference-analysis`.
+- Không dùng: chỉ cần phục dựng **một** video ngắn → `decompose` + `review` ở [`video-reverse-engineer.md`](video-reverse-engineer.md) và `copy-pipeline.md`; chỉ cần bản đồ beat một video → phương pháp nhanh [`video-reference-analysis.md`](video-reference-analysis.md).
 - `decompose` của rea-video vẫn dùng được cho từng video, nhưng với video dài, giảng dạy, tiếng Việt thì bộ dò cắt cảnh bỏ sót chuyển mờ/co và OCR/ASR không hỗ trợ tiếng Việt; quy trình dưới đây không phụ thuộc nó.
 
 ## Cổng quyền và nơi lưu
@@ -49,7 +49,7 @@ Dùng script [`../assets/corpus_extract.py`](../assets/corpus_extract.py) (chỉ
 | `switches --log EVID/<v>/scene-log.md [--per-pair 2]` | mốc đổi chế độ kèm mốc gợi ý cho `strips`; `--per-pair` giữ tối đa N mốc mỗi cặp từ → tới để phủ đều | đọc bảng nhật ký bước 3 |
 | `stats --log EVID/<v>/scene-log.md --duration <giây>` | tỉ lệ chế độ, số lần đổi, độ dài cảnh, chỗ hở/chồng, mốc vượt thời lượng (mã 1) | **mọi con số đưa vào thư viện lấy từ đây**, không để model cộng |
 
-- **Lời:** `video-studio reference transcribe` (skill `video-reference-analysis`, mục transcript). Video dài nên chạy một lần nạp model cho cả bộ, chạy nền; faster-whisper large-v3 trên GPU ≈ 1 phút xử lý cho 4–5 phút video.
+- **Lời:** `video-studio reference transcribe` (phương pháp nhanh, [`video-reference-analysis/transcript.md`](video-reference-analysis/transcript.md)). Video dài nên chạy một lần nạp model cho cả bộ, chạy nền; faster-whisper large-v3 trên GPU ≈ 1 phút xử lý cho 4–5 phút video.
 - **Chữ trên màn hình (OCR):** chỉ là phụ. Windows OCR (`Windows.Media.Ocr`) đọc tiếng Anh ổn, **tiếng Việt sai dấu**; để model nhìn khung đọc chữ thay vì tin OCR.
 - Xong khi: mỗi video có `frames/`, `sheets/`, `cuts.txt`, lời có mốc.
 

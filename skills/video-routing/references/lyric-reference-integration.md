@@ -4,7 +4,7 @@ Quy trình nối phân tích mẫu với `music-to-video`. Agent thiết kế v�
 media và lựa chọn của người dùng; kiểm chất lượng trên video cuối. Đây là quy trình có bước agent
 đối chiếu, không phải pipeline tự động chứng minh mọi file runtime sử dụng.
 
-1. **Mẫu và bài hát.** Dùng `video-reference-analysis` đọc mẫu khi có tệp hoặc quyền tải phù hợp;
+1. **Mẫu và bài hát.** Dùng `video-mimic` đọc mẫu khi có tệp hoặc quyền tải phù hợp;
    URL cần phép đích danh và hồ sơ quyền theo skill đó. Ghi bản đồ beat có bằng chứng. Thu thập bản
    nhạc, lời và media của người dùng; ghi quyền riêng cho bản thu, sáng tác/lời, ảnh/clip, font và
    nhạc/SFX. Quyền chưa rõ thì ghi `unknown`, không công bố; cần quyền để dùng tài sản nào thì làm

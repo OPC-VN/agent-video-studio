@@ -9,7 +9,7 @@ description: Use when making a vertical (9:16) real-estate land-plot introductio
 > chuyển beat bằng camera nhòe. Toạ độ thật (KML) → `geo_cfg.py` chiếu ra pixel và sinh `CFG` → template dựng cả chuỗi.
 > Không gõ pixel tay.
 
-Skill này **bổ trợ** `video-routing` (cửa vào) và dùng `video-reference-analysis` /
+Skill này **bổ trợ** `video-routing` (cửa vào) và dùng `video-mimic` /
 `video-routing` (`storyboard-remix.md`) khi có video mẫu. Nó không thay renderer: dựng vẫn qua
 `video-studio render --project-dir` (ghim HyperFrames, `check --strict`).
 
@@ -43,7 +43,7 @@ Pixel **được tính ra từ lat/lng**, không bao giờ gõ tay. Ảnh nền 
    phiên → chụp ra đó rồi chép vào `<project>/assets/`. Mỗi ảnh phải đúng 1080×1920; ghi nguồn vào `provenance.json`.
 4. **Cổng đối chiếu vị trí:** chồng đa giác lên ảnh (lưới khung của bản render nháp), người dùng so với Google Earth
    và gật «đúng lô» **trước khi giao**. Lệch → sửa toạ độ/zoom, không nắn bằng tay trong CFG.
-5. **Mẫu (tuỳ chọn):** có video mẫu → `video-reference-analysis`; chỉ học cấu trúc/nhịp/hiệu ứng.
+5. **Mẫu (tuỳ chọn):** có video mẫu → `video-mimic`; chỉ học cấu trúc/nhịp/hiệu ứng.
 6. **Khớp lời:** `video-studio narrate` (ghim `--profile`) → `reference transcribe` trên bản thu mới →
    đặt `t0/t1`, `sayAt` theo cue (sửa trong `index.html` hoặc truyền `--copy`/thời gian). `data-duration` = giọng + 0,5 s.
 7. **Kiểm:** `npx hyperframes@<bản ghim> check --strict` trong thư mục project, sạch Lint/Layout/Contrast.

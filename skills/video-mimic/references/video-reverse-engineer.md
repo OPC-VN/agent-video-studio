@@ -1,7 +1,4 @@
----
-name: video-reverse-engineer
-description: Use when a reference video must be taken apart shot by shot before remaking it - which shots are filmed, AI-generated, 3D, code-rendered or screen recordings, where cuts, transitions and key frames fall, what text, stickers and sound effects sit on top, camera, light and colour - and when a rebuilt video must be compared against the original. Runs the pinned rea-video analyser offline through `video-studio reference decompose` and turns its VIDEO.md pack into the reference map. Also when several long reference videos of one genre must be distilled into a reusable pattern library of layouts, transitions, text motion and idea-to-visual recipes. Not for downloading videos, not for editing footage, and never with a vision-model (VLM) endpoint switched on.
----
+Gộp từ skill `video-reverse-engineer` (RQ-081). Phương pháp **sâu** của skill `video-mimic`; cửa vào skill: `SKILL.md` của `video-mimic`.
 
 # Mổ xẻ video mẫu bằng rea-video (offline, VLM tắt)
 
@@ -14,16 +11,16 @@ description: Use when a reference video must be taken apart shot by shot before 
 **Kết luận:** rea-video trả lời «video này làm bằng gì, cắt ở đâu, phủ gì lên» bằng bằng chứng đo được; agent
 đọc kết quả rồi điền `reference-map.md` và dựng lại bằng skill/engine sẵn có. Nó không dựng hộ.
 
-Skill này **bổ trợ** `video-reference-analysis` (bản đồ beat có bằng chứng) và `video-routing` (`storyboard-remix.md`); cửa vào vẫn là
-`video-routing`. Quy trình đầy đủ «copy → giống»: [`references/copy-pipeline.md`](references/copy-pipeline.md).
+Phương pháp này **bổ trợ** phương pháp nhanh [`video-reference-analysis.md`](video-reference-analysis.md) (bản đồ beat có bằng chứng) và `video-routing` (`storyboard-remix.md`); cửa vào quy trình vẫn là
+`video-routing`. Quy trình đầy đủ «copy → giống»: [`copy-pipeline.md`](copy-pipeline.md).
 
-**Cả bộ video dài cùng thể loại → thư viện mẫu có mã** (bố cục, chuyển cảnh, chữ, ý → hình) cho skill `vlog-design`: theo [`corpus-study.md`](references/corpus-study.md) (`assets/corpus_extract.py`, hai brief). Mỗi video → gói `assets/reference-patterns.md`, gộp theo [`library-merge.md`](references/library-merge.md).
+**Cả bộ video dài cùng thể loại → thư viện mẫu có mã** (bố cục, chuyển cảnh, chữ, ý → hình) cho skill `vlog-design`: theo [`corpus-study.md`](corpus-study.md) (`../assets/corpus_extract.py`, hai brief). Mỗi video → gói `../assets/reference-patterns.md`, gộp theo [`library-merge.md`](library-merge.md).
 
 ## Điều kiện và cổng
 
 - Cần: `REA_VIDEO_PYTHON` (python của venv riêng đã cài phụ thuộc) và `REA_VIDEO_SRC` (checkout ghim SHA).
-  Thiếu ⇒ lệnh thoát **mã 3**, không tự cài. Cài và ghim: [`references/install.md`](references/install.md).
-- **Cổng quyền** như `video-reference-analysis`: chỉ tệp cục bộ người dùng có quyền dùng; chưa rõ thì phân tích
+  Thiếu ⇒ lệnh thoát **mã 3**, không tự cài. Cài và ghim: [`install.md`](install.md).
+- **Cổng quyền** như phương pháp nhanh (`video-reference-analysis.md`, bước 0): chỉ tệp cục bộ người dùng có quyền dùng; chưa rõ thì phân tích
   để học nhịp/cấu trúc, **không** dùng lại ảnh, người, giọng, logo của mẫu.
 - **VLM luôn tắt** (lớp bọc không có cờ bật). VLM gửi khung, clip tới endpoint ngoài; đường thay thế là agent tự
   nhìn ảnh (`review` → `apply-review`), không gửi gì đi.
@@ -58,24 +55,24 @@ Bản **đã dịch và biên tập** từ tài liệu tiếng Trung của upstr
 
 | File | Dùng khi |
 |---|---|
-| [`docs-agents`](references/docs-agents.md), [`dev-aspects`](references/docs-dev-aspects.md), [`dev-evaluation`](references/docs-dev-evaluation.md), [`test-job`](references/eval-agent-test-job.md), [`test-readme`](references/eval-agent-test-readme.md) | phát triển và thử nghiệm của upstream (dev) |
-| [`audio.md`](references/audio.md) | nguồn âm thanh: giọng, nhạc, âm nhấn; cách soát |
-| [`docs-decompose.md`](references/docs-decompose.md) | `decompose` làm gì, từng bước |
-| [`docs-videomd.md`](references/docs-videomd.md) | định dạng gói VIDEO.md |
-| [`docs-what-it-detects.md`](references/docs-what-it-detects.md) | những gì máy phát hiện được và giới hạn |
-| [`eval-results.md`](references/eval-results.md) | kết quả đánh giá của upstream (chỉ là chỉ dấu) |
-| [`materials.md`](references/materials.md) | tư liệu thật của người dùng: nhận biết và soát |
-| [`memory.md`](references/memory.md) | ghi nhớ điều người dùng sửa và tuỳ chọn |
-| [`output-template.md`](references/output-template.md) | khuôn bàn giao cho người dùng |
-| [`quy-trinh-chi-tiet.md`](references/quy-trinh-chi-tiet.md) | quy trình gốc đầy đủ của skill upstream (dịch) |
-| [`review.md`](references/review.md) | xem ảnh rồi gộp kết luận; luật dung hợp; video đã chuyển mã |
-| [`taxonomy.md`](references/taxonomy.md) | 11 loại cách làm một cảnh, gia công AI, bảng dễ nhầm, ngưỡng |
-| [`install.md`](references/install.md) | cài rea-video ghim SHA vào venv riêng |
-| [`copy-pipeline.md`](references/copy-pipeline.md) | quy trình «copy → dựng giống» và tiêu chí đo |
-| [`corpus-study.md`](references/corpus-study.md) | học cả bộ video mẫu dài → thư viện mẫu có mã; số đo, cạm bẫy |
-| [`library-merge.md`](references/library-merge.md) | gộp gói mẫu một/nhiều video vào thư viện `vlog-design` |
+| [`docs-agents`](docs-agents.md), [`dev-aspects`](docs-dev-aspects.md), [`dev-evaluation`](docs-dev-evaluation.md), [`test-job`](eval-agent-test-job.md), [`test-readme`](eval-agent-test-readme.md) | phát triển và thử nghiệm của upstream (dev) |
+| [`audio.md`](audio.md) | nguồn âm thanh: giọng, nhạc, âm nhấn; cách soát |
+| [`docs-decompose.md`](docs-decompose.md) | `decompose` làm gì, từng bước |
+| [`docs-videomd.md`](docs-videomd.md) | định dạng gói VIDEO.md |
+| [`docs-what-it-detects.md`](docs-what-it-detects.md) | những gì máy phát hiện được và giới hạn |
+| [`eval-results.md`](eval-results.md) | kết quả đánh giá của upstream (chỉ là chỉ dấu) |
+| [`materials.md`](materials.md) | tư liệu thật của người dùng: nhận biết và soát |
+| [`memory.md`](memory.md) | ghi nhớ điều người dùng sửa và tuỳ chọn |
+| [`output-template.md`](output-template.md) | khuôn bàn giao cho người dùng |
+| [`quy-trinh-chi-tiet.md`](quy-trinh-chi-tiet.md) | quy trình gốc đầy đủ của skill upstream (dịch) |
+| [`review.md`](review.md) | xem ảnh rồi gộp kết luận; luật dung hợp; video đã chuyển mã |
+| [`taxonomy.md`](taxonomy.md) | 11 loại cách làm một cảnh, gia công AI, bảng dễ nhầm, ngưỡng |
+| [`install.md`](install.md) | cài rea-video ghim SHA vào venv riêng |
+| [`copy-pipeline.md`](copy-pipeline.md) | quy trình «copy → dựng giống» và tiêu chí đo |
+| [`corpus-study.md`](corpus-study.md) | học cả bộ video mẫu dài → thư viện mẫu có mã; số đo, cạm bẫy |
+| [`library-merge.md`](library-merge.md) | gộp gói mẫu một/nhiều video vào thư viện `vlog-design` |
 
-Phục dựng bằng model AI sinh video: [`references/remake/INDEX.md`](references/remake/INDEX.md) (chỉ lập kế hoạch). Thuật ngữ đã chốt: 拆解 = phân rã, 复刻 = phục dựng, 实拍 = quay thật, 花字 = chữ nhấn, 转场 = chuyển cảnh.
+Phục dựng bằng model AI sinh video: [`remake/INDEX.md`](remake/INDEX.md) (chỉ lập kế hoạch). Thuật ngữ đã chốt: 拆解 = phân rã, 复刻 = phục dựng, 实拍 = quay thật, 花字 = chữ nhấn, 转场 = chuyển cảnh.
 
 ## Dừng khi
 

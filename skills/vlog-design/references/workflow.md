@@ -48,7 +48,7 @@ Project nằm trong trạm (`video-studio` chọn trạm; không ghi vào repo):
 
 ## Bước 1 — Kiểm kê clip thô
 
-- Làm: với mỗi clip chạy `video-studio cleanup inspect --input <clip> --json`; clip có lời thì lấy transcript (skill `video-reference-analysis`, mục transcript). Ghi `clips.md` theo [mẫu](../assets/templates/clip-inventory.md): loại (người nói / màn hình / nền), đoạn dùng được (từ–đến), khung hình người (toàn thân, nửa người, cận), nền (sạch, cần tách nền), chất lượng tiếng.
+- Làm: với mỗi clip chạy `video-studio cleanup inspect --input <clip> --json`; clip có lời thì lấy transcript (skill `video-mimic`, `references/video-reference-analysis/transcript.md`). Ghi `clips.md` theo [mẫu](../assets/templates/clip-inventory.md): loại (người nói / màn hình / nền), đoạn dùng được (từ–đến), khung hình người (toàn thân, nửa người, cận), nền (sạch, cần tách nền), chất lượng tiếng.
 - Không có clip: ghi rõ; người nói thay bằng avatar dựng bằng skill `avatar-create` hoặc bố cục không người; màn hình thì lập **shot list cần quay** (thao tác, độ dài, độ phân giải, ẩn thông tin riêng).
 - Xong khi: mỗi beat sau này có nguồn hình hoặc nằm trong danh sách cần quay/tạo.
 

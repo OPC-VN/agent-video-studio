@@ -22,7 +22,7 @@ metadata:
 
 - Dùng: lên storyboard, chọn bố cục, hình, hiệu ứng chữ, chuyển cảnh cho video giảng dạy, chia sẻ cộng đồng, vlog kiến thức, kể chuyện có người dẫn hoặc avatar, quay màn hình và hoạt họa.
 - Ranh giới: video **trộn** người/avatar + màn hình + hoạt họa, cần nhịp chế độ và manifest → skill này; storyboard một chế độ hoặc chung → `video-routing` (`storyboard-general.md`).
-- Không dùng: chỉ cắt/dọn footage (`video-cleanup`, `video-edit`); bản tin từ spec (`video-routing`); phân tích một video mẫu mới (`video-reference-analysis`); viết code composition (`hyperframes`).
+- Không dùng: chỉ cắt/dọn footage (`video-cleanup`, `video-edit`); bản tin từ spec (`video-routing`); phân tích một video mẫu mới (`video-mimic`); viết code composition (`hyperframes`).
 
 ## Quy trình (chi tiết: [workflow](references/workflow.md))
 
@@ -48,7 +48,7 @@ Hỏng ở bước nào thì sửa tại bước đó rồi chạy lại kiểm 
 ## Thư viện (đọc khi tới bước tương ứng)
 
 - [pattern-index](references/pattern-index.md) — đọc **trước**: mọi mã, một dòng mỗi mã, độ tin, trạng thái.
-- [library-contract](references/library-contract.md) — khuôn 9 trường, độ tin, mã video, chế độ, luật thêm/gộp mã. Thư viện lớn dần khi học thêm video qua skill `video-reverse-engineer` (gói mẫu + `library-merge.md`).
+- [library-contract](references/library-contract.md) — khuôn 9 trường, độ tin, mã video, chế độ, luật thêm/gộp mã. Thư viện lớn dần khi học thêm video qua skill `video-mimic` (gói mẫu + `library-merge.md`).
 
 - [layout-library](references/layout-library.md) — bước 3–4: bố cục LY, vùng an toàn, phối người + màn hình + hoạt họa, tỉ lệ chế độ.
 - [transitions-mode-switch](references/transitions-mode-switch.md) — bước 3–4: chuyển cảnh TR, ma trận chuyển giữa các chế độ, biên đạo theo 0.1 s.

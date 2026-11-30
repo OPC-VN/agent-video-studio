@@ -1,6 +1,6 @@
 # Hợp đồng thư viện mẫu
 
-> **Kết luận:** mọi mẫu trong thư viện `vlog-design` (và mọi gói mẫu do `video-reverse-engineer` sinh ra) theo **một** khuôn: tiêu đề `### XX-NN · Tên`, 9 trường cố định, một nhãn độ tin. Nhờ vậy học thêm một hay nhiều video chỉ là **gộp** vào thư viện, không viết lại.
+> **Kết luận:** mọi mẫu trong thư viện `vlog-design` (và mọi gói mẫu do `video-mimic` sinh ra) theo **một** khuôn: tiêu đề `### XX-NN · Tên`, 9 trường cố định, một nhãn độ tin. Nhờ vậy học thêm một hay nhiều video chỉ là **gộp** vào thư viện, không viết lại.
 
 ## Contents
 - Tỉ lệ khung
@@ -80,7 +80,7 @@ Danh sách mọi mã hiện có, độ tin và trạng thái: [`pattern-index.md
 
 ## Gộp mẫu từ video mới
 
-Quy trình gộp nằm ở skill `video-reverse-engineer`, file `references/library-merge.md`. Tóm tắt:
+Quy trình gộp nằm ở skill `video-mimic`, file `references/library-merge.md`. Tóm tắt:
 
 | Trường hợp | Làm |
 |---|---|

@@ -22,7 +22,7 @@ def test_hypit_reference_is_pinned_and_honest():
     assert entry["code_copied"] is False
     assert entry["assets_copied"] is False
     local = entry["local_paths"]
-    assert "skills/video-reference-analysis/SKILL.md" in local
+    assert "skills/video-mimic/references/video-reference-analysis.md" in local
     missing = [p for p in local if not (ROOT / p).exists()]
     assert not missing, f"local_paths không tồn tại: {missing}"
     notice = (ROOT / "NOTICE").read_text(encoding="utf-8")

@@ -328,7 +328,7 @@
         "skills/video-routing/references/production-techniques.md",
         "video_studio/edit/transcribe.py",
         "video_studio/templates/news/news_video.py",
-        "skills/video-reference-analysis/SKILL.md",
+        "skills/video-mimic/references/video-reference-analysis.md",
         "skills/video-routing/references/storyboard-remix.md",
         "skills/video-routing/references/storyboard-remix/genres.md",
         "docs/reference-to-remix.md",
@@ -482,8 +482,8 @@
         "date": "2026-11-19",
         "note": "1 Chặn báo nhầm (util.py fetch) đã có lý do; 3 Chặn (chatcut.md, capsule-cinema.md) nằm ngoài phạm vi cài; quét chưa đầy đủ vì 9 file media demo ngoài phạm vi"
       },
-      "how": "Gói ngoài ghim SHA ở thư mục riêng, chạy bằng venv riêng qua video_studio/reference/rea.py (VLM luôn tắt); skill video-reverse-engineer là bản viết lại tiếng Việt, rút gọn; phần dựng (remake, redraw, code-remake, drive, capsule-cinema, ChatCut) không nối.",
-      "translated_docs": "Bản dịch tiếng Việt (Haiku dịch, Fable soát) của SKILL.md, references, docs, capabilities và eval/RESULTS: skills/video-reverse-engineer/references/ (gồm references/remake/). Mã Python và dữ liệu nhãn eval/*.yaml|json không dịch."
+      "how": "Gói ngoài ghim SHA ở thư mục riêng, chạy bằng venv riêng qua video_studio/reference/rea.py (VLM luôn tắt); skills/video-mimic/references/video-reverse-engineer.md (skill video-mimic, phương pháp sâu) là bản viết lại tiếng Việt, rút gọn; phần dựng (remake, redraw, code-remake, drive, capsule-cinema, ChatCut) không nối.",
+      "translated_docs": "Bản dịch tiếng Việt (Haiku dịch, Fable soát) của SKILL.md, references, docs, capabilities và eval/RESULTS: skills/video-mimic/references/ (gồm references/remake/). Mã Python và dữ liệu nhãn eval/*.yaml|json không dịch."
     }
   }
 }

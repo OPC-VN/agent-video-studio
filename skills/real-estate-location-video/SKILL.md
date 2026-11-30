@@ -6,7 +6,7 @@ description: Use when making a vertical (9:16) real-estate project or location v
 # Video giới thiệu dự án BĐS từ dữ liệu bản đồ thật (9:16)
 
 > **Kết luận:** toạ độ thật là nguồn sự thật, hình lấy từ Google Earth (điện ảnh) và MapLibre top-down (chính xác), hiệu ứng tính từ toạ độ, mọi số liệu có nguồn, mỗi khâu có cổng duyệt do agent mạnh (Fable/Opus) làm và **người chốt** dữ kiện, quyền, ranh và phát hành.
-> Skill này **bao trùm** `land-plot-map-video` (hiệu ứng lô đất đơn lẻ) và dùng `video-reverse-engineer` để đo nhịp so với video mẫu. Cửa vào vẫn là `video-routing`.
+> Skill này **bao trùm** `land-plot-map-video` (hiệu ứng lô đất đơn lẻ) và dùng `video-mimic` để đo nhịp so với video mẫu. Cửa vào vẫn là `video-routing`.
 
 ## Khi nào dùng / không dùng
 

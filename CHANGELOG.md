@@ -16,6 +16,15 @@ kiểm).
 
   Lưới test mới `tests/test_routing_table.py`: mọi skill có dòng trong bảng tình huống và ngược lại, link trong `video-routing` không ra ngoài thư mục skill, trần thân `SKILL.md` của skill chính, danh sách nợ trần của skill tự viết, không có `SKILL.md` lồng, skill đã gộp không còn thư mục và không còn tên trần ngoài CHANGELOG. Bộ 12 ca đo định tuyến `tests/evals/video-routing/core-cases.md`. Hai skill HyperFrames sửa đúng một dòng trỏ tên cũ (`faceless-explainer`, `hyperframes-creative`; băm trong `upstream.json` làm mới).
 
+- Bố cục skill RQ-081, bước 2 (SPR-25): skill chính **`video-mimic`** — học theo video mẫu của người khác (cấu trúc, nhịp, chuyển cảnh, bố cục chữ, bảng màu) rồi dựng lại bằng nội dung của người dùng, không dùng lại tư liệu của mẫu. Mô tả mới «Mimic a sample video, not copy: …», có câu loại trừ «cắt video dài thành short → `video-long-to-shorts`»; bảng chọn phương pháp **nhanh** (transcript + lưới khung, không cần engine) hay **sâu** (rea-video ghim SHA, bóc từng shot, so bản dựng, học cả bộ video); quy trình học 6 bước; nơi lưu kết quả; câu «không tự sinh skill». Còn **37 skill** (16 của repo + 21 chưng cất). Đổi tên và gộp:
+
+  | Skill cũ | Nay ở |
+  |---|---|
+  | `video-reverse-engineer` | đổi tên thành `video-mimic` (`git mv`, giữ lịch sử); `SKILL.md` cũ → `skills/video-mimic/references/video-reverse-engineer.md` (phương pháp sâu, dòng nguồn Apache-2.0 của rea-video đi theo); `references/`, `assets/` giữ chỗ |
+  | `video-reference-analysis` | `skills/video-mimic/references/video-reference-analysis.md` (phương pháp nhanh) + `video-reference-analysis/` (`beat-map.md`, `transcript.md`) |
+
+  `library-merge.md` sửa cho hết mâu thuẫn: gói mẫu học từ video gộp vào **catalog của trạm** `<trạm>/library/<tên>/`; `pattern-index.md` và thư viện trong repo chỉ được đọc để đối chiếu mã, đưa mẫu vào repo phải qua cổng quyền, kiểm danh tính và người dùng duyệt. Bộ eval `tests/evals/video-reverse-engineer/` → `tests/evals/video-mimic/`. Lưới test: `test_merged_names_have_no_bare_mentions` chỉ dò file Git theo dõi (file bị `.gitignore` ở checkout chính không làm đỏ), thêm `test_renamed_skill_in_place`, `test_mimic_description`, `test_mimic_methods`. Không sửa skill HyperFrames nào.
+
 ## 0.12.0 — 2026-11-30
 
 - Cấu trúc repo theo chuẩn OpcOS (SPR-19): nhật ký thay đổi dời từ `docs/CHANGELOG.md` ra `CHANGELOG.md` ở gốc repo (link trong README, README.vi, START-HERE, AGENTS, `references/setup.md` của skill `real-estate-location-video` và bốn test đã đổi theo); thêm `docs/site.json` (khai trang, `publishable: false`); manifest Claude khai `skills: "./skills/"`; `.gitignore` chặn thêm `/runtime/`. Không đổi lệnh, hành vi hay skill.

@@ -20,7 +20,7 @@ Tra nguồn theo việc cần làm; đây là chỉ mục điều phối, không
 | Prompt và ý tưởng motion | [Prompt Motion](../assets/prompt-motion/INDEX.md), `scripts/motion_find.py` | 240 thẻ tham chiếu; ID `PM-*`, nguồn và trạng thái kiểm giữ nguyên. Không phải 240 component chạy được. |
 | Tia sáng / overlay ảnh | [photo-ambient-effects](../../photo-ambient-effects/SKILL.md) | Code, clock, mask và phạm vi kiểm do skill chuyên đề sở hữu. |
 | Chữ lyric | [lyric-video-effects](../../lyric-video-effects/SKILL.md) | Preset chữ và hướng dẫn glyph do skill chuyên đề sở hữu; không mang font hoặc lời riêng vào repo. |
-| Phân tích mẫu online | [video-reference-analysis](../../video-reference-analysis/SKILL.md) | Có liên kết tham khảo EditAtlas video-breakdown tại commit đã ghim; chỉ tham khảo tùy chọn, không mặc định tải hay sao chép. |
+| Phân tích mẫu online | [video-mimic, phương pháp nhanh](../../video-mimic/references/video-reference-analysis.md) | Có liên kết tham khảo EditAtlas video-breakdown tại commit đã ghim; chỉ tham khảo tùy chọn, không mặc định tải hay sao chép. |
 | Earshot — nghiên cứu âm thanh video ra mắt | [sound-design](../../media-use/references/sound-design.md) · `VE-earshot-sound` | Ba liên kết nguồn ghim commit về launch, cue và real-sound; chỉ tham khảo, chưa cài hay chạy Earshot. |
 | vtake — card đồ họa cho video | [upstream.json](../../../upstream.json) · `VE-vtake-cards` | Hệ card của skill upstream phỏng theo vtake-skills; tham khảo provenance và ghi công, không coi thẻ là component đã kiểm. |
 | video-use — chỉnh sửa footage | [video-edit](../../video-edit/SKILL.md) · `VE-video-use-editing` | Nguồn cho helper đã chưng cất; backend vendored cần cài riêng cùng phụ thuộc, không tự cài. |

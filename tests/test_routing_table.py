@@ -320,9 +320,10 @@ def _scan_files(root: Path = ROOT):
 
 def _bare_hits(olds, root: Path = ROOT):
     """`["đường:dòng"]` có tên trần của skill cũ `olds`, bỏ qua dòng «Gộp từ» và chính file test này."""
-    # Tên file reference giữ tên cũ (`video-reverse-engineer.md`, `references/video-reference-analysis/…`) là
-    # ngoại lệ của SC4: không bắt khi tên đứng ngay sau `references/` hoặc ngay trước `.md`.
-    pat = re.compile(r"(?<![\w-])(?<!references/)(" + "|".join(map(re.escape, olds)) + r")(?![\w-])(?!\.md)")
+    # Tên file reference giữ tên cũ (`video-reverse-engineer.md`, thư mục `video-reference-analysis/beat-map.md`) là
+    # ngoại lệ của SC4: không bắt khi tên đứng ngay sau `references/`, ngay trước `.md`, hoặc ngay trước
+    # `/<một file>.md` khác `SKILL.md`. Đường cũ thật (`skills/<cũ>/SKILL.md`, `<cũ>/assets/…`) vẫn bị bắt.
+    pat = re.compile(r"(?<![\w-])(?<!references/)(" + "|".join(map(re.escape, olds)) + r")(?![\w-])(?!\.md)(?!/(?!SKILL\.md)[\w.-]+\.md)")
     hits = []
     for path in _scan_files(root):
         if path.resolve() == Path(__file__).resolve():

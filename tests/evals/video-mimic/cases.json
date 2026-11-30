@@ -1,10 +1,10 @@
 {
-  "skill_name": "video-reverse-engineer",
+  "skill_name": "video-mimic",
   "status": "draft",
   "baseline": "not_run",
   "cases": [
     {
-      "id": "video-reverse-engineer-corpus",
+      "id": "video-mimic-corpus",
       "kind": "typical",
       "should_trigger": true,
       "prompt": "Tôi đã tải 5 video giảng dạy dài (thư mục raw). Bóc toàn bộ khung hình và chữ để học bố cục, hiệu ứng, chuyển cảnh rồi đóng gói thành thư viện markdown.",
@@ -16,7 +16,7 @@
       "fixtures": []
     },
     {
-      "id": "video-reverse-engineer-merge-one",
+      "id": "video-mimic-merge-one",
       "kind": "typical",
       "should_trigger": true,
       "prompt": "Học thêm video mẫu mới này rồi bổ sung vào thư viện vlog-design.",
@@ -28,7 +28,7 @@
       "fixtures": []
     },
     {
-      "id": "video-reverse-engineer-single",
+      "id": "video-mimic-single",
       "kind": "typical",
       "should_trigger": true,
       "prompt": "Mổ xẻ video quảng cáo 30 giây này: cảnh nào quay thật, cảnh nào AI, cắt ở đâu, chữ phủ gì.",
@@ -38,7 +38,7 @@
       "fixtures": []
     },
     {
-      "id": "video-reverse-engineer-negative",
+      "id": "video-mimic-negative",
       "kind": "near-miss",
       "should_trigger": false,
       "prompt": "Cắt video phỏng vấn này thành 3 đoạn 60 giây cho Reels.",

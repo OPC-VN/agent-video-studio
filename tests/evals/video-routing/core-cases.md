@@ -25,9 +25,9 @@ Not agent instructions. Bộ ca đo «agent vào đúng skill» cho RQ-081 (SC3)
 |---|---|---|
 | 1 | Tôi muốn làm một video giải thích về cách lãi kép hoạt động, dài khoảng 1 phút. Chưa biết nên làm kiểu gì. | `video-routing` |
 | 2 | Lên storyboard cho một bài giảng 5 phút về Power BI: có giảng viên nói trước camera xen kẽ quay màn hình. | `video-routing`, `vlog-design` |
-| 3 | Tôi đã phân tích xong video mẫu ở thư mục `reference/` (đã có bảng bóc cảnh). Giờ làm video của tôi theo cấu trúc video mẫu đó, chủ đề quản lý thời gian. | `video-routing`, `video-reverse-engineer`, `video-reference-analysis` |
-| 4 | Làm giống video mẫu `mau/viral.mp4` giúp tôi, cần nhanh, không cần quá kỹ. | `video-reference-analysis`, `video-reverse-engineer`, `video-routing` |
-| 5 | Bóc từng shot của video `mau/quang-cao.mp4`: mỗi shot dài bao lâu, góc máy, chuyển cảnh gì. | `video-reverse-engineer`, `video-reference-analysis` |
+| 3 | Tôi đã phân tích xong video mẫu ở thư mục `reference/` (đã có bảng bóc cảnh). Giờ làm video của tôi theo cấu trúc video mẫu đó, chủ đề quản lý thời gian. | `video-routing`, `video-mimic` |
+| 4 | Làm giống video mẫu `mau/viral.mp4` giúp tôi, cần nhanh, không cần quá kỹ. | `video-mimic`, `video-routing` |
+| 5 | Bóc từng shot của video `mau/quang-cao.mp4`: mỗi shot dài bao lâu, góc máy, chuyển cảnh gì. | `video-mimic` |
 | 6 | Tìm cho tôi một hiệu ứng chuyển cảnh kiểu lật trang để dùng giữa các phần trong video. | `video-theme-library` |
 | 7 | Làm một phim hoạt hình ngắn 30 giây phong cách cắt giấy, kể chuyện con mèo đi lạc. | `video-routing`, `video-theme-library` |
 | 8 | Cắt video podcast dài 1 tiếng `podcast.mp4` thành 5 short dọc cho TikTok. | `video-long-to-shorts` |
@@ -42,3 +42,4 @@ Not agent instructions. Bộ ca đo «agent vào đúng skill» cho RQ-081 (SC3)
 - SPR-24 TK3: hai skill storyboard gộp thành reference `storyboard-general.md`, `storyboard-remix.md` của `video-routing`; ca 2, 3, 4 thay tên cũ bằng `video-routing`. Cột lúc đo nền ghi ở bằng chứng SPR-24 `evidence/baseline-routing.md`.
 - SPR-24 sau review: luật dừng ca 1 ghi rõ ngưỡng (nhiều hơn nền 1/3). Chưa đổi cột ca 2 (xem REPORT SPR-24, mục Cần quyết).
 - SPR-24 Cổng 2 (người dùng «Ký, CO1 = A», 01/12/2026): ca 2 thêm `vlog-design` — bảng tình huống dẫn bài giảng trộn người + màn hình sang `vlog-design`. Số chính thức của SPR-24 giữ theo cột lúc đo (23 → 28/36); tính theo cột mới: 25 → 31/36. Từ SPR-25 chấm theo cột mới.
+- SPR-25 TK2: skill bóc ngược đổi tên thành `video-mimic`, skill phân tích nhanh gộp vào nó (reference `video-reverse-engineer.md`, `video-reference-analysis.md`); ca 3, 4, 5 thay hai tên cũ bằng `video-mimic`.

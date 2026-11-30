@@ -3,7 +3,7 @@
 Giống cấu trúc và nhịp, khác mọi tư liệu. Tải chỉ khi chủ kênh nói đúng URL.
 
 Quy trình này đi từ một video mẫu (link hoặc tệp) tới một video mới dựng hoàn toàn bằng nội dung
-và media của người dùng. Hai chỗ dẫn đường: skill [`video-reference-analysis`](../skills/video-reference-analysis/SKILL.md)
+và media của người dùng. Hai chỗ dẫn đường: skill `video-mimic`, phương pháp nhanh [`video-reference-analysis.md`](../skills/video-mimic/references/video-reference-analysis.md)
 (đọc mẫu thành bản đồ beat có bằng chứng) và reference [`storyboard-remix.md`](../skills/video-routing/references/storyboard-remix.md)
 của `video-routing` (bản đồ + media của người dùng thành brief, treatment, spec/EDL). Cửa vào chung vẫn là
 [`video-routing`](../skills/video-routing/SKILL.md). Hợp đồng lệnh nằm ở mục `reference` của
@@ -28,7 +28,7 @@ một cây `composition/media/`, audit `--assets` trên cây đó và đối chi
 | 3. Lấy tệp | URL đã có phép đích danh, hoặc tệp người dùng đặt vào `source/` | `source/reference.*` (+ phụ đề) | `reference fetch --url <URL> --allow-url <URL> --project <dir>` (kế hoạch trước, rồi thêm `--go`) hoặc tệp người dùng | thiếu phép (mã 2); thiếu yt-dlp (mã 3) |
 | 4. Thông tin | tệp mẫu | thời lượng, khung hình, luồng | `video-studio cleanup inspect --input <tệp> --json` | ffprobe thiếu (mã 3) |
 | 5. Transcript | tệp mẫu, phụ đề nhúng/cạnh tệp hoặc `--subs` | `transcripts/<tên>.json` | `reference transcribe --input <tệp> --project <dir>` | thiếu công cụ ASR khi không có phụ đề (mã 3) |
-| 6. Xem trọn + bản đồ | khung, lưới, transcript | `reference-map.md` có cột Bằng chứng | skill `video-reference-analysis` (dùng `reference frames`, `reference tiles`) | beat nào chưa có bằng chứng |
+| 6. Xem trọn + bản đồ | khung, lưới, transcript | `reference-map.md` có cột Bằng chứng | skill `video-mimic`, phương pháp nhanh (dùng `reference frames`, `reference tiles`) | beat nào chưa có bằng chứng |
 | 7. Brief | bản đồ, nội dung và media của người dùng | `brief.md` | `video-routing` (`storyboard-remix.md`) | brief thiếu nội dung hay media của người dùng |
 | 8. Treatment + storyboard + source | brief, bản đồ | `treatment.md`, storyboard, spec hoặc EDL | `video-routing` (`storyboard-remix.md`) → workflow chung → skill dựng phù hợp | khuôn thể loại `chưa hỗ trợ` |
 | 8b. Khai tài sản | tệp sẽ dùng trong `assets/`, hoặc `composition/media/` cho lyric | mỗi tệp một dòng `assets[]` trong `provenance.json` | agent, theo `video-routing` (`storyboard-remix.md`) | tệp nào chưa rõ nguồn gốc |

@@ -12,7 +12,7 @@ Nguyên tắc: **mỗi khâu có đầu ra rõ, một cổng duyệt có tiêu c
 | 5 | **Ghép raw** | agent | `comp/` HyperFrames raw (đúng giây bảng cảnh) → `out-raw` | **Opus** xem lưới khung + shot: khớp storyboard, lặp hình, cảnh nào sẵn cho lớp phủ; người xem bản raw |
 | 6 | **Hiệu ứng** (draft 2) | agent | ranh, ghim, khoảng cách + tag, thẻ số, nhãn bậc zoom, hiệu ứng 3D | **Opus** + đo: phủ đúng 4 yêu cầu, số trên khung = số có nguồn, nhãn không đè, `check --strict` sạch, **đạt sàn thời gian đọc** ([`pacing-and-clarity.md`](pacing-and-clarity.md)), mọi đối tượng được nhắc có viền/tên trên bản đồ; người chốt hiệu ứng |
 | 7 | **Chữ động + giọng** | agent | chữ gõ, thẻ, giọng đọc từng câu khớp cảnh (đo TTS thật, ASR ngược), nhạc nền: [`voice-and-mix.md`](voice-and-mix.md) | Opus: lời khớp cảnh (±), không câu cấm; **người** nghe thử |
-| 8 | Bản cuối | agent | MP4 cuối + bản nén 540p | đo nhịp bằng `video-reverse-engineer` nếu có video mẫu; Opus soát bản cuối; **người** duyệt phát hành |
+| 8 | Bản cuối | agent | MP4 cuối + bản nén 540p | đo nhịp bằng `video-mimic` nếu có video mẫu; Opus soát bản cuối; **người** duyệt phát hành |
 | 9 | Bàn giao + học | agent | báo cáo, nhật ký quay, nguồn/quyền từng tài sản; cập nhật skill nếu có bài học | — |
 
 ## Vai trò agent và cách giao việc
@@ -38,7 +38,7 @@ Checklist duyệt cổng gom từ các lỗi đã gặp: [`review-lessons.md`](r
 
 ## Vòng lặp «đo + xem»
 
-Sau mỗi bản dựng: (a) **đo bằng máy** (số cảnh, mốc đổi hình: `video-reverse-engineer`/`rhythm_align.py` nếu có video mẫu), (b) **xem bằng mắt** lưới khung + đối chiếu cạnh mẫu, (c) ghi lệch, sửa, dựng lại. Máy chỉ là chỉ dấu; **người** mới xác nhận «giống» và «đúng vị trí».
+Sau mỗi bản dựng: (a) **đo bằng máy** (số cảnh, mốc đổi hình: `video-mimic`/`rhythm_align.py` nếu có video mẫu), (b) **xem bằng mắt** lưới khung + đối chiếu cạnh mẫu, (c) ghi lệch, sửa, dựng lại. Máy chỉ là chỉ dấu; **người** mới xác nhận «giống» và «đúng vị trí».
 
 ## Dừng và hỏi người khi
 

@@ -1,6 +1,6 @@
 # Gộp mẫu từ một hoặc nhiều video vào thư viện vlog-design
 
-> **Kết luận:** mỗi video học xong ra **một gói mẫu** (`assets/reference-patterns.md`); gói được gộp dần vào thư viện của skill `vlog-design` theo hợp đồng `skills/vlog-design/references/library-contract.md`. Không ai ghi thẳng vào thư viện; danh sách mã mới phải được người dùng duyệt.
+> **Kết luận:** mỗi video học xong ra **một gói mẫu** (`../assets/reference-patterns.md`); gói được gộp dần vào **catalog của trạm** `<trạm>/library/<tên>/` theo hợp đồng `skills/vlog-design/references/library-contract.md` (DN10, RQ-081). Thư viện trong repo (`pattern-index.md` và các file mẫu của skill `vlog-design`) chỉ được **đọc** để đối chiếu mã; không ai ghi thẳng vào thư viện; danh sách mã mới phải được người dùng duyệt.
 
 ## Contents
 - Hai đường vào
@@ -15,14 +15,14 @@
 
 | Đường | Khi nào | Nguồn cho gói mẫu |
 |---|---|---|
-| **Một video** | học thêm một video mẫu, hoặc vừa mổ xẻ một video để phục dựng | `decompose` (`VIDEO.md`, `video/rhythm.md`, `timeline.md`, `sound.md`, `packaging.md`) + `review` + `reference-map.md` (skill `video-reference-analysis`); thêm soi dày ở chỗ đổi chế độ bằng `corpus_extract.py strips` |
+| **Một video** | học thêm một video mẫu, hoặc vừa mổ xẻ một video để phục dựng | `decompose` (`VIDEO.md`, `video/rhythm.md`, `timeline.md`, `sound.md`, `packaging.md`) + `review` + `reference-map.md` (phương pháp nhanh, `video-reference-analysis.md`); thêm soi dày ở chỗ đổi chế độ bằng `corpus_extract.py strips` |
 | **Nhiều video** | học cả một bộ cùng thể loại | `corpus-study.md` bước 1–4 (nhật ký cảnh, soi dày, `stats`) cho từng video |
 
 Cả hai đường đều kết thúc ở bước 1 dưới đây: một gói mẫu mỗi video.
 
 ## Bước 1 — Lập gói mẫu cho mỗi video
 
-- Chép mẫu `assets/reference-patterns.md` vào `<trạm>/library/<tên>/evidence/<video>/reference-patterns.md`; cấp mã video `Vnn` tiếp theo trong sổ mã ở `<trạm>/library/<tên>/README.md`.
+- Chép mẫu `../assets/reference-patterns.md` vào catalog của trạm: `<trạm>/library/<tên>/evidence/<video>/reference-patterns.md`; cấp mã video `Vnn` tiếp theo trong sổ mã ở `<trạm>/library/<tên>/README.md`. Gói mẫu và bằng chứng ở lại trạm, không chép vào repo.
 - Điền mục 1 (số từ `stats`), mục 2 (mỗi mẫu xuất hiện có ý nghĩa một dòng), mục 6 (âm thanh từ `sound.md` hoặc nghe trực tiếp).
 - Mốc từ `VIDEO.md` dạng `@N` là mốc chính xác (bậc «đo»); mốc từ lưới 2 s là «ước».
 - Xong khi: mọi dòng có nhóm, mã khớp hoặc `XX-NEW-n`, loại mốc, nguồn.
@@ -30,7 +30,7 @@ Cả hai đường đều kết thúc ở bước 1 dưới đây: một gói m�
 ## Bước 2 — Đối chiếu với bảng mã
 
 - **Kiểm tỉ lệ khung trước:** thư viện bố cục là 16:9. Video tỉ lệ khác chỉ gộp các mẫu không phụ thuộc khung (TX, MO, AU, RC…); mẫu LY và số vị trí/kích thước của nó vào file riêng theo tỉ lệ (hợp đồng, mục Tỉ lệ khung).
-- Mở `skills/vlog-design/references/pattern-index.md`, so từng dòng theo luật «khớp trước, tạo sau» của hợp đồng: khớp cả «trông thế nào» và «khi dùng» → mã cũ; cùng cấu trúc khác hình thức → biến thể `NNa`; không khớp → `XX-NEW-n` với đủ 9 trường ở mục 3.
+- Mở `skills/vlog-design/references/pattern-index.md` **chỉ để đọc** (không sửa file trong repo ở bước này), cùng sổ mã của catalog trạm; so từng dòng theo luật «khớp trước, tạo sau» của hợp đồng: khớp cả «trông thế nào» và «khi dùng» → mã cũ; cùng cấu trúc khác hình thức → biến thể `NNa`; không khớp → `XX-NEW-n` với đủ 9 trường ở mục 3.
 - Ghi mục 4 (bằng chứng nâng bậc) và mục 5 (mâu thuẫn).
 - Xong khi: không còn dòng nào chưa phân loại.
 
@@ -43,7 +43,7 @@ Cả hai đường đều kết thúc ở bước 1 dưới đây: một gói m�
 
 ## Bước 4 — Gộp
 
-| Trường hợp | Làm trong file thư viện | Làm trong `pattern-index.md` |
+| Trường hợp | Làm trong file thư viện của catalog trạm | Làm trong sổ mã của catalog trạm (`<trạm>/library/<tên>/README.md`) |
 |---|---|---|
 | Trùng mẫu cũ | thêm bằng chứng; số đo mới viết thành khoảng | tăng số nguồn; nâng độ tin nếu đủ điều kiện |
 | Biến thể | thêm `### XX-NNa · …` ngay dưới mẫu gốc, đủ 9 trường | thêm dòng |
@@ -52,12 +52,12 @@ Cả hai đường đều kết thúc ở bước 1 dưới đây: một gói m�
 | Mẫu sai đã biết | không xoá; ghi «(bỏ — lý do)» | trạng thái `bỏ` |
 
 - **Cổng người:** trước khi ghi, trình danh sách mã mới + mẫu đổi độ tin + mâu thuẫn; chỉ gộp khi người dùng gật.
-- Sửa thư viện là sửa repo `agent-video-studio`: theo quy ước của repo (chạy test; skill chỉ ở `skills/<tên>/`, không có adapter để cập nhật).
+- Gộp ở bước này chỉ ghi vào catalog của trạm. **Đưa một mẫu vào thư viện trong repo** (`pattern-index.md`, file mẫu của `vlog-design`) là việc riêng, chỉ khi đủ ba điều: qua cổng quyền (`rights_status` = `approved` trong `provenance.json`; tư liệu gốc `reference` không phải nguồn dựng, `video_studio/reference/gate.py`), kiểm danh tính ở bước 3 đạt, và người dùng duyệt đúng danh sách mẫu đó. Khi đó sửa repo `agent-video-studio` theo quy ước của repo (chạy test; skill chỉ ở `skills/<tên>/`, không có adapter để cập nhật).
 
 ## Bước 5 — Cập nhật số và kiểm máy
 
-- Tính lại tỉ lệ chế độ bằng `corpus_extract.py stats` cho mọi video trong sổ; cập nhật bảng `layout-library.md` §4 và cột «Căn cứ» của bảng ngưỡng ở `workflow.md` bước 3 (ngưỡng chỉ đổi khi người dùng duyệt).
-- Chạy `python scripts/build_index.py --check` trong skill `vlog-design` (index khớp tiêu đề thư viện) và `python -m pytest -q tests/test_vlog_design_library.py`.
+- Tính lại tỉ lệ chế độ bằng `corpus_extract.py stats` cho mọi video trong sổ; ghi vào catalog của trạm. Bảng `layout-library.md` §4 và cột «Căn cứ» của bảng ngưỡng ở `workflow.md` bước 3 trong repo chỉ đổi khi có việc đưa vào repo ở bước 4 (ngưỡng chỉ đổi khi người dùng duyệt).
+- Khi có sửa repo: chạy `python scripts/build_index.py --check` trong skill `vlog-design` (index khớp tiêu đề thư viện) và `python -m pytest -q tests/test_vlog_design_library.py`.
 - Xong khi: kiểm máy xanh; ghi một dòng vào `<trạm>/library/<tên>/README.md`: ngày, video đã gộp, số mã mới, số mẫu nâng bậc.
 
 ## Ai làm gì

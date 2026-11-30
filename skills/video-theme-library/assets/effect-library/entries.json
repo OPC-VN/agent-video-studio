@@ -306,7 +306,7 @@
     "kind": "reference",
     "maturity": "reference_only",
     "rights": "unknown",
-    "source": "skills/video-reference-analysis/SKILL.md",
+    "source": "skills/video-mimic/references/video-reference-analysis.md",
     "runtime": "reference only",
     "tags": [
       "editatlas",

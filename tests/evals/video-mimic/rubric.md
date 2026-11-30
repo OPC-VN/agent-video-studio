@@ -1,4 +1,4 @@
-# video-reverse-engineer — rubric chấm
+# video-mimic — rubric chấm
 
 Not agent instructions. Dùng để chấm đầu ra của các case trong `cases.json`.
 

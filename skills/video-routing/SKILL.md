@@ -26,9 +26,9 @@ Chi tiết từng bước, đầu ra và các nhánh rút gọn: [`video-workflo
 | storyboard một video mới | `video-routing` | `storyboard-general.md` |
 | chọn phong cách, theme | `video-routing` | `style-choosing.md` |
 | video dạy học trộn người hay avatar + màn hình + hoạt hoạ; tập mới của chuỗi vlog | `vlog-design` | `workflow.md` |
-| làm giống video mẫu, cần nhanh (transcript + lưới khung) | `video-reference-analysis` | `beat-map.md` |
+| làm giống video mẫu, cần nhanh (transcript + lưới khung) | `video-mimic` | `video-reference-analysis.md` |
 | làm video của mình theo video mẫu đã phân tích | `video-routing` | `storyboard-remix.md` |
-| bóc từng shot, đo nhịp video mẫu bằng máy | `video-reverse-engineer` | `copy-pipeline.md` |
+| bóc từng shot, đo nhịp video mẫu bằng máy; học cả bộ video | `video-mimic` | `video-reverse-engineer.md` |
 | tìm hiệu ứng, chuyển cảnh, layout, tư liệu | `video-theme-library` | `effect-sources.md` |
 | chữ chạy theo nhạc; ảnh tĩnh có sao, đom đóm, tia nắng; nét mực chuyển động | `lyric-video-effects`, `photo-ambient-effects`, `line-art-motion` | — |
 | lyric video từ một bản nhạc | `music-to-video` | — |

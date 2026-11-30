@@ -4,10 +4,10 @@ Gộp từ skill `video-remix-brief` (RQ-081). Cửa vào: [`video-routing`](../
 
 > **Kết luận:** giống cấu trúc và nhịp, khác mọi tư liệu; mọi tài sản có nguồn gốc ghi sổ.
 
-Reference này đi sau `video-reference-analysis`: có bản đồ beat (`reference-map.md`) rồi, nó biến
+Reference này đi sau `video-mimic`: có bản đồ beat (`reference-map.md`) rồi, nó biến
 bản đồ cộng với nội dung và media **của người dùng** thành `brief.md`, `treatment.md` và một bản
 dựng. Học từ mẫu là học **cách kể**; không lấy **thứ đã quay, thu, vẽ** của mẫu. Phân tích mẫu
-thì dùng skill `video-reference-analysis`; chọn loại sản phẩm
+thì dùng skill `video-mimic`; chọn loại sản phẩm
 thì dùng [`video-routing`](../SKILL.md).
 
 ## Các lớp thiết kế và dựng
@@ -132,4 +132,4 @@ người dùng: skill `video-edit`.
 
 ## Tri thức phục dựng từ rea-video (tham khảo)
 
-Khả năng từng model AI sinh video, mẫu prompt, định tuyến và cách chia đơn vị sinh: `video-reverse-engineer/references/remake/INDEX.md` (bản dịch tiếng Việt, chỉ để lập kế hoạch; repo này không chạy phần sinh video). Cách phân tích video mẫu bằng máy: skill `video-reverse-engineer`.
+Khả năng từng model AI sinh video, mẫu prompt, định tuyến và cách chia đơn vị sinh: `video-mimic/references/remake/INDEX.md` (bản dịch tiếng Việt, chỉ để lập kế hoạch; repo này không chạy phần sinh video). Cách phân tích video mẫu bằng máy: skill `video-mimic` (phương pháp sâu).

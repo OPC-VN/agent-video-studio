@@ -1,4 +1,4 @@
-# Cài rea-video cho `video-reverse-engineer` (ghim SHA, venv riêng, không build)
+# Cài rea-video cho `video-mimic`, phương pháp sâu (ghim SHA, venv riêng, không build)
 
 Mục tiêu: có `REA_VIDEO_PYTHON` + `REA_VIDEO_SRC` mà **không chạy bước build/postinstall của repo ngoài**.
 Làm theo `opcos-core:adopt-repo` (inspect trước, cổng người trước khi chạy code ngoài).

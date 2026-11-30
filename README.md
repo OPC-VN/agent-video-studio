@@ -152,9 +152,9 @@ maps references, reusable code and templates to their locations and records righ
 The current [GSAP core draw recipe](skills/video-theme-library/references/gsap-core-draw.md) is a
 single candidate preset; it is not a complete GSAP template library.
 
-`skills/` holds **38 skills**: seventeen written for this repo (`video-routing`, `video-edit`, `avatar-create`,
-`video-cleanup`, `video-theme-library`, `video-reference-analysis`,
-`lyric-video-effects`, `photo-ambient-effects`, `vlog-design`, `line-art-motion`, `land-plot-map-video`, `video-reverse-engineer`, `real-estate-location-video`, `short-map-bds`, `video-long-to-shorts`, `video-scene-generation`, [`infographic-production`](skills/infographic-production/SKILL.md)) and **21 distilled from the current HyperFrames skill set**
+`skills/` holds **37 skills**: sixteen written for this repo (`video-routing`, `video-edit`, `avatar-create`,
+`video-cleanup`, `video-theme-library`,
+`lyric-video-effects`, `photo-ambient-effects`, `vlog-design`, `line-art-motion`, `land-plot-map-video`, `video-mimic`, `real-estate-location-video`, `short-map-bds`, `video-long-to-shorts`, `video-scene-generation`, [`infographic-production`](skills/infographic-production/SKILL.md)) and **21 distilled from the current HyperFrames skill set**
 (flat `skills/<name>/`, sources in `upstream.json`). Those 21 are translated into Vietnamese, condensed and edited from the
 upstream `skills/<name>/SKILL.md` at one pinned tag; the frontmatter stays in English because
 that is what a harness reads to route. No upstream binary (font, audio, image) and no upstream
@@ -164,7 +164,7 @@ that is what a harness reads to route. No upstream binary (font, audio, image) a
 Skills are **not** copied into the station. Each skill lives one level deep at
 `skills/<name>/SKILL.md`, and hosts read them through the plugin manifest (`.claude-plugin/plugin.json`
 and `.codex-plugin/plugin.json` declare `"skills": "./skills/"`). Install the plugin in Claude Code
-and it sees all 38 as `agent-video-studio:<name>` (Codex and Antigravity: not checked yet); before
+and it sees all 37 as `agent-video-studio:<name>` (Codex and Antigravity: not checked yet); before
 that, tell the agent to read
 `skills/video-routing/SKILL.md`. The repo keeps no second copy of a skill — no `.claude/skills/`, no
 `.agents/skills/`. A station set up by an older version still holds copies plus `skills-lock.json`:

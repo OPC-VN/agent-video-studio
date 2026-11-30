@@ -1,10 +1,10 @@
-"""corpus_extract.py (skill video-reverse-engineer): đọc mốc đổi chế độ từ nhật ký cảnh. Không cần ffmpeg."""
+"""corpus_extract.py (skill video-mimic): đọc mốc đổi chế độ từ nhật ký cảnh. Không cần ffmpeg."""
 import importlib.util
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location(
-    "corpus_extract", ROOT / "skills" / "video-reverse-engineer" / "assets" / "corpus_extract.py")
+    "corpus_extract", ROOT / "skills" / "video-mimic" / "assets" / "corpus_extract.py")
 ce = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ce)
 

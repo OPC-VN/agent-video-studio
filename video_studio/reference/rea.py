@@ -33,7 +33,7 @@ def resolve():
     miss = [n for n, v in (("REA_VIDEO_PYTHON", py), ("REA_VIDEO_SRC", src)) if not v]
     if miss:
         raise StationMissing("chưa cấu hình rea-video: đặt " + " và ".join(miss) + " (python của venv riêng và "
-                             "thư mục checkout ghim SHA); xem skills/video-reverse-engineer/SKILL.md")
+                             "thư mục checkout ghim SHA); xem skills/video-mimic/references/install.md")
     py, src = os.path.abspath(os.path.expanduser(py)), os.path.abspath(os.path.expanduser(src))
     if not os.path.isfile(py):
         raise StationMissing(f"REA_VIDEO_PYTHON không phải tệp: {py}")
