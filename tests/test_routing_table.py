@@ -281,8 +281,8 @@ def test_mimic_methods():
     pytest.fail("video-mimic/SKILL.md chưa có bảng chọn phương pháp (cột «Phương pháp» + «Khi nào …»)")
 
 
-def _tracked(root: Path):
-    """Tập đường tương đối (dạng `/`) Git đang theo dõi dưới `root`; `None` khi không phải repo Git.
+def _ignored(root: Path):
+    """Tập đường tương đối (dạng `/`) bị `.gitignore` bỏ qua dưới `root`; `None` khi không phải repo Git.
 
     SC4 nói về nội dung repo, nên file bị `.gitignore` bỏ qua (nháp `docs/plans/`, `.tmp/` …, chỉ có ở
     checkout chính) không được làm đỏ test. Bản xuất `git archive` không có `.git` → `None`, lúc đó mọi
@@ -296,17 +296,17 @@ def _tracked(root: Path):
         top = git("rev-parse", "--show-toplevel").decode("utf-8", "surrogateescape").strip()
         if Path(top).resolve() != root.resolve():
             return None  # `root` nằm trong repo khác (vd. bản xuất giải nén dưới một checkout): coi như không có Git
-        out = git("ls-files", "-z", "--cached")
+        out = git("ls-files", "-z", "--others", "--ignored", "--exclude-standard")
     except (OSError, subprocess.SubprocessError):
         return None
     return {p for p in out.decode("utf-8", "surrogateescape").split("\0") if p}
 
 
 def _scan_files(root: Path = ROOT):
-    tracked = _tracked(root)
+    ignored = _ignored(root)
 
     def keep(p: Path) -> bool:
-        return tracked is None or p.relative_to(root).as_posix() in tracked
+        return ignored is None or p.relative_to(root).as_posix() not in ignored
 
     for rel in SCAN_ROOT_FILES:
         if (root / rel).is_file() and keep(root / rel):
@@ -351,7 +351,7 @@ def test_merged_names_have_no_bare_mentions():
 
 def test_bare_mention_scan_skips_gitignored_files(tmp_path):
     """Hồi quy SPR-25 TK0: file bị `.gitignore` (nháp `docs/plans/` chỉ có ở checkout chính) không làm đỏ
-    SC4; file Git theo dõi thì vẫn bị bắt (đối chứng dương)."""
+    SC4; file Git theo dõi, và file mới chưa `git add`, thì vẫn bị bắt (đối chứng dương)."""
     def git(*args):
         subprocess.run(["git", "-C", str(tmp_path), *args], check=True, capture_output=True, timeout=60)
 
@@ -368,3 +368,5 @@ def test_bare_mention_scan_skips_gitignored_files(tmp_path):
     (tmp_path / "docs" / "tracked.md").write_text("vẫn trỏ old-merged-skill\n", encoding="utf-8")
     git("add", "docs/tracked.md")
     assert _bare_hits(["old-merged-skill"], tmp_path) == ["docs/tracked.md:1"]
+    (tmp_path / "docs" / "new.md").write_text("file mới chưa add: old-merged-skill\n", encoding="utf-8")
+    assert sorted(_bare_hits(["old-merged-skill"], tmp_path)) == ["docs/new.md:1", "docs/tracked.md:1"]

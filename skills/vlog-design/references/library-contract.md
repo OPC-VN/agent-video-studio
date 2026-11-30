@@ -86,8 +86,8 @@ Quy trình gộp nằm ở skill `video-mimic`, file `references/library-merge.m
 |---|---|
 | Trùng mẫu cũ | thêm bằng chứng, tăng số nguồn; số đo mới ghi thành khoảng («≈14–16%») |
 | Mâu thuẫn mẫu cũ | giữ cả hai: mẫu cũ + biến thể mới, ghi rõ video nào làm gì |
-| Mẫu mới | cấp mã cuối dãy, thêm dòng index, người dùng duyệt danh sách mã mới |
-| Số tỉ lệ / ngưỡng | tính lại bằng `corpus_extract.py stats` trên toàn bộ nhật ký; cập nhật bảng ở `layout-library.md` §4 và bảng ngưỡng `workflow.md` bước 3 |
+| Mẫu mới | cấp mã cuối dãy, thêm dòng vào sổ mã của catalog trạm, người dùng duyệt danh sách mã mới |
+| Số tỉ lệ / ngưỡng | tính lại bằng `corpus_extract.py stats` trên toàn bộ nhật ký, ghi vào catalog trạm; bảng ở `layout-library.md` §4 và bảng ngưỡng `workflow.md` bước 3 trong repo chỉ đổi khi đưa mẫu vào repo đã qua cổng (`library-merge.md` bước 4) |
 
 ## Kiểm máy
 

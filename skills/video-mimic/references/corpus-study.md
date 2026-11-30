@@ -29,7 +29,7 @@ Quy trình đã chạy thật trên 5 video giảng dạy / kể chuyện (≈ 7
 - Chỉ dùng tệp người dùng đã tải và có quyền xem để học. **Học ngữ pháp, không chép hình**: không đưa khung hình mẫu vào công cụ tạo ảnh, không dùng lại người, giọng, logo.
 - **Khung có mặt người thật** (video mẫu có người dẫn) gửi lên model là gửi dữ liệu nhận diện được: hỏi người dùng trước khi giao bước 3–4 cho các video đó.
 - Sau khi thư viện được duyệt: đề nghị xoá `frames/` và `sheets/` (phần lớn dung lượng), chỉ giữ nhật ký, ghi chép và lưới chuyển cảnh; xoá chỉ khi người dùng gật.
-- Mọi dữ liệu trích (khung, lời, nhật ký) nằm trong **trạm**: `<trạm>/library/<tên-thư-viện>/evidence/<video>/`. Thư viện chưng cất đưa vào repo phải **viết chung**: không tên kênh, tên người, tên sản phẩm của video mẫu, không đường dẫn máy (`tests/test_no_identity_leak.py` bắt); trích lời ≤ 12 chữ.
+- Mọi dữ liệu trích (khung, lời, nhật ký) nằm trong **trạm**: `<trạm>/library/<tên-thư-viện>/evidence/<video>/`. Thư viện chưng cất nằm ở catalog của trạm (`<trạm>/library/<tên-thư-viện>/`); chỉ đưa vào repo theo [`library-merge.md`](library-merge.md) bước 4 (qua cổng quyền, kiểm danh tính đạt, người dùng duyệt đúng danh sách), và khi đó phải **viết chung**: không tên kênh, tên người, tên sản phẩm của video mẫu, không đường dẫn máy (`tests/test_no_identity_leak.py` bắt); trích lời ≤ 12 chữ.
 - Gán mã video A, B, C… và ghi bảng mã ↔ file trong `README.md` của thư viện ở trạm.
 
 ## Bước 1 — Gom bộ mẫu
@@ -86,7 +86,7 @@ Nhật ký 2 s **không thấy cơ chế chuyển** (blur 0.1 s, người co th�
 - **Kiểm chứng trước khi tích hợp:** Opus rút ngẫu nhiên ≈ 10% mẫu, mở khung/lưới ở mốc bằng chứng, đối chiếu mô tả; mọi con số phải có nhãn đo / ước / suy ra; mã bố cục gán trong công thức phải khớp loại video làm bằng chứng (ví dụ không gán bố cục «thế giới minh hoạ» cho bằng chứng từ video UI mock).
 - **Phản biện độc lập:** một model khác (Fable) review thư viện + skill trước khi dùng thật; lần đầu chạy quy trình này, review bắt được: cổng nhịp mâu thuẫn số đo, một mốc vượt thời lượng video, nhãn chế độ sai làm lệch tỉ lệ, chiều quay về toàn khung chưa đo (đo xong thì ngược với giả định).
 
-- Thư viện vào `skills/<skill-đích>/references/`; skill đích có quy trình dùng thư viện, mẫu điền và script kiểm (ví dụ `vlog-design` có `pace_check.py`).
+- Thư viện vào catalog của trạm `<trạm>/library/<tên-thư-viện>/`. Đưa vào `skills/<skill-đích>/references/` chỉ theo [`library-merge.md`](library-merge.md) bước 4 (qua cổng quyền, kiểm danh tính đạt, người dùng duyệt đúng danh sách); skill đích có quy trình dùng thư viện, mẫu điền và script kiểm (ví dụ `vlog-design` có `pace_check.py`).
 - Kiểm trước khi giao:
   - mã: mọi `XX-NN` được nhắc đều có định nghĩa (grep tiêu đề hoặc dòng in đậm);
   - danh tính: grep tên kênh/người/sản phẩm của bộ mẫu và đường dẫn máy; chạy `tests/test_no_identity_leak.py`;

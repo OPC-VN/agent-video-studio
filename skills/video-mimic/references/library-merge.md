@@ -1,4 +1,4 @@
-# Gộp mẫu từ một hoặc nhiều video vào thư viện vlog-design
+# Gộp mẫu từ một hoặc nhiều video vào catalog thư viện ở trạm
 
 > **Kết luận:** mỗi video học xong ra **một gói mẫu** (`../assets/reference-patterns.md`); gói được gộp dần vào **catalog của trạm** `<trạm>/library/<tên>/` theo hợp đồng `skills/vlog-design/references/library-contract.md` (DN10, RQ-081). Thư viện trong repo (`pattern-index.md` và các file mẫu của skill `vlog-design`) chỉ được **đọc** để đối chiếu mã; không ai ghi thẳng vào thư viện; danh sách mã mới phải được người dùng duyệt.
 
