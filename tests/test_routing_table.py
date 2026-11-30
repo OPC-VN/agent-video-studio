@@ -38,8 +38,8 @@ CORE_SKILLS = {
 # Nợ trần (DN12): skill tự viết, chưa là skill chính, thân `SKILL.md` đang vượt 8.192 B.
 # Số = byte thân đo bằng `_body_bytes` trên `main` 3552bf7 (30/11/2026); là giới hạn cứng, không được to thêm.
 # Trả nợ ở RQ sau; gỡ dòng khi skill bị gộp, đổi tên hay xuống dưới trần.
-# PLAN còn ghi `avatar-create`, `video-reverse-engineer` theo cỡ cả file; đo theo thân thì hai skill này dưới
-# trần (7.876 B, 7.341 B) nên không vào nợ, chịu trần 8.192 B như mọi skill khác.
+# PLAN còn ghi `avatar-create` và skill bóc ngược (nay là `video-mimic`, SPR-25) theo cỡ cả file; đo theo thân
+# thì hai skill này dưới trần (7.876 B, 7.341 B) nên không vào nợ, chịu trần 8.192 B như mọi skill khác.
 SIZE_DEBT = {
     "video-theme-library": 11576,        # thành skill chính `video-library` ở SPR-26
     "video-long-to-shorts": 9369,
@@ -53,6 +53,14 @@ SIZE_DEBT = {
 MERGED_INTO = {
     "skills/video-routing/references/storyboard-general.md": "SPR-24",
     "skills/video-routing/references/storyboard-remix.md": "SPR-24",
+    "skills/video-mimic/references/video-reference-analysis.md": "SPR-25",
+    # skill bóc ngược đổi tên thành `video-mimic`; `SKILL.md` cũ của nó thành reference phương pháp sâu
+    "skills/video-mimic/references/video-reverse-engineer.md": "SPR-25",
+}
+
+# Skill đổi tên: tên mới → (file đích giữ `SKILL.md` cũ, sprint). Tên cũ đọc từ dòng «Gộp từ» của file đích.
+RENAMED = {
+    "video-mimic": ("skills/video-mimic/references/video-reverse-engineer.md", "SPR-25"),
 }
 MERGED_LINE = re.compile(r"^Gộp từ skill `([a-z0-9-]+)` \(RQ-081\)")
 
@@ -209,6 +217,70 @@ def test_merged_skills_gone():
     assert len({old for old, _, _ in merged}) == len(merged), "hai file đích ghi cùng một skill cũ"
 
 
+def _frontmatter(path: Path) -> dict:
+    lines = path.read_text(encoding="utf-8").splitlines()
+    out = {}
+    if lines and lines[0].strip() == "---":
+        for line in lines[1:]:
+            if line.strip() == "---":
+                break
+            key, sep, val = line.partition(":")
+            if sep and not line.startswith((" ", "\t")):
+                out[key.strip()] = val.strip().strip('"').strip("'")
+    return out
+
+
+@pytest.mark.parametrize("new", sorted(RENAMED))
+def test_renamed_skill_in_place(new):
+    """Skill đổi tên: thư mục mới có `SKILL.md` với `name:` = tên mới; tên cũ (dòng «Gộp từ») hết là skill."""
+    rel, sprint = RENAMED[new]
+    skill = SKILLS / new / "SKILL.md"
+    assert skill.is_file(), f"{new}/SKILL.md chưa có ({sprint})"
+    assert _frontmatter(skill).get("name") == new
+    merged, problems = _merged()
+    olds = [old for old, r, _ in merged if r == rel]
+    assert olds, f"{rel}: chưa có dòng «Gộp từ skill `<cũ>` (RQ-081)» ({sprint}); {problems}"
+    assert not (SKILLS / olds[0]).exists(), f"thư mục skill cũ {olds[0]} vẫn còn"
+
+
+MIMIC = SKILLS / "video-mimic" / "SKILL.md"
+MIMIC_METHODS = ("references/video-reference-analysis.md", "references/video-reverse-engineer.md")
+
+
+def test_mimic_description():
+    """SPR-25 TK3: mô tả mở bằng tín hiệu «Mimic a sample video, not copy: » và loại trừ việc cắt short
+    (trỏ `video-long-to-shorts`)."""
+    assert MIMIC.is_file(), "video-mimic/SKILL.md chưa có (SPR-25)"
+    desc = _frontmatter(MIMIC).get("description", "")
+    assert desc.startswith("Mimic a sample video, not copy: "), desc[:60]
+    assert "video-long-to-shorts" in desc, "mô tả thiếu câu loại trừ trỏ `video-long-to-shorts`"
+
+
+def test_mimic_methods():
+    """`video-mimic/SKILL.md` link 2 reference phương pháp (nhanh, sâu) và có bảng «khi nào dùng phương pháp
+    nào»: bảng có cột «Phương pháp» và một cột bắt đầu bằng «Khi nào», mỗi phương pháp một dòng có link."""
+    assert MIMIC.is_file(), "video-mimic/SKILL.md chưa có (SPR-25)"
+    text = MIMIC.read_text(encoding="utf-8")
+    links = set(re.findall(r"\]\(([^)#\s]+)", text))
+    missing = [m for m in MIMIC_METHODS if m not in links]
+    assert missing == [], f"SKILL.md chưa link reference phương pháp: {missing}"
+    for m in MIMIC_METHODS:
+        assert (MIMIC.parent / m).is_file(), f"{m} không có"
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if line.lstrip().startswith("|") and "Phương pháp" in cells and any(c.startswith("Khi nào") for c in cells):
+            body = []
+            for row in lines[i + 2:]:
+                if not row.lstrip().startswith("|"):
+                    break
+                body.append(row)
+            rowed = [m for m in MIMIC_METHODS if any(f"]({m})" in r for r in body)]
+            assert rowed == list(MIMIC_METHODS), f"bảng chọn phương pháp thiếu dòng link: {set(MIMIC_METHODS) - set(rowed)}"
+            return
+    pytest.fail("video-mimic/SKILL.md chưa có bảng chọn phương pháp (cột «Phương pháp» + «Khi nào …»)")
+
+
 def _tracked(root: Path):
     """Tập đường tương đối (dạng `/`) Git đang theo dõi dưới `root`; `None` khi không phải repo Git.
 
@@ -248,7 +320,9 @@ def _scan_files(root: Path = ROOT):
 
 def _bare_hits(olds, root: Path = ROOT):
     """`["đường:dòng"]` có tên trần của skill cũ `olds`, bỏ qua dòng «Gộp từ» và chính file test này."""
-    pat = re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, olds)) + r")(?![\w-])")
+    # Tên file reference giữ tên cũ (`video-reverse-engineer.md`, `references/video-reference-analysis/…`) là
+    # ngoại lệ của SC4: không bắt khi tên đứng ngay sau `references/` hoặc ngay trước `.md`.
+    pat = re.compile(r"(?<![\w-])(?<!references/)(" + "|".join(map(re.escape, olds)) + r")(?![\w-])(?!\.md)")
     hits = []
     for path in _scan_files(root):
         if path.resolve() == Path(__file__).resolve():
