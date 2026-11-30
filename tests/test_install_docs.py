@@ -213,6 +213,18 @@ def test_start_here_is_only_a_pointer_to_the_guide():
     assert "GUIDE.vi.md" in text and "GUIDE.md" in text and len(text.splitlines()) <= 6
 
 
+@pytest.mark.parametrize("rel", ["docs/index.md", "docs/index.vi.md"])
+def test_docs_index_pair_lists_every_doc(rel):
+    """Cặp trang vào `docs/` (SPR-21). Bắt: thêm tài liệu `docs/*.md` mới mà quên ghi vào trang vào,
+    hoặc trang vào mất link sang bản ngôn ngữ kia."""
+    text = read(rel)
+    other = "index.vi.md" if rel == "docs/index.md" else "index.md"
+    assert f"]({other})" in text, f"{rel} chưa trỏ bản ngôn ngữ kia ({other})"
+    listed = set(re.findall(r"\]\(([^)#\s]+\.md)\)", text))
+    docs = {p.name for p in (ROOT / "docs").glob("*.md")} - {"index.md", "index.vi.md"}
+    assert docs <= listed, f"{rel} thiếu tài liệu: {sorted(docs - listed)}"
+
+
 def test_claude_md_lives_in_dot_claude_and_imports_agents_md():
     """`claude plugin validate --strict` đỏ khi có `CLAUDE.md` ở gốc plugin; `@import` tính đường từ file chứa nó."""
     assert not (ROOT / "CLAUDE.md").exists()

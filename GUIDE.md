@@ -341,5 +341,5 @@ terminal, then paste the `video-studio doctor` output into the chat for an expla
 
 ## Further reading
 
-[README.md](README.md) · [documents in `docs/`](docs/) · [command contract and exit
+[README.md](README.md) · [documents in `docs/`](docs/index.md) · [command contract and exit
 codes](docs/CONTRACT.md) · [changelog](CHANGELOG.md) (Vietnamese)

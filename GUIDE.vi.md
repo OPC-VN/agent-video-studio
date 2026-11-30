@@ -319,5 +319,5 @@ Muốn chỉ hỏi đáp trong tab chat: tự cài theo [mục 3](#3-cài-tay) t
 
 ## Đọc thêm
 
-[README.vi.md](README.vi.md) · [tài liệu trong `docs/`](docs/) · [hợp đồng lệnh và mã
+[README.vi.md](README.vi.md) · [tài liệu trong `docs/`](docs/index.vi.md) · [hợp đồng lệnh và mã
 thoát](docs/CONTRACT.md) · [nhật ký thay đổi](CHANGELOG.md)
