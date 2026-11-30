@@ -111,30 +111,10 @@ Kết thúc bằng bản tóm tắt: đường dẫn repo, trạm, từng dòng 
 cần làm tiếp.
 ```
 
-Hoặc tự cài ([GUIDE.vi.md](GUIDE.vi.md#3-cài-tay) có lệnh đúng cho Windows và macOS):
-
-```bash
-git clone https://github.com/OPC-VN/agent-video-studio
-cd agent-video-studio
-python3.12 -m venv .venv && . .venv/bin/activate   # Windows: py -3 -m venv .venv; .venv\Scripts\activate
-pip install -e ".[test]"
-video-studio init            # trình bảng hai lựa chọn rồi chờ bạn chọn; --station DIR = separate
-video-studio doctor          # sau init: chưa có trạm thì doctor mã 3, đúng thiết kế
-```
-
-Khi cần người chọn, `init` **trình bảng lựa chọn**, chứ không hỏi trống: `embedded` (trạm ở `<repo>/workspaces/`,
-biến cấu hình ở `<repo>/.env`) là **khuyến nghị** — khi máy chưa đặt `OPCOS_WORKSPACES`, bấm Enter là
-xong, không phải đặt biến môi trường nào, và `init` chép sẵn `.env.example` thành `.env` cho bạn điền.
-Chọn `separate` khi bạn dùng nhiều máy, rành kỹ thuật, hoặc repo này là bản public của chính bạn.
-Không có ai trả lời (CI, lịch chạy) và máy chưa đặt `OPCOS_WORKSPACES` thì `init` in bảng đó ra rồi
-**thoát mã 2 mà chưa ghi byte nào** — agent cài phải đưa bảng cho người dùng xem, không tự chọn im
-lặng. Máy đã đặt `OPCOS_WORKSPACES` thì chỗ đặt đã biết: `--yes` hay chạy không người dựng trạm
-`<biến>/video`.
-
-HyperFrames không phải phụ thuộc Python: nó chạy qua `npx hyperframes@$HYPERFRAMES_VERSION`,
-luôn là một bản cụ thể (không bao giờ `latest`).
-
-Hướng dẫn từng bước cho người dùng: [GUIDE.vi.md](GUIDE.vi.md).
+**Hoặc tự cài:** [GUIDE.vi.md mục 3](GUIDE.vi.md#3-cài-tay) có lệnh đúng cho Windows và macOS, cài
+vào venv nào, phần phụ và cách gỡ. `video-studio init` đặt trạm trong repo (`embedded`, khuyến
+nghị) trừ khi máy đặt `OPCOS_WORKSPACES` hoặc bạn truyền `--station`; luật đủ ở
+[docs/WORKSPACE.md](docs/WORKSPACE.md).
 
 ## Tài liệu
 
