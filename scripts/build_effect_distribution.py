@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT))
 
 from video_studio.effect_library import _native_windows as nt  # noqa: E402
 from video_studio.contract import ContractError  # noqa: E402
+from video_studio._paths import EFFECT_CATALOG, EFFECT_RIGHTS, PROMPT_MOTION_DIR  # noqa: E402
 from video_studio.effect_library.catalog import validate_entry  # noqa: E402
 from video_studio.effect_library.search import _strict_json_loads  # noqa: E402
 from video_studio.effect_library.template import check_contract, project_relpath  # noqa: E402
@@ -73,7 +74,7 @@ def _inputs(root):
     if (not all(isinstance(p, str) for p in resources) or not set(resources).issubset(files) or
             any(p.startswith("video_studio/") or p in {"pyproject.toml", "README.md"} for p in resources)):
         raise ValueError("distribution manifest contains forbidden input")
-    catalog_path = "skills/video-theme-library/assets/effect-library/entries.json"
+    catalog_path = EFFECT_CATALOG
     if catalog_path not in resources or not _source_allowed(catalog_path):
         raise ValueError("distribution catalog missing")
     catalog_bytes = _read_relative(root, catalog_path, limit=16 * 1024 * 1024)
@@ -162,7 +163,7 @@ def _inputs(root):
                 raise ValueError("licensed asset missing provenance")
             if asset["path"] not in resources or files[asset["path"]] != asset["sha256"]:
                 raise ValueError("asset missing or hash mismatch")
-    rights_path = "skills/video-theme-library/assets/effect-library/distribution-rights.json"
+    rights_path = EFFECT_RIGHTS
     if rights_path not in resources:
         raise ValueError("distribution rights inventory missing")
     inventory = json.loads(contents[rights_path])
@@ -176,7 +177,7 @@ def _inputs(root):
                 or terms.get("provenance") not in resources or not isinstance(terms.get("notices"), list)
                 or not terms["notices"] or any(n not in resources for n in terms["notices"])):
             raise ValueError(f"missing resource rights evidence: {path}")
-    motion_root = "skills/video-theme-library/assets/prompt-motion/"
+    motion_root = PROMPT_MOTION_DIR
     index = json.loads(contents[motion_root + "index.json"])
     cards = [motion_root + e["file"] for e in index["entries"]]
     if len(cards) != 240 or len(set(cards)) != 240 or any(p not in resources for p in cards):

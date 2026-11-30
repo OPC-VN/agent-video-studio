@@ -345,6 +345,7 @@ def capture_experiment(project, entries, manifest):
         raise ValueError("entry exceeds size limit")
     from .resources import resource_root
     from .distilled_sources import load_distilled
+    from .._paths import EFFECT_LIBRARY_PARTS, PROMPT_MOTION_PARTS
     # Search merges these records into the same ID namespace. Refuse to
     # publish when the canonical sources cannot be read or the ID is taken.
     if any(row["id"].casefold() == manifest["id"].casefold()
@@ -354,7 +355,7 @@ def capture_experiment(project, entries, manifest):
     published = False
     try:
         repo_handles.append(open_root(resource_root()))
-        for part in ("skills", "video-theme-library", "assets", "effect-library"):
+        for part in EFFECT_LIBRARY_PARTS:
             repo_handles.append(open_directory(repo_handles[-1], part))
         index_handle = open_file(repo_handles[-1], "entries.json")
         repo_handles.append(index_handle)
@@ -379,7 +380,7 @@ def capture_experiment(project, entries, manifest):
                 raise ValueError("metadata source already exists in repo catalog")
         if metadata_only and manifest["kind"] == "reference":
             pm_root = repo_handles[0]
-            for part in ("skills", "video-theme-library", "assets", "prompt-motion"):
+            for part in PROMPT_MOTION_PARTS:
                 pm_root = open_directory(pm_root, part)
                 repo_handles.append(pm_root)
             pm_index = open_file(pm_root, "index.json")
@@ -667,6 +668,7 @@ def materialize_repo_experiment(repo_root, identifier, project, name):
     import hashlib
     import json
     from contextlib import ExitStack
+    from .._paths import EFFECT_LIBRARY_PARTS
     from .catalog import _relative, validate_entry
     from .search import _strict_json_loads
 
@@ -677,7 +679,7 @@ def materialize_repo_experiment(repo_root, identifier, project, name):
         root = open_root(os.fspath(repo_root))
         handles.callback(close, root)
         directory = root
-        for part in ("skills", "video-theme-library", "assets", "effect-library"):
+        for part in EFFECT_LIBRARY_PARTS:
             directory = open_directory(directory, part)
             handles.callback(close, directory)
         index = open_file(directory, "entries.json")

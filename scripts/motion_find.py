@@ -22,8 +22,10 @@ import sys
 import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_INDEX = os.path.join(HERE, os.pardir, "skills", "video-theme-library", "assets",
-                             "prompt-motion", "index.json")
+sys.path.insert(0, os.path.join(HERE, os.pardir))
+from video_studio._paths import PROMPT_MOTION_PARTS  # noqa: E402  (chỉ thư viện chuẩn)
+
+DEFAULT_INDEX = os.path.join(HERE, os.pardir, *PROMPT_MOTION_PARTS, "index.json")
 FIT_RANK = {"preferred": 0, "adaptable": 1, "requires_redesign": 2}
 
 

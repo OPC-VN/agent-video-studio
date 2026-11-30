@@ -205,6 +205,7 @@ def check_contract(raw: bytes, entry: dict, project_paths: Iterable[str]) -> Non
 def load_template(identifier: str, repo_root: os.PathLike | str | None = None) -> tuple[dict, dict[str, bytes]]:
     """Load and validate a repository template as an in-memory snapshot."""
     from . import resources
+    from .._paths import EFFECT_CATALOG
     from .catalog import validate_entry
     from .search import _strict_json_loads
 
@@ -215,7 +216,7 @@ def load_template(identifier: str, repo_root: os.PathLike | str | None = None) -
     if not isinstance(identifier, str):
         raise ContractError('Invalid repository template ID')
     root = resources.resource_root() if repo_root is None else repo_root
-    catalog_path = 'skills/video-theme-library/assets/effect-library/entries.json'
+    catalog_path = EFFECT_CATALOG
     try:
         raw = reader.read_repo_file(root, catalog_path, limit=16 * 1024 * 1024)
         records = _strict_json_loads(raw.decode('utf-8-sig'))

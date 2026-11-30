@@ -4,10 +4,11 @@ from contextlib import ExitStack
 from pathlib import Path
 
 from video_studio.contract import ContractError
+from video_studio._paths import EFFECT_CATALOG, PROMPT_MOTION_INDEX
 
 
-_CATALOG = Path("skills/video-theme-library/assets/effect-library/entries.json")
-_MOTION = Path("skills/video-theme-library/assets/prompt-motion/index.json")
+_CATALOG = Path(EFFECT_CATALOG)
+_MOTION = Path(PROMPT_MOTION_INDEX)
 _INDEX_LIMIT = 16 * 1024 * 1024
 
 

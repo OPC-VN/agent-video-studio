@@ -6,6 +6,7 @@ import sys
 from contextlib import ExitStack
 
 from video_studio.contract import ContractError
+from video_studio._paths import EFFECT_CATALOG, PROMPT_MOTION_INDEX
 from ._native_windows import PublishedButCloseFailed
 from .catalog import CHECKS, _relative, capture, materialize, materialize_repo
 from .search import search
@@ -261,8 +262,8 @@ def main(argv=None):
                 raise ContractError("Invalid or duplicate evidence filter")
             filters[key] = state
         root = resource_root() if not args.pm_index or not args.repo_entries or not args.no_distilled or args.layout else None
-        pm = args.pm_index or root / "skills/video-theme-library/assets/prompt-motion/index.json"
-        repo = args.repo_entries or root / "skills/video-theme-library/assets/effect-library/entries.json"
+        pm = args.pm_index or root / PROMPT_MOTION_INDEX
+        repo = args.repo_entries or root / EFFECT_CATALOG
         if args.no_distilled:
             print("Warning: distilled references omitted from search.", file=sys.stderr)
         elif os.name != "nt":

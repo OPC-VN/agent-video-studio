@@ -24,7 +24,22 @@ import posixpath
 
 from .contract import ContractError
 
-__all__ = ["plain_name", "join_out", "is_unc_like", "is_device_name"]
+__all__ = ["plain_name", "join_out", "is_unc_like", "is_device_name",
+           "LIBRARY_SKILL", "EFFECT_LIBRARY_PARTS", "PROMPT_MOTION_PARTS", "AMBIENT_ASSETS_PARTS",
+           "EFFECT_CATALOG", "EFFECT_RIGHTS", "PROMPT_MOTION_DIR", "PROMPT_MOTION_INDEX"]
+
+# Đường tới skill thư viện trong repo (và trong gói `_bundled`), dạng phần tử để mở từng cấp không theo link.
+# MỘT nơi duy nhất ghi tên thư mục skill: đổi tên skill chỉ sửa ở đây (RQ-081 SPR-26 TK1, RK1);
+# `tests/test_library_path_constant.py` canh để code và script không ghi cứng lại tên.
+LIBRARY_SKILL = "video-theme-library"
+EFFECT_LIBRARY_PARTS = ("skills", LIBRARY_SKILL, "assets", "effect-library")
+PROMPT_MOTION_PARTS = ("skills", LIBRARY_SKILL, "assets", "prompt-motion")
+#: Tài sản preview ánh nắng / lens flare (`templates/effect_preview.py`).
+AMBIENT_ASSETS_PARTS = ("skills", "photo-ambient-effects", "assets")
+EFFECT_CATALOG = "/".join(EFFECT_LIBRARY_PARTS + ("entries.json",))
+EFFECT_RIGHTS = "/".join(EFFECT_LIBRARY_PARTS + ("distribution-rights.json",))
+PROMPT_MOTION_DIR = "/".join(PROMPT_MOTION_PARTS) + "/"
+PROMPT_MOTION_INDEX = PROMPT_MOTION_DIR + "index.json"
 
 #: Ký tự điều khiển: `\x00` cắt tên ở tầng C, phần còn lại không bao giờ là tên file thật.
 _CONTROL = frozenset(chr(c) for c in range(0x20)) | {"\x7f"}

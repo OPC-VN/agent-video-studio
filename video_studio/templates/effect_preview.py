@@ -6,6 +6,7 @@ from pathlib import Path
 import tempfile
 
 from .. import render, runtime_libs
+from .._paths import AMBIENT_ASSETS_PARTS
 from ..contract import ContractError
 from ..effect_library import resources
 
@@ -31,7 +32,7 @@ update();window.__timelines={master:tl};</script></div></body></html>'''
 def _read_preview_assets():
     """Read pinned seeds without following links, including on POSIX."""
     if os.name != "nt":
-        root = Path(resources.resource_root()) / "skills" / "photo-ambient-effects" / "assets"
+        root = Path(resources.resource_root()).joinpath(*AMBIENT_ASSETS_PARTS)
         return {name: runtime_libs.read_verified(root / name, expected, 1024 * 1024)
                 for name, expected in PREVIEW_ASSET_HASHES.items()}
     from ..effect_library import _native_windows as native
@@ -39,7 +40,7 @@ def _read_preview_assets():
         with ExitStack() as roots:
             directory = native.open_root(os.path.abspath(resources.resource_root()))
             roots.callback(native.close, directory)
-            for part in ("skills", "photo-ambient-effects", "assets"):
+            for part in AMBIENT_ASSETS_PARTS:
                 directory = native.open_directory(directory, part)
                 roots.callback(native.close, directory)
             assets = {}

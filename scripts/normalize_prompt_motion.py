@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Chuẩn hoá thư viện Prompt Motion bằng script TẤT ĐỊNH (không mạng, không mô hình).
 
-Chạy trên dữ liệu có sẵn của `skills/video-theme-library/assets/prompt-motion/` (hoặc `--lib DIR`):
+Chạy trên dữ liệu có sẵn của thư mục Prompt Motion trong skill thư viện
+(`video_studio._paths.PROMPT_MOTION_PARTS`; hoặc `--lib DIR`):
 
 1. `index.json`: bỏ khỏi `recommended_ratios` mọi tỉ lệ mà `ratio_fit` ghi `requires_redesign` (RQ-015).
 2. `motions/*.md` (RQ-017): thay các đoạn lặp y hệt (hợp đồng HyperFrames, tái bố cục dọc/vuông, lời rào
@@ -21,7 +22,10 @@ import re
 import sys
 from pathlib import Path
 
-DEFAULT_LIB = Path(__file__).resolve().parents[1] / "skills" / "video-theme-library" / "assets" / "prompt-motion"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from video_studio._paths import PROMPT_MOTION_PARTS  # noqa: E402
+
+DEFAULT_LIB = Path(__file__).resolve().parents[1].joinpath(*PROMPT_MOTION_PARTS)
 USAGE_CONTRACT = "../USAGE.md#hợp-đồng-triển-khai-hyperframes"
 USAGE_RIGHTS = "../USAGE.md#prompt-và-quyền-sử-dụng"
 

@@ -221,11 +221,12 @@ def library_index():
     from ..effect_library.catalog import validate_entry
     from ..effect_library.resources import resource_root
     from ..contract import ContractError
+    from .._paths import EFFECT_CATALOG, PROMPT_MOTION_INDEX
     from ._scan import read_json_strict
 
     root = resource_root()
-    entries = read_json_strict(root / 'skills/video-theme-library/assets/effect-library/entries.json')
-    prompt = read_json_strict(root / 'skills/video-theme-library/assets/prompt-motion/index.json')
+    entries = read_json_strict(root / EFFECT_CATALOG)
+    prompt = read_json_strict(root / PROMPT_MOTION_INDEX)
     if not isinstance(entries, list) or len(entries) > 10000 or not isinstance(prompt, dict):
         raise ContractError('catalog không hợp lệ')
     prompts = prompt.get('entries')
