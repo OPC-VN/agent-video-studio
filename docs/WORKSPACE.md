@@ -33,8 +33,12 @@ MỘT câu nhận đường — Enter = `<biến>/video`, hoặc gõ đường k
   `<biến>/video`, không có biến thì ra trạm `embedded` trong repo; muốn trạm trong repo khi máy có biến:
   `--mode embedded --yes`). `separate` mà thiếu `--station` thì không hỏi chế độ nữa mà hỏi **đường
   trạm**: `<OPCOS_WORKSPACES>/video` nếu biến đã đặt (đã mang dấu trạm thì dùng thẳng, không hỏi), không
-  thì gõ tay; không có người thì dùng đường đó hoặc dừng mã 2 đòi `--station`. Chạy không người
-  (pipe, `--non-interactive`) mà máy có `OPCOS_WORKSPACES` thì cũng ra `<biến>/video`.
+  thì gõ tay (Enter rỗng = dừng); không có người thì dùng đường đó hoặc dừng mã 2 đòi `--station`. Chạy
+  không người (pipe, `--non-interactive`) mà máy có `OPCOS_WORKSPACES` thì cũng ra `<biến>/video`.
+
+Xin `embedded` (`--mode embedded`) khi máy **đã chọn trạm ngoài** (`VIDEO_STATION`/`VIDEO_ROOT`, hoặc
+`studio.local.json` ghi `separate`) là **lỗi mã 2** ("hai nguồn sự thật"), không phải cảnh báo — muốn
+dựng trạm trong repo thì gỡ biến hoặc lựa chọn đó trước.
 
 Trạm trong repo (`workspaces/`, hoặc `workspace/` cũ) **đã có dữ liệu** mà chưa ghi lựa chọn, trên máy
 đặt `OPCOS_WORKSPACES`: dữ liệu có sẵn thắng biến — `init` giữ trạm đó và ghi `embedded` (không người,

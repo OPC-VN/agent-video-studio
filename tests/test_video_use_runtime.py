@@ -599,6 +599,13 @@ def test_install_doc_says_package_comes_from_source_dir():
     assert "ensure` trần" in text
 
 
+def test_english_guide_says_package_comes_from_source_dir():
+    """Bản dịch GUIDE.md của cùng đoạn (SPR-23 review RF4): lệch bản Việt thì đỏ."""
+    text = (ROOT / "GUIDE.md").read_text(encoding="utf-8")
+    assert "--source-dir" in text and "ensure" in text and "agent-video-studio" in text
+    assert "calling `ensure` bare" in text and "RT_BAD_NEEDS" in text
+
+
 # ── L8: thư viện CUDA của Windows ─────────────────────────────────────────────────────
 
 def _req_names(text):

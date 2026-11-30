@@ -4,9 +4,9 @@
 
 This repo builds videos for agents: from one JSON spec file to a 16:9 news video and a 9:16 short
 with HyperFrames, narrated through the voice repo `agent-voice-studio`. It runs on Windows and
-macOS; the framework (commands, station, tests) is checked on both; real renders have
-measurements on Windows, while the Mac has one sample render, made before the local-GSAP change
-([section 3](#platforms-what-has-really-run)).
+macOS; the framework (commands, station, tests) is checked on both; real renders have sample
+measurements on Windows and on the Mac, both made before the local-GSAP change — the current build
+is not confirmed ([section 3](#platforms-what-has-really-run)).
 
 ## 1. Let an AI install it
 
@@ -203,7 +203,7 @@ location order: `OPCOS_RUNTIME` → `OPCOS_ROOT/runtime` → `~/OpcOS/runtime` (
 
 | Platform | Framework (CLI, station, tests) | Real renders |
 |---|---|---|
-| Windows | really run | really run |
+| Windows | really run | really run (`news-mini` sample numbers from 29/09/2026, before the local-GSAP change); the current build is not confirmed |
 | macOS (Apple Silicon) | CI on every push: package install + full test suite | **the `news-mini` sample really ran before the local-GSAP change** (Mac mini M1, 30/09/2026, numbers in `samples/news-mini/EXPECTED.md`); the current build is not confirmed. CI **deliberately** installs no Node, HyperFrames, ffmpeg or models. The pinned HyperFrames (0.8.54) has not built a real `topstory` video yet |
 | Linux | CI runs the skill-versus-`upstream.json` gate | **not checked** |
 
@@ -267,8 +267,9 @@ video-studio libs status
 ```
 
 Without `--yes`, `fetch` only prints the plan and exits with code 2; it never asks or downloads on
-its own. Without GSAP, doctor reports WARN and a news render stops with code 3; a file whose hash
-does not match is refused.
+its own. Without GSAP, doctor reports WARN and a news render stops with code 3; a file that cannot be
+read safely or whose hash does not match is reported FAIL by doctor and refused. GSAP is no longer
+fetched from a CDN at render time; HyperFrames, Chromium or media may still need the network.
 
 Narration needs the voice repo `agent-voice-studio` cloned **next to** this one, with its
 `[engine]` extra installed into **this repo's own `.venv`**, plus a default voice — commands for
@@ -305,8 +306,8 @@ An older layout (`news/`, `topstory/` directly at the station root) moves to the
 
 1. `video-studio init --station <station> --migrate --dry-run` — read the plan: what moves, what
    gets pinned, what stays untouched.
-2. If it looks right, run it again without `--dry-run`. Close any browser/preview holding files
-   in the station first.
+2. If it looks right, run it again without `--dry-run`, outside scheduled render hours. Close any
+   browser/preview holding files in the station first (Windows will not move a folder in use).
 3. To reverse it: `video-studio init --station <station> --undo`.
 
 ## 8. HyperFrames version

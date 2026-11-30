@@ -4,8 +4,8 @@
 
 Repo này dựng video cho agent: từ một file spec JSON ra video bản tin 16:9 và short 9:16 bằng
 HyperFrames, có lồng tiếng qua repo giọng `agent-voice-studio`. Chạy trên Windows và macOS; bộ
-khung (lệnh, trạm, test) đã kiểm trên cả hai; render thật có số đo trên Windows, còn trên Mac mới
-có một lần dựng bài mẫu, trước thay đổi GSAP cục bộ ([mục 3](#nền-tảng-cái-gì-đã-chạy-thật)).
+khung (lệnh, trạm, test) đã kiểm trên cả hai; render thật có số đo bài mẫu trên Windows và trên Mac,
+đều trước thay đổi GSAP cục bộ — chưa xác nhận bản hiện tại ([mục 3](#nền-tảng-cái-gì-đã-chạy-thật)).
 
 ## 1. Nhờ AI cài giúp
 
@@ -189,7 +189,7 @@ Venv trên Windows có thêm `nvidia-cublas-cu12`, `nvidia-cuda-nvrtc-cu12`, `nv
 
 | Nền tảng | Bộ khung (CLI, trạm, test) | Render thật |
 |---|---|---|
-| Windows | đã chạy thật | đã chạy thật |
+| Windows | đã chạy thật | đã chạy thật (số đo bài mẫu `news-mini` 29/09/2026, trước thay đổi GSAP cục bộ); chưa xác nhận bản hiện tại |
 | macOS (Apple Silicon) | CI chạy mỗi lần đẩy mã: cài gói + toàn bộ test | **bài mẫu `news-mini` đã chạy thật trước thay đổi GSAP cục bộ** (Mac mini M1, 30/09/2026, số đo ở `samples/news-mini/EXPECTED.md`); chưa xác nhận bản hiện tại. CI **cố ý** không cài Node, HyperFrames, ffmpeg hay model. Bản HyperFrames đang ghim (0.8.54) chưa dựng bài `topstory` thật nào |
 | Linux | CI chạy cổng đối chiếu skill với `upstream.json` | **chưa kiểm** |
 
@@ -251,7 +251,9 @@ video-studio libs status
 ```
 
 Không có `--yes`, `fetch` chỉ in kế hoạch rồi thoát mã 2, không tự hỏi hoặc tải. Thiếu GSAP
-thì doctor báo WARN và render bản tin dừng mã 3; file lệch hash bị từ chối.
+thì doctor báo WARN và render bản tin dừng mã 3; file không đọc an toàn hoặc lệch hash bị doctor báo
+FAIL và từ chối sử dụng. GSAP không còn tải từ CDN khi render; HyperFrames, Chromium hoặc media vẫn có
+thể cần mạng.
 
 Lồng tiếng cần repo giọng `agent-voice-studio` clone **cạnh** repo này, cài `[engine]` vào
 **chính `.venv` của repo này**, cộng một giọng mặc định — lệnh cho từng hệ điều hành ở
@@ -286,7 +288,8 @@ Trạm bố cục cũ (thư mục `news/`, `topstory/` nằm ngay ở gốc) chu
 
 1. `video-studio init --station <trạm> --migrate --dry-run` — đọc kế hoạch: dời gì, ghim gì, không
    đụng gì.
-2. Đồng ý thì chạy lại, bỏ `--dry-run`. Đóng trình duyệt/preview đang mở file trong trạm trước.
+2. Đồng ý thì chạy lại, bỏ `--dry-run`, ngoài giờ lịch render. Đóng trình duyệt/preview đang mở file trong trạm trước
+   (Windows không cho dời thư mục đang bị giữ).
 3. Không ưng: `video-studio init --station <trạm> --undo`.
 
 ## 8. Bản HyperFrames

@@ -113,7 +113,8 @@ cần làm tiếp.
 
 **Hoặc tự cài:** [GUIDE.vi.md mục 3](GUIDE.vi.md#3-cài-tay) có lệnh đúng cho Windows và macOS, cài
 vào venv nào, phần phụ và cách gỡ. `video-studio init` đặt trạm trong repo (`embedded`, khuyến
-nghị) trừ khi máy đặt `OPCOS_WORKSPACES` hoặc bạn truyền `--station`; luật đủ ở
+nghị) trừ khi máy đặt `OPCOS_WORKSPACES`, biến `VIDEO_STATION` hay lựa chọn đã ghi, hoặc bạn truyền
+`--station`; luật đủ ở
 [docs/WORKSPACE.md](docs/WORKSPACE.md).
 
 ## Tài liệu

@@ -122,7 +122,7 @@ do next.
 **Or by hand:** [GUIDE.md section 3](GUIDE.md#3-install-by-hand) has the exact Windows and macOS
 commands, which venv to install into, the extras and how to uninstall. `video-studio init` puts
 the station inside the repo (`embedded`, the recommendation) unless the machine sets
-`OPCOS_WORKSPACES` or you pass `--station`; the rules are in [docs/WORKSPACE.md](docs/WORKSPACE.md)
+`OPCOS_WORKSPACES`, `VIDEO_STATION` or an earlier choice, or you pass `--station`; the rules are in [docs/WORKSPACE.md](docs/WORKSPACE.md)
 (Vietnamese).
 
 ## Documentation
