@@ -69,7 +69,7 @@ def test_repo_materialize_actual_seed(tmp_path):
     from video_studio.effect_library.resources import resource_root
     output=tmp_path/'flare.js'
     materialize_repo('VE-lens-flare',tmp_path,output.name)
-    assert output.read_bytes()==(resource_root()/'skills/photo-ambient-effects/assets/lens-flare.js').read_bytes()
+    assert output.read_bytes()==(resource_root()/'skills/video-library/assets/photo-ambient-effects/lens-flare.js').read_bytes()
 
 def test_cli_materialize_repo_actual_seed(tmp_path):
     import subprocess,sys

@@ -26,7 +26,9 @@ thì `video-studio init --station DIR --migrate` gỡ chúng (có nhật ký, `-
 
 Skill chính: `video-routing` là cửa vào của mọi việc làm video — giữ quy trình đầu-cuối và bảng
 tình huống chỉ việc nào đi skill nào; `video-mimic` học theo video mẫu của người khác (học cấu trúc,
-nhịp, hiệu ứng để dựng lại bằng nội dung của mình, không sao chép tư liệu). Skill tự viết mới đặt tên bắt đầu bằng `video-`; bộ video theo
+nhịp, hiệu ứng để dựng lại bằng nội dung của mình, không sao chép tư liệu); `video-library` là thư viện
+thành phần nhỏ (layout, thẻ motion, hiệu ứng, preset chữ, nét mực, lớp phủ ảnh) để tìm trước khi tự
+sáng tác. Skill tự viết mới đặt tên bắt đầu bằng `video-`; bộ video theo
 nhóm nội dung hay theo chuỗi là kit (một reference), không phải skill riêng; skill engine giữ tên
 upstream. Thêm skill mới thì thêm dòng vào bảng tình huống của `video-routing` — quên là
 `tests/test_routing_table.py` đỏ.
@@ -42,7 +44,7 @@ cho agent. Bản tin 16:9 + short 9:16 từ một spec JSON, lồng tiếng qua 
 agent-video-studio/
 ├─ video_studio/          package: CLI, trạm, doctor, render, edit, narrate, uninstall
 │  └─ templates/news/        họ template bản tin (news, news-weekly, topstory, repo-today)
-├─ skills/                37 skill (16 của repo + 21 chưng cất từ HyperFrames, ghi nguồn ở `upstream.json`) (số đếm: `python scripts/skill_counts.py --check`)
+├─ skills/                34 skill (13 của repo + 21 chưng cất từ HyperFrames, ghi nguồn ở `upstream.json`) (số đếm: `python scripts/skill_counts.py --check`)
 ├─ templates/             seed project HyperFrames + cây mẫu của một trạm mới
 ├─ samples/news-mini/     bài mẫu + kết quả kỳ vọng (EXPECTED.md)
 ├─ scripts/               vỏ tiện ích (.ps1 cho Windows, .sh cho macOS)

@@ -52,7 +52,7 @@
       "prompt": "Icon vẽ dần cạnh lời bài hát",
       "should_trigger": false,
       "expected_behaviors": [
-        "Chuyển lyric-video-effects."
+        "Mở reference lyric-video-effects.md của video-library, không mở line-art-motion.md."
       ],
       "quality_criteria": [
         "Chọn đúng phạm vi và tránh nhầm skill lân cận."
@@ -67,7 +67,7 @@
       "prompt": "Đom đóm phủ ảnh tĩnh",
       "should_trigger": false,
       "expected_behaviors": [
-        "Chuyển photo-ambient-effects."
+        "Mở reference photo-ambient-effects.md của video-library, không mở line-art-motion.md."
       ],
       "quality_criteria": [
         "Chọn đúng phạm vi và tránh nhầm skill lân cận."
@@ -82,7 +82,7 @@
       "prompt": "Chọn tham chiếu chuyển động từ thư viện",
       "should_trigger": false,
       "expected_behaviors": [
-        "Chuyển video-library."
+        "Tra library-map.md hoặc Prompt Motion của video-library, không mở line-art-motion.md."
       ],
       "quality_criteria": [
         "Chọn đúng phạm vi và tránh nhầm skill lân cận."
@@ -92,6 +92,7 @@
       ]
     }
   ],
-  "skill_name": "line-art-motion",
-  "rubric": "rubric.md"
+  "skill_name": "video-library",
+  "rubric": "rubric.md",
+  "reference": "references/line-art-motion.md"
 }

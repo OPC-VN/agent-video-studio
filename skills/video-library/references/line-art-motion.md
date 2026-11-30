@@ -1,7 +1,4 @@
----
-name: line-art-motion
-description: Use when creating seekable procedural line-art characters or hanging objects with gait, wind, ink, day-night color or draw-on in HyperFrames. Not for lyric typography or icons beside lyrics (lyric-video-effects), photo overlays (photo-ambient-effects), reference selection (video-library), or general animation (hyperframes-animation).
----
+Gộp từ skill `line-art-motion` (RQ-081)
 
 # Hoạt họa nét mực thủ tục
 
@@ -15,4 +12,4 @@ Chân đứng không trượt khi nhân vật tiến với `groundSpeed`; ở he
 
 Chạy `node --test tests/line-art.test.cjs` và render cảnh thực trước khi nghiệm thu. Bộ số học không thay cho kiểm tra hình và khả năng nạp module của engine.
 
-Chi tiết: [phong cách](references/style.md), [dáng đi](references/gait.md), [vật lý](references/seek-safe-physics.md), [kiểm tra](references/verify.md), [thẻ component](references/component-cards.md).
+Chi tiết: [phong cách](line-art-motion/style.md), [dáng đi](line-art-motion/gait.md), [vật lý](line-art-motion/seek-safe-physics.md), [kiểm tra](line-art-motion/verify.md), [thẻ component](line-art-motion/component-cards.md).

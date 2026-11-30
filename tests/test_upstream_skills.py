@@ -210,7 +210,7 @@ def test_doctor_ignores_own_skill_linking_upstream(tmp_path, monkeypatch):
     from video_studio import doctor
     real = json.loads(UPSTREAM.read_text(encoding="utf-8"))
     names = sorted(real["sources"][SOURCE_KEY]["skills"])
-    _fake_repo(tmp_path, monkeypatch, real, names, own=("own-skill", "photo-ambient-effects"))
+    _fake_repo(tmp_path, monkeypatch, real, names, own=("own-skill", "video-library"))
     c = doctor.skills_check()
     assert c["level"] == "ok", c
     assert f"{len(names)} skill distill" in c["detail"]

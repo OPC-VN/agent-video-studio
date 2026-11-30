@@ -12,8 +12,8 @@ kiểm công cụ nhưng không chứng minh đã render. Chỉ dùng lệnh có
 | Cắt, nối, grade | «cắt đoạn», «nối take», «chỉnh màu» | `video-studio edit --edl …`; pipeline `video_studio/edit/render.py` | Cắt đang mã hóa đoạn rồi nối copy; không tuyên bố cắt gốc lossless. |
 | Fade âm thanh ở mép cắt | «bớt tiếng tạch», «nối âm» | Pipeline `video_studio/edit/render.py` thêm fade khi cắt EDL | Nghe lại từng điểm nối, không dùng fade như bằng chứng không mất lời. |
 | Phụ đề và overlay | «thêm chữ», «phụ đề» | EDL/`video-studio edit --build-subtitles`; `embedded-captions` | Kiểm mốc, font, và khả năng đọc; overlay trước phụ đề. |
-| Chữ chuyển động theo lời | «lyric», «karaoke», «chữ chạy theo nhạc» | `lyric-video-effects`, `music-to-video` và HyperFrames | Cần timing theo bản thu, kiểm từng đoạn; không tự suy karaoke chính xác. |
-| Ảnh tĩnh có chuyển động môi trường | «ảnh nền chuyển động», «ambient» | `photo-ambient-effects`, HyperFrames | Chọn hiệu ứng theo nguồn và quyền asset, kiểm xuất cuối. |
+| Chữ chuyển động theo lời | «lyric», «karaoke», «chữ chạy theo nhạc» | `video-library` (`lyric-video-effects.md`), `music-to-video` và HyperFrames | Cần timing theo bản thu, kiểm từng đoạn; không tự suy karaoke chính xác. |
+| Ảnh tĩnh có chuyển động môi trường | «ảnh nền chuyển động», «ambient» | `video-library` (`photo-ambient-effects.md`), HyperFrames | Chọn hiệu ứng theo nguồn và quyền asset, kiểm xuất cuối. |
 | Sound design / nhạc, cue | «thêm SFX», «phối cue» | `media-use` sound-design và `video_studio/sound_design.py` | Quyền asset và cue phải xác minh; mức âm cần nghe. |
 | Dựng đồ họa, motion và xuất | «video đồ họa», «hiệu ứng chuyển động» | `video-routing` → HyperFrames qua `video-studio render`; `video-library` | Dùng engine ghim; không áp cho mọi footage. |
 | Xóa vùng/che vật thể | «làm sạch vùng video», «blur», «delogo», «che màu», «crop» | `video-studio cleanup`; `video-cleanup` | Các thao tác trên vùng do người dùng chỉ định; xem preview, không tự nhận diện đối tượng. |

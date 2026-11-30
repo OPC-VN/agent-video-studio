@@ -1,6 +1,6 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const {createLensFlarePainter} = require('../skills/photo-ambient-effects/assets/lens-flare.js');
+const {createLensFlarePainter} = require('../skills/video-library/assets/photo-ambient-effects/lens-flare.js');
 
 test('flare is deterministic across backward seek and loops', () => {
   let stops=[];

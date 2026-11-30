@@ -1,7 +1,4 @@
----
-name: lyric-video-effects
-description: "Design and verify kinetic lyric typography, word highlights and line-art icons. Use when a lyric video needs varied entrances, exits, font changes or script-font clipping fixes; supports music-to-video rather than replacing its workflow."
----
+Gộp từ skill `lyric-video-effects` (RQ-081)
 
 # Chuyển động chữ cho lyric video
 
@@ -25,34 +22,34 @@ Với B, luôn dùng đệm ink trên mask, pulse trên glyph con và `clipPath:
 kiểm cả nét nhô và dấu ở scale lớn nhất trước khi render full.
 
 Khi brief cần phổ tròn hoặc nốt bay theo giọng, dùng
-[audio-visualizer.js](assets/audio-visualizer.js) với phổ đã phân tích và cue từ;
-xem [hợp đồng đầu vào, offset và kiểm chứng](references/audio-visualizer.md). Đây là
+[audio-visualizer.js](../assets/lyric-video-effects/audio-visualizer.js) với phổ đã phân tích và cue từ;
+xem [hợp đồng đầu vào, offset và kiểm chứng](lyric-video-effects/audio-visualizer.md). Đây là
 thành phần tùy chọn, không tự phân tích nhạc hoặc xác minh lời; không mặc định bật ở mọi bài.
 
 ## Quy trình
 
 1. Khoá lời và tên riêng, nguồn audio, cue và các font/style được phép. Đọc
-   [references/abc-recipes.md](references/abc-recipes.md) để chọn A/B/C và cách đổi sau 2–3 câu.
+   [references/abc-recipes.md](lyric-video-effects/abc-recipes.md) để chọn A/B/C và cách đổi sau 2–3 câu.
    Xong khi mỗi cụm có start, sung_end, end, style, icon; thiếu cue thì quay lại căn lời.
 2. Kiểm glyph thực của font trước khi dựng. Không âm thầm dùng font thẳng khi thiếu dấu.
-   Đọc [references/fonts-and-glyphs.md](references/fonts-and-glyphs.md) để chọn nguồn,
+   Đọc [references/fonts-and-glyphs.md](lyric-video-effects/fonts-and-glyphs.md) để chọn nguồn,
    kiểm license và phát hiện fallback trên runtime thực.
-   Đọc [references/ink-and-timing.md](references/ink-and-timing.md) khi dùng script, pulse,
+   Đọc [references/ink-and-timing.md](lyric-video-effects/ink-and-timing.md) khi dùng script, pulse,
    mask hoặc chữ có dấu. Xong khi các từ dài và có dấu hiển thị đầy đủ; lỗi thì đổi sang font
    trong bộ đã duyệt hoặc xin đổi font nếu không font nào đáp ứng.
-3. Dùng [assets/lyric-presets.js](assets/lyric-presets.js) cho A/B/C;
-   [assets/script-ink.css](assets/script-ink.css) là khoảng đệm khởi đầu cho B, cần đo lại theo font.
-   [assets/soft-presets.js](assets/soft-presets.js) bổ sung `soft-rise` và `focus-in`;
+3. Dùng [assets/lyric-presets.js](../assets/lyric-video-effects/lyric-presets.js) cho A/B/C;
+   [assets/script-ink.css](../assets/lyric-video-effects/script-ink.css) là khoảng đệm khởi đầu cho B, cần đo lại theo font.
+   [assets/soft-presets.js](../assets/lyric-video-effects/soft-presets.js) bổ sung `soft-rise` và `focus-in`;
    đây là mã dùng lại chưa chứng minh render cho từng font/tỉ lệ.
-   Dùng [assets/line-icons.mjs](assets/line-icons.mjs) để lấy một icon nét vẽ mỗi cụm khi brief yêu cầu.
-   Đọc [references/motion-families.md](references/motion-families.md) khi cần mở rộng cách vào/ra;
+   Dùng [assets/line-icons.mjs](../assets/lyric-video-effects/line-icons.mjs) để lấy một icon nét vẽ mỗi cụm khi brief yêu cầu.
+   Đọc [references/motion-families.md](lyric-video-effects/motion-families.md) khi cần mở rộng cách vào/ra;
    chỉ dùng họ mở rộng nếu brief cho phép, không trộn vào video bị giới hạn A/B/C.
    Xong khi seek cùng thời điểm cho cùng hình; lỗi thì bỏ timer riêng, dùng timeline composition.
 4. Kiểm khung ở lúc vào, giữ và ra của từng cụm; đo vùng chữ/icon và so screenshot B với bản bỏ
    mask ở pulse lớn nhất. Nghe các điểm nối trên MP4, giữ nguyên từ cuối trong nguyên âm dài.
    Xong khi không cắt nét, không đổi font ngoài bộ cho phép, không che mặt; lỗi quay lại bước 2/3.
 5. Bàn giao video, cue, storyboard, phiên bản runtime và báo cáo phần đã/chưa nghe kiểm.
-   Đọc [references/provenance-and-coverage.md](references/provenance-and-coverage.md) trước khi
+   Đọc [references/provenance-and-coverage.md](lyric-video-effects/provenance-and-coverage.md) trước khi
    mô tả mức đã kiểm. Model A/B eval chưa chạy phải ghi `not_run`, không suy từ static check.
 
 ## Gotchas

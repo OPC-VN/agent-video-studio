@@ -10,7 +10,7 @@ import pytest
 def test_round_capped_draw_on_is_invisible_at_zero_and_seek_safe():
     api = pytest.importorskip('playwright.sync_api')
     image = pytest.importorskip('PIL.Image')
-    source = Path(__file__).resolve().parents[1] / 'skills/line-art-motion/assets/line-art.mjs'
+    source = Path(__file__).resolve().parents[1] / 'skills/video-library/assets/line-art-motion/line-art.mjs'
     module = base64.b64encode(source.read_bytes()).decode('ascii')
     with api.sync_playwright() as playwright:
         try:

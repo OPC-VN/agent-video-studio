@@ -35,7 +35,7 @@ LIBRARY_SKILL = "video-library"
 EFFECT_LIBRARY_PARTS = ("skills", LIBRARY_SKILL, "assets", "effect-library")
 PROMPT_MOTION_PARTS = ("skills", LIBRARY_SKILL, "assets", "prompt-motion")
 #: Tài sản preview ánh nắng / lens flare (`templates/effect_preview.py`).
-AMBIENT_ASSETS_PARTS = ("skills", "photo-ambient-effects", "assets")
+AMBIENT_ASSETS_PARTS = tuple(f"skills/{LIBRARY_SKILL}/assets/photo-ambient-effects".split("/"))
 EFFECT_CATALOG = "/".join(EFFECT_LIBRARY_PARTS + ("entries.json",))
 EFFECT_RIGHTS = "/".join(EFFECT_LIBRARY_PARTS + ("distribution-rights.json",))
 PROMPT_MOTION_DIR = "/".join(PROMPT_MOTION_PARTS) + "/"

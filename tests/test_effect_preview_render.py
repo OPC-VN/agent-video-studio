@@ -7,6 +7,7 @@ import pytest
 from pathlib import Path
 
 from video_studio import render
+from video_studio._paths import AMBIENT_ASSETS_PARTS
 
 
 def test_effect_preview_cli_builds_a_seekable_offline_project(tmp_path, monkeypatch):
@@ -74,8 +75,8 @@ def test_effect_preview_uses_installed_bundle_assets(tmp_path, monkeypatch):
     bundle = package / "_bundled"
     for name in ("skills/video-library/assets/effect-library/entries.json",
                  "skills/video-library/assets/prompt-motion/index.json",
-                 "skills/photo-ambient-effects/assets/sun-rays.js",
-                 "skills/photo-ambient-effects/assets/lens-flare.js"):
+                 "skills/video-library/assets/photo-ambient-effects/sun-rays.js",
+                 "skills/video-library/assets/photo-ambient-effects/lens-flare.js"):
         path = bundle / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("bundled " + Path(name).name, encoding="utf-8")
@@ -96,7 +97,7 @@ def test_preview_rejects_tampered_seed_before_renderer(tmp_path, monkeypatch):
     import pytest
     from video_studio.templates import effect_preview
     root = tmp_path / "root"
-    assets = root / "skills" / "photo-ambient-effects" / "assets"
+    assets = root.joinpath(*AMBIENT_ASSETS_PARTS)
     assets.mkdir(parents=True)
     (assets / "sun-rays.js").write_text("malicious replacement", encoding="utf-8")
     (assets / "lens-flare.js").write_text("other", encoding="utf-8")
@@ -115,13 +116,13 @@ def test_preview_rejects_junction_assets_directory(tmp_path, monkeypatch):
         pytest.skip("Windows native handle verification")
     from video_studio.templates import effect_preview
     root = tmp_path / "root"
-    parent = root / "skills" / "photo-ambient-effects"
+    parent = root.joinpath(*AMBIENT_ASSETS_PARTS[:-1])
     parent.mkdir(parents=True)
     outside = tmp_path / "outside"
     outside.mkdir()
     (outside / "sun-rays.js").write_text("not a local seed", encoding="utf-8")
     (outside / "lens-flare.js").write_text("not a local seed", encoding="utf-8")
-    link = parent / "assets"
+    link = parent / AMBIENT_ASSETS_PARTS[-1]
     env = dict(os.environ, EFFECT_TEST_LINK=str(link), EFFECT_TEST_TARGET=str(outside))
     result = subprocess.run(["powershell", "-NoProfile", "-Command", "New-Item -ItemType Junction -Path $env:EFFECT_TEST_LINK -Target $env:EFFECT_TEST_TARGET | Out-Null"], env=env, capture_output=True, timeout=20)
     if result.returncode:
@@ -144,7 +145,7 @@ def test_seed_file_cannot_be_replaced_during_read(tmp_path, monkeypatch):
     from video_studio.effect_library import _native_windows as native
     from video_studio.templates import effect_preview
     root = tmp_path / "root"
-    assets = root / "skills" / "photo-ambient-effects" / "assets"
+    assets = root.joinpath(*AMBIENT_ASSETS_PARTS)
     assets.mkdir(parents=True)
     for name in ("sun-rays.js", "lens-flare.js"):
         (assets / name).write_bytes(name.encode())
@@ -251,7 +252,7 @@ def test_posix_preview_asset_branch_verifies_both_files(tmp_path, monkeypatch):
     from types import SimpleNamespace
     from video_studio.templates import effect_preview
 
-    assets = tmp_path / "skills" / "photo-ambient-effects" / "assets"
+    assets = tmp_path.joinpath(*AMBIENT_ASSETS_PARTS)
     assets.mkdir(parents=True)
     payloads = {name: name.encode() for name in ("sun-rays.js", "lens-flare.js")}
     for name, payload in payloads.items():

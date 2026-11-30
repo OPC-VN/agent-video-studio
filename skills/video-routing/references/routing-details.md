@@ -39,14 +39,14 @@ Khi yêu cầu cần xử lý media bằng FFmpeg, tra danh mục `ffmpeg-tool-i
 
 Video giảng dạy/kể chuyện trộn người hoặc avatar + màn hình + hoạt họa (từ lời thoại, clip thô, ý tưởng ra storyboard có mã, manifest tài nguyên, khung hình chính): dùng `vlog-design`. Khi cần thiết kế hoặc chỉnh storyboard khác, đọc [`storyboard-general.md`](storyboard-general.md) để phân tích nguồn, tra motion và bàn giao thiết kế từng cảnh. Khi được giao dựng đầy đủ, dùng quy trình ba draft trong workflow chung; nếu chỉ giao storyboard thì dừng ở storyboard.
 
-Nhân vật hoặc vật nét mực chuyển động thủ tục, tua được: dùng `line-art-motion`.
+Nhân vật hoặc vật nét mực chuyển động thủ tục, tua được: dùng `video-library`, reference `line-art-motion.md`.
 
 ## Chọn đúng việc
 
 - **Lyric video từ một bản nhạc**: workflow sở hữu là `music-to-video`;
-  khi cần chữ theo nhạc đọc thêm skill `lyric-video-effects`.
+  khi cần chữ theo nhạc đọc thêm `video-library`, reference `lyric-video-effects.md`.
   Khi cần ảnh tĩnh có sao, đom đóm hoặc tia nắng, đọc thêm
-  skill `photo-ambient-effects`. Hai skill bổ trợ không thay workflow chính.
+  reference `photo-ambient-effects.md` của `video-library`. Hai reference bổ trợ không thay workflow chính.
 - **Dựng video từ DỮ LIỆU** (bản tin, deep-dive, repo hôm nay): `render` + một spec
   `schema_version: 1`. `brand` bắt buộc; thiếu là mã 2. Khuôn spec: `docs/CONTRACT.md`.
   Video tin cần 1–2 ảnh thật của chủ thể: làm bước «tìm ảnh» sau dossier, trước storyboard —

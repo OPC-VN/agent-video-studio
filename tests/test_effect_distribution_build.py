@@ -432,7 +432,7 @@ def test_isolated_wheel_and_sdist_round_trip(tmp_path):
 from video_studio.effect_library import materialize_repo
 from video_studio.effect_library.resources import resource_root
 project = pathlib.Path(sys.argv[1])
-source = resource_root() / 'skills/photo-ambient-effects/assets/lens-flare.js'
+source = resource_root() / 'skills/video-library/assets/photo-ambient-effects/lens-flare.js'
 digest = hashlib.sha256(source.read_bytes()).hexdigest()
 materialize_repo('VE-lens-flare', project, 'flare.js')
 assert hashlib.sha256((project / 'flare.js').read_bytes()).hexdigest() == digest

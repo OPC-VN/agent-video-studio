@@ -177,7 +177,7 @@
     "kind": "component",
     "maturity": "candidate",
     "rights": "licensed",
-    "source": "skills/photo-ambient-effects/assets/lens-flare.js",
+    "source": "skills/video-library/assets/photo-ambient-effects/lens-flare.js",
     "runtime": "Canvas 2D; caller supplies composition time; preview uses local GSAP and HyperFrames",
     "tags": [
       "lens flare",
@@ -196,7 +196,7 @@
       "16:9"
     ],
     "asset": {
-      "path": "skills/photo-ambient-effects/assets/lens-flare.js",
+      "path": "skills/video-library/assets/photo-ambient-effects/lens-flare.js",
       "sha256": "99d91c590ad3d9eea0ef58bdb848a4ca1f5d14843a416cbbd8e20f7fdf43740f"
     },
     "checks": {
@@ -224,7 +224,7 @@
     "kind": "component",
     "maturity": "implemented",
     "rights": "licensed",
-    "source": "skills/photo-ambient-effects/references/provenance-and-coverage.md",
+    "source": "skills/video-library/references/photo-ambient-effects/provenance-and-coverage.md",
     "runtime": "Canvas 2D; composition clock",
     "tags": [
       "nang",
@@ -242,7 +242,7 @@
       "16:9"
     ],
     "asset": {
-      "path": "skills/photo-ambient-effects/assets/sun-rays.js",
+      "path": "skills/video-library/assets/photo-ambient-effects/sun-rays.js",
       "sha256": "8f7a84510161277342da0b5d11b8e6341705bb35d95f5d89a64f40d8de01e3c8"
     },
     "checks": {
@@ -265,7 +265,7 @@
     "kind": "preset",
     "maturity": "implemented",
     "rights": "licensed",
-    "source": "skills/lyric-video-effects/references/provenance-and-coverage.md",
+    "source": "skills/video-library/references/lyric-video-effects/provenance-and-coverage.md",
     "runtime": "JavaScript; composition timeline",
     "tags": [
       "lyric",
@@ -283,7 +283,7 @@
       "16:9"
     ],
     "asset": {
-      "path": "skills/lyric-video-effects/assets/lyric-presets.js",
+      "path": "skills/video-library/assets/lyric-video-effects/lyric-presets.js",
       "sha256": "d14e96811f8524552e6bb312a855668a19add329dbd584eef6611caeb74dd383"
     },
     "checks": {
@@ -992,7 +992,7 @@
     "kind": "component",
     "maturity": "candidate",
     "rights": "owned",
-    "source": "skills/line-art-motion/assets/walker.mjs",
+    "source": "skills/video-library/assets/line-art-motion/walker.mjs",
     "runtime": "SVG ES modules; requires line-art.mjs beside component; single-file materialize does not provide helper",
     "description": "Component thủ tục; cấp helper cùng thư mục, chưa kiểm tái sử dụng qua materialize.",
     "tags": [
@@ -1007,7 +1007,7 @@
     ],
     "ratios": [],
     "asset": {
-      "path": "skills/line-art-motion/assets/walker.mjs",
+      "path": "skills/video-library/assets/line-art-motion/walker.mjs",
       "sha256": "42a69111695f5f1f8febb8a6902807a16ca3d70acc3d3afdb991db190a010e1a"
     },
     "checks": {
@@ -1030,7 +1030,7 @@
     "kind": "component",
     "maturity": "candidate",
     "rights": "owned",
-    "source": "skills/line-art-motion/assets/hanging.mjs",
+    "source": "skills/video-library/assets/line-art-motion/hanging.mjs",
     "runtime": "SVG ES modules; requires line-art.mjs beside component; single-file materialize does not provide helper",
     "description": "Component thủ tục; cấp helper cùng thư mục, chưa kiểm tái sử dụng qua materialize.",
     "tags": [
@@ -1045,7 +1045,7 @@
     ],
     "ratios": [],
     "asset": {
-      "path": "skills/line-art-motion/assets/hanging.mjs",
+      "path": "skills/video-library/assets/line-art-motion/hanging.mjs",
       "sha256": "dcf041c8858d75b9b89ac3be499758f3038a585df786466742e3662d5ad34c06"
     },
     "checks": {
@@ -1068,7 +1068,7 @@
     "kind": "component",
     "maturity": "candidate",
     "rights": "owned",
-    "source": "skills/line-art-motion/assets/ink-scene.mjs",
+    "source": "skills/video-library/assets/line-art-motion/ink-scene.mjs",
     "runtime": "SVG ES modules; requires line-art.mjs beside component; single-file materialize does not provide helper",
     "description": "Component thủ tục; cấp helper cùng thư mục, chưa kiểm tái sử dụng qua materialize.",
     "tags": [
@@ -1083,7 +1083,7 @@
     ],
     "ratios": [],
     "asset": {
-      "path": "skills/line-art-motion/assets/ink-scene.mjs",
+      "path": "skills/video-library/assets/line-art-motion/ink-scene.mjs",
       "sha256": "d7bc5870d26f75814b3fa97d4afd2279595cf632aaf688f7d4725d50517fa6a6"
     },
     "checks": {

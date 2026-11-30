@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {createAudioVisualizer} = require('../skills/lyric-video-effects/assets/audio-visualizer.js');
+const {createAudioVisualizer} = require('../skills/video-library/assets/lyric-video-effects/audio-visualizer.js');
 
 function canvas(){
   const calls=[];

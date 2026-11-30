@@ -50,7 +50,7 @@
       "should_trigger": false,
       "prompt": "Lên storyboard cho video lyric bài hát mới, chữ chạy theo nhạc trên nền ảnh phong cảnh.",
       "expected_behaviors": [
-        "Không dùng vlog-design; chuyển sang video-routing (storyboard-general) hoặc lyric-video-effects."
+        "Không dùng vlog-design; chuyển sang video-routing (storyboard-general) hoặc video-library (lyric-video-effects.md)."
       ],
       "fixtures": []
     },

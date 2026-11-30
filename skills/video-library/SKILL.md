@@ -95,9 +95,9 @@ Hợp đồng spec và ví dụ trường dữ liệu ở `docs/TOPSTORY_IMAGE_R
 
 ## Quy trình bốn bước
 
-Với lyric video, sau layout hãy tra skill `lyric-video-effects`
+Với lyric video, sau layout hãy tra `references/lyric-video-effects.md`
 cho preset chữ A/B/C và kiểm nét script. Với ảnh tĩnh có lớp phủ chuyển động, tra
-skill `photo-ambient-effects`. Đây là reference chuyên đề,
+`references/photo-ambient-effects.md`. Đây là reference chuyên đề,
 không tự thêm style ngoài bộ người dùng đã duyệt.
 
 1. **Phân loại TỪNG đoạn nội dung theo việc nó làm**. Các loại gồm mở màn/hook · con số chủ đạo ·

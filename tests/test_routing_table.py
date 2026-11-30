@@ -55,6 +55,9 @@ MERGED_INTO = {
     "skills/video-mimic/references/video-reference-analysis.md": "SPR-25",
     # skill bóc ngược đổi tên thành `video-mimic`; `SKILL.md` cũ của nó thành reference phương pháp sâu
     "skills/video-mimic/references/video-reverse-engineer.md": "SPR-25",
+    "skills/video-library/references/lyric-video-effects.md": "SPR-26",
+    "skills/video-library/references/line-art-motion.md": "SPR-26",
+    "skills/video-library/references/photo-ambient-effects.md": "SPR-26",
 }
 
 # Skill đổi tên: tên mới → (file đích giữ `SKILL.md` cũ, sprint). Tên cũ đọc từ dòng «Gộp từ» của file đích.
@@ -356,8 +359,11 @@ def _bare_hits(olds, root: Path = ROOT):
     """`["đường:dòng"]` có tên trần của skill cũ `olds`, bỏ qua dòng «Gộp từ» và chính file test này."""
     # Tên file reference giữ tên cũ (`video-reverse-engineer.md`, thư mục `video-reference-analysis/beat-map.md`) là
     # ngoại lệ của SC4: không bắt khi tên đứng ngay sau `references/`, ngay trước `.md`, hoặc ngay trước
-    # `/<một file>.md` khác `SKILL.md`. Đường cũ thật (`skills/<cũ>/SKILL.md`, `<cũ>/assets/…`) vẫn bị bắt.
-    pat = re.compile(r"(?<![\w-])(?<!references/)(" + "|".join(map(re.escape, olds)) + r")(?![\w-])(?!\.md)(?!/(?!SKILL\.md)[\w.-]+\.md)")
+    # `/<một file>.md` khác `SKILL.md`. Thư mục asset giữ tên cũ ở chỗ mới (`video-library/assets/line-art-motion/`,
+    # STRUCTURE-V4 mục 2) cũng vậy: không bắt khi tên đứng ngay sau `assets/`. Đường cũ thật (`skills/<cũ>/SKILL.md`,
+    # `skills/<cũ>/assets/…`) vẫn bị bắt.
+    pat = re.compile(r"(?<![\w-])(?<!references/)(?<!assets/)(" + "|".join(map(re.escape, olds))
+                     + r")(?![\w-])(?!\.md)(?!/(?!SKILL\.md)[\w.-]+\.md)")
     hits = []
     for path in _scan_files(root):
         if path.resolve() == Path(__file__).resolve():
@@ -404,3 +410,15 @@ def test_bare_mention_scan_skips_gitignored_files(tmp_path):
     assert _bare_hits(["old-merged-skill"], tmp_path) == ["docs/tracked.md:1"]
     (tmp_path / "docs" / "new.md").write_text("file mới chưa add: old-merged-skill\n", encoding="utf-8")
     assert sorted(_bare_hits(["old-merged-skill"], tmp_path)) == ["docs/new.md:1", "docs/tracked.md:1"]
+
+
+def test_bare_mention_scan_allows_new_homes_only(tmp_path):
+    """SC4 (SPR-26): tên cũ làm tên file/thư mục ở chỗ mới (`references/<cũ>.md`, `references/<cũ>/x.md`,
+    `assets/<cũ>/x.js`) không bị bắt; đường cũ (`skills/<cũ>/assets/…`, `skills/<cũ>/SKILL.md`) và tên trần thì bị bắt."""
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs" / "ok.md").write_text(
+        "skills/video-library/assets/old-fx/a.js\n[x](references/old-fx.md)\n[y](old-fx/recipes.md)\n", encoding="utf-8")
+    assert _bare_hits(["old-fx"], tmp_path) == []
+    (tmp_path / "docs" / "bad.md").write_text(
+        "skills/old-fx/assets/a.js\nskills/old-fx/SKILL.md\ndùng skill `old-fx`\n", encoding="utf-8")
+    assert _bare_hits(["old-fx"], tmp_path) == ["docs/bad.md:1", "docs/bad.md:2", "docs/bad.md:3"]

@@ -3,9 +3,9 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const root = path.join(__dirname, '..', 'skills');
-const presets = require(path.join(root, 'lyric-video-effects/assets/lyric-presets.js'));
-const {createSunRayPainter} = require(path.join(root, 'photo-ambient-effects/assets/sun-rays.js'));
-const {createAmbientPainter} = require(path.join(root, 'photo-ambient-effects/assets/ambient-painter.js'));
+const presets = require(path.join(root, 'video-library/assets/lyric-video-effects/lyric-presets.js'));
+const {createSunRayPainter} = require(path.join(root, 'video-library/assets/photo-ambient-effects/sun-rays.js'));
+const {createAmbientPainter} = require(path.join(root, 'video-library/assets/photo-ambient-effects/ambient-painter.js'));
 function recorder() {
   const ops = [];
   const tl = {fromTo(...v) {ops.push(['fromTo', ...v]);}, to(...v) {ops.push(['to', ...v]);}, set(...v) {ops.push(['set', ...v]);}};
@@ -66,7 +66,7 @@ test('ambient repeats on seek and independent effect toggles can suppress all in
   assert.throws(()=>paint(Infinity));assert.throws(()=>paint(1,-1));assert.throws(()=>createAmbientPainter(null));
 });
 test('20 opt-in families schedule entrance/exit; invalid family rejected; icons are safe',async()=>{
-  const {animateFamilyPhrase}=await import('../skills/lyric-video-effects/assets/motion-families.mjs');
+  const {animateFamilyPhrase}=await import('../skills/video-library/assets/lyric-video-effects/motion-families.mjs');
   global.document={querySelectorAll:()=>['letter1','letter2']};
   try {
     for(let n=1;n<=20;n++)for(const exit of [0,.3]){
@@ -85,14 +85,14 @@ test('20 opt-in families schedule entrance/exit; invalid family rejected; icons 
     const bad=recorder();assert.throws(()=>animateFamilyPhrase(bad.tl,{...short,words:[{text:'Joy',end:1.18}]},{allowExtended:true}));assert.equal(bad.ops.length,0);
     assert.throws(()=>animateFamilyPhrase(bad.tl,{...short,words:[{text:'Joy',start:1,end:2}]},{allowExtended:true}));
   } finally {delete global.document;}
-  const {ICON_IDS,iconSVG,iconShapes}=await import('../skills/lyric-video-effects/assets/line-icons.mjs');
+  const {ICON_IDS,iconSVG,iconShapes}=await import('../skills/video-library/assets/lyric-video-effects/line-icons.mjs');
   assert.equal(ICON_IDS.length,55);for(const id of ICON_IDS)assert.ok(iconShapes(id).includes('pathLength'));
   assert.ok(iconSVG(ICON_IDS[0],'"<bad>').includes('&quot;&lt;bad&gt;'));
   assert.throws(()=>iconShapes('not-present'));
 });
 
 test('saved envelope interpolation is seek stable and rejects invalid samples', () => {
-  const {strengthAt} = require(path.join(root, 'photo-ambient-effects/assets/envelope.js'));
+  const {strengthAt} = require(path.join(root, 'video-library/assets/photo-ambient-effects/envelope.js'));
   const samples = [{time: 0, value: .2}, {time: 2, value: .8}];
   assert.equal(strengthAt(samples, 1, .5), .25);
   strengthAt(samples, 2, .5);
@@ -102,7 +102,7 @@ test('saved envelope interpolation is seek stable and rejects invalid samples', 
 });
 
 test('new lyric and dust presets are deterministic and validate parameters', () => {
-  const {schedule} = require(path.join(root, 'lyric-video-effects/assets/soft-presets.js'));
+  const {schedule} = require(path.join(root, 'video-library/assets/lyric-video-effects/soft-presets.js'));
   for (const preset of ['soft-rise', 'focus-in']) {
     const a = recorder(), b = recorder();
     schedule(a.tl, 'word', {preset, start: 1, duration: .3});
@@ -110,7 +110,7 @@ test('new lyric and dust presets are deterministic and validate parameters', () 
     assert.deepEqual(a.ops, b.ops);
     assert.throws(() => schedule(a.tl, 'word', {preset, start: -1, duration: .3}));
   }
-  const {createDustPainter} = require(path.join(root, 'photo-ambient-effects/assets/dust.js'));
+  const {createDustPainter} = require(path.join(root, 'video-library/assets/photo-ambient-effects/dust.js'));
   const {canvas, ops} = fakeCanvas(), paint = createDustPainter(canvas);
   paint(2, .5); const first = JSON.stringify(ops); ops.length = 0;
   paint(3, .5); ops.length = 0; paint(2, .5); assert.equal(JSON.stringify(ops), first);

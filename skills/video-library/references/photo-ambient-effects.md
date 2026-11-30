@@ -1,7 +1,4 @@
----
-name: photo-ambient-effects
-description: "Design and render deterministic ambient overlays and looping GIF previews over a still photo. Use when a video needs stars, fireflies, meteors, sea shimmer or corner sun rays while protecting lyric text and subjects; supports an owning video workflow."
----
+Gộp từ skill `photo-ambient-effects` (RQ-081)
 
 # Làm ảnh tĩnh có không khí chuyển động
 
@@ -23,22 +20,22 @@ nhiều file đã materialize được.
 ## Quy trình
 
 1. Khoá ảnh và vùng mặt/chữ, chọn hiệu ứng theo ánh sáng/cảnh. Đọc
-   [references/overlay-recipes.md](references/overlay-recipes.md) để chọn sao, đom đóm, sao băng,
+   [references/overlay-recipes.md](photo-ambient-effects/overlay-recipes.md) để chọn sao, đom đóm, sao băng,
    mặt nước hoặc tia nắng. Xong khi mỗi lớp có vị trí, thời gian, cường độ; sai cảnh thì đổi preset.
-2. Nạp [assets/ambient-painter.js](assets/ambient-painter.js) và/hoặc
-   [assets/sun-rays.js](assets/sun-rays.js), caller truyền canvas có sẵn và thời gian composition.
-   [assets/dust.js](assets/dust.js) là preset bụi sáng mới; cần mask vùng bảo vệ và render kiểm.
-   Đọc [references/runtime-and-gif.md](references/runtime-and-gif.md) trước khi tích hợp clock/loop.
+2. Nạp [assets/ambient-painter.js](../assets/photo-ambient-effects/ambient-painter.js) và/hoặc
+   [assets/sun-rays.js](../assets/photo-ambient-effects/sun-rays.js), caller truyền canvas có sẵn và thời gian composition.
+   [assets/dust.js](../assets/photo-ambient-effects/dust.js) là preset bụi sáng mới; cần mask vùng bảo vệ và render kiểm.
+   Đọc [references/runtime-and-gif.md](photo-ambient-effects/runtime-and-gif.md) trước khi tích hợp clock/loop.
    Xong khi cùng t cho cùng ảnh và t+8 s nối vòng; lỗi thì sửa clock/seed, không thêm timer riêng.
 3. Dựng demo 8 s, nhìn ở kích thước video và GIF nhỏ. Tia nắng phải có hình quạt chéo từ góc,
    không gọi radial glow là tia nắng. Xong khi hình học thấy rõ và mặt/chữ vẫn đọc được;
    lỗi thì giảm opacity, đổi góc hoặc che vùng cần bảo vệ.
 4. Gắn các cửa sổ nắng thưa vào cấu trúc nhạc, fade .8–1.2 s. Có thể nhân strength bằng envelope
-   đã phân tích/lưu file; [assets/envelope.js](assets/envelope.js) nội suy xác định và
+   đã phân tích/lưu file; [assets/envelope.js](../assets/photo-ambient-effects/envelope.js) nội suy xác định và
    giới hạn strength. Không phân tích live hay dùng âm thanh hệ thống khi render.
    Xong khi seek lùi/tiến giống nhau và ảnh gốc không bị transform nếu brief yêu cầu giữ nguyên.
 5. Kiểm MP4 thật, GIF loop, frame đen, thời lượng; ghi phần đã xem và phần chưa kiểm.
-   Đọc [references/provenance-and-coverage.md](references/provenance-and-coverage.md) để mô tả
+   Đọc [references/provenance-and-coverage.md](photo-ambient-effects/provenance-and-coverage.md) để mô tả
    giới hạn: preset hiện được dựng kiểm 16:9; khung khác cần đổi vùng và xem lại.
 
 ## Gotchas

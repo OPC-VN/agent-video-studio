@@ -1,7 +1,7 @@
 # Hai mươi họ chuyển động mở rộng
 
 Đây là thư viện bổ sung từ bản dựng trước, không phải ba preset A/B/C.
-Chỉ chọn khi brief cho phép. Runtime [motion-families.mjs](../assets/motion-families.mjs)
+Chỉ chọn khi brief cho phép. Runtime [motion-families.mjs](../../assets/lyric-video-effects/motion-families.mjs)
 nhận GSAP timeline và cue, không tạo clock mới. DOM/input contract ghi ở đầu module.
 Runtime mặc định từ chối họ mở rộng; chỉ truyền `{allowExtended:true}` sau yêu cầu rõ của
 người dùng. Không dùng cờ này để tự đổi bộ A/B/C đã duyệt.

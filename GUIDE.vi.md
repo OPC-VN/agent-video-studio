@@ -354,7 +354,7 @@ nhất: dán prompt ở mục 1 (bản gốc trong [INSTALL.md](INSTALL.md#promp
 
 ### Host thấy skill bằng cách nào
 
-Nguồn duy nhất của 37 skill là [`skills/`](skills/) trong repo; **không** có bản chép nào trong
+Nguồn duy nhất của 34 skill là [`skills/`](skills/) trong repo; **không** có bản chép nào trong
 trạm. Mỗi skill nằm phẳng một cấp ở `skills/<tên>/SKILL.md`. Có hai đường, mức kiểm khác nhau —
 nói thẳng để bạn không tưởng một đường chưa ai thử là đã chạy:
 

@@ -152,7 +152,7 @@
         "music-to-video": {
           "path": "skills/music-to-video",
           "upstream_path": "skills/music-to-video",
-          "local_skill_sha256": "93324b0081a66a5e8f48d10644436e9ca1755a41992fbf79afffbc9fbb296e27",
+          "local_skill_sha256": "174c9a8924ad3ac89fed2178c00888968c2ffd24da05c32d0a93ae5dbe671d3b",
           "upstream_hash": "190e9885dab9b11d",
           "upstream_files": 169
         },
@@ -425,10 +425,10 @@
         "ancestry": "reachable"
       },
       "local_paths": [
-        "skills/line-art-motion/assets/line-art.mjs",
-        "skills/line-art-motion/assets/walker.mjs",
-        "skills/line-art-motion/assets/hanging.mjs",
-        "skills/line-art-motion/assets/ink-scene.mjs"
+        "skills/video-library/assets/line-art-motion/line-art.mjs",
+        "skills/video-library/assets/line-art-motion/walker.mjs",
+        "skills/video-library/assets/line-art-motion/hanging.mjs",
+        "skills/video-library/assets/line-art-motion/ink-scene.mjs"
       ],
       "upstream_paths": [],
       "checked_on": "2026-11-19",
