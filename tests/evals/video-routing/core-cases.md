@@ -43,3 +43,4 @@ Not agent instructions. Bộ ca đo «agent vào đúng skill» cho RQ-081 (SC3)
 - SPR-24 sau review: luật dừng ca 1 ghi rõ ngưỡng (nhiều hơn nền 1/3). Chưa đổi cột ca 2 (xem REPORT SPR-24, mục Cần quyết).
 - SPR-24 Cổng 2 (người dùng «Ký, CO1 = A», 01/12/2026): ca 2 thêm `vlog-design` — bảng tình huống dẫn bài giảng trộn người + màn hình sang `vlog-design`. Số chính thức của SPR-24 giữ theo cột lúc đo (23 → 28/36); tính theo cột mới: 25 → 31/36. Từ SPR-25 chấm theo cột mới.
 - SPR-25 TK2: skill bóc ngược đổi tên thành `video-mimic`, skill phân tích nhanh gộp vào nó (reference `video-reverse-engineer.md`, `video-reference-analysis.md`); ca 3, 4, 5 thay hai tên cũ bằng `video-mimic`.
+- SPR-26 TK2: skill thư viện đổi tên thành `video-library` (tên cũ ở bảng đổi tên của `CHANGELOG.md`); ca 6, 7 thay tên cũ bằng `video-library`. TK3 gộp 3 skill hiệu ứng vào nó, không ca nào có tên các skill đó.

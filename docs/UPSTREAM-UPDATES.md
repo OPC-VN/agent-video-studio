@@ -29,7 +29,7 @@ của từng lần đổi ghi ở bảng đổi tên trong `CHANGELOG.md`.
 | SPR-24 | `faceless-explainer/SKILL.md:15`, `hyperframes-creative/SKILL.md:31` | trỏ `video-routing` (`storyboard-general.md`) thay skill storyboard đã gộp | DN6 = A, Cổng 1 30/11 |
 | SPR-26 | `hyperframes-creative/SKILL.md:24,54`, `music-to-video/SKILL.md:25` | trỏ `video-library` (tên, đường) thay tên cũ của skill thư viện | DN6 = A, Cổng 1 30/11 |
 | SPR-26 | `music-to-video/SKILL.md:21,23`, `music-to-video/references/lyric-workflow.md:29` | trỏ reference `lyric-video-effects.md`, `photo-ambient-effects.md` của `video-library` thay 2 skill hiệu ứng đã gộp | DN6 = A, Cổng 1 30/11 |
-| SPR-26 | `hyperframes/SKILL.md:3,42,47,48,55,59`, `motion-graphics/SKILL.md:27,28,36,38,42`, `general-video/SKILL.md:16,18`, `media-use/SKILL.md:33,38`, `hyperframes-animation/SKILL.md:21`, `music-to-video/references/lyric-workflow.md:22` | trỏ `video-library` (tên, đường) thay tên cũ của skill thư viện; câu tự nhận «cửa vào bắt buộc» của `hyperframes` giữ nguyên | DN6 mở rộng, Đức «Duyệt A» 01/12 |
+| SPR-26 | `hyperframes/SKILL.md:3,42,47,48,55,59`, `motion-graphics/SKILL.md:27,28,36,38,42`, `general-video/SKILL.md:16,18`, `media-use/SKILL.md:33,38`, `hyperframes-animation/SKILL.md:21`, `music-to-video/references/lyric-workflow.md:22` | trỏ `video-library` (tên, đường) thay tên cũ của skill thư viện; câu tự nhận «cửa vào bắt buộc» của `hyperframes` giữ nguyên | DN6 mở rộng, người dùng «Duyệt A» 01/12 |
 
 ## Khi nào kiểm
 
