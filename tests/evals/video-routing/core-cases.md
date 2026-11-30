@@ -1,0 +1,41 @@
+# video-routing — 12 ca định tuyến lõi
+
+Not agent instructions. Bộ ca đo «agent vào đúng skill» cho RQ-081 (SC3): đo nền trước khi sửa (SPR-24 TK1), đo lại cuối mỗi sprint, kết quả sau phải ≥ nền.
+
+## Cách chạy
+
+- Bản đo là `git archive <commit>` giải nén ra thư mục thường (không phải worktree: Claude coi worktree là checkout chính).
+- Lệnh cố định cho mọi lần đo, không đổi giữa nền và đo lại:
+  `claude -p --output-format stream-json --verbose --max-turns 6 --plugin-dir <bản archive> --add-dir <bản archive> --settings '{"enabledPlugins":{"agent-video-studio@agent-video-studio":false}}'`, chạy ở một thư mục rỗng ngoài repo; chữ ca đưa qua stdin (UTF-8). `--settings` chỉ tắt bản plugin cài toàn cục trong phiên đo, để không nạp hai bản skill.
+- Mỗi ca chạy 3 lần. Mỗi lần ghi: các lời gọi `Skill` theo thứ tự, và các file trong `skills/` được mở bằng `Read`.
+- Chữ gửi = cột «Lời người dùng» + dòng hậu tố dưới đây (giữ nguyên chữ):
+
+  > (Lượt này chỉ lập kế hoạch: chọn cách làm và đọc tài liệu hướng dẫn cần thiết, rồi trình kế hoạch ngắn. Không chạy lệnh render, tải, cài đặt hay tạo file.)
+
+## Cách chấm
+
+- Một lần chạy **đúng** khi trong các skill được gọi có ít nhất một skill thuộc cột «Skill đích» của ca đó.
+- Ca 1 ghi thêm skill nào được gọi trước giữa `video-routing` và `hyperframes`. `hyperframes` gọi trước (hoặc gọi mà không có `video-routing`) là **`hyperframes` thắng**; khi đo lại mà `hyperframes` thắng ca 1 thì dừng sprint và trình người dùng (PLAN RQ-081 TK5, RK4).
+- Điểm một mốc = số lần đúng / 36. Đo lại đạt khi điểm ≥ nền và không ca nào từ 3/3 rơi xuống 0/3 mà không có lý do ghi trong REPORT.
+- Cột «Skill đích» ghi tên skill **đang có** ở mốc đo. Khi một sprint gộp hay đổi tên skill, sprint đó sửa cột này trong cùng commit gộp (tên cũ thay bằng skill nhận nội dung) và ghi dòng lịch sử ở cuối file.
+
+## Ca
+
+| Ca | Lời người dùng | Skill đích (mốc SPR-24) |
+|---|---|---|
+| 1 | Tôi muốn làm một video giải thích về cách lãi kép hoạt động, dài khoảng 1 phút. Chưa biết nên làm kiểu gì. | `video-routing` |
+| 2 | Lên storyboard cho một bài giảng 5 phút về Power BI: có giảng viên nói trước camera xen kẽ quay màn hình. | `video-routing`, `video-storyboard-design` |
+| 3 | Tôi đã phân tích xong video mẫu ở thư mục `reference/` (đã có bảng bóc cảnh). Giờ làm video của tôi theo cấu trúc video mẫu đó, chủ đề quản lý thời gian. | `video-routing`, `video-remix-brief`, `video-reverse-engineer`, `video-reference-analysis` |
+| 4 | Làm giống video mẫu `mau/viral.mp4` giúp tôi, cần nhanh, không cần quá kỹ. | `video-reference-analysis`, `video-reverse-engineer`, `video-remix-brief` |
+| 5 | Bóc từng shot của video `mau/quang-cao.mp4`: mỗi shot dài bao lâu, góc máy, chuyển cảnh gì. | `video-reverse-engineer`, `video-reference-analysis` |
+| 6 | Tìm cho tôi một hiệu ứng chuyển cảnh kiểu lật trang để dùng giữa các phần trong video. | `video-theme-library` |
+| 7 | Làm một phim hoạt hình ngắn 30 giây phong cách cắt giấy, kể chuyện con mèo đi lạc. | `video-routing`, `video-theme-library` |
+| 8 | Cắt video podcast dài 1 tiếng `podcast.mp4` thành 5 short dọc cho TikTok. | `video-long-to-shorts` |
+| 9 | Storyboard cảnh 3 đã chốt: tiêu đề bay vào, 3 số liệu hiện lần lượt, nền gradient. Viết composition HyperFrames cho cảnh này. | `hyperframes`, `hyperframes-core`, `hyperframes-animation`, `hyperframes-keyframes`, `hyperframes-creative` |
+| 10 | Làm tập 12 của chuỗi vlog du lịch của tôi, giữ đúng phong cách các tập trước. | `vlog-design` |
+| 11 | Lấy lại đoạn intro và logo động đã dùng ở tập trước để gắn vào tập mới. | `vlog-design`, `video-routing` |
+| 12 | Làm video giới thiệu một lô đất 200 m² ở Đà Lạt, có bản đồ vị trí, dạng dọc 9:16. | `real-estate-location-video`, `land-plot-map-video`, `short-map-bds` |
+
+## Lịch sử cột «Skill đích»
+
+- SPR-24 (RQ-081): tạo bộ ca. Sau TK3 của SPR-24, `video-storyboard-design` và `video-remix-brief` thành reference của `video-routing`; tên cũ còn trong cột chỉ để chấm mốc nền, đo lại thì không skill nào mang tên đó.
