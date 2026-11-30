@@ -18,7 +18,7 @@ Luật nguyên tử là những đơn vị nhỏ đã được đặt tên ở u
 camera lướt, ánh sáng nở, thanh chạy, lưới thẻ lắp vào chỗ, con trỏ thao tác trên giao diện…).
 
 Ý tưởng từ Prompt Motion được lập chỉ mục tại
-[`../../video-theme-library/assets/prompt-motion/INDEX.md`](../../video-theme-library/assets/prompt-motion/INDEX.md).
+[`../video-theme-library/assets/prompt-motion/INDEX.md`](../video-theme-library/assets/prompt-motion/INDEX.md).
 Tra theo công việc của cảnh, tỷ lệ khung và vùng hiển thị; đọc file của mã `PM-<slug>` đã chọn
 để lấy phân tích kỹ thuật cùng prompt HyperFrames tự viết. Đây là reference chưa kiểm render;
 hiệu ứng theo chuột, cuộn trang hoặc đồng hồ phải chuyển thành thời gian composition xác định

@@ -405,6 +405,26 @@ def voice_check():
 
 UPSTREAM_FILE = "upstream.json"
 SKILLS_SOURCE = "hyperframes-skills"
+# Skill distill nằm phẳng cạnh skill tự viết trong `skills/<tên>/`; nhận ra nó bằng dòng nguồn
+# neo ở đầu thân bài, không dò chuỗi con — skill tự viết cũng có thể nhắc hay link upstream.
+_DISTILL_SOURCE_LINE = re.compile(r"^> \*\*Nguồn:\*\* `heygen-com/hyperframes`", re.MULTILINE)
+
+
+def _distilled_on_disk(skills_root):
+    """Tên các `skills/<n>/SKILL.md` có dòng nguồn neo; file đọc lỗi thì bỏ qua, không ném."""
+    found = set()
+    for n in (os.listdir(skills_root) if os.path.isdir(skills_root) else []):
+        path = os.path.join(skills_root, n, "SKILL.md")
+        if not os.path.isfile(path):
+            continue
+        try:
+            with open(path, encoding="utf-8") as f:
+                text = f.read()
+        except (OSError, UnicodeDecodeError):
+            continue
+        if _DISTILL_SOURCE_LINE.search(text):
+            found.add(n)
+    return found
 
 
 def skills_check():
@@ -413,6 +433,9 @@ def skills_check():
     Đây là cổng chống DRIFT, không phải cổng mạng: thêm một thư mục skill mà quên ghi nguồn, hay
     ghi nguồn cho một skill đã xoá, đều là sổ sách sai — và sổ sai thì `--check-updates` sau này
     so với một danh sách không có thật.
+
+    Thiếu = có trong `upstream.json` mà `<path>/SKILL.md` không có; thừa = `skills/<n>/SKILL.md`
+    mang dòng nguồn neo HyperFrames mà không có trong `upstream.json`.
     """
     repo = _env.package_repo()
     path = os.path.join(repo, UPSTREAM_FILE) if repo else None
@@ -423,17 +446,22 @@ def skills_check():
         return _check("skills-upstream", False, f"{UPSTREAM_FILE} hỏng: {err}", level="warn",
                       hint="sửa tay rồi chạy lại")
     src = (data.get("sources") or {}).get(SKILLS_SOURCE) or {}
-    listed = set(src.get("skills") or {})
-    root = os.path.join(repo, "skills", "hyperframes")
-    on_disk = {n for n in (os.listdir(root) if os.path.isdir(root) else [])
-               if os.path.isfile(os.path.join(root, n, "SKILL.md"))}
+    entries = src.get("skills") or {}
+    listed = set(entries)
+
+    def _present(name):
+        rec = entries.get(name)
+        rel = (rec.get("path") if isinstance(rec, dict) else None) or f"skills/{name}"
+        return os.path.isfile(os.path.join(repo, *rel.split("/"), "SKILL.md"))
+
     ref = src.get("ref") or "?"
-    missing, extra = sorted(listed - on_disk), sorted(on_disk - listed)
+    missing = sorted(n for n in listed if not _present(n))
+    extra = sorted(_distilled_on_disk(os.path.join(repo, "skills")) - listed)
     if missing or extra:
         return _check("skills-upstream", False,
                       f"lệch sổ: thiếu trên đĩa {missing} · chưa ghi nguồn {extra}", level="warn",
-                      hint=f"cập nhật {UPSTREAM_FILE} hoặc cây skills/hyperframes/ cho khớp")
-    return _check("skills-upstream", True, f"{len(on_disk)} skill distill @ {ref}",
+                      hint=f"cập nhật {UPSTREAM_FILE} hoặc thư mục skills/<tên>/ cho khớp")
+    return _check("skills-upstream", True, f"{len(listed)} skill distill @ {ref}",
                   hint="")
 
 

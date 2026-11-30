@@ -6,7 +6,7 @@ import pytest
 pytest.importorskip('mutagen')
 from mutagen.id3 import APIC, ID3, TIT2, USLT
 
-MODULE = Path(__file__).resolve().parents[1] / 'skills/hyperframes/music-to-video/assets/write_uslt.py'
+MODULE = Path(__file__).resolve().parents[1] / 'skills/music-to-video/assets/write_uslt.py'
 spec = importlib.util.spec_from_file_location('write_uslt', MODULE)
 writer = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(writer)

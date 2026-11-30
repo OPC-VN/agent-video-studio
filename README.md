@@ -174,7 +174,7 @@ single candidate preset; it is not a complete GSAP template library.
 `skills/` holds **40 skills**: nineteen written for this repo (`video-routing`, `video-edit`, `avatar-create`,
 `video-cleanup`, `video-theme-library`, `video-reference-analysis`,
 `video-remix-brief`, `lyric-video-effects`, `photo-ambient-effects`, `video-storyboard-design`, `vlog-design`, `line-art-motion`, `land-plot-map-video`, `video-reverse-engineer`, `real-estate-location-video`, `short-map-bds`, `video-long-to-shorts`, `video-scene-generation`, [`infographic-production`](skills/infographic-production/SKILL.md)) and **21 distilled from the current HyperFrames skill set**
-(`skills/hyperframes/`). Those 21 are translated into Vietnamese, condensed and edited from the
+(flat `skills/<name>/`, sources in `upstream.json`). Those 21 are translated into Vietnamese, condensed and edited from the
 upstream `skills/<name>/SKILL.md` at one pinned tag; the frontmatter stays in English because
 that is what a harness reads to route. No upstream binary (font, audio, image) and no upstream
 `references/` tree was copied. The pinned source of each skill lives in

@@ -21,14 +21,14 @@ Tra nguồn theo việc cần làm; đây là chỉ mục điều phối, không
 | Tia sáng / overlay ảnh | [photo-ambient-effects](../../photo-ambient-effects/SKILL.md) | Code, clock, mask và phạm vi kiểm do skill chuyên đề sở hữu. |
 | Chữ lyric | [lyric-video-effects](../../lyric-video-effects/SKILL.md) | Preset chữ và hướng dẫn glyph do skill chuyên đề sở hữu; không mang font hoặc lời riêng vào repo. |
 | Phân tích mẫu online | [video-reference-analysis](../../video-reference-analysis/SKILL.md) | Có liên kết tham khảo EditAtlas video-breakdown tại commit đã ghim; chỉ tham khảo tùy chọn, không mặc định tải hay sao chép. |
-| Earshot — nghiên cứu âm thanh video ra mắt | [sound-design](../../hyperframes/media-use/references/sound-design.md) · `VE-earshot-sound` | Ba liên kết nguồn ghim commit về launch, cue và real-sound; chỉ tham khảo, chưa cài hay chạy Earshot. |
+| Earshot — nghiên cứu âm thanh video ra mắt | [sound-design](../../media-use/references/sound-design.md) · `VE-earshot-sound` | Ba liên kết nguồn ghim commit về launch, cue và real-sound; chỉ tham khảo, chưa cài hay chạy Earshot. |
 | vtake — card đồ họa cho video | [upstream.json](../../../upstream.json) · `VE-vtake-cards` | Hệ card của skill upstream phỏng theo vtake-skills; tham khảo provenance và ghi công, không coi thẻ là component đã kiểm. |
 | video-use — chỉnh sửa footage | [video-edit](../../video-edit/SKILL.md) · `VE-video-use-editing` | Nguồn cho helper đã chưng cất; backend vendored cần cài riêng cùng phụ thuộc, không tự cài. |
-| Ý tưởng SFX | [sound-design](../../hyperframes/media-use/references/sound-design.md) | Có tham khảo EditAtlas sound-design; quyền từng âm thanh phải được kiểm riêng. |
+| Ý tưởng SFX | [sound-design](../../media-use/references/sound-design.md) | Có tham khảo EditAtlas sound-design; quyền từng âm thanh phải được kiểm riêng. |
 | Chép lời / chỉnh footage | [video-edit](../../video-edit/SKILL.md) | Có tham khảo EditAtlas transcribe, quy trình và backend local thuộc skill sở hữu. |
 | Công cụ và kỹ thuật FFmpeg | [ffmpeg-tool-index](../../video-edit/references/ffmpeg-tool-index.md) | Danh mục định tuyến, không khẳng định mọi kỹ thuật đã có implementation. |
 | Kỹ thuật sản xuất và Hypit | [production-techniques](../../video-routing/references/production-techniques.md) | Thẻ tình huống và workflow hiện có; kiểm từng năng lực trước khi hứa thực thi. |
-| Composition HyperFrames | [hyperframes](../../hyperframes/hyperframes/SKILL.md) | Điểm vào các skill chưng cất; nguồn và bản ghim trong `upstream.json`. |
+| Composition HyperFrames | [hyperframes](../../hyperframes/SKILL.md) | Điểm vào các skill chưng cất; nguồn và bản ghim trong `upstream.json`. |
 | FlowKit | [upstream.json](../../../upstream.json) | Tra provenance và trạng thái thực tế; roadmap không tự chứng minh đã có implementation. |
 | React Bits — chữ, nền và chuyển động | [Danh mục React Bits](https://reactbits.dev/) · [repo](https://github.com/DavidHDev/react-bits) · `VE-react-bits` | Tham khảo online cho text animation, nền, particle và gradient. Code gốc dành cho React; từng mẫu có thể cần GSAP, Motion, Three.js hoặc OGL. Giấy phép repo MIT + Commons Clause có hạn chế; kiểm license và tài nguyên riêng trước khi dùng. Không coi là component video đã kiểm. |
 | Magic UI — hiệu ứng sản phẩm | [Danh mục Magic UI](https://magicui.design/docs) · [repo](https://github.com/magicuidesign/magicui) · `VE-magic-ui` | Tham khảo text reveal, marquee, beam; code React và tùy mẫu có thể cần Tailwind CSS hoặc Motion. Repo dùng MIT; template Pro và tài nguyên riêng phải kiểm quyền riêng. |
@@ -67,14 +67,14 @@ Các đường dưới đây tính từ **gốc repo Video Studio**, trừ khi n
 |---|---|---|
 | Skill do Video Studio sở hữu | `skills/<tên>/SKILL.md`; tài liệu phụ trong `references/`, tài nguyên dùng chung trong `assets/` của skill sở hữu | Frontmatter tiếng Anh, nội dung tiếng Việt; không chép skill vào trạm. Nếu tạo hoặc đổi mô tả skill, sinh lại adapter bằng `scripts/build_host_adapters.py`. |
 | Adapter cho host | `.agents/skills/<tên>/SKILL.md` và `.claude/skills/<tên>/SKILL.md` | File sinh chỉ trỏ về skill gốc; không đặt implementation hay sửa tay adapter. |
-| Skill upstream đã chưng cất | Skill đích thuộc repo này, ví dụ `skills/hyperframes/<tên>/SKILL.md` | Ghi repo, bản ghim, đường nguồn/đích và hash phù hợp trong `upstream.json`; giữ ghi công trong `NOTICE`. Không tự chép cả thư mục upstream. |
+| Skill upstream đã chưng cất | Skill đích thuộc repo này, ví dụ `skills/<tên>/SKILL.md` | Ghi repo, bản ghim, đường nguồn/đích và hash phù hợp trong `upstream.json`; giữ ghi công trong `NOTICE`. Không tự chép cả thư mục upstream. |
 | Tài liệu, mã hoặc asset upstream được phép đưa vào | Đặt trong skill hoặc module **sở hữu chức năng**, ví dụ tài liệu thư viện ở `skills/video-theme-library/references/`, asset hiệu ứng ở `skills/video-theme-library/assets/<nhóm>/` | Chỉ chép/chuyển thể phần được phép; ghi nguồn, giấy phép, thay đổi, hash và phụ thuộc; kiểm dữ liệu riêng và manifest phân phối. Chọn theo chức năng, không mặc định tạo một skill cho mỗi repo. |
 | Repo khác chỉ tham khảo | Metadata/link trong catalog hoặc tài liệu tham khảo; hồ sơ nguồn trong `upstream.json` khi schema phù hợp | Repo, skill và folder gốc vẫn thuộc repo khác. Link không cấp quyền chép; chưa có mã thì không gọi là tích hợp chạy được. |
 | Repo/plugin là phụ thuộc độc lập | Giữ trong repo hoặc môi trường do nó sở hữu; ví dụ `agent-voice-studio` là trạm giọng riêng | Tài liệu Video Studio mô tả giao diện, cách phát hiện và lỗi thiếu phụ thuộc; không sao chép skill của repo đó vào Video Studio hoặc tự cài. |
 | Runtime thư viện ngoài | Khóa và hợp đồng tại `video_studio/locks/runtime-libs.json` và `video_studio/runtime_libs.py`; file runtime do người dùng cấp theo cơ chế tương ứng | Ví dụ GSAP core ghim hash, không vendor. Không suy plugin cùng gói đã có khóa hay quyền phân phối; kiểm từng phụ thuộc. |
 | Project, media và dữ liệu riêng | `projects/` và thư viện của **trạm video được chọn**, không phải `skills/` hay mã theo dõi Git | Giữ provenance và quyền theo từng asset; không đưa dữ liệu khách hàng hoặc file render vào repo công khai. |
 
-Ví dụ hiện có: HyperFrames là bộ skill đã chưng cất trong `skills/hyperframes/`; React Bits là
+Ví dụ hiện có: HyperFrames là 21 skill đã chưng cất, phẳng ở `skills/<tên>/` (ghi nguồn ở `upstream.json`); React Bits là
 thẻ nguồn tham khảo, không phải component video đã port; `agent-design-studio` là plugin riêng,
 chỉ tra tài nguyên của nó khi hiện diện. Trạng thái từng nguồn nằm trong bảng phía trên và
 `upstream.json`; không suy repo gốc đã được cài hay toàn bộ nội dung đã được tích hợp.

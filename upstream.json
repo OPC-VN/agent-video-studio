@@ -53,135 +53,135 @@
       "how": "Than SKILL.md dich sang tieng Viet va rut gon; frontmatter giu tieng Anh. Thu muc references/ cua upstream KHONG chep vao repo. Font woff2, mp3, png cua upstream KHONG chep (giay phep tung file chua kiem).",
       "skills": {
         "embedded-captions": {
-          "path": "skills/hyperframes/embedded-captions",
+          "path": "skills/embedded-captions",
           "upstream_path": "skills/embedded-captions",
           "upstream_hash": "f1b298aa899d86df",
           "upstream_files": 142
         },
         "faceless-explainer": {
-          "path": "skills/hyperframes/faceless-explainer",
+          "path": "skills/faceless-explainer",
           "upstream_path": "skills/faceless-explainer",
           "upstream_hash": "39e1e4d42e9a5ebe",
           "upstream_files": 24,
           "local_skill_sha256": "52bcade06693e2f030f2b37b1da30ff11c44e356c5c5aa5d3cef3bf5f3844e9c"
         },
         "figma": {
-          "path": "skills/hyperframes/figma",
+          "path": "skills/figma",
           "upstream_path": "skills/figma",
           "upstream_hash": "642cce1b5e211182",
           "upstream_files": 2
         },
         "general-video": {
-          "path": "skills/hyperframes/general-video",
+          "path": "skills/general-video",
           "upstream_path": "skills/general-video",
           "upstream_hash": "079d3479295e27b4",
           "upstream_files": 4,
           "local_skill_sha256": "8528b6f854f724030f2406e145e22c8a1de12245cd663b577adccd821af1c1a9"
         },
         "hyperframes": {
-          "path": "skills/hyperframes/hyperframes",
+          "path": "skills/hyperframes",
           "upstream_path": "skills/hyperframes",
           "upstream_hash": "05525e9c53582e4b",
           "upstream_files": 26,
           "local_skill_sha256": "be257c3dc35917d8a39f17fbb05bda3c97bf87f80787b8c1ef4c86e0bd8c3992"
         },
         "hyperframes-animation": {
-          "path": "skills/hyperframes/hyperframes-animation",
+          "path": "skills/hyperframes-animation",
           "upstream_path": "skills/hyperframes-animation",
           "upstream_hash": "479c716293a26531",
           "upstream_files": 122,
           "local_skill_sha256": "b923090de01c195eed6a57116ba9560da289f7eadf7632e98529459a9939127c"
         },
         "hyperframes-audio": {
-          "path": "skills/hyperframes/hyperframes-audio",
+          "path": "skills/hyperframes-audio",
           "upstream_path": "skills/hyperframes-audio",
           "upstream_hash": "b39bac771e873eae",
           "upstream_files": 7
         },
         "hyperframes-cli": {
-          "path": "skills/hyperframes/hyperframes-cli",
+          "path": "skills/hyperframes-cli",
           "upstream_path": "skills/hyperframes-cli",
           "upstream_hash": "986414090bf6442f",
           "upstream_files": 11
         },
         "hyperframes-core": {
-          "path": "skills/hyperframes/hyperframes-core",
+          "path": "skills/hyperframes-core",
           "upstream_path": "skills/hyperframes-core",
           "upstream_hash": "77ce4deba31148a2",
           "upstream_files": 11
         },
         "hyperframes-creative": {
-          "path": "skills/hyperframes/hyperframes-creative",
+          "path": "skills/hyperframes-creative",
           "upstream_path": "skills/hyperframes-creative",
           "upstream_hash": "0803c90800fda4ce",
           "upstream_files": 79,
           "local_skill_sha256": "1294f3b25e060e7cdd814a2f4450a00e1ea60d447039bef8c13da4a337494ef2"
         },
         "hyperframes-keyframes": {
-          "path": "skills/hyperframes/hyperframes-keyframes",
+          "path": "skills/hyperframes-keyframes",
           "upstream_path": "skills/hyperframes-keyframes",
           "upstream_hash": "6bc62531ecea9a52",
           "upstream_files": 3
         },
         "hyperframes-registry": {
-          "path": "skills/hyperframes/hyperframes-registry",
+          "path": "skills/hyperframes-registry",
           "upstream_path": "skills/hyperframes-registry",
           "upstream_hash": "51e6dba95a8dfb45",
           "upstream_files": 12
         },
         "hyperframes-studio": {
-          "path": "skills/hyperframes/hyperframes-studio",
+          "path": "skills/hyperframes-studio",
           "upstream_path": "skills/hyperframes-studio",
           "upstream_hash": "b063eaa9eb1e4b9b",
           "upstream_files": 1
         },
         "media-use": {
-          "path": "skills/hyperframes/media-use",
+          "path": "skills/media-use",
           "upstream_path": "skills/media-use",
           "upstream_hash": "8f21655cd07a62ea",
           "upstream_files": 158,
           "local_skill_sha256": "3579722b2ce492a04129f27b4f7f33fde76d82fb310f01f46d6d9f430946234d"
         },
         "motion-graphics": {
-          "path": "skills/hyperframes/motion-graphics",
+          "path": "skills/motion-graphics",
           "upstream_path": "skills/motion-graphics",
           "upstream_hash": "32641ae2b94c4a8f",
           "upstream_files": 23,
           "local_skill_sha256": "f9081d335cb7c81df973e91a395ec075cdb918f8cfbcbe648ffb66ad4791b32c"
         },
         "music-to-video": {
-          "path": "skills/hyperframes/music-to-video",
+          "path": "skills/music-to-video",
           "upstream_path": "skills/music-to-video",
           "local_skill_sha256": "c7e2a2ccfc3814c938166a2d1d9daebc13e8df6e760f7e38cbd6c125e6a4dffa",
           "upstream_hash": "190e9885dab9b11d",
           "upstream_files": 169
         },
         "pr-to-video": {
-          "path": "skills/hyperframes/pr-to-video",
+          "path": "skills/pr-to-video",
           "upstream_path": "skills/pr-to-video",
           "upstream_hash": "da3a68c5a2a86f77",
           "upstream_files": 30
         },
         "product-launch-video": {
-          "path": "skills/hyperframes/product-launch-video",
+          "path": "skills/product-launch-video",
           "upstream_path": "skills/product-launch-video",
           "upstream_hash": "ced501f76c52716b",
           "upstream_files": 30
         },
         "remotion-to-hyperframes": {
-          "path": "skills/hyperframes/remotion-to-hyperframes",
+          "path": "skills/remotion-to-hyperframes",
           "upstream_path": "skills/remotion-to-hyperframes",
           "upstream_hash": "c8eb6f48889f5c06",
           "upstream_files": 77
         },
         "slideshow": {
-          "path": "skills/hyperframes/slideshow",
+          "path": "skills/slideshow",
           "upstream_path": "skills/slideshow",
           "upstream_hash": "71174bff2d869f18",
           "upstream_files": 2
         },
         "talking-head-recut": {
-          "path": "skills/hyperframes/talking-head-recut",
+          "path": "skills/talking-head-recut",
           "upstream_path": "skills/talking-head-recut",
           "upstream_hash": "7018bf017e8606d2",
           "upstream_files": 28

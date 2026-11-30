@@ -80,7 +80,7 @@
     "kind": "reference",
     "maturity": "reference_only",
     "rights": "unknown",
-    "source": "skills/hyperframes/media-use/references/sound-design.md",
+    "source": "skills/media-use/references/sound-design.md",
     "runtime": "Reference only; Earshot not installed or run",
     "tags": [
       "earshot",
@@ -337,7 +337,7 @@
     "kind": "reference",
     "maturity": "reference_only",
     "rights": "unknown",
-    "source": "skills/hyperframes/media-use/references/sound-design.md",
+    "source": "skills/media-use/references/sound-design.md",
     "runtime": "reference only",
     "tags": [
       "editatlas",
@@ -458,7 +458,7 @@
     "kind": "reference",
     "maturity": "reference_only",
     "rights": "licensed",
-    "source": "skills/hyperframes/hyperframes/SKILL.md",
+    "source": "skills/hyperframes/SKILL.md",
     "runtime": "HyperFrames; see pinned version",
     "tags": [
       "hyperframes",

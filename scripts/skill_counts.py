@@ -1,5 +1,6 @@
 """Đếm skill canonical và kiểm hoặc đồng bộ con số trong tài liệu."""
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -31,9 +32,19 @@ def _skills(root):
     return sorted((root / "skills").rglob("SKILL.md"))
 
 
+def _distilled(root: Path) -> set[str]:
+    """Tên skill chưng cất: danh sách ở `upstream.json` › `sources.hyperframes-skills.skills`."""
+    path = root / "upstream.json"
+    if not path.is_file():
+        return set()
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return set(((data.get("sources") or {}).get("hyperframes-skills") or {}).get("skills") or {})
+
+
 def count_skills(root: Path) -> tuple[int, int, int]:
     skills = _skills(root)
-    upstream = sum(p.is_relative_to(root / "skills" / "hyperframes") for p in skills)
+    distilled = _distilled(root)
+    upstream = sum(p.parent.name in distilled for p in skills)
     return len(skills) - upstream, upstream, len(skills)
 
 
@@ -67,7 +78,8 @@ def check(root: Path) -> list[str]:
                 continue
             if value != actual[role]:
                 errors.append(f"{rel} ghi {value} skill ({role}), cây có {actual[role]}")
-    names = {p.parent.name for p in _skills(root) if not p.is_relative_to(root / "skills" / "hyperframes")}
+    distilled = _distilled(root)
+    names = {p.parent.name for p in _skills(root) if p.parent.name not in distilled}
     for rel, pattern in (("README.md", r"written for this repo\s*\((.*?)\)"),
                          ("README.vi.md", r"skill của chính repo này\s*\((.*?)\)")):
         match = re.search(pattern, texts[rel], re.DOTALL)

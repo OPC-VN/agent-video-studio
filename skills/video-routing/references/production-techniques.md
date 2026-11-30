@@ -30,7 +30,7 @@ Hypit ở cuối thẻ là nguồn ý tưởng được ghim, không phải runt
   mặc định. Với VFR không đổi số frame thành thời gian bằng `frame / fps`.
 - **QA:** ghi SHA-256 file, PTS/timestamp lấy từ output decoder, kiểm kỹ thuật riêng với trạng
   thái visual/audio. `visual_review` là `NOT_CHECKED` tới khi có người thực sự xem.
-- **Thực hiện:** [`video-edit`](../../video-edit/SKILL.md) sở hữu review footage/cut; [`video-cleanup`](../../video-cleanup/SKILL.md) sở hữu verify chỉ cho output và manifest do cleanup tạo; [`hyperframes`](../../hyperframes/hyperframes/SKILL.md) xử lý review composition khi dùng engine đó. Công thức ở đây là checklist thủ công, không phải verifier dùng chung.
+- **Thực hiện:** [`video-edit`](../../video-edit/SKILL.md) sở hữu review footage/cut; [`video-cleanup`](../../video-cleanup/SKILL.md) sở hữu verify chỉ cho output và manifest do cleanup tạo; [`hyperframes`](../../hyperframes/SKILL.md) xử lý review composition khi dùng engine đó. Công thức ở đây là checklist thủ công, không phải verifier dùng chung.
 
 ### Recipe FFmpeg cục bộ: frame có PTS thật
 
@@ -83,7 +83,7 @@ contact sheet không đủ.
   lý do; không tự tải lại hay gọi provider.
 - **QA:** cùng basename nhưng khác bytes không được hit; đổi setting phải miss; output phải đọc
   được, nguồn không bị ghi đè. Không đưa credential hay URL có token vào manifest.
-- **Thực hiện:** [`media-use`](../../hyperframes/media-use/SKILL.md) hướng dẫn nguồn/quyền dùng;
+- **Thực hiện:** [`media-use`](../../media-use/SKILL.md) hướng dẫn nguồn/quyền dùng;
   [`video-edit`](../../video-edit/SKILL.md) sở hữu luồng transcript hiện có. Phần fingerprint tổng
   quát trong thẻ là kiểm tra thủ công; không có asset ledger/runtime cache chung trong TK1.
 
@@ -99,8 +99,8 @@ contact sheet không đủ.
   lời đã duyệt và không giả độ chính xác karaoke.
 - **QA:** đối chiếu nghĩa số/đơn vị/tên trên hình với audio xuất; nghe thử audio, không chỉ kiểm
   chuỗi text. Chỉ mở code mapping mới nếu pilot tái hiện gap.
-- **Thực hiện:** [`embedded-captions`](../../hyperframes/embedded-captions/SKILL.md) sở hữu hướng
-  dẫn caption; [`hyperframes-audio`](../../hyperframes/hyperframes-audio/SKILL.md) xử lý audio
+- **Thực hiện:** [`embedded-captions`](../../embedded-captions/SKILL.md) sở hữu hướng
+  dẫn caption; [`hyperframes-audio`](../../hyperframes-audio/SKILL.md) xử lý audio
   composition; [`video-edit`](../../video-edit/SKILL.md) xử lý footage đã thu. TTS normalize và
   `brand.pronounce` sẵn có không đồng nghĩa đã có schema display/spoken hay mapping span mới.
 
@@ -115,7 +115,7 @@ contact sheet không đủ.
   thống nhất; không tự chọn lần xuất hiện đầu của phrase lặp.
 - **QA:** sửa tốc độ audio phải cập nhật cue; kiểm file xuất tại cut/offset. Gắn nhãn observed,
   aligned, interpolated hoặc estimated theo bằng chứng; không gọi estimated là word-accurate.
-- **Thực hiện:** [`hyperframes-animation`](../../hyperframes/hyperframes-animation/SKILL.md) đặt cue
+- **Thực hiện:** [`hyperframes-animation`](../../hyperframes-animation/SKILL.md) đặt cue
   thủ công trong composition; [`video-edit`](../../video-edit/SKILL.md) xử lý mốc EDL cho footage.
   Resolver anchor dùng chung chưa có; nếu không thể ánh xạ thủ công đáng tin cậy, dùng cue theo đoạn.
 
@@ -130,7 +130,7 @@ contact sheet không đủ.
   minh thao tác. Dùng fixture giả, không capture dữ liệu nhạy cảm.
 - **QA:** kiểm bước trọng yếu, trạng thái trước/sau, khả năng đọc và phần UI bị che. Không yêu cầu
   recorder hay runtime mới.
-- **Thực hiện:** [`product-launch-video`](../../hyperframes/product-launch-video/SKILL.md) cung cấp
+- **Thực hiện:** [`product-launch-video`](../../product-launch-video/SKILL.md) cung cấp
   cách trình bày demo; [`video-edit`](../../video-edit/SKILL.md) cắt bản quay thật. Chụp/quay màn
   hình là đầu vào người dùng cung cấp; skill không tự capture hay xác minh sản phẩm đang chạy.
 
@@ -145,8 +145,8 @@ contact sheet không đủ.
   để kéo dài mà không kiểm hậu quả.
 - **QA:** hình không ám chỉ sự kiện sai; nguồn và độ dài đủ; caption không che dữ liệu; xem đoạn cut
   vào/ra ở video thật.
-- **Thực hiện:** [`media-use`](../../hyperframes/media-use/SKILL.md) quản lý lựa chọn và provenance;
-  [`faceless-explainer`](../../hyperframes/faceless-explainer/SKILL.md) định hướng hình giải thích;
+- **Thực hiện:** [`media-use`](../../media-use/SKILL.md) quản lý lựa chọn và provenance;
+  [`faceless-explainer`](../../faceless-explainer/SKILL.md) định hướng hình giải thích;
   [`video-edit`](../../video-edit/SKILL.md) áp dụng overlay vào footage. Shot map là tài liệu thủ
   công, chưa có asset graph hoặc chọn B-roll tự động.
 
@@ -161,8 +161,8 @@ contact sheet không đủ.
   continuity.
 - **QA:** xem contact sheet theo thứ tự; kiểm nhân vật/đạo cụ, hành động trước-sau và hướng nhìn;
   similarity score riêng lẻ không đủ nghiệm thu.
-- **Thực hiện:** [`general-video`](../../hyperframes/general-video/SKILL.md) giúp cấu trúc cảnh;
-  [`media-use`](../../hyperframes/media-use/SKILL.md) theo dõi reference asset; [`video-edit`](../../video-edit/SKILL.md)
+- **Thực hiện:** [`general-video`](../../general-video/SKILL.md) giúp cấu trúc cảnh;
+  [`media-use`](../../media-use/SKILL.md) theo dõi reference asset; [`video-edit`](../../video-edit/SKILL.md)
   xử lý footage/cut. Đây là checklist sản xuất thủ công; chưa có runtime continuity store hay
   character provider mặc định.
 
@@ -178,7 +178,7 @@ contact sheet không đủ.
   hợp lệ. Không cài WhisperX/face tracker mặc định.
 - **QA:** kiểm speaker qua edit, cut/occlusion, crop 9:16 và vùng UI; không mang tọa độ cũ sang canvas
   mới nếu chưa đổi hệ tọa độ.
-- **Thực hiện:** [`video-edit`](../../video-edit/SKILL.md) sở hữu dựng footage; [`embedded-captions`](../../hyperframes/embedded-captions/SKILL.md)
+- **Thực hiện:** [`video-edit`](../../video-edit/SKILL.md) sở hữu dựng footage; [`embedded-captions`](../../embedded-captions/SKILL.md)
   sở hữu hướng dẫn caption cố định. Local distill backend hiện không diarize; speaker-aware caption
   qua pack/render và face tracking chưa được triển khai trong TK1/TK7. Nếu không có workflow sẵn
   được duyệt để giữ speaker ID, dùng nhãn thủ công/neutral hoặc hỏi trước khi mở rộng.
@@ -194,7 +194,7 @@ contact sheet không đủ.
 - **Fallback:** nếu không nghe được bản cuối, ghi rõ chưa kiểm; không coi meter là thay thế nghe.
 - **QA:** nghe file encode cuối, kiểm clipping, lời không cụt và timing sau edit; ghi thiết bị/giới
   hạn đã thử.
-- **Thực hiện:** [`hyperframes-audio`](../../hyperframes/hyperframes-audio/SKILL.md) xử lý audio
+- **Thực hiện:** [`hyperframes-audio`](../../hyperframes-audio/SKILL.md) xử lý audio
   composition; [`video-edit`](../../video-edit/SKILL.md) sửa âm thanh trên footage. Cả hai là hướng
   dẫn cho công cụ/luồng hiện có; không có module audio runtime mới trong TK1.
 
