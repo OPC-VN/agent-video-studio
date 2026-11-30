@@ -20,7 +20,7 @@ def test_skill_links_to_the_step():
 
 
 def test_theme_library_says_news_templates_skip_motion_library():
-    s = (ROOT / "skills" / "video-theme-library" / "SKILL.md").read_text(encoding="utf-8")
+    s = (ROOT / "skills" / "video-library" / "SKILL.md").read_text(encoding="utf-8")
     assert "không** đọc catalog layout hay thư viện motion" in s
     assert "render --project-dir" in s
 

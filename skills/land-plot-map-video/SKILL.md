@@ -79,7 +79,7 @@ Nominatim/Overpass ngày 19/11 bị chặn hoặc quá tải → nhờ người 
 | Hợp đồng composition | `skills/hyperframes-core` | timeline paused, `data-*`, không `repeat:-1`, không `Math.random` |
 | Âm thanh/nhạc nền | `hyperframes-audio`, `media-use` | thêm `<audio id=…>`; nhạc phải có quyền |
 | Giọng đọc | `video-studio narrate`, skill `voice-routing` (repo giọng) | ghim profile, không `--instruct` |
-| Lưu pattern dùng lại | `video-theme-library` | thẻ liên kết + provenance, chỉ khi được giao ghi trạm |
+| Lưu pattern dùng lại | `video-library` | thẻ liên kết + provenance, chỉ khi được giao ghi trạm |
 
 Bảng hiệu ứng ↔ đoạn mã trong template, cách đổi và bẫy: [`references/effects-map.md`](references/effects-map.md).
 

@@ -55,7 +55,7 @@ Cách làm không đổi hình đã duyệt: ảnh gốc giữ nguyên từng pi
 
 ## Thư viện motion liên kết
 
-Mọi công thức: vòng lặp hữu hạn tính từ cửa thời gian (`repeat = floor((t1 − t0) / chu kỳ) − 1`), mỗi đợt một tween, gắn `data:'loop'`, giá trị đầu tường minh. Màu vật chạy và nền đường theo kênh. Bản mô tả code ở `video-theme-library` → `references/gsap-recipes.md`.
+Mọi công thức: vòng lặp hữu hạn tính từ cửa thời gian (`repeat = floor((t1 − t0) / chu kỳ) − 1`), mỗi đợt một tween, gắn `data:'loop'`, giá trị đầu tường minh. Màu vật chạy và nền đường theo kênh. Bản mô tả code ở `video-library` → `references/gsap-recipes.md`.
 
 | Công thức | Hình | Dùng khi lời nói về | Tham số chính |
 |---|---|---|---|

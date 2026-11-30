@@ -1,5 +1,5 @@
 ---
-name: video-theme-library
+name: video-library
 description: Use when creating a video and looking for, selecting, advising on, reusing or preserving video layouts, motion references, prompts, components, media or online library links. Look up the station layout catalog first, otherwise the repo catalog; check provenance, permissions and evidence. Record eligible reusable patterns only within the authorized project scope; requests for advice only remain read-only. Not for rendering, narration or footage editing.
 ---
 

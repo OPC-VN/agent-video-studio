@@ -45,8 +45,8 @@ Tra nguồn theo việc cần làm; đây là chỉ mục điều phối, không
    mã một file là `component` hoặc `preset`, còn project nhiều file là `template` theo contract.
    Không gọi reference là component đã render. Tài nguyên riêng và project thử đặt ở trạm
    được chọn; skill và mã dùng chung thuộc repo sau khi kiểm quyền và dữ liệu riêng.
-3. Trong repo, đặt tài liệu tại `skills/video-theme-library/references/`, mã tái dùng theo nhóm
-   trong `skills/video-theme-library/assets/`, và thẻ tìm kiếm tại `assets/effect-library/entries.json`.
+3. Trong repo, đặt tài liệu tại `skills/video-library/references/`, mã tái dùng theo nhóm
+   trong `skills/video-library/assets/`, và thẻ tìm kiếm tại `assets/effect-library/entries.json`.
    Ví dụ đang có: [GSAP core draw](gsap-core-draw.md) và `assets/gsap-recipes/core-draw.js`.
    `assets/prompt-motion/` là tập tham khảo riêng; không đưa mọi nguồn mới vào thư mục GSAP.
    Template nhiều file phải theo [contract](template-contract.md); writer hiện bị chặn, không hứa
@@ -68,7 +68,7 @@ Các đường dưới đây tính từ **gốc repo Video Studio**, trừ khi n
 | Skill do Video Studio sở hữu | `skills/<tên>/SKILL.md`; tài liệu phụ trong `references/`, tài nguyên dùng chung trong `assets/` của skill sở hữu | Frontmatter tiếng Anh, nội dung tiếng Việt; không chép skill vào trạm. Skill mới đặt phẳng `skills/<tên>/SKILL.md`; không tạo adapter. |
 | Bản chép skill cho host | Không có: host đọc `skills/<tên>/SKILL.md` qua manifest plugin | Không tạo `.claude/skills/`, `.agents/skills/` hay bản chép skill nào khác trong repo. |
 | Skill upstream đã chưng cất | Skill đích thuộc repo này, ví dụ `skills/<tên>/SKILL.md` | Ghi repo, bản ghim, đường nguồn/đích và hash phù hợp trong `upstream.json`; giữ ghi công trong `NOTICE`. Không tự chép cả thư mục upstream. |
-| Tài liệu, mã hoặc asset upstream được phép đưa vào | Đặt trong skill hoặc module **sở hữu chức năng**, ví dụ tài liệu thư viện ở `skills/video-theme-library/references/`, asset hiệu ứng ở `skills/video-theme-library/assets/<nhóm>/` | Chỉ chép/chuyển thể phần được phép; ghi nguồn, giấy phép, thay đổi, hash và phụ thuộc; kiểm dữ liệu riêng và manifest phân phối. Chọn theo chức năng, không mặc định tạo một skill cho mỗi repo. |
+| Tài liệu, mã hoặc asset upstream được phép đưa vào | Đặt trong skill hoặc module **sở hữu chức năng**, ví dụ tài liệu thư viện ở `skills/video-library/references/`, asset hiệu ứng ở `skills/video-library/assets/<nhóm>/` | Chỉ chép/chuyển thể phần được phép; ghi nguồn, giấy phép, thay đổi, hash và phụ thuộc; kiểm dữ liệu riêng và manifest phân phối. Chọn theo chức năng, không mặc định tạo một skill cho mỗi repo. |
 | Repo khác chỉ tham khảo | Metadata/link trong catalog hoặc tài liệu tham khảo; hồ sơ nguồn trong `upstream.json` khi schema phù hợp | Repo, skill và folder gốc vẫn thuộc repo khác. Link không cấp quyền chép; chưa có mã thì không gọi là tích hợp chạy được. |
 | Repo/plugin là phụ thuộc độc lập | Giữ trong repo hoặc môi trường do nó sở hữu; ví dụ `agent-voice-studio` là trạm giọng riêng | Tài liệu Video Studio mô tả giao diện, cách phát hiện và lỗi thiếu phụ thuộc; không sao chép skill của repo đó vào Video Studio hoặc tự cài. |
 | Runtime thư viện ngoài | Khóa và hợp đồng tại `video_studio/locks/runtime-libs.json` và `video_studio/runtime_libs.py`; file runtime do người dùng cấp theo cơ chế tương ứng | Ví dụ GSAP core ghim hash, không vendor. Không suy plugin cùng gói đã có khóa hay quyền phân phối; kiểm từng phụ thuộc. |

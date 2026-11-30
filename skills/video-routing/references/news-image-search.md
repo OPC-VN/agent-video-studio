@@ -9,7 +9,7 @@ cần thêm 1–2 ảnh thật của chủ thể tin để người xem nhận r
    lấy ảnh của báo khác.
 2. Với từng ảnh, ghi một dòng vào `assets/ATTRIBUTION` của project: **URL nguồn, tác giả, giấy phép**.
    Không ghi đường dẫn máy. Chưa rõ giấy phép thì ghi «chưa rõ» và hỏi người dùng trước khi dùng.
-3. Giao cho agent tư vấn motion (skill `video-theme-library`) cảnh nào dùng ảnh: Ken Burns, khung
+3. Giao cho agent tư vấn motion (skill `video-library`) cảnh nào dùng ảnh: Ken Burns, khung
    thiết bị hoặc cắt nền. Ghi vào storyboard ở cột «Hình / asset ID».
 4. Thumbnail ghép ảnh thật với tiêu đề.
 

@@ -11,7 +11,7 @@ pytestmark = pytest.mark.skipif(os.name != 'nt', reason='Windows native material
 def repo(tmp_path, monkeypatch):
     from video_studio.effect_library import resources
     root = tmp_path / 'repo'; root.mkdir()
-    index = root / 'skills/video-theme-library/assets/effect-library/entries.json'
+    index = root / 'skills/video-library/assets/effect-library/entries.json'
     index.parent.mkdir(parents=True)
     content = b'export const test = 1;'
     asset = root / 'assets/test.js'; asset.parent.mkdir(); asset.write_bytes(content)

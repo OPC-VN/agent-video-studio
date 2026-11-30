@@ -22,7 +22,7 @@ Khi thiết kế chữ, đọc skill `lyric-video-effects`: có A/B/C,
 motion mở rộng và preset `soft-rise`/`focus-in`. Với ảnh tĩnh, đọc
 skill `photo-ambient-effects`: có ambient painter, sun rays,
 `dust` và envelope. Mỗi skill ghi rõ cách dùng, giới hạn và mức đã kiểm của tài nguyên.
-Trước khi tự tạo hiệu ứng, tra `video-theme-library`. Khi tạo pattern mới có thể tái dùng trong
+Trước khi tự tạo hiệu ứng, tra `video-library`. Khi tạo pattern mới có thể tái dùng trong
 project đã được giao quyền ghi trạm, chủ động lưu và kiểm tìm lại theo skill đó; tách lời, nhạc,
 hình và font riêng khỏi phần dùng lại, ghi nguồn, quyền và kết quả kiểm từng bước.
 

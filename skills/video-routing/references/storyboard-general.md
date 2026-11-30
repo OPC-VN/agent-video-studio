@@ -18,7 +18,7 @@ Khi mở rộng storyboard sẵn có, lấy bản đó làm baseline: giữ các
 
 ## Tra thư viện và thiết kế từng cảnh
 
-4. Dùng `video-theme-library` tra catalog và chỉ mục motion theo vai trò, tỷ lệ, vùng hiển thị; ghi từ khóa, ID/link, phương án cân nhắc, lý do chọn, quyền và bằng chứng. Phân biệt mẫu chạy được, cần tự dựng, và reference chưa kiểm; link không cấp quyền chép/tải. Nếu không tìm thấy, thiết kế mới, nêu giới hạn và cách kiểm, không bịa mã. Không tự tải hoặc cài nguồn chưa được phép.
+4. Dùng `video-library` tra catalog và chỉ mục motion theo vai trò, tỷ lệ, vùng hiển thị; ghi từ khóa, ID/link, phương án cân nhắc, lý do chọn, quyền và bằng chứng. Phân biệt mẫu chạy được, cần tự dựng, và reference chưa kiểm; link không cấp quyền chép/tải. Nếu không tìm thấy, thiết kế mới, nêu giới hạn và cách kiểm, không bịa mã. Không tự tải hoặc cài nguồn chưa được phép.
 5. Với mỗi cảnh điền mẫu: ý cần hiểu; thời gian và cue lời; bố cục/vị trí; hình, icon, chữ, màu; trạng thái **trước → hành động → sau** với đối tượng, thứ tự, thời lượng; âm/nhạc/SFX; cách nối cảnh; hướng dẫn dựng và nguồn asset; điểm kiểm đầu–giữa–cuối, trước/sau cue và tua ngược. Ví dụ quy trình: ô xuất hiện trước, connector dẫn đến ô đó sau; mũi tên của bước tương lai ẩn. Đối chiếu hình và lời, tránh panel trống, callout sai hoặc phụ đề chồng lên phụ đề nguồn.
 6. Chuyển hướng dẫn thành đầu việc khả thi cho `video-edit`/EDL hoặc `hyperframes`/composition và `video-studio render` theo routing. Ghi phụ thuộc, giới hạn runtime và cảnh cần thử; không hứa template tin có thể nhận motion tùy biến nếu engine chưa hỗ trợ.
 

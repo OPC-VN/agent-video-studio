@@ -36,7 +36,7 @@ project qua `python -m video_studio.effect_library` với trạm được chọn
 component hoặc preset một file từ repo có quyền khai báo `owned`/`licensed`, kiểm hash và không
 ghi đè file có sẵn; lệnh không tự chuyển sang trạm. Mã 3 nghĩa là file có thể đã được công bố
 nhưng bước kết thúc hoặc báo kết quả thất bại: kiểm đích trước khi thử lại. Xem
-[hướng dẫn nguồn hiệu ứng](skills/video-theme-library/references/effect-sources.md) để biết
+[hướng dẫn nguồn hiệu ứng](skills/video-library/references/effect-sources.md) để biết
 manifest, quyền và mã thoát. Bundle nhiều file đã lưu và đọc được, nhưng chưa đưa lại được thành
 thư mục project.
 
@@ -54,7 +54,7 @@ liệu gốc; không suy các công cụ đó đã cài. Hệ khác cảnh báo 
 
 Thư viện theme còn kèm thư viện tham chiếu **Prompt Motion**: 240 mẫu chuyển động có vai trò cảnh,
 độ hợp theo tỉ lệ khung và brief chuyển thể HyperFrames nguyên gốc. Bắt đầu từ
-[chỉ mục gọn](skills/video-theme-library/assets/prompt-motion/INDEX.md) (trục ẩn dụ hình) hoặc lọc theo
+[chỉ mục gọn](skills/video-library/assets/prompt-motion/INDEX.md) (trục ẩn dụ hình) hoặc lọc theo
 vai trò và tỉ lệ bằng `python scripts/motion_find.py --role explain --ratio 16:9`.
 Các mẫu là tham chiếu để chuyển thể, không phải template đã kiểm bằng render.
 
@@ -132,20 +132,20 @@ nghị) trừ khi máy đặt `OPCOS_WORKSPACES`, biến `VIDEO_STATION` hay l�
 [`video-routing`](skills/video-routing/SKILL.md) là cửa vào: một bảng tình huống dẫn mỗi yêu cầu tới đúng skill,
 và reference [`storyboard-general.md`](skills/video-routing/references/storyboard-general.md) biến brief thành storyboard
 theo từng cảnh, có lựa chọn hình, cue chuyển động, nguồn và chỉ dẫn bàn giao. Reference tra
-`video-theme-library`; storyboard là thiết kế, chưa phải bằng chứng video đã render.
+`video-library`; storyboard là thiết kế, chưa phải bằng chứng video đã render.
 
 [`vlog-design`](skills/vlog-design/SKILL.md) đưa lời thoại, clip thô và ý tưởng
 của video giảng dạy hoặc kể chuyện (người dẫn hay avatar + quay màn hình + hoạt họa) thành storyboard
 có mã mẫu, manifest tài nguyên và khung hình chính đã duyệt, dựa trên thư viện bố cục, hình, chữ động
 và chuyển chế độ học từ video mẫu.
 
-[Hướng dẫn nguồn hiệu ứng](skills/video-theme-library/references/effect-sources.md#tiếp-nhận-nguồn-hiệu-ứng-mới)
+[Hướng dẫn nguồn hiệu ứng](skills/video-library/references/effect-sources.md#tiếp-nhận-nguồn-hiệu-ứng-mới)
 chỉ nơi đặt reference, mã dùng lại và template mới, cùng cách ghi quyền và bằng chứng kiểm.
-[Recipe GSAP core draw](skills/video-theme-library/references/gsap-core-draw.md) hiện là một
+[Recipe GSAP core draw](skills/video-library/references/gsap-core-draw.md) hiện là một
 preset candidate, chưa phải thư viện template GSAP hoàn chỉnh.
 
 `skills/` có **37 skill**: mười sáu skill của chính repo này (`video-routing`, `video-edit`, `avatar-create`,
-`video-cleanup`, `video-theme-library`,
+`video-cleanup`, `video-library`,
 `lyric-video-effects`, `photo-ambient-effects`, `vlog-design`, `line-art-motion`, `land-plot-map-video`, `video-mimic`, `real-estate-location-video`, `short-map-bds`, `video-long-to-shorts`, `video-scene-generation`, [`infographic-production`](skills/infographic-production/SKILL.md)) và **21 skill chưng cất từ bộ skill hiện hành của HyperFrames**
 (phẳng ở `skills/<tên>/`, nguồn ghi ở `upstream.json`). Bộ 21 này là bản **đã dịch sang tiếng Việt, rút gọn và biên tập lại** từ
 `skills/<tên>/SKILL.md` của upstream tại một tag cụ thể — frontmatter giữ tiếng Anh vì đó là thứ

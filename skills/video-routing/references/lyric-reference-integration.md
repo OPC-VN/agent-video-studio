@@ -12,7 +12,7 @@ media và lựa chọn của người dùng; kiểm chất lượng trên video 
 2. **Brief → treatment → storyboard.** Dùng bản đồ mẫu làm tham chiếu cách kể, rồi áp dụng
    [`storyboard-remix.md`](storyboard-remix.md) và `music-to-video`. Phân tích nhạc; đối chiếu lời, giữ trạng thái text và
    timing độc lập; cue dùng thời điểm của **bản thu mới**. Lập storyboard từ mẫu tĩnh/nhiều media,
-   liên kết cue, cover, bố cục, hình, font, màu, chuyển động và âm thanh. Dùng `video-theme-library`,
+   liên kết cue, cover, bố cục, hình, font, màu, chuyển động và âm thanh. Dùng `video-library`,
    `lyric-video-effects` và `photo-ambient-effects` khi phù hợp. Trình phương án và các khung/preview
    cần thiết; giữ quyết định đã được duyệt, không hỏi lại.
 3. **Một project, một cây media.** Project do `reference init` tạo cũng có thể là gốc lyric:

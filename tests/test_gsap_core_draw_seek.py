@@ -20,7 +20,7 @@ def test_core_draw_seek():
     assert len(core_bytes) <= member["max_bytes"]
     assert hashlib.sha256(core_bytes).hexdigest() == member["file_sha256"]
     browser_api = pytest.importorskip("playwright.sync_api")
-    recipe = root / "skills/video-theme-library/assets/gsap-recipes/core-draw.js"
+    recipe = root / "skills/video-library/assets/gsap-recipes/core-draw.js"
     with browser_api.sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True)
         try:

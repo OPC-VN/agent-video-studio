@@ -16,14 +16,14 @@ SPEC.loader.exec_module(builder)
 
 
 def fixture(monkeypatch):
-    root = "skills/video-theme-library/assets/prompt-motion/"
-    catalog = "skills/video-theme-library/assets/effect-library/entries.json"
+    root = "skills/video-library/assets/prompt-motion/"
+    catalog = "skills/video-library/assets/effect-library/entries.json"
     checks = {key: "not_run" for key in ("static_check", "preview", "render", "audio", "ratio_test", "reuse_evidence")}
     record = {"id": "VE-example", "name": "Example", "kind": "component", "maturity": "candidate",
               "rights": "owned", "source": "source.md", "runtime": "test", "tags": [], "roles": [],
               "techniques": [], "ratios": [], "asset": {"path": "skills/sample.js", "sha256": hashlib.sha256(b"asset").hexdigest()},
               "checks": checks}
-    rights = "skills/video-theme-library/assets/effect-library/distribution-rights.json"
+    rights = "skills/video-library/assets/effect-library/distribution-rights.json"
     content = {catalog: json.dumps([record]).encode(), rights: b'{"schema":"effect-distribution-rights/1","files":{}}', "source.md": b"source", "skills/sample.js": b"asset",
                root + "source/provenance.json": b"{}"}
     cards = []
@@ -76,7 +76,7 @@ def template_fixture(monkeypatch):
                   contract_sha256=hashlib.sha256(content[contract]).hexdigest(),
                   assets=[{"path": path, "sha256": hashlib.sha256(data).hexdigest(), "rights": "owned"}
                           for path, data in assets.items()])
-    content["skills/video-theme-library/assets/effect-library/entries.json"] = json.dumps([record]).encode()
+    content["skills/video-library/assets/effect-library/entries.json"] = json.dumps([record]).encode()
     manifest["resources"].extend([*assets, contract])
     refresh()
     return content, manifest, record, refresh
@@ -107,7 +107,7 @@ def test_template_rejects_catalog_digest_mismatch(monkeypatch, changed):
         record["assets"][0]["sha256"] = "0" * 64
     else:
         record["contract_sha256"] = "0" * 64
-    content["skills/video-theme-library/assets/effect-library/entries.json"] = json.dumps([record]).encode()
+    content["skills/video-library/assets/effect-library/entries.json"] = json.dumps([record]).encode()
     refresh()
     with pytest.raises(ValueError):
         builder._inputs(None)
@@ -126,7 +126,7 @@ def test_manifest_rejects_uncatalogued_template_and_html_svg(monkeypatch, path):
 
 def test_manifest_rejects_duplicate_catalog_ids(monkeypatch):
     content, _, record, refresh = template_fixture(monkeypatch)
-    content["skills/video-theme-library/assets/effect-library/entries.json"] = json.dumps([record, record]).encode()
+    content["skills/video-library/assets/effect-library/entries.json"] = json.dumps([record, record]).encode()
     refresh()
     with pytest.raises(ValueError, match="[Dd]uplicate"):
         builder._inputs(None)
@@ -136,7 +136,7 @@ def test_template_rejects_missing_per_asset_license_provenance(monkeypatch):
     content, _, record, refresh = template_fixture(monkeypatch)
     record["assets"][0].update(rights="licensed", license={"id": "example", "terms": "example",
                                                                "source": "skills/missing-license.md"})
-    content["skills/video-theme-library/assets/effect-library/entries.json"] = json.dumps([record]).encode()
+    content["skills/video-library/assets/effect-library/entries.json"] = json.dumps([record]).encode()
     refresh()
     with pytest.raises(ValueError, match="license source missing"):
         builder._inputs(None)
@@ -150,7 +150,7 @@ def test_template_rejects_sensitive_asset_name(monkeypatch):
     content[asset["path"]] = content.pop(previous)
     manifest["resources"].remove(previous)
     manifest["resources"].append(asset["path"])
-    content["skills/video-theme-library/assets/effect-library/entries.json"] = json.dumps([record]).encode()
+    content["skills/video-library/assets/effect-library/entries.json"] = json.dumps([record]).encode()
     refresh()
     with pytest.raises(ValueError):
         builder._inputs(None)
@@ -168,7 +168,7 @@ def test_template_rejects_non_text_snapshot(monkeypatch, target, payload):
         path = record["contract_path"]
         record["contract_sha256"] = hashlib.sha256(payload).hexdigest()
     content[path] = payload
-    content["skills/video-theme-library/assets/effect-library/entries.json"] = json.dumps([record]).encode()
+    content["skills/video-library/assets/effect-library/entries.json"] = json.dumps([record]).encode()
     refresh()
     with pytest.raises(ValueError, match="text"):
         builder._inputs(None)
@@ -176,7 +176,7 @@ def test_template_rejects_non_text_snapshot(monkeypatch, target, payload):
 
 def test_catalog_rejects_duplicate_json_member(monkeypatch):
     content, _, _, refresh = template_fixture(monkeypatch)
-    path = "skills/video-theme-library/assets/effect-library/entries.json"
+    path = "skills/video-library/assets/effect-library/entries.json"
     content[path] = content[path].replace(b'"id": "VE-example"', b'"id": "VE-other", "id": "VE-example"', 1)
     refresh()
     with pytest.raises(ValueError, match="[Dd]uplicate"):
@@ -195,7 +195,7 @@ def test_template_contract_requires_valid_structure(monkeypatch):
     content, _, record, refresh = template_fixture(monkeypatch)
     content[record["contract_path"]] = b"incomplete"
     record["contract_sha256"] = hashlib.sha256(b"incomplete").hexdigest()
-    content["skills/video-theme-library/assets/effect-library/entries.json"] = json.dumps([record]).encode()
+    content["skills/video-library/assets/effect-library/entries.json"] = json.dumps([record]).encode()
     refresh()
     with pytest.raises(builder.ContractError):
         builder._inputs(None)
@@ -204,7 +204,7 @@ def test_template_contract_requires_valid_structure(monkeypatch):
 @pytest.mark.parametrize("target", ["catalog", "contract", "bundle"])
 def test_distribution_rejects_oversized_snapshot(monkeypatch, target):
     content, _, record, refresh = template_fixture(monkeypatch)
-    catalog = "skills/video-theme-library/assets/effect-library/entries.json"
+    catalog = "skills/video-library/assets/effect-library/entries.json"
     if target == "catalog":
         content[catalog] += b" " * (16 * 1024 * 1024)
     else:
@@ -246,7 +246,7 @@ def test_template_bundle_total_boundary(monkeypatch, excess, accepted):
     content[second["path"]] = b"b" * (32 * 1024 * 1024 + excess)
     for item in record["assets"]:
         item["sha256"] = hashlib.sha256(content[item["path"]]).hexdigest()
-    content["skills/video-theme-library/assets/effect-library/entries.json"] = json.dumps([record]).encode()
+    content["skills/video-library/assets/effect-library/entries.json"] = json.dumps([record]).encode()
     refresh()
     if accepted:
         builder._inputs(None)
@@ -267,7 +267,7 @@ def test_manifest_closure_and_source_tampering(monkeypatch):
 
 def test_manifest_rejects_missing_card_provenance(monkeypatch):
     content, manifest, _, refresh = fixture(monkeypatch)
-    source = "skills/video-theme-library/assets/prompt-motion/source/provenance.json"
+    source = "skills/video-library/assets/prompt-motion/source/provenance.json"
     del content[source]
     manifest["resources"].remove(source)
     refresh()
@@ -278,7 +278,7 @@ def test_manifest_rejects_missing_card_provenance(monkeypatch):
 def test_manifest_rejects_asset_without_declared_rights(monkeypatch):
     content, _, record, refresh = fixture(monkeypatch)
     record["rights"] = "unknown"
-    content["skills/video-theme-library/assets/effect-library/entries.json"] = json.dumps([record]).encode()
+    content["skills/video-library/assets/effect-library/entries.json"] = json.dumps([record]).encode()
     refresh()
     with pytest.raises(ValueError, match="distribution rights"):
         builder._inputs(None)
@@ -448,7 +448,7 @@ assert hashlib.sha256((project / 'flare.js').read_bytes()).hexdigest() == digest
                                 cwd=tmp_path, env=env, capture_output=True, timeout=60)
         assert result.returncode == 0, result.stderr.decode("utf-8", errors="replace")
     # A separate package may own site-packages/skills; it must not shadow the wheel.
-    sibling = installed / "skills/video-theme-library/assets"
+    sibling = installed / "skills/video-library/assets"
     (sibling / "effect-library").mkdir(parents=True)
     (sibling / "effect-library/entries.json").write_text("[]", encoding="utf-8")
     (sibling / "prompt-motion").mkdir(parents=True)
@@ -505,7 +505,7 @@ with tempfile.TemporaryDirectory() as tmp:
     result = subprocess.run([sys.executable, "-c", exercise], cwd=tmp_path, env=env,
                             capture_output=True, timeout=60)
     assert result.returncode == 0, result.stderr.decode("utf-8", errors="replace")
-    (installed / "video_studio/_bundled/skills/video-theme-library/assets/prompt-motion/index.json").unlink()
+    (installed / "video_studio/_bundled/skills/video-library/assets/prompt-motion/index.json").unlink()
     result = subprocess.run([sys.executable, "-m", "video_studio.effect_library", "--q", "lens flare"],
                             cwd=tmp_path, env=env, capture_output=True, timeout=60)
     assert result.returncode == 2

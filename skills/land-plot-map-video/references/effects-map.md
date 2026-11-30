@@ -2,7 +2,7 @@
 
 Mọi hiệu ứng là GSAP trên **một** timeline `master` (`paused`), tua được; helper nằm đầu
 `assets/land-plot-template/index.html`. Muốn biến thể: tra thư viện trước, sáng tác sau
-(`video-theme-library`), rồi **chuyển thành thời gian composition xác định** (không chuột/cuộn/đồng hồ).
+(`video-library`), rồi **chuyển thành thời gian composition xác định** (không chuột/cuộn/đồng hồ).
 
 | Hiệu ứng thấy trong mẫu | Cách làm trong template | Chỉnh ở đâu | Tra biến thể |
 |---|---|---|---|

@@ -29,16 +29,16 @@
       "status": "metadata_and_original_adaptation_briefs",
       "license": "No bulk redistribution license established; source prompts and media belong to their creators",
       "local_paths": [
-        "skills/video-theme-library/assets/prompt-motion/INDEX.md",
-        "skills/video-theme-library/assets/prompt-motion/index.json",
-        "skills/video-theme-library/assets/prompt-motion/source"
+        "skills/video-library/assets/prompt-motion/INDEX.md",
+        "skills/video-library/assets/prompt-motion/index.json",
+        "skills/video-library/assets/prompt-motion/source"
       ],
       "code_copied": false,
       "assets_copied": false,
       "original_prompts_archived": false,
       "runtime_tested": false,
       "how": "Metadata công khai và link nguồn từng entry; prompt HyperFrames tự viết, tách dữ kiện nguồn khỏi đề xuất phân cảnh/tỷ lệ/vùng màn hình. Không lưu toàn bộ prompt nguyên văn, mã hoặc media nguồn. Phạm vi và lỗi lần quét nằm trong source; không suy đây là bộ template đã render.",
-      "update_guide": "skills/video-theme-library/assets/prompt-motion/USAGE.md"
+      "update_guide": "skills/video-library/assets/prompt-motion/USAGE.md"
     },
     "hyperframes-skills": {
       "repo": "heygen-com/hyperframes",
@@ -115,7 +115,7 @@
           "upstream_path": "skills/hyperframes-creative",
           "upstream_hash": "0803c90800fda4ce",
           "upstream_files": 79,
-          "local_skill_sha256": "da0811c5a170c26a3937bcbbb8054722977ca2a93324669ee96d2103609a6ad3"
+          "local_skill_sha256": "9a27d65806b54d08ddeb5317b418b66d7d1336de81a8eb29e343051cd6bf2711"
         },
         "hyperframes-keyframes": {
           "path": "skills/hyperframes-keyframes",
@@ -152,7 +152,7 @@
         "music-to-video": {
           "path": "skills/music-to-video",
           "upstream_path": "skills/music-to-video",
-          "local_skill_sha256": "c7e2a2ccfc3814c938166a2d1d9daebc13e8df6e760f7e38cbd6c125e6a4dffa",
+          "local_skill_sha256": "93324b0081a66a5e8f48d10644436e9ca1755a41992fbf79afffbc9fbb296e27",
           "upstream_hash": "190e9885dab9b11d",
           "upstream_files": 169
         },

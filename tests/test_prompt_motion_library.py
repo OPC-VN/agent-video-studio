@@ -1,4 +1,4 @@
-"""Thư viện Prompt Motion (`skills/video-theme-library/assets/prompt-motion/`) và lệnh lọc
+"""Thư viện Prompt Motion (`skills/video-library/assets/prompt-motion/`) và lệnh lọc
 `scripts/motion_find.py`.
 
 Thư viện là 240 Markdown + `index.json` + `INDEX.md` sinh cùng nhau; lệch một chỗ là agent tra
@@ -16,7 +16,7 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
-LIB = REPO / "skills" / "video-theme-library" / "assets" / "prompt-motion"
+LIB = REPO / "skills" / "video-library" / "assets" / "prompt-motion"
 SCRIPT = REPO / "scripts" / "motion_find.py"
 
 

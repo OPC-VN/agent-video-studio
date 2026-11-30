@@ -2,7 +2,7 @@ const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const {pathToFileURL} = require('node:url');
 const path = require('node:path');
-const url=pathToFileURL(path.resolve(__dirname,'../skills/video-theme-library/assets/gsap-recipes/seeded-scramble.mjs')).href;
+const url=pathToFileURL(path.resolve(__dirname,'../skills/video-library/assets/gsap-recipes/seeded-scramble.mjs')).href;
 test('seeded scramble rejects invalid delay and handles Unicode code points', async ()=>{
  const {build}=await import(url); let state;
  const timeline={fromTo(target){state=target;return this;}};

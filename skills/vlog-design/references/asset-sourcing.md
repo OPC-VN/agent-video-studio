@@ -89,7 +89,7 @@ Font hệ điều hành (ví dụ font cài sẵn của Windows) chỉ dùng d�
 | CSS keyframes / SVG SMIL | hiệu ứng lặp nền | — |
 | Remotion | chỉ tham khảo ý tưởng hiệu ứng | giấy phép riêng, giới hạn công ty |
 
-Danh mục motion đã có trong trạm: skill `video-theme-library` (tra theo vai trò cảnh) và skill `hyperframes` (luật viết composition).
+Danh mục motion đã có trong trạm: skill `video-library` (tra theo vai trò cảnh) và skill `hyperframes` (luật viết composition).
 
 ## Kiểm trước khi dùng
 

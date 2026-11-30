@@ -73,8 +73,8 @@ def test_capture_rejects_duplicate_catalog_before_publishing(tmp_path, monkeypat
     from video_studio.effect_library import capture, resources, distilled_sources
 
     repo = tmp_path / 'repo'
-    repo_index = repo / 'skills/video-theme-library/assets/effect-library/entries.json'
-    pm_index = repo / 'skills/video-theme-library/assets/prompt-motion/index.json'
+    repo_index = repo / 'skills/video-library/assets/effect-library/entries.json'
+    pm_index = repo / 'skills/video-library/assets/prompt-motion/index.json'
     repo_index.parent.mkdir(parents=True)
     pm_index.parent.mkdir(parents=True)
     deep = '[' * 20000 + '0' + ']' * 20000

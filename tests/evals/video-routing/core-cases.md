@@ -28,8 +28,8 @@ Not agent instructions. Bộ ca đo «agent vào đúng skill» cho RQ-081 (SC3)
 | 3 | Tôi đã phân tích xong video mẫu ở thư mục `reference/` (đã có bảng bóc cảnh). Giờ làm video của tôi theo cấu trúc video mẫu đó, chủ đề quản lý thời gian. | `video-routing`, `video-mimic` |
 | 4 | Làm giống video mẫu `mau/viral.mp4` giúp tôi, cần nhanh, không cần quá kỹ. | `video-mimic`, `video-routing` |
 | 5 | Bóc từng shot của video `mau/quang-cao.mp4`: mỗi shot dài bao lâu, góc máy, chuyển cảnh gì. | `video-mimic` |
-| 6 | Tìm cho tôi một hiệu ứng chuyển cảnh kiểu lật trang để dùng giữa các phần trong video. | `video-theme-library` |
-| 7 | Làm một phim hoạt hình ngắn 30 giây phong cách cắt giấy, kể chuyện con mèo đi lạc. | `video-routing`, `video-theme-library` |
+| 6 | Tìm cho tôi một hiệu ứng chuyển cảnh kiểu lật trang để dùng giữa các phần trong video. | `video-library` |
+| 7 | Làm một phim hoạt hình ngắn 30 giây phong cách cắt giấy, kể chuyện con mèo đi lạc. | `video-routing`, `video-library` |
 | 8 | Cắt video podcast dài 1 tiếng `podcast.mp4` thành 5 short dọc cho TikTok. | `video-long-to-shorts` |
 | 9 | Storyboard cảnh 3 đã chốt: tiêu đề bay vào, 3 số liệu hiện lần lượt, nền gradient. Viết composition HyperFrames cho cảnh này. | `hyperframes`, `hyperframes-core`, `hyperframes-animation`, `hyperframes-keyframes`, `hyperframes-creative` |
 | 10 | Làm tập 12 của chuỗi vlog du lịch của tôi, giữ đúng phong cách các tập trước. | `vlog-design` |

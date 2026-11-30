@@ -11,7 +11,7 @@ from video_studio.effect_library import search
     ('video-use', 'VE-video-use-editing'),
 ])
 def test_existing_upstream_references_are_searchable(query, identifier):
-    catalog = Path(__file__).resolve().parents[1] / 'skills/video-theme-library/assets/effect-library/entries.json'
+    catalog = Path(__file__).resolve().parents[1] / 'skills/video-library/assets/effect-library/entries.json'
     results = search(query, {'kind': 'reference'}, repo_entries=catalog, limit=50)
     row = next(item for item in results if item['id'] == identifier)
     assert row['maturity'] == 'reference_only'

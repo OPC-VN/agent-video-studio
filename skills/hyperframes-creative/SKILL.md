@@ -21,7 +21,7 @@ description: Non-animation creative direction for HyperFrames videos - design sp
    chạy xong mà người đọc vẫn đang nói dở câu.
 4. **Bảng phân cảnh** — mỗi cảnh: làm gì, dài bao lâu, chữ gì trên màn hình, hình gì. Trước khi
    chọn chuyển động, tra
-   [`Prompt Motion INDEX`](../video-theme-library/assets/prompt-motion/INDEX.md) theo vai
+   [`Prompt Motion INDEX`](../video-library/assets/prompt-motion/INDEX.md) theo vai
    trò và vùng màn hình, rồi xếp hạng bằng `ratio_fit` của khung cần giao; không chỉ lọc cứng
    theo tỷ lệ ưu tiên. Mở đúng file của mẫu phù hợp. Ghi mã `PM-<slug>`, tên, link nguồn,
    mục đích, tỷ lệ, vùng màn hình và cách thích nghi vào đề xuất cho người dùng. Không có mẫu khớp thì thiết kế mới;
@@ -51,4 +51,4 @@ phân tích lúc render — render phải tái lập được.
 
 Skill này **không** quyết định luật chuyển động (đó là `hyperframes-animation`), không tìm tài sản
 media (`media-use`), và không thay thế thư viện template của repo: bản tin hằng ngày chọn layout
-theo `video-theme-library` + `docs/THEME-LIBRARY.md` **trước**, chỉ sáng tác mới khi không có gì khớp.
+theo `video-library` + `docs/THEME-LIBRARY.md` **trước**, chỉ sáng tác mới khi không có gì khớp.

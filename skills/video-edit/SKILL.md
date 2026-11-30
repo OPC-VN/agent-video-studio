@@ -9,7 +9,7 @@ Khi cần chọn cấu trúc sản phẩm hoặc checklist QA theo tình huống
 skill `video-routing` và chỉ mở thẻ liên quan trong
 tài liệu `production-techniques.md` của skill đó.
 
-Tra `video-theme-library`. Trạm được phép ghi: chủ động lưu/index component, prompt, asset, link
+Tra `video-library`. Trạm được phép ghi: chủ động lưu/index component, prompt, asset, link
 tái dùng kèm nguồn/quyền/kiểm, tra lại. Tách dữ liệu riêng/đặc thù project; quyền dựng footage
 không mặc nhiên cho dùng chung. Quyền chưa rõ chỉ lưu metadata/link. Chỉ tra không ghi; thiếu trạm/
 quyền báo chưa lưu. Bundle đa file chưa materialize.

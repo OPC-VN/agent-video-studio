@@ -31,7 +31,7 @@ __all__ = ["plain_name", "join_out", "is_unc_like", "is_device_name",
 # Đường tới skill thư viện trong repo (và trong gói `_bundled`), dạng phần tử để mở từng cấp không theo link.
 # MỘT nơi duy nhất ghi tên thư mục skill: đổi tên skill chỉ sửa ở đây (RQ-081 SPR-26 TK1, RK1);
 # `tests/test_library_path_constant.py` canh để code và script không ghi cứng lại tên.
-LIBRARY_SKILL = "video-theme-library"
+LIBRARY_SKILL = "video-library"
 EFFECT_LIBRARY_PARTS = ("skills", LIBRARY_SKILL, "assets", "effect-library")
 PROMPT_MOTION_PARTS = ("skills", LIBRARY_SKILL, "assets", "prompt-motion")
 #: Tài sản preview ánh nắng / lens flare (`templates/effect_preview.py`).

@@ -2,7 +2,7 @@ const {test} = require("node:test");
 const assert = require("node:assert/strict");
 const {pathToFileURL} = require("node:url");
 const path = require("node:path");
-const url = pathToFileURL(path.resolve(__dirname, "../skills/video-theme-library/assets/gsap-recipes/seek-check.mjs")).href;
+const url = pathToFileURL(path.resolve(__dirname, "../skills/video-library/assets/gsap-recipes/seek-check.mjs")).href;
 test("fresh fixture checks order and catches history dependence", async () => {
   const {runSeekCheck} = await import(url);
   const stable = () => { let t=0; return {timeline:{totalTime(x){t=x;}}, probes:{value:()=>String(t)}}; };

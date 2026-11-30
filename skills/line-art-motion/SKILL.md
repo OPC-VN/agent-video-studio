@@ -1,6 +1,6 @@
 ---
 name: line-art-motion
-description: Use when creating seekable procedural line-art characters or hanging objects with gait, wind, ink, day-night color or draw-on in HyperFrames. Not for lyric typography or icons beside lyrics (lyric-video-effects), photo overlays (photo-ambient-effects), reference selection (video-theme-library), or general animation (hyperframes-animation).
+description: Use when creating seekable procedural line-art characters or hanging objects with gait, wind, ink, day-night color or draw-on in HyperFrames. Not for lyric typography or icons beside lyrics (lyric-video-effects), photo overlays (photo-ambient-effects), reference selection (video-library), or general animation (hyperframes-animation).
 ---
 
 # Hoạt họa nét mực thủ tục

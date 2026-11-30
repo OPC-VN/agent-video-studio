@@ -10,7 +10,7 @@ description: "Design and verify kinetic lyric typography, word highlights and li
 trên MP4. Skill này bổ trợ workflow `music-to-video`; không thay bước phân tích nhạc hay duyệt storyboard.
 Không dùng cho phụ đề người nói hoặc chép lời từ âm thanh chưa được căn thời gian.
 
-Trước khi tạo motion mới, tra `video-theme-library` để tìm component, prompt, asset hoặc nguồn
+Trước khi tạo motion mới, tra `video-library` để tìm component, prompt, asset hoặc nguồn
 tham khảo phù hợp. Khi dựng trong project có trạm đã được phép ghi, chủ động lưu và lập chỉ mục
 component, prompt, asset hoặc liên kết hữu ích có thể tái dùng theo skill đó, kèm provenance,
 quyền và mức kiểm; kiểm tìm lại sau khi lưu.

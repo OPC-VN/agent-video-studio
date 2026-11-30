@@ -44,7 +44,7 @@ def test_snapshot_passes_verified_contract_and_project_paths(boundary):
     selected, files = template.load_template('VE-demo', repo_root='explicit')
     assert selected == record
     assert files == {'index.html': b'html', 'assets/style.css': b'css'}
-    assert reads.call_args_list[0].args == ('explicit', 'skills/video-theme-library/assets/effect-library/entries.json')
+    assert reads.call_args_list[0].args == ('explicit', 'skills/video-library/assets/effect-library/entries.json')
     assert reads.call_args_list[0].kwargs == {'limit': 16 * 1024 * 1024}
     assert reads.call_args_list[1].args == ('explicit', record['contract_path'])
     assert reads.call_args_list[1].kwargs == {'limit': 1024 * 1024, 'expected_sha256': record['contract_sha256']}

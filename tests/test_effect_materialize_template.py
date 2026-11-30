@@ -34,7 +34,7 @@ def fixture_repo(tmp_path, monkeypatch):
         path = root / path
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(raw)
-    put('skills/video-theme-library/assets/effect-library/entries.json', json.dumps([record]).encode())
+    put('skills/video-library/assets/effect-library/entries.json', json.dumps([record]).encode())
     put(record['contract_path'], contract)
     for name, raw in data.items():
         put('templates/demo/' + name, raw)

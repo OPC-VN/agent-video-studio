@@ -138,7 +138,7 @@ def test_default_search_exposes_prompt_motion_file(capsys):
     from video_studio.effect_library import search
     from video_studio.effect_library.resources import resource_root
     root = resource_root()
-    pm = root / 'skills/video-theme-library/assets/prompt-motion/index.json'
+    pm = root / 'skills/video-library/assets/prompt-motion/index.json'
     item = search(pm_index=pm, limit=1)[0]
     assert item['file']
     assert cli.main(['--q', item['id'], '--limit', '1']) == 0

@@ -34,7 +34,7 @@ def test_drawsvg_initial_pixels_against_reverse():
             for script in scripts:
                 page.add_script_tag(content=script)
             import base64
-            recipe = base64.b64encode((root / 'skills/video-theme-library/assets/gsap-recipes/draw-svg.mjs').read_bytes()).decode()
+            recipe = base64.b64encode((root / 'skills/video-library/assets/gsap-recipes/draw-svg.mjs').read_bytes()).decode()
             result = page.evaluate('''async RECIPE => {
                 gsap.registerPlugin(DrawSVGPlugin);
                 const path=document.querySelector('#p');

@@ -72,8 +72,8 @@ def test_effect_preview_uses_installed_bundle_assets(tmp_path, monkeypatch):
 
     package = tmp_path / "site-packages" / "video_studio"
     bundle = package / "_bundled"
-    for name in ("skills/video-theme-library/assets/effect-library/entries.json",
-                 "skills/video-theme-library/assets/prompt-motion/index.json",
+    for name in ("skills/video-library/assets/effect-library/entries.json",
+                 "skills/video-library/assets/prompt-motion/index.json",
                  "skills/photo-ambient-effects/assets/sun-rays.js",
                  "skills/photo-ambient-effects/assets/lens-flare.js"):
         path = bundle / name

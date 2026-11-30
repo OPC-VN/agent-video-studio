@@ -82,7 +82,7 @@
       "prompt": "Chọn tham chiếu chuyển động từ thư viện",
       "should_trigger": false,
       "expected_behaviors": [
-        "Chuyển video-theme-library."
+        "Chuyển video-library."
       ],
       "quality_criteria": [
         "Chọn đúng phạm vi và tránh nhầm skill lân cận."

@@ -8,7 +8,7 @@ from video_studio.effect_library import search
 @pytest.mark.parametrize("query", ["chữ chuyển động", "chu chuyen dong"])
 def test_animated_text_references_are_discoverable_in_vietnamese(query):
     root = Path(__file__).resolve().parents[1]
-    catalog = root / "skills/video-theme-library/assets/effect-library/entries.json"
+    catalog = root / "skills/video-library/assets/effect-library/entries.json"
     rows = search(query, {"kind": "reference"}, repo_entries=catalog, limit=50)
     by_id = {row["id"]: row for row in rows}
     for identifier in ("VE-react-bits", "VE-magic-ui", "VE-motion-primitives"):
@@ -27,7 +27,7 @@ def test_animated_text_references_are_discoverable_in_vietnamese(query):
     ],
 )
 def test_effect_sources_match_vietnamese_descriptions_without_relaxing_filters(query, identifier):
-    catalog = Path(__file__).resolve().parents[1] / "skills/video-theme-library/assets/effect-library/entries.json"
+    catalog = Path(__file__).resolve().parents[1] / "skills/video-library/assets/effect-library/entries.json"
     def ids(filters=None, **kwargs):
         return {item["id"] for item in search(query, filters, repo_entries=catalog, limit=100, **kwargs)}
 

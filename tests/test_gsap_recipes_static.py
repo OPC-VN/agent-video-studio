@@ -6,7 +6,7 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ROOT / 'skills/video-theme-library/assets/gsap-recipes'
+ASSETS = ROOT / 'skills/video-library/assets/gsap-recipes'
 FORBIDDEN = {
     'Math.random': r'\bMath\s*\.\s*random\b',
     'Date.now': r'\bDate\s*\.\s*now\b',

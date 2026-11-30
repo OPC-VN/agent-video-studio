@@ -157,7 +157,7 @@ def test_capture_verifies_repo_bundle_and_rejects_duplicate_identity(tmp_path, m
     repo, project, station = tmp_path / "repo", tmp_path / "project", tmp_path / "station"
     project.mkdir()
     (station / "effect-library" / "entries").mkdir(parents=True)
-    index = repo / "skills/video-theme-library/assets/effect-library/entries.json"
+    index = repo / "skills/video-library/assets/effect-library/entries.json"
     index.parent.mkdir(parents=True)
     checks = dict.fromkeys(("static_check", "preview", "render", "audio", "ratio_test", "reuse_evidence"), "not_run")
     files = {"a.js": b"synthetic A", "b.css": b"synthetic B"}
@@ -1139,7 +1139,7 @@ def test_capture_rejects_canonically_equivalent_names(tmp_path, monkeypatch, exi
             'techniques': [], 'ratios': [], 'checks': checks, 'prompt_text': 'first distinct prompt'}
     if location == 'repo':
         repo = tmp_path / 'repo'
-        index = repo / 'skills/video-theme-library/assets/effect-library/entries.json'
+        index = repo / 'skills/video-library/assets/effect-library/entries.json'
         index.parent.mkdir(parents=True)
         index.write_text(json.dumps([base], ensure_ascii=False), encoding='utf-8')
         monkeypatch.setattr(resources, 'resource_root', lambda: repo)

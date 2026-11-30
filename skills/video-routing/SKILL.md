@@ -29,7 +29,7 @@ Chi tiết từng bước, đầu ra và các nhánh rút gọn: [`video-workflo
 | làm giống video mẫu, cần nhanh (transcript + lưới khung) | `video-mimic` | `video-reference-analysis.md` |
 | làm video của mình theo video mẫu đã phân tích | `video-routing` | `storyboard-remix.md` |
 | bóc từng shot, đo nhịp video mẫu bằng máy; học cả bộ video | `video-mimic` | `video-reverse-engineer.md` |
-| tìm hiệu ứng, chuyển cảnh, layout, tư liệu | `video-theme-library` | `effect-sources.md` |
+| tìm hiệu ứng, chuyển cảnh, layout, tư liệu | `video-library` | `effect-sources.md` |
 | chữ chạy theo nhạc; ảnh tĩnh có sao, đom đóm, tia nắng; nét mực chuyển động | `lyric-video-effects`, `photo-ambient-effects`, `line-art-motion` | — |
 | lyric video từ một bản nhạc | `music-to-video` | — |
 | đổi video dài thành loạt short dọc | `video-long-to-shorts` | — |

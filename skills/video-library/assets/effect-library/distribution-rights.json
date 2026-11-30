@@ -59,9 +59,9 @@
         "LICENSE"
       ]
     },
-    "skills/video-theme-library/assets/gsap-recipes/seek-check.mjs": {
+    "skills/video-library/assets/gsap-recipes/seek-check.mjs": {
       "license": "MIT",
-      "provenance": "skills/video-theme-library/references/gsap-recipes.md",
+      "provenance": "skills/video-library/references/gsap-recipes.md",
       "notices": [
         "LICENSE",
         "NOTICE"

@@ -15,7 +15,7 @@ kiểm công cụ nhưng không chứng minh đã render. Chỉ dùng lệnh có
 | Chữ chuyển động theo lời | «lyric», «karaoke», «chữ chạy theo nhạc» | `lyric-video-effects`, `music-to-video` và HyperFrames | Cần timing theo bản thu, kiểm từng đoạn; không tự suy karaoke chính xác. |
 | Ảnh tĩnh có chuyển động môi trường | «ảnh nền chuyển động», «ambient» | `photo-ambient-effects`, HyperFrames | Chọn hiệu ứng theo nguồn và quyền asset, kiểm xuất cuối. |
 | Sound design / nhạc, cue | «thêm SFX», «phối cue» | `media-use` sound-design và `video_studio/sound_design.py` | Quyền asset và cue phải xác minh; mức âm cần nghe. |
-| Dựng đồ họa, motion và xuất | «video đồ họa», «hiệu ứng chuyển động» | `video-routing` → HyperFrames qua `video-studio render`; `video-theme-library` | Dùng engine ghim; không áp cho mọi footage. |
+| Dựng đồ họa, motion và xuất | «video đồ họa», «hiệu ứng chuyển động» | `video-routing` → HyperFrames qua `video-studio render`; `video-library` | Dùng engine ghim; không áp cho mọi footage. |
 | Xóa vùng/che vật thể | «làm sạch vùng video», «blur», «delogo», «che màu», «crop» | `video-studio cleanup`; `video-cleanup` | Các thao tác trên vùng do người dùng chỉ định; xem preview, không tự nhận diện đối tượng. |
 
 ## Chưa có trong lát cắt này

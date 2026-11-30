@@ -38,7 +38,7 @@ file from an explicitly selected station with `python -m video_studio.effect_lib
 repository component or preset with declared `owned`/`licensed` rights after verifying its hash,
 without replacing an existing file; it does not read or fall back to a station. Exit 3 means the
 file may have been published but finalization/reporting failed: check the destination before retrying.
-See the [effect source guide](skills/video-theme-library/references/effect-sources.md) for the manifest,
+See the [effect source guide](skills/video-library/references/effect-sources.md) for the manifest,
 permissions and action exit codes. Multi-file bundles can be captured and read but cannot yet be
 materialized as a project directory.
 
@@ -58,7 +58,7 @@ warn that these two sources are omitted until a safe reader is verified.
 
 The theme library also ships a **Prompt Motion** reference library: 240 motion references with scene
 role, aspect-ratio fit and original HyperFrames adaptation briefs. Start from the compact
-[index](skills/video-theme-library/assets/prompt-motion/INDEX.md) (visual-metaphor axes) or filter by
+[index](skills/video-library/assets/prompt-motion/INDEX.md) (visual-metaphor axes) or filter by
 scene role and ratio with `python scripts/motion_find.py --role explain --ratio 16:9`.
 Entries are references to adapt, not templates that were render-tested.
 
@@ -140,20 +140,20 @@ the station inside the repo (`embedded`, the recommendation) unless the machine 
 [`video-routing`](skills/video-routing/SKILL.md) is the entry point: one routing table sends each request to
 the right skill, and its reference [`storyboard-general.md`](skills/video-routing/references/storyboard-general.md) turns a brief into a scene-by-scene
 storyboard with visual choices, motion cues, sources and handoff instructions. It consults
-`video-theme-library`; a storyboard is a design, not proof of a rendered video.
+`video-library`; a storyboard is a design, not proof of a rendered video.
 
 [`vlog-design`](skills/vlog-design/SKILL.md) takes a script, raw clips and an idea
 for a teaching or storytelling explainer (presenter or avatar + screen recordings + animation) to a
 coded storyboard, an asset manifest and approved keyframes, using a pattern library of layouts,
 visuals, text motion and mode-switch transitions learned from reference videos.
 
-For new effect sources, the [effect source guide](skills/video-theme-library/references/effect-sources.md#tiếp-nhận-nguồn-hiệu-ứng-mới)
+For new effect sources, the [effect source guide](skills/video-library/references/effect-sources.md#tiếp-nhận-nguồn-hiệu-ứng-mới)
 maps references, reusable code and templates to their locations and records rights and verification.
-The current [GSAP core draw recipe](skills/video-theme-library/references/gsap-core-draw.md) is a
+The current [GSAP core draw recipe](skills/video-library/references/gsap-core-draw.md) is a
 single candidate preset; it is not a complete GSAP template library.
 
 `skills/` holds **37 skills**: sixteen written for this repo (`video-routing`, `video-edit`, `avatar-create`,
-`video-cleanup`, `video-theme-library`,
+`video-cleanup`, `video-library`,
 `lyric-video-effects`, `photo-ambient-effects`, `vlog-design`, `line-art-motion`, `land-plot-map-video`, `video-mimic`, `real-estate-location-video`, `short-map-bds`, `video-long-to-shorts`, `video-scene-generation`, [`infographic-production`](skills/infographic-production/SKILL.md)) and **21 distilled from the current HyperFrames skill set**
 (flat `skills/<name>/`, sources in `upstream.json`). Those 21 are translated into Vietnamese, condensed and edited from the
 upstream `skills/<name>/SKILL.md` at one pinned tag; the frontmatter stays in English because

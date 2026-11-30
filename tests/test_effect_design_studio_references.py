@@ -17,11 +17,11 @@ from video_studio.effect_library import search
     ('motion spec', 'VE-design-studio-motion-spec'),
 ])
 def test_design_studio_reference_is_searchable_without_claiming_video_asset(query, identifier):
-    catalog = Path(__file__).resolve().parents[1] / 'skills/video-theme-library/assets/effect-library/entries.json'
+    catalog = Path(__file__).resolve().parents[1] / 'skills/video-library/assets/effect-library/entries.json'
     rows = search(query, {'kind': 'reference'}, repo_entries=catalog, limit=100)
     entry = next(row for row in rows if row['id'] == identifier)
     assert entry['rights'] == 'unknown'
     assert entry['maturity'] == 'reference_only'
     assert entry['asset'] is None
     assert all(value == 'not_run' for value in entry['checks'].values())
-    assert entry['source'] == 'skills/video-theme-library/references/effect-sources.md'
+    assert entry['source'] == 'skills/video-library/references/effect-sources.md'

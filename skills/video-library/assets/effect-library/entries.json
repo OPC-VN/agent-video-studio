@@ -5,7 +5,7 @@
     "kind": "reference",
     "maturity": "reference_only",
     "rights": "unknown",
-    "source": "skills/video-theme-library/references/effect-sources.md",
+    "source": "skills/video-library/references/effect-sources.md",
     "runtime": "Reference only; design-studio plugin required for canonical recipes; not video components",
     "description": "Design-studio decision recipes MP01–MP06; see source map for canonical plugin path and availability. No video execution verified.",
     "tags": [
@@ -48,7 +48,7 @@
     "kind": "reference",
     "maturity": "reference_only",
     "rights": "unknown",
-    "source": "skills/video-theme-library/references/effect-sources.md",
+    "source": "skills/video-library/references/effect-sources.md",
     "runtime": "Reference only; design-studio plugin required for canonical template; not a video component",
     "description": "Motion decision template; see source map for canonical plugin path and availability. No video execution verified.",
     "tags": [
@@ -560,7 +560,7 @@
     },
     "repository": "https://github.com/DavidHDev/react-bits",
     "license_note": "MIT plus Commons Clause: do not sell, sublicense, or redistribute the components themselves, whether standalone, bundled, or ported. Use as part of an application is permitted under stated conditions; verify the current license and separate terms for tools, exports, assets, and Pro items.",
-    "details": "skills/video-theme-library/references/effect-sources.md",
+    "details": "skills/video-library/references/effect-sources.md",
     "license_url": "https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md"
   },
   {
@@ -605,7 +605,7 @@
     },
     "repository": "https://github.com/magicuidesign/magicui",
     "license_note": "Repository code is MIT; Pro templates and third-party assets can have different terms. Verify each item before use.",
-    "details": "skills/video-theme-library/references/effect-sources.md"
+    "details": "skills/video-library/references/effect-sources.md"
   },
   {
     "id": "VE-motion-primitives",
@@ -647,7 +647,7 @@
     },
     "repository": "https://github.com/ibelick/motion-primitives",
     "license_note": "Repository code is MIT; verify the license and dependencies of the particular item before use.",
-    "details": "skills/video-theme-library/references/effect-sources.md"
+    "details": "skills/video-library/references/effect-sources.md"
   },
   {
     "id": "VE-gsap-core-draw",
@@ -655,7 +655,7 @@
     "kind": "preset",
     "maturity": "candidate",
     "rights": "owned",
-    "source": "skills/video-theme-library/references/gsap-core-draw.md",
+    "source": "skills/video-library/references/gsap-core-draw.md",
     "runtime": "GSAP core 3.15.0 local theo hash qua runtime-libs; không phân phối GSAP; timeline paused",
     "tags": [
       "gsap",
@@ -674,7 +674,7 @@
       "16:9"
     ],
     "asset": {
-      "path": "skills/video-theme-library/assets/gsap-recipes/core-draw.js",
+      "path": "skills/video-library/assets/gsap-recipes/core-draw.js",
       "sha256": "6d6ccfd499b14c6160af703582263e04cf3ad65c51973e3f2bdebceda4ddfb2d"
     },
     "checks": {
@@ -696,7 +696,7 @@
     "kind": "preset",
     "maturity": "candidate",
     "rights": "owned",
-    "source": "skills/video-theme-library/references/gsap-recipes.md",
+    "source": "skills/video-library/references/gsap-recipes.md",
     "runtime": "GSAP 3.15.0 local theo hash qua runtime-libs; không phân phối GSAP; timeline paused",
     "description": "Đã render fixture tổng hợp trên Windows; chưa chứng minh tái sử dụng độc lập.",
     "tags": [
@@ -713,7 +713,7 @@
       "16:9"
     ],
     "asset": {
-      "path": "skills/video-theme-library/assets/gsap-recipes/draw-svg.mjs",
+      "path": "skills/video-library/assets/gsap-recipes/draw-svg.mjs",
       "sha256": "c48ea236dde928e669f04ab61f4499ed1b518f528c02f7777c95776791682dae"
     },
     "checks": {
@@ -734,7 +734,7 @@
     "kind": "preset",
     "maturity": "candidate",
     "rights": "owned",
-    "source": "skills/video-theme-library/references/gsap-recipes.md",
+    "source": "skills/video-library/references/gsap-recipes.md",
     "runtime": "GSAP 3.15.0 local theo hash qua runtime-libs; không phân phối GSAP; timeline paused",
     "description": "Đã render fixture tổng hợp trên Windows; chưa chứng minh tái sử dụng độc lập.",
     "tags": [
@@ -751,7 +751,7 @@
       "16:9"
     ],
     "asset": {
-      "path": "skills/video-theme-library/assets/gsap-recipes/morph-svg.mjs",
+      "path": "skills/video-library/assets/gsap-recipes/morph-svg.mjs",
       "sha256": "09744830bb26a3bcf3fcabc50f8bf5568e31b4363a36b24e9d8fab6bd0223c13"
     },
     "checks": {
@@ -772,7 +772,7 @@
     "kind": "preset",
     "maturity": "candidate",
     "rights": "owned",
-    "source": "skills/video-theme-library/references/gsap-recipes.md",
+    "source": "skills/video-library/references/gsap-recipes.md",
     "runtime": "GSAP 3.15.0 local theo hash qua runtime-libs; không phân phối GSAP; timeline paused",
     "description": "Đã render fixture tổng hợp trên Windows; chưa chứng minh tái sử dụng độc lập.",
     "tags": [
@@ -789,7 +789,7 @@
       "16:9"
     ],
     "asset": {
-      "path": "skills/video-theme-library/assets/gsap-recipes/motion-path.mjs",
+      "path": "skills/video-library/assets/gsap-recipes/motion-path.mjs",
       "sha256": "4943db2f530a27ca64e8d74b1988ceed676ad202f6abb3a5188b71d1bd070e15"
     },
     "checks": {
@@ -810,7 +810,7 @@
     "kind": "preset",
     "maturity": "candidate",
     "rights": "owned",
-    "source": "skills/video-theme-library/references/gsap-recipes.md",
+    "source": "skills/video-library/references/gsap-recipes.md",
     "runtime": "GSAP 3.15.0 local theo hash qua runtime-libs; không phân phối GSAP; timeline paused",
     "description": "Đã render fixture tổng hợp trên Windows; chưa chứng minh tái sử dụng độc lập.",
     "tags": [
@@ -827,7 +827,7 @@
       "16:9"
     ],
     "asset": {
-      "path": "skills/video-theme-library/assets/gsap-recipes/split-text.mjs",
+      "path": "skills/video-library/assets/gsap-recipes/split-text.mjs",
       "sha256": "de42b3571e3b48e75d4b01dcdfa53bc36221257f8cfea0b3bdf2368df96000a2"
     },
     "checks": {
@@ -848,7 +848,7 @@
     "kind": "preset",
     "maturity": "candidate",
     "rights": "owned",
-    "source": "skills/video-theme-library/references/gsap-recipes.md",
+    "source": "skills/video-library/references/gsap-recipes.md",
     "runtime": "GSAP 3.15.0 local theo hash qua runtime-libs; không phân phối GSAP; timeline paused",
     "description": "Đã render fixture tổng hợp trên Windows; chưa chứng minh tái sử dụng độc lập.",
     "tags": [
@@ -865,7 +865,7 @@
       "16:9"
     ],
     "asset": {
-      "path": "skills/video-theme-library/assets/gsap-recipes/flip.mjs",
+      "path": "skills/video-library/assets/gsap-recipes/flip.mjs",
       "sha256": "c4ebb0bef1ba134a03556456b8cf5c9ad67c41440e364528b11081b42bd06469"
     },
     "checks": {
@@ -886,7 +886,7 @@
     "kind": "preset",
     "maturity": "candidate",
     "rights": "owned",
-    "source": "skills/video-theme-library/references/gsap-recipes.md",
+    "source": "skills/video-library/references/gsap-recipes.md",
     "runtime": "GSAP 3.15.0 local theo hash qua runtime-libs; không phân phối GSAP; timeline paused",
     "description": "Đã render fixture tổng hợp trên Windows; chưa chứng minh tái sử dụng độc lập.",
     "tags": [
@@ -903,7 +903,7 @@
       "16:9"
     ],
     "asset": {
-      "path": "skills/video-theme-library/assets/gsap-recipes/custom-ease.mjs",
+      "path": "skills/video-library/assets/gsap-recipes/custom-ease.mjs",
       "sha256": "4b06549c9f27cdfbaadb37b1b65ff0207df35591441ae9fd9e4d441a21a1608c"
     },
     "checks": {
@@ -924,7 +924,7 @@
     "kind": "preset",
     "maturity": "candidate",
     "rights": "owned",
-    "source": "skills/video-theme-library/references/gsap-recipes.md",
+    "source": "skills/video-library/references/gsap-recipes.md",
     "runtime": "GSAP 3.15.0 local theo hash qua runtime-libs; không phân phối GSAP; timeline paused",
     "description": "Đã render fixture tổng hợp trên Windows; chưa chứng minh tái sử dụng độc lập.",
     "tags": [
@@ -941,7 +941,7 @@
       "16:9"
     ],
     "asset": {
-      "path": "skills/video-theme-library/assets/gsap-recipes/seeded-scramble.mjs",
+      "path": "skills/video-library/assets/gsap-recipes/seeded-scramble.mjs",
       "sha256": "c979bf1418284d0446e9d06a29e37c3190ac464f84814df51f6611baa754dc01"
     },
     "checks": {
@@ -962,7 +962,7 @@
     "kind": "reference",
     "maturity": "reference_only",
     "rights": "owned",
-    "source": "skills/video-theme-library/references/gsap-recipes.md",
+    "source": "skills/video-library/references/gsap-recipes.md",
     "runtime": "GSAP local theo hash; kiểm tùy môi trường",
     "description": "Hướng dẫn thử tua; chưa chứng minh mọi engine hoặc hệ điều hành.",
     "tags": [

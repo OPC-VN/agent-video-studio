@@ -33,7 +33,7 @@ def test_gsap_recipe_seek_real_browser():
             page.set_content('''<style>body{font:20px monospace}.box{position:absolute;left:20px;top:200px;width:40px;height:40px;background:red}.moved{left:180px}</style><svg width="500" height="180"><path id="draw" d="M10 30 L200 30" stroke="black"/><path id="morph" d="M10 80 L100 80 L100 120 Z" fill="red"/><path id="shape" d="M10 80 L100 50 L150 120 Z"/><path id="path" d="M10 140 L220 140" fill="none"/><circle id="dot" r="5" fill="blue"/></svg><span id="text">HELLO</span><div id="box" class="box"></div><div id="scramble"></div><div id="ease">ease</div><div id="defaultEase">control</div>''')
             for script in scripts:
                 page.add_script_tag(content=script)
-            folder = root / 'skills/video-theme-library/assets/gsap-recipes'
+            folder = root / 'skills/video-library/assets/gsap-recipes'
             modules = {}
             for name in ['draw-svg','morph-svg','motion-path','split-text','flip','custom-ease','seeded-scramble','seek-check']:
                 modules[name] = 'data:text/javascript;base64,' + base64.b64encode((folder / (name + '.mjs')).read_bytes()).decode()

@@ -41,7 +41,6 @@ CORE_SKILLS = {
 # PLAN còn ghi `avatar-create` và skill bóc ngược (nay là `video-mimic`, SPR-25) theo cỡ cả file; đo theo thân
 # thì hai skill này dưới trần (7.876 B, 7.341 B) nên không vào nợ, chịu trần 8.192 B như mọi skill khác.
 SIZE_DEBT = {
-    "video-theme-library": 11576,        # thành skill chính `video-library` ở SPR-26
     "video-long-to-shorts": 9369,
     "land-plot-map-video": 9212,         # vào kit `real-estate` ở SPR-29
     "real-estate-location-video": 8724,  # vào kit `real-estate` ở SPR-29
@@ -61,6 +60,11 @@ MERGED_INTO = {
 # Skill đổi tên: tên mới → (file đích giữ `SKILL.md` cũ, sprint). Tên cũ đọc từ dòng «Gộp từ» của file đích.
 RENAMED = {
     "video-mimic": ("skills/video-mimic/references/video-reverse-engineer.md", "SPR-25"),
+}
+# Skill đổi tên tại chỗ: `SKILL.md` cũ được viết lại, không thành reference nào, nên không có dòng «Gộp từ» để đọc
+# tên cũ (STRUCTURE-V4 mục 2). Tên mới → (tên cũ, sprint); tên cũ vào lưới SC4 như skill đã gộp.
+RENAMED_IN_PLACE = {
+    "video-library": ("video-theme-library", "SPR-26"),
 }
 MERGED_LINE = re.compile(r"^Gộp từ skill `([a-z0-9-]+)` \(RQ-081\)")
 
@@ -243,6 +247,16 @@ def test_renamed_skill_in_place(new):
     assert _skill_gone(SKILLS, olds[0]), f"skill cũ {olds[0]} vẫn còn (skills/{olds[0]}/SKILL.md)"
 
 
+@pytest.mark.parametrize("new", sorted(RENAMED_IN_PLACE))
+def test_renamed_in_place(new):
+    """Skill đổi tên tại chỗ: thư mục mới có `SKILL.md` với `name:` = tên mới; tên cũ hết là skill."""
+    old, sprint = RENAMED_IN_PLACE[new]
+    skill = SKILLS / new / "SKILL.md"
+    assert skill.is_file(), f"{new}/SKILL.md chưa có ({sprint})"
+    assert _frontmatter(skill).get("name") == new
+    assert _skill_gone(SKILLS, old), f"skill cũ {old} vẫn còn (skills/{old}/SKILL.md)"
+
+
 def _skill_gone(skills: Path, name: str) -> bool:
     """Skill `name` hết là skill: không còn `skills/<name>/SKILL.md`.
 
@@ -359,10 +373,10 @@ def _bare_hits(olds, root: Path = ROOT):
 
 
 def test_merged_names_have_no_bare_mentions():
-    """SC4: tên trần của skill đã gộp không còn ngoài CHANGELOG và chính dòng «Gộp từ»."""
+    """SC4: tên trần của skill đã gộp hoặc đổi tên không còn ngoài CHANGELOG và chính dòng «Gộp từ»."""
     merged, problems = _merged()
     assert problems == [], problems
-    olds = [old for old, _, _ in merged]
+    olds = [old for old, _, _ in merged] + [old for old, _ in RENAMED_IN_PLACE.values()]
     if not olds:
         return
     hits = _bare_hits(olds)

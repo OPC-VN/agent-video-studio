@@ -360,7 +360,7 @@ với tạo mới cũng chưa được chứng minh hoặc được Windows ch�
 chứng minh được thao tác an toàn. Chưa xác minh POSIX/macOS, host hoặc render thật.
 
 Template khai `template_root`, `contract_path`, `contract_sha256` và 2–64 `assets` có digest
-SHA-256 riêng; contract nằm ngoài cây project. Xem [khuôn contract](../skills/video-theme-library/references/template-contract.md).
+SHA-256 riêng; contract nằm ngoài cây project. Xem [khuôn contract](../skills/video-library/references/template-contract.md).
 Contract và asset được kiểm digest trước khi ghi từ snapshot bytes; tổng asset tối đa 64 MiB.
 Đích phải mới hoàn toàn và cha phải tồn tại; không ghi đè hay gộp. Các đuôi `.glb`, `.gltf`,
 `.geojson`, `.wasm`, `.pmtiles`, `.pbf`, `.hdr`, `.bin` vẫn bị khóa.
@@ -370,7 +370,7 @@ byte chỉ tính asset, không tính contract. Mã 2 là chưa hoàn tất và �
 đích trước khi thử lại vì trạng thái không chắc chắn hoặc khâu hoàn tất/báo kết quả lỗi. Crash có
 thể để lại cây dở; không tự xóa file không rõ sở hữu. Kiểm `_scan_project` là kiểm tĩnh, không
 thay bằng chứng render bằng engine. Search có nhánh đọc bundle POSIX chưa được kiểm thật; hai
-nguồn FFmpeg/Hypit vẫn bị bỏ trên POSIX. Chi tiết: [bản đồ nguồn](../skills/video-theme-library/references/effect-sources.md#template-nhiều-file).
+nguồn FFmpeg/Hypit vẫn bị bỏ trên POSIX. Chi tiết: [bản đồ nguồn](../skills/video-library/references/effect-sources.md#template-nhiều-file).
 
 
 ### Thư viện runtime (`libs`)

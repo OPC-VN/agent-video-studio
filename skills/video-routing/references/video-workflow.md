@@ -45,18 +45,18 @@ chung. `reference init` hiện không tự sinh storyboard: agent tạo tài li�
    nhịp. Khi chuyển thể mẫu, [`storyboard-remix.md`](storyboard-remix.md) sở hữu giới hạn, hoán đổi vai và nguồn gốc;
    treatment trỏ tới beat và evidence thay vì chép nội dung nguồn. Cần ý tưởng chiến dịch hay lịch
    đăng thì chuyển `agent-marketing-team` theo nhu cầu.
-   Khi nghiên cứu concept, style hoặc kỹ thuật, tra `video-theme-library` ngay ở brief/treatment,
+   Khi nghiên cứu concept, style hoặc kỹ thuật, tra `video-library` ngay ở brief/treatment,
    kể cả không có mẫu. Tra chỉ mục chung của repo và Prompt Motion; thêm trạm bằng đường dẫn tường
    minh khi cần tra trạm. Nếu trạm được chỉ định không hợp lệ hoặc không tồn tại, báo lỗi, không
    âm thầm bỏ qua. Gắn nguồn và trạng thái quyền cho từng kết quả. Có thể tham khảo EditAtlas qua
    `video-mimic`, `video-edit` hoặc `media-use` nếu cần mở rộng ý tưởng. Truy cập
    nguồn là tùy chọn; không tự gửi media, tải asset hay cài MCP. Nếu chỉ được giao tra cứu, không
    ghi catalog. Trong công việc dựng video có quyền ghi trạm, nguồn mới hữu ích để tái dùng được
-   lập thẻ liên kết kèm provenance theo `video-theme-library` và kiểm tìm lại qua chỉ mục chung;
+   lập thẻ liên kết kèm provenance theo `video-library` và kiểm tìm lại qua chỉ mục chung;
    không chép nội dung chưa rõ quyền.
    Phân biệt điều đã kiểm với gợi ý và dừng ở đầu ra người dùng yêu cầu.
 4. **Storyboard:** dùng [`storyboard-general.md`](storyboard-general.md) phân tích brief, treatment, tài liệu và media đã có, chọn hướng kể rồi điền mẫu theo nhánh bên dưới. Tra
-   `video-theme-library` qua chỉ mục chung repo, Prompt Motion và trạm được chỉ định tường minh;
+   `video-library` qua chỉ mục chung repo, Prompt Motion và trạm được chỉ định tường minh;
    chọn layout và motion theo vai trò/vùng/tỷ lệ. Ghi ID và link tham chiếu,
    mô tả thích nghi, trạng thái đã/chưa kiểm, quyền media/font/nhạc. Chọn audio qua `media-use` và
    `hyperframes-audio` khi phù hợp; không suy quyền từ một link. Với lyric dùng thêm skill chữ và
@@ -73,9 +73,9 @@ chung. `reference init` hiện không tự sinh storyboard: agent tạo tài li�
 **Lưu pattern để dùng lại:** sau QA, chủ động lưu pattern hữu ích trong phạm vi project được giao;
 tách code và dữ liệu
 trung tính khỏi project; ghi nguồn, quyền, phụ thuộc, giới hạn và từng kiểm chứng thực tế. Lưu vào
-trạm đã chọn theo hợp đồng thư viện của `video-theme-library`, tìm lại và thử trong project thứ hai.
+trạm đã chọn theo hợp đồng thư viện của `video-library`, tìm lại và thử trong project thứ hai.
 Capture và materialize cho một file có CLI và API Python thử nghiệm trên Windows; truyền project
-và trạm tường minh, đọc điều kiện và giới hạn trong `video-theme-library`. Nếu CLI trả mã 3, kiểm
+và trạm tường minh, đọc điều kiện và giới hạn trong `video-library`. Nếu CLI trả mã 3, kiểm
 trạm hoặc file đích trước khi thử lại vì nội dung có thể đã được công bố. Bundle nhiều file chưa
 materialize thành thư mục project; không tuyên bố đã lưu khi thao tác trả lỗi.
 Không chuyển ảnh, nhạc, font, tên hay lời riêng vào repo; đề xuất đưa vào plugin cần review riêng.
@@ -96,7 +96,7 @@ Dùng khi chủ kênh chỉ đưa transcript và vài ý chỉnh, theme và form
 | # | Bước | Skill sở hữu | Điểm dừng chờ chủ |
 |---|---|---|---|
 | 1 | Tách chương, cảnh ở ranh câu; ước thời lượng | `storyboard-general.md` | — |
-| 2 | Brainstorm ẩn dụ và icon theo lời, chọn, phân loại nguồn, đặc tả animation ([reference](storyboard-general/creative-icon-brainstorm.md)) | `storyboard-general.md`, `video-theme-library` | — |
+| 2 | Brainstorm ẩn dụ và icon theo lời, chọn, phân loại nguồn, đặc tả animation ([reference](storyboard-general/creative-icon-brainstorm.md)) | `storyboard-general.md`, `video-library` | — |
 | 3 | Storyboard **ảnh tĩnh**: mỗi cảnh một khung dựng thật, ghép bảng thumbnail | `storyboard-general.md`, `hyperframes` | **Dừng 1: storyboard tĩnh** |
 | 4 | Giọng cho lời đã chốt, ASR nghe lại, cân mức | `voice-routing` | **Dừng 2: giọng** |
 | 5 | Icon mới, logo, avatar từ giọng đã duyệt, motion theo giờ chữ, `segments.json` | `avatar-create`, `hyperframes` | — |

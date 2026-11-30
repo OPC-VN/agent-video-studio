@@ -15,10 +15,10 @@ Khi chỉ nghiên cứu hoặc mở rộng concept, phong cách hay kỹ thuật
 [workflow chung](video-workflow.md) ở bước brief → treatment. Đây là nghiên cứu video;
 ý tưởng chiến dịch hay lịch đăng thuộc marketing. Nếu chỉ được giao tra cứu, không ghi catalog
 hay tải asset. Trong công việc dựng video có quyền ghi trạm, nguồn mới hữu ích để tái dùng được
-lập thẻ liên kết theo `video-theme-library` và kiểm tìm lại qua chỉ mục chung; link không cấp
+lập thẻ liên kết theo `video-library` và kiểm tìm lại qua chỉ mục chung; link không cấp
 quyền sao chép nội dung.
 
-Khi cần tìm hiệu ứng hoặc đóng gói pattern dùng lại, chuyển sang `video-theme-library`: phân biệt
+Khi cần tìm hiệu ứng hoặc đóng gói pattern dùng lại, chuyển sang `video-library`: phân biệt
 thẻ tham chiếu, mã có sẵn và mức kiểm; trong phạm vi đã giao, chủ động lưu dữ liệu đã tách khỏi
 project và có quyền vào trạm được chọn. Thao tác tìm không tự ghi và không tự phát hành vào repo.
 
@@ -64,7 +64,7 @@ Nhân vật hoặc vật nét mực chuyển động thủ tục, tua được: 
 - **Video giới thiệu lô đất / BĐS dọc 9:16 trên ảnh vệ tinh** (ghim, ranh xã–tỉnh, A×B, khoảng cách, bán kính 5 phút): đọc skill `land-plot-map-video` — template `index.html` + `CFG`, dựng bằng `render --project-dir`; cổng quyền ảnh nền trước.
 - **Video giới thiệu MỘT dự án BĐS cụ thể từ dữ liệu bản đồ thật** (research có nguồn, storyboard, quay Google Earth/MapLibre bằng script, tô viền ranh, ghim + khoảng cách, hiệu ứng nhà 3D, cổng duyệt Fable/Opus): đọc skill `real-estate-location-video` (bao trùm `land-plot-map-video`).
 - **Mổ xẻ video mẫu từng cảnh bằng máy** (cảnh, nhịp, khung đổi, chữ phủ, camera, màu; so bản dựng với mẫu): đọc skill `video-mimic`, phương pháp sâu (rea-video offline, VLM tắt), rồi [`storyboard-remix.md`](storyboard-remix.md).
-- **Sắp chế một layout mới**: đọc skill `video-theme-library` + `docs/THEME-LIBRARY.md` TRƯỚC —
+- **Sắp chế một layout mới**: đọc skill `video-library` + `docs/THEME-LIBRARY.md` TRƯỚC —
   chọn từ thư viện rồi mới sáng tác.
 - **Người dùng hỏi "đồ của tôi nằm đâu / xoá được không"**: `docs/WORKSPACE.md`.
 - **Infographic tĩnh hoặc lớp infographic dùng trong video**: đọc skill `infographic-production` để thiết kế quan hệ thông tin, tạo ảnh thành phần và ghép chữ chỉnh sửa được. Với infographic tĩnh thì không chạy engine video.

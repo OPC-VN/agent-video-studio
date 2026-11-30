@@ -71,7 +71,7 @@ def test_search_requires_all_words_without_matching_inside_other_words(tmp_path)
 
 def test_search_indexes_runtime_and_roles():
     root = Path(__file__).resolve().parents[1]
-    catalog = root / "skills/video-theme-library/assets/effect-library/entries.json"
+    catalog = root / "skills/video-library/assets/effect-library/entries.json"
     assert any(row["id"] == "VE-react-bits" for row in search("GSAP", repo_entries=catalog, limit=50))
     assert any(row["id"] == "VE-sun-rays" for row in search("ambient", repo_entries=catalog))
 
@@ -126,7 +126,7 @@ def test_station_reader_failure_is_not_silently_ignored(tmp_path, monkeypatch):
 
 
 def test_prompt_motion_and_filters():
-    index = Path(__file__).resolve().parents[1] / "skills/video-theme-library/assets/prompt-motion/index.json"
+    index = Path(__file__).resolve().parents[1] / "skills/video-library/assets/prompt-motion/index.json"
     results = search("", {"kind": "reference", "rights": "unknown"}, pm_index=index, limit=500)
     assert len(results) == 240
     assert all(x["maturity"] == "reference_only" for x in results)
@@ -436,7 +436,7 @@ def test_runtime_filter_matches_whole_folded_tokens_and_combines_filters(tmp_pat
 
 def test_ratio_unknown_is_explicit_opt_in_and_preserves_metadata():
     from video_studio.effect_library.resources import resource_root
-    catalog = resource_root() / "skills/video-theme-library/assets/effect-library/entries.json"
+    catalog = resource_root() / "skills/video-library/assets/effect-library/entries.json"
     strict = search("react bits", {"ratio": "16:9"}, repo_entries=catalog, limit=500)
     assert not any(row["id"] == "VE-react-bits" for row in strict)
     expanded = search("react bits", {"ratio": "16:9"}, repo_entries=catalog,
