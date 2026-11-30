@@ -5,6 +5,17 @@ chính nhưng chưa có tag; khi phát hành, mục đó đổi tên thành số
 `pyproject.toml`, `video_studio/__init__.py` cùng `plugin.json` gốc, hai manifest plugin và hai `marketplace.json` (`tests/test_version_sync.py`
 kiểm).
 
+## Chưa phát hành
+
+- Bố cục skill RQ-081, bước 1 (SPR-24): `video-routing` thành **cửa vào** của mọi việc làm video — mô tả mới «Make any video - start here: …», quy trình 6 bước (brief → storyboard → phong cách → dựng → kiểm → bàn giao), **bảng tình huống** chỉ việc nào đi skill nào, bảng reference có cột «Khi nào đọc», câu phân vai với `hyperframes`; thân `SKILL.md` từ 12.201 B xuống 6.905 B (trần 8.192 B). Chữ chi tiết cũ chép nguyên sang `references/routing-details.md` (mới) và `references/station-and-commands.md`; thêm `references/style-choosing.md` (theme thương hiệu hay phong cách phim). Còn **38 skill** (17 của repo + 21 chưng cất). Hai skill gộp thành reference của `video-routing`; tên cũ không còn là skill:
+
+  | Skill cũ | Nay ở |
+  |---|---|
+  | `video-storyboard-design` | `skills/video-routing/references/storyboard-general.md` (+ `storyboard-general/`) |
+  | `video-remix-brief` | `skills/video-routing/references/storyboard-remix.md` (+ `storyboard-remix/`); cây `references/rea-video/` (18 file) → `skills/video-reverse-engineer/references/remake/` |
+
+  Lưới test mới `tests/test_routing_table.py`: mọi skill có dòng trong bảng tình huống và ngược lại, link trong `video-routing` không ra ngoài thư mục skill, trần thân `SKILL.md` của skill chính, danh sách nợ trần của skill tự viết, không có `SKILL.md` lồng, skill đã gộp không còn thư mục và không còn tên trần ngoài CHANGELOG. Bộ 12 ca đo định tuyến `tests/evals/video-routing/core-cases.md`. Hai skill HyperFrames sửa đúng một dòng trỏ tên cũ (`faceless-explainer`, `hyperframes-creative`; băm trong `upstream.json` làm mới).
+
 ## 0.12.0 — 2026-11-30
 
 - Cấu trúc repo theo chuẩn OpcOS (SPR-19): nhật ký thay đổi dời từ `docs/CHANGELOG.md` ra `CHANGELOG.md` ở gốc repo (link trong README, README.vi, START-HERE, AGENTS, `references/setup.md` của skill `real-estate-location-video` và bốn test đã đổi theo); thêm `docs/site.json` (khai trang, `publishable: false`); manifest Claude khai `skills: "./skills/"`; `.gitignore` chặn thêm `/runtime/`. Không đổi lệnh, hành vi hay skill.

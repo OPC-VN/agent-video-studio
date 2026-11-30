@@ -24,6 +24,12 @@ skill qua manifest plugin (`.claude-plugin/plugin.json`, `.codex-plugin/plugin.j
 không tạo `.claude/skills/`, `.agents/skills/` hay bản chép skill nào khác. Trạm đời cũ còn bản chép
 thì `video-studio init --station DIR --migrate` gỡ chúng (có nhật ký, `--undo` trả về).
 
+Skill chính: `video-routing` là cửa vào của mọi việc làm video — giữ quy trình đầu-cuối và bảng
+tình huống chỉ việc nào đi skill nào. Skill tự viết mới đặt tên bắt đầu bằng `video-`; bộ video theo
+nhóm nội dung hay theo chuỗi là kit (một reference), không phải skill riêng; skill engine giữ tên
+upstream. Thêm skill mới thì thêm dòng vào bảng tình huống của `video-routing` — quên là
+`tests/test_routing_table.py` đỏ.
+
 ## 1. Repo này là gì
 
 **Agent Video Studio** = engine dựng video quanh [HyperFrames](https://github.com/heygen-com/hyperframes)
@@ -35,7 +41,7 @@ cho agent. Bản tin 16:9 + short 9:16 từ một spec JSON, lồng tiếng qua 
 agent-video-studio/
 ├─ video_studio/          package: CLI, trạm, doctor, render, edit, narrate, uninstall
 │  └─ templates/news/        họ template bản tin (news, news-weekly, topstory, repo-today)
-├─ skills/                skill của repo và 21 skill chưng cất từ HyperFrames (ghi nguồn ở `upstream.json`) (số đếm: `python scripts/skill_counts.py --check`)
+├─ skills/                38 skill (17 của repo + 21 chưng cất từ HyperFrames, ghi nguồn ở `upstream.json`) (số đếm: `python scripts/skill_counts.py --check`)
 ├─ templates/             seed project HyperFrames + cây mẫu của một trạm mới
 ├─ samples/news-mini/     bài mẫu + kết quả kỳ vọng (EXPECTED.md)
 ├─ scripts/               vỏ tiện ích (.ps1 cho Windows, .sh cho macOS)
