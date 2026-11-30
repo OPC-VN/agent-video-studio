@@ -187,8 +187,7 @@ video-studio migrate --to separate             # chuyển trạm embedded ra ngo
 video-studio update                            # git pull --ff-only, không bao giờ xoá gì
 ```
 
-- `video-studio update` — `git pull --ff-only`; không bao giờ xoá thay đổi của bạn.
-- `video-studio backup --out <file>.zip` — gói cả trạm (trừ nháp và cache) trước khi làm gì lớn.
+Nên `backup` trước khi làm gì lớn; `update` không bao giờ xoá thay đổi của bạn.
 
 Thư mục nào xoá được, thư mục nào không: `docs/WORKSPACE.md`.
 

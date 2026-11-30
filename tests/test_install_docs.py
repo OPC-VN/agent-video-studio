@@ -181,17 +181,36 @@ def test_link_check_covers_guides_and_docs():
     assert {"GUIDE.md", "GUIDE.vi.md", "docs/CONTRACT.md", "docs/INSTALL.md"} <= set(LINKED_DOCS)
 
 
+def _heading_anchors(path):
+    """Neo GitHub của mọi tiêu đề Markdown trong `path` (tiêu đề trùng tên không xét hậu tố -1)."""
+    text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
+    return {_anchor(h) for h in re.findall(r"^#{1,6} .+$", text, flags=re.M)}
+
+
 @pytest.mark.parametrize("rel", LINKED_DOCS)
 def test_relative_links_exist(rel):
+    """Bắt: link tương đối trỏ file không có, hoặc trỏ neo `file.md#…` mà tiêu đề đích đã đổi tên
+    (từ SPR-21 nhiều link trỏ mục của GUIDE, ví dụ `GUIDE.vi.md#3-cài-tay`)."""
     doc = ROOT / rel
     missing = []
     for target in re.findall(r"\]\(([^)\s]+)\)", read(rel)):
         if target.startswith(("http://", "https://", "#", "mailto:")):
             continue
-        path = target.split("#", 1)[0]
-        if path and not (doc.parent / path).exists():
+        path, _, frag = target.partition("#")
+        dest = doc.parent / path
+        if path and not dest.exists():
+            missing.append(target)
+        elif frag and dest.suffix == ".md" and f"#{frag}" not in _heading_anchors(dest):
             missing.append(target)
     assert not missing, f"{rel}: link tương đối gãy {missing}"
+
+
+@pytest.mark.parametrize("rel", ["GUIDE.md", "GUIDE.vi.md"])
+def test_in_page_anchors_exist(rel):
+    """Bắt: neo trong trang (`[mục 3](#3-cài-tay)`) gãy khi tiêu đề GUIDE đổi tên hay đánh số lại."""
+    own = _heading_anchors(ROOT / rel)
+    broken = [t for t in re.findall(r"\]\((#[^)\s]+)\)", read(rel)) if t not in own]
+    assert not broken, f"{rel}: neo trong trang gãy {broken}"
 
 
 @pytest.mark.parametrize("rel", ["README.md", "README.vi.md", "GUIDE.vi.md", "GUIDE.md", "AGENTS.md"])
@@ -277,4 +296,9 @@ def test_install_page_links_only_to_real_repo_files():
                            read(PAGE)):
         if not (ROOT / path).exists():
             missing.append(path)
+    # Neo tới mục của một file Markdown (SPR-21: «GUIDE.vi.md#3-cài-tay») phải là tiêu đề có thật.
+    for path, frag in re.findall(r"github\.com/OPC-VN/agent-video-studio/blob/main/([^\"#]+\.md)#([^\"]+)",
+                                 read(PAGE)):
+        if (ROOT / path).exists() and f"#{frag}" not in _heading_anchors(ROOT / path):
+            missing.append(f"{path}#{frag}")
     assert not missing, f"trang /install/ trỏ file không có: {missing}"

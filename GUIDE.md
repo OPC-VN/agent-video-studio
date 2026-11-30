@@ -198,9 +198,7 @@ video-studio migrate --to separate        # moves an embedded station out of the
 video-studio update                       # git pull --ff-only, never cleans
 ```
 
-- `video-studio update` — `git pull --ff-only`; it never deletes your changes.
-- `video-studio backup --out <file>.zip` — packs the whole station (minus scratch and cache) before
-  anything big.
+Run `backup` before anything big; `update` never deletes your changes.
 
 Which folders are safe to delete: `docs/WORKSPACE.md`.
 
