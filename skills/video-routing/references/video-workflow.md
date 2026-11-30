@@ -42,7 +42,7 @@ chung. `reference init` hiện không tự sinh storyboard: agent tạo tài li�
    hợp lệ có thể dùng trong giới hạn cho phép. Không đưa tư liệu mẫu vào bản mới. Nếu không có
    mẫu, đánh dấu không áp dụng và bỏ bước này.
 3. **Brief → treatment:** tổng hợp ý tưởng, phản biện tính phù hợp người xem, chọn cấu trúc và
-   nhịp. Khi chuyển thể mẫu, `video-remix-brief` sở hữu giới hạn, hoán đổi vai và nguồn gốc;
+   nhịp. Khi chuyển thể mẫu, [`storyboard-remix.md`](storyboard-remix.md) sở hữu giới hạn, hoán đổi vai và nguồn gốc;
    treatment trỏ tới beat và evidence thay vì chép nội dung nguồn. Cần ý tưởng chiến dịch hay lịch
    đăng thì chuyển `agent-marketing-team` theo nhu cầu.
    Khi nghiên cứu concept, style hoặc kỹ thuật, tra `video-theme-library` ngay ở brief/treatment,
@@ -55,7 +55,7 @@ chung. `reference init` hiện không tự sinh storyboard: agent tạo tài li�
    lập thẻ liên kết kèm provenance theo `video-theme-library` và kiểm tìm lại qua chỉ mục chung;
    không chép nội dung chưa rõ quyền.
    Phân biệt điều đã kiểm với gợi ý và dừng ở đầu ra người dùng yêu cầu.
-4. **Storyboard:** dùng `video-storyboard-design` phân tích brief, treatment, tài liệu và media đã có, chọn hướng kể rồi điền mẫu theo nhánh bên dưới. Tra
+4. **Storyboard:** dùng [`storyboard-general.md`](storyboard-general.md) phân tích brief, treatment, tài liệu và media đã có, chọn hướng kể rồi điền mẫu theo nhánh bên dưới. Tra
    `video-theme-library` qua chỉ mục chung repo, Prompt Motion và trạm được chỉ định tường minh;
    chọn layout và motion theo vai trò/vùng/tỷ lệ. Ghi ID và link tham chiếu,
    mô tả thích nghi, trạng thái đã/chưa kiểm, quyền media/font/nhạc. Chọn audio qua `media-use` và
@@ -65,7 +65,7 @@ chung. `reference init` hiện không tự sinh storyboard: agent tạo tài li�
    chuyên biệt. Dựng từ storyboard và tài sản được phép, không từ video mẫu. Đường tham chiếu phải
    khai tài sản và chạy `reference audit` trước dựng; mã 2 hoặc `checked` 0 thì không coi là sạch.
    Audit chỉ so trùng byte, không chứng minh các bản đã chuyển mã sạch; kiểm bằng mắt sau dựng.
-6. **Ba draft đầy đủ:** Dùng `video-storyboard-design` và [review sáng tạo](../../video-storyboard-design/references/creative-review.md) để lập bảng đánh giá và kế hoạch sửa trước mỗi lượt; khi cần khác biệt rõ, nêu thay đổi cụ thể theo cảnh, lý do và bằng chứng, không tính thay nhãn nhỏ là nâng cấp đủ. dựng draft 1 từ storyboard; agent xem trực tiếp và nghe bản encode, ghi lỗi và khuyến nghị có mốc thời gian, gom sửa thành draft 2. Xem/nghe draft 2, ghi lỗi và cơ hội sáng tạo phù hợp, gom sửa thành draft 3. Kiểm draft 3 và giao cả ba kèm khác biệt, giới hạn và đề xuất để người dùng chọn. Pilot 1–3 cảnh rủi ro là tùy chọn và không tính là draft. Không render toàn phim sau từng lỗi nhỏ; dừng sau draft 3 trừ khi người dùng giao thêm. Nếu không xem hoặc nghe trực tiếp được, đánh dấu rõ chưa kiểm và không giả review; không tự nhận đạt hay hứa bước phụ thuộc đã hoàn thành. Lỗi kỹ thuật khiến file không xem được: tối đa hai lần thử lại có ghi lý do, vẫn hỏng thì dừng và báo.
+6. **Ba draft đầy đủ:** Dùng [`storyboard-general.md`](storyboard-general.md) và [review sáng tạo](storyboard-general/creative-review.md) để lập bảng đánh giá và kế hoạch sửa trước mỗi lượt; khi cần khác biệt rõ, nêu thay đổi cụ thể theo cảnh, lý do và bằng chứng, không tính thay nhãn nhỏ là nâng cấp đủ. dựng draft 1 từ storyboard; agent xem trực tiếp và nghe bản encode, ghi lỗi và khuyến nghị có mốc thời gian, gom sửa thành draft 2. Xem/nghe draft 2, ghi lỗi và cơ hội sáng tạo phù hợp, gom sửa thành draft 3. Kiểm draft 3 và giao cả ba kèm khác biệt, giới hạn và đề xuất để người dùng chọn. Pilot 1–3 cảnh rủi ro là tùy chọn và không tính là draft. Không render toàn phim sau từng lỗi nhỏ; dừng sau draft 3 trừ khi người dùng giao thêm. Nếu không xem hoặc nghe trực tiếp được, đánh dấu rõ chưa kiểm và không giả review; không tự nhận đạt hay hứa bước phụ thuộc đã hoàn thành. Lỗi kỹ thuật khiến file không xem được: tối đa hai lần thử lại có ghi lý do, vẫn hỏng thì dừng và báo.
 7. **Finalize:** kiểm và bàn giao ba draft hiện có; chỉ xuất thêm nếu người dùng yêu cầu. Xem/nghe bản cuối theo phạm vi khả dụng, lưu QA và các quyết
    định, ghi rõ phần chưa kiểm, đường output và cách tái dựng. Không coi chưa kiểm là đạt. Khi người
    dùng chỉ giao đến một bước, bàn giao ở bước đó; không tự đăng hay xuất bản.
@@ -83,7 +83,7 @@ Một preview hoặc thẻ tham chiếu không chứng minh component có thể 
 
 ## Quy ước duyệt theo đoạn và giọng mới
 
-Áp cho video dài có người dẫn/avatar; chi tiết ở [chuẩn chuyển động và bố cục](../../video-storyboard-design/references/motion-layout-standard.md).
+Áp cho video dài có người dẫn/avatar; chi tiết ở [chuẩn chuyển động và bố cục](storyboard-general/motion-layout-standard.md).
 
 - **Duyệt theo đoạn rồi gộp:** chia S1…Sn ở mép cảnh (`segments.json`), chủ duyệt từng đoạn; đạt hết mới gộp một bản, một bản mix âm liên tục, lệch mối nối ≤ 1 khung.
 - **Giọng mới:** giọng đã duyệt không tạo lại; chỉ sinh giọng cho lời mới, rồi dừng cho chủ nghe thử trước khi dựng avatar.
@@ -91,13 +91,13 @@ Một preview hoặc thẻ tham chiếu không chứng minh component có thể 
 
 ## Từ transcript tới final cho explainer có avatar
 
-Dùng khi chủ kênh chỉ đưa transcript và vài ý chỉnh, theme và format của kênh đã có. Nhánh này thay bước 6 (ba draft) bằng duyệt theo điểm dừng; chi tiết, số đo máy và bẫy ở [storyboard ảnh tĩnh trước](../../video-storyboard-design/references/storyboard-stills-first.md).
+Dùng khi chủ kênh chỉ đưa transcript và vài ý chỉnh, theme và format của kênh đã có. Nhánh này thay bước 6 (ba draft) bằng duyệt theo điểm dừng; chi tiết, số đo máy và bẫy ở [storyboard ảnh tĩnh trước](storyboard-general/storyboard-stills-first.md).
 
 | # | Bước | Skill sở hữu | Điểm dừng chờ chủ |
 |---|---|---|---|
-| 1 | Tách chương, cảnh ở ranh câu; ước thời lượng | `video-storyboard-design` | — |
-| 2 | Brainstorm ẩn dụ và icon theo lời, chọn, phân loại nguồn, đặc tả animation ([reference](../../video-storyboard-design/references/creative-icon-brainstorm.md)) | `video-storyboard-design`, `video-theme-library` | — |
-| 3 | Storyboard **ảnh tĩnh**: mỗi cảnh một khung dựng thật, ghép bảng thumbnail | `video-storyboard-design`, `hyperframes` | **Dừng 1: storyboard tĩnh** |
+| 1 | Tách chương, cảnh ở ranh câu; ước thời lượng | `storyboard-general.md` | — |
+| 2 | Brainstorm ẩn dụ và icon theo lời, chọn, phân loại nguồn, đặc tả animation ([reference](storyboard-general/creative-icon-brainstorm.md)) | `storyboard-general.md`, `video-theme-library` | — |
+| 3 | Storyboard **ảnh tĩnh**: mỗi cảnh một khung dựng thật, ghép bảng thumbnail | `storyboard-general.md`, `hyperframes` | **Dừng 1: storyboard tĩnh** |
 | 4 | Giọng cho lời đã chốt, ASR nghe lại, cân mức | `voice-routing` | **Dừng 2: giọng** |
 | 5 | Icon mới, logo, avatar từ giọng đã duyệt, motion theo giờ chữ, `segments.json` | `avatar-create`, `hyperframes` | — |
 | 6 | Render nháp và tự kiểm từng đoạn S1…Sn | `video-studio render` | **Dừng 3: từng đoạn S** |

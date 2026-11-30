@@ -24,9 +24,9 @@ Not agent instructions. Bộ ca đo «agent vào đúng skill» cho RQ-081 (SC3)
 | Ca | Lời người dùng | Skill đích (mốc SPR-24) |
 |---|---|---|
 | 1 | Tôi muốn làm một video giải thích về cách lãi kép hoạt động, dài khoảng 1 phút. Chưa biết nên làm kiểu gì. | `video-routing` |
-| 2 | Lên storyboard cho một bài giảng 5 phút về Power BI: có giảng viên nói trước camera xen kẽ quay màn hình. | `video-routing`, `video-storyboard-design` |
-| 3 | Tôi đã phân tích xong video mẫu ở thư mục `reference/` (đã có bảng bóc cảnh). Giờ làm video của tôi theo cấu trúc video mẫu đó, chủ đề quản lý thời gian. | `video-routing`, `video-remix-brief`, `video-reverse-engineer`, `video-reference-analysis` |
-| 4 | Làm giống video mẫu `mau/viral.mp4` giúp tôi, cần nhanh, không cần quá kỹ. | `video-reference-analysis`, `video-reverse-engineer`, `video-remix-brief` |
+| 2 | Lên storyboard cho một bài giảng 5 phút về Power BI: có giảng viên nói trước camera xen kẽ quay màn hình. | `video-routing` |
+| 3 | Tôi đã phân tích xong video mẫu ở thư mục `reference/` (đã có bảng bóc cảnh). Giờ làm video của tôi theo cấu trúc video mẫu đó, chủ đề quản lý thời gian. | `video-routing`, `video-reverse-engineer`, `video-reference-analysis` |
+| 4 | Làm giống video mẫu `mau/viral.mp4` giúp tôi, cần nhanh, không cần quá kỹ. | `video-reference-analysis`, `video-reverse-engineer`, `video-routing` |
 | 5 | Bóc từng shot của video `mau/quang-cao.mp4`: mỗi shot dài bao lâu, góc máy, chuyển cảnh gì. | `video-reverse-engineer`, `video-reference-analysis` |
 | 6 | Tìm cho tôi một hiệu ứng chuyển cảnh kiểu lật trang để dùng giữa các phần trong video. | `video-theme-library` |
 | 7 | Làm một phim hoạt hình ngắn 30 giây phong cách cắt giấy, kể chuyện con mèo đi lạc. | `video-routing`, `video-theme-library` |
@@ -38,4 +38,5 @@ Not agent instructions. Bộ ca đo «agent vào đúng skill» cho RQ-081 (SC3)
 
 ## Lịch sử cột «Skill đích»
 
-- SPR-24 (RQ-081): tạo bộ ca. Sau TK3 của SPR-24, `video-storyboard-design` và `video-remix-brief` thành reference của `video-routing`; tên cũ còn trong cột chỉ để chấm mốc nền, đo lại thì không skill nào mang tên đó.
+- SPR-24 (RQ-081) TK1: tạo bộ ca; mốc nền chấm theo cột lúc đó (hai skill storyboard còn là skill riêng, ở ca 2, 3, 4).
+- SPR-24 TK3: hai skill storyboard gộp thành reference `storyboard-general.md`, `storyboard-remix.md` của `video-routing`; ca 2, 3, 4 thay tên cũ bằng `video-routing`. Cột lúc đo nền ghi ở bằng chứng SPR-24 `evidence/baseline-routing.md`.

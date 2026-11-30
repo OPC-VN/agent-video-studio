@@ -2,7 +2,7 @@
 
 > **Kết luận:** icon phải «sống» kiểu GIF: **các thành phần bên trong tương tác với nhau** theo nghĩa của vật, không chỉ sáng lên hay lắc cả khối. Icon nối nhau thì đường nối **chạy**. Hình gốc đã duyệt giữ nguyên; chuyển động là lớp phủ và thành phần tách rời, tween bằng GSAP, tua được.
 
-Nền tảng chung (tiêu chí đạt/chưa đạt, mười công thức liên kết, mẫu đặc tả) ở `video-storyboard-design/references/creative-icon-brainstorm.md` và `motion-layout-standard.md`. File này là phần riêng của khung dọc và những gì đợt dựng short đã đo.
+Nền tảng chung (tiêu chí đạt/chưa đạt, mười công thức liên kết, mẫu đặc tả) ở `video-routing/references/storyboard-general/creative-icon-brainstorm.md` và `motion-layout-standard.md`. File này là phần riêng của khung dọc và những gì đợt dựng short đã đo.
 
 ## Contents
 - Ba mức chuyển động

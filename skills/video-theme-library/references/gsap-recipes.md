@@ -117,4 +117,4 @@ Rút từ kit của một kênh (`opc_kit/fx.py`); mọi công thức tuân mụ
 - **Đổi chiều dòng, vòng kín:** dải chấm đảo hướng tại một mốc lời; cuối cảnh thêm cung về để khép vòng.
 - **Tương tác bên trong icon:** cắt thành phần ra lớp riêng theo alpha, miếng xoá tại chỗ cũ, tween lớp cắt (thẻ đổi cột, cột tăng giảm, chấm chạy trong ống bằng `strokeDashoffset`).
 
-Quy tắc dùng và kiểm: [motion-layout-standard](../../video-storyboard-design/references/motion-layout-standard.md). Chọn công thức liên kết theo nghĩa câu và tiêu chí icon có tương tác bên trong: [creative-icon-brainstorm](../../video-storyboard-design/references/creative-icon-brainstorm.md).
+Quy tắc dùng và kiểm: [motion-layout-standard](../../video-routing/references/storyboard-general/motion-layout-standard.md). Chọn công thức liên kết theo nghĩa câu và tiêu chí icon có tương tác bên trong: [creative-icon-brainstorm](../../video-routing/references/storyboard-general/creative-icon-brainstorm.md).

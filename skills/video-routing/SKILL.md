@@ -1,6 +1,6 @@
 ---
 name: video-routing
-description: Use when an agent must choose a video product approach, clarify a brief, or set up, check or drive a HyperFrames video station through the video-studio CLI. Covers training, explainers, data news and character stories across engines and styles, or adapt a reference or viral video into an original one (routes to video-reference-analysis then video-remix-brief); not for writing a composition's HTML/CSS/animation or cutting footage by hand.
+description: Use when an agent must choose a video product approach, clarify a brief, or set up, check or drive a HyperFrames video station through the video-studio CLI. Covers training, explainers, data news and character stories across engines and styles, or adapt a reference or viral video into an original one (routes to video-reference-analysis then the storyboard-remix reference); not for writing a composition's HTML/CSS/animation or cutting footage by hand.
 ---
 
 # Định tuyến việc dựng video qua `video-studio`
@@ -45,7 +45,7 @@ skill `video-cleanup`. Không mở mọi thẻ nếu brief không gọi tới.
 Khi yêu cầu cần xử lý media bằng FFmpeg, tra danh mục `ffmpeg-tool-index.md` trong skill
 `video-edit` để chọn luồng đã có; không suy rằng mọi hiệu ứng đề xuất đã được triển khai.
 
-Video giảng dạy/kể chuyện trộn người hoặc avatar + màn hình + hoạt họa (từ lời thoại, clip thô, ý tưởng ra storyboard có mã, manifest tài nguyên, khung hình chính): dùng `vlog-design`. Khi cần thiết kế hoặc chỉnh storyboard khác, dùng `video-storyboard-design` để phân tích nguồn, tra motion và bàn giao thiết kế từng cảnh. Khi được giao dựng đầy đủ, dùng quy trình ba draft trong workflow chung; nếu chỉ giao storyboard thì dừng ở storyboard.
+Video giảng dạy/kể chuyện trộn người hoặc avatar + màn hình + hoạt họa (từ lời thoại, clip thô, ý tưởng ra storyboard có mã, manifest tài nguyên, khung hình chính): dùng `vlog-design`. Khi cần thiết kế hoặc chỉnh storyboard khác, đọc [`storyboard-general.md`](references/storyboard-general.md) để phân tích nguồn, tra motion và bàn giao thiết kế từng cảnh. Khi được giao dựng đầy đủ, dùng quy trình ba draft trong workflow chung; nếu chỉ giao storyboard thì dừng ở storyboard.
 
 Nhân vật hoặc vật nét mực chuyển động thủ tục, tua được: dùng `line-art-motion`.
 
@@ -85,10 +85,10 @@ Trên máy có `OPCOS_WORKSPACES`, `--mode embedded --yes` chọn trạm trong r
 - **Cảnh minh hoạ sinh bằng AI từ chữ hoặc ảnh** (b-roll, cảnh mở, cảnh chuyển, ảnh tĩnh → chuyển động): đọc skill `video-scene-generation` TRƯỚC (sở hữu tiền kiểm, prompt, nháp → bản thật, QA, giấy phép và khối genvideo), rồi `video-studio genvideo` — `doctor` → `plan` → `generate --preset draft --out <project>/genvideo/draft` xem thử → `generate --preset final --out <project>/genvideo` cùng prompt và seed; chi tiết, số đo và giấy phép ở `docs/MINIMAX-H3.md`. Giới hạn: clip 4–8 s, khoảng 8–9,5 phút mỗi clip `final` (prompt mới cộng ~75 s), chỉ Windows + GPU NVIDIA, đầu ra đăng được, kể cả nền tảng toàn cầu không chặn vùng (chủ máy quyết, chấp nhận rủi ro V.4), ghi rõ do máy tạo, không mạo danh người hay thương hiệu; cho bên thứ ba dùng tính năng sinh (V.2/V.5) chưa làm. Mặt người thật (mọi trường hợp, kể cả từ tên trong prompt hay đã đồng ý) đi `avatar-create`, không đi `genvideo`.
 - **Cần xử lý một vùng hoặc logo nhìn thấy trong video đã có**: đọc skill `video-cleanup`; chọn
   ROI, thời gian và method rõ ràng, xem preview, rồi apply ra file mới và verify manifest.
-- **"Làm video giống video này" (link hoặc tệp mẫu)**: đọc `video-reference-analysis` → `video-remix-brief` → `render`/`edit`; quy trình ở `docs/reference-to-remix.md`. Chỉ tải khi người dùng nói đúng URL; ý tưởng, hook, lịch đăng thì sang `agent-marketing-team`; nhân bản người trong mẫu thì từ chối.
+- **"Làm video giống video này" (link hoặc tệp mẫu)**: đọc `video-reference-analysis` → [`storyboard-remix.md`](references/storyboard-remix.md) → `render`/`edit`; quy trình ở `docs/reference-to-remix.md`. Chỉ tải khi người dùng nói đúng URL; ý tưởng, hook, lịch đăng thì sang `agent-marketing-team`; nhân bản người trong mẫu thì từ chối.
 - **Video giới thiệu lô đất / BĐS dọc 9:16 trên ảnh vệ tinh** (ghim, ranh xã–tỉnh, A×B, khoảng cách, bán kính 5 phút): đọc skill `land-plot-map-video` — template `index.html` + `CFG`, dựng bằng `render --project-dir`; cổng quyền ảnh nền trước.
 - **Video giới thiệu MỘT dự án BĐS cụ thể từ dữ liệu bản đồ thật** (research có nguồn, storyboard, quay Google Earth/MapLibre bằng script, tô viền ranh, ghim + khoảng cách, hiệu ứng nhà 3D, cổng duyệt Fable/Opus): đọc skill `real-estate-location-video` (bao trùm `land-plot-map-video`).
-- **Mổ xẻ video mẫu từng cảnh bằng máy** (cảnh, nhịp, khung đổi, chữ phủ, camera, màu; so bản dựng với mẫu): đọc skill `video-reverse-engineer` (rea-video offline, VLM tắt) rồi `video-reference-analysis`/`video-remix-brief`.
+- **Mổ xẻ video mẫu từng cảnh bằng máy** (cảnh, nhịp, khung đổi, chữ phủ, camera, màu; so bản dựng với mẫu): đọc skill `video-reverse-engineer` (rea-video offline, VLM tắt) rồi `video-reference-analysis`/[`storyboard-remix.md`](references/storyboard-remix.md).
 - **Sắp chế một layout mới**: đọc skill `video-theme-library` + `docs/THEME-LIBRARY.md` TRƯỚC —
   chọn từ thư viện rồi mới sáng tác.
 - **Người dùng hỏi "đồ của tôi nằm đâu / xoá được không"**: `docs/WORKSPACE.md`.

@@ -10,7 +10,7 @@ media và lựa chọn của người dùng; kiểm chất lượng trên video 
    nhạc/SFX. Quyền chưa rõ thì ghi `unknown`, không công bố; cần quyền để dùng tài sản nào thì làm
    rõ hoặc thay tài sản đó.
 2. **Brief → treatment → storyboard.** Dùng bản đồ mẫu làm tham chiếu cách kể, rồi áp dụng
-   `video-remix-brief` và `music-to-video`. Phân tích nhạc; đối chiếu lời, giữ trạng thái text và
+   [`storyboard-remix.md`](storyboard-remix.md) và `music-to-video`. Phân tích nhạc; đối chiếu lời, giữ trạng thái text và
    timing độc lập; cue dùng thời điểm của **bản thu mới**. Lập storyboard từ mẫu tĩnh/nhiều media,
    liên kết cue, cover, bố cục, hình, font, màu, chuyển động và âm thanh. Dùng `video-theme-library`,
    `lyric-video-effects` và `photo-ambient-effects` khi phù hợp. Trình phương án và các khung/preview

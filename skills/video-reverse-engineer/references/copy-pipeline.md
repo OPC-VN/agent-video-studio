@@ -1,7 +1,7 @@
 # Quy trình «copy → dựng giống» (video mẫu → video mới)
 
 Giống **cấu trúc, nhịp, hiệu ứng, bố cục chữ, bảng màu**; khác mọi tư liệu (ảnh, người, giọng, nhạc, logo).
-Nhân bản người/giọng/khuôn mặt/logo của mẫu bị cấm kể cả khi «đã có phép» (`video-remix-brief`).
+Nhân bản người/giọng/khuôn mặt/logo của mẫu bị cấm kể cả khi «đã có phép» (`video-routing` (`storyboard-remix.md`)).
 
 ```
 video mẫu (tệp cục bộ, đã rõ quyền)
@@ -13,7 +13,7 @@ video mẫu (tệp cục bộ, đã rõ quyền)
   → agent nhìn ảnh: reference tiles/frames + review → apply-review
   → reference-map.md                            bảng beat: mốc, lời, hình, chữ, màu, hiệu ứng, bằng chứng @khung
   ↘ (học để làm loạt video) reference-patterns.md → gộp vào thư viện vlog-design: references/library-merge.md
-  → video-remix-brief                           brief, treatment, storyboard (nội dung và tư liệu CỦA NGƯỜI DÙNG)
+  → video-routing › storyboard-remix.md         brief, treatment, storyboard (nội dung và tư liệu CỦA NGƯỜI DÙNG)
   → engine sẵn có                               land-plot-map-video (bản đồ), HyperFrames, narrate, edit, theme library
   → video-studio render                         bản dựng
   → reference decompose bản dựng + compare      bảng lệch so với mẫu → sửa → lặp

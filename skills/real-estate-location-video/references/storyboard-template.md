@@ -5,7 +5,7 @@
 # Mẫu storyboard chung — video giới thiệu dự án BĐS dọc 9:16
 
 Trạng thái: **bản nháp (draft), chưa dựng thử, chờ người dùng duyệt** | Lập ngày 19/11/2026
-Căn cứ: `reference-map.md` (mẫu «bds» 30,8 s, 9 beat) · `UAT-rea-video.md` · `storyboard-vincom-openfreemap.md` · `../ge-screen-rec/PLAYBOOK-google-earth.md` · skill `land-plot-map-video` (+ `references/effects-map.md`) · `video-remix-brief` · `video-routing/assets/storyboard.md`.
+Căn cứ: `reference-map.md` (mẫu «bds» 30,8 s, 9 beat) · `UAT-rea-video.md` · `storyboard-vincom-openfreemap.md` · `../ge-screen-rec/PLAYBOOK-google-earth.md` · skill `land-plot-map-video` (+ `references/effects-map.md`) · `video-routing` (`storyboard-remix.md`) · `video-routing/assets/storyboard.md`.
 Tỷ lệ / fps: 9:16, 1080×1920, 30 fps | Thời lượng: 30 / 45 / 60 s theo tình huống.
 
 **Cách đọc:** mục 2 là thư viện cảnh (chọn như chọn gạch), mục 3 là công thức ghép theo loại dự án, mục 4 là các quyết định cần người dùng chốt, mục 5 là quy trình 9 khâu có cổng duyệt.

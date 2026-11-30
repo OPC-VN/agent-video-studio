@@ -25,7 +25,7 @@ metadata:
 ## Khi nào dùng
 
 - Dùng: «làm short/reel/clip dọc từ video này», «cắt video dài thành short», «đóng gói lại cho TikTok/Reels/Shorts».
-- **Tự đề nghị:** vừa giao xong một video dài (từ `vlog-design`, `video-storyboard-design` hoặc bản dựng HyperFrames) → hỏi một câu: «Có muốn đóng gói thành short không?» kèm **≥ 3 ý tưởng** chấm theo [selection-rubric](references/selection-rubric.md). Người dùng từ chối thì dừng, không hỏi lại trong phiên.
+- **Tự đề nghị:** vừa giao xong một video dài (từ `vlog-design`, `video-routing` hoặc bản dựng HyperFrames) → hỏi một câu: «Có muốn đóng gói thành short không?» kèm **≥ 3 ý tưởng** chấm theo [selection-rubric](references/selection-rubric.md). Người dùng từ chối thì dừng, không hỏi lại trong phiên.
 - Không dùng: chỉ có mp4, cần cắt khung và chèn phụ đề (`video-edit`); bản tin short từ spec (`video-routing` → `render`); storyboard video dài mới (`vlog-design`); viết HTML/GSAP của composition (`hyperframes`).
 
 ## Quy trình (chi tiết: [workflow](references/workflow.md))

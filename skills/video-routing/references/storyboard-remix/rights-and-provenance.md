@@ -80,8 +80,8 @@ xuất đường khác (tệp người dùng có quyền, hoặc chỉ mô tả)
 | `assets` | danh sách tài sản bản dựng: `path`, `origin`, `owner`, `note` |
 
 Khoá lạ trong hồ sơ được giữ nguyên khi ghi lại. Chi tiết khoá và mã thoát: mục `reference` trong
-[`docs/CONTRACT.md`](../../../docs/CONTRACT.md) và hướng dẫn
-[`docs/reference-to-remix.md`](../../../docs/reference-to-remix.md).
+[`docs/CONTRACT.md`](../../../../docs/CONTRACT.md) và hướng dẫn
+[`docs/reference-to-remix.md`](../../../../docs/reference-to-remix.md).
 
 ### `assets[]`
 
@@ -117,6 +117,6 @@ Khoá lạ trong hồ sơ được giữ nguyên khi ghi lại. Chi tiết khoá
    `--go` khi hồ sơ đủ khoá ở trên.
 4. Đặt tài sản trong `assets/` cho `render`/`edit`, hoặc `composition/media/` cho lyric; mỗi tệp có
    dòng `assets[]`. Với lyric, đối chiếu cả đường dùng thực tế và quyền theo
-   [hướng dẫn tích hợp](../../video-routing/references/lyric-reference-integration.md).
+   [hướng dẫn tích hợp](../lyric-reference-integration.md).
 5. `reference audit` mã 0 và `checked` > 0 mới dựng; với lyric truyền `--assets` tới cây media.
    Sau dựng, xem khung và ghi kết quả kiểm.

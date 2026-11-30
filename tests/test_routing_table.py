@@ -38,7 +38,6 @@ CORE_SKILLS = {
 # Số = byte thân đo lúc ghi nợ; không được to thêm. Trả nợ ở RQ sau; gỡ dòng khi skill bị gộp hay đổi tên.
 # Đo trên `main` 3552bf7 (30/11/2026), cùng cách đo của `_body_bytes`.
 SIZE_DEBT = {
-    "video-remix-brief": 10317,          # gộp vào video-routing ở SPR-24 TK3 (gỡ dòng ở TK3)
     "video-theme-library": 11577,       # thành skill chính `video-library` ở SPR-26
     "video-long-to-shorts": 9370,
     "land-plot-map-video": 9213,         # vào kit `real-estate` ở SPR-29

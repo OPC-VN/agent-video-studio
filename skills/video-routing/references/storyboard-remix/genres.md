@@ -29,7 +29,7 @@ tệp làm việc «chưa khai». Footage để ngoài `assets/` thì `audit` s�
 `checked` 0 không tính là sạch.
 Trên Windows, `edit --step render` với `grade: auto` (mặc định) hiện thoát mã 1 — đặt
 `"grade": "none"` trong EDL; xem mục Giới hạn của
-[`docs/reference-to-remix.md`](../../../docs/reference-to-remix.md).
+[`docs/reference-to-remix.md`](../../../../docs/reference-to-remix.md).
 
 ## 1. Kể chuyện có lời dẫn
 

@@ -12,7 +12,7 @@ description: Turn arbitrary text - an article, notes, a topic, a brief - into a 
 Đầu vào là **chữ**: một bài viết, một mớ ghi chú, một chủ đề, một brief. Không có trang web để
 chụp, không có footage. Hình được lựa chọn hoặc thiết kế theo từng cảnh — chữ, đồ hoạ, sơ đồ, biểu đồ và media có quyền.
 
-Trước khi dựng, dùng `video-storyboard-design`: mỗi cảnh chọn hình minh họa, sơ đồ, icon hoặc demo vì giúp hiểu ý; ghi rõ demo được dựng giả lập hay là thao tác thật có bằng chứng. Không gọi minh họa là bản ghi thao tác thật. Quy trình ba draft và review xem/nghe trực tiếp theo workflow chung.
+Trước khi dựng, dùng `video-routing` (`storyboard-general.md`): mỗi cảnh chọn hình minh họa, sơ đồ, icon hoặc demo vì giúp hiểu ý; ghi rõ demo được dựng giả lập hay là thao tác thật có bằng chứng. Không gọi minh họa là bản ghi thao tác thật. Quy trình ba draft và review xem/nghe trực tiếp theo workflow chung.
 
 ## Bảy bước
 

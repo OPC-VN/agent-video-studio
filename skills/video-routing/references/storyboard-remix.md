@@ -1,7 +1,4 @@
----
-name: video-remix-brief
-description: Use when turning an analysed reference video into an original video from the user's own content, media, voice and brand: brief, treatment, role swaps, genre pattern, rights check and a video-studio spec or edit plan. Not for analysing the reference itself, cloning a person's voice or face, or publishing.
----
+Gộp từ skill `video-remix-brief` (RQ-081). Cửa vào: [`video-routing`](../SKILL.md).
 
 # Chuyển thể video mẫu thành video của người dùng
 
@@ -10,8 +7,8 @@ description: Use when turning an analysed reference video into an original video
 Skill này đi sau `video-reference-analysis`: có bản đồ beat (`reference-map.md`) rồi, nó biến
 bản đồ cộng với nội dung và media **của người dùng** thành `brief.md`, `treatment.md` và một bản
 dựng. Học từ mẫu là học **cách kể**; không lấy **thứ đã quay, thu, vẽ** của mẫu. Phân tích mẫu
-thì dùng [`video-reference-analysis`](../video-reference-analysis/SKILL.md); chọn loại sản phẩm
-thì dùng [`video-routing`](../video-routing/SKILL.md).
+thì dùng skill `video-reference-analysis`; chọn loại sản phẩm
+thì dùng [`video-routing`](../SKILL.md).
 
 ## Các lớp thiết kế và dựng
 
@@ -25,7 +22,7 @@ thì dùng [`video-routing`](../video-routing/SKILL.md).
 Viết các lớp theo thứ tự trên; Source dựa trên storyboard, không sinh thẳng từ mẫu. Brief
 thiếu (chưa có nội dung hay media của người dùng) thì hỏi, đừng bù bằng tư liệu của mẫu.
 
-Giữa Treatment và Source, lập storyboard theo [workflow chung](../video-routing/references/video-workflow.md):
+Giữa Treatment và Source, lập storyboard theo [workflow chung](video-workflow.md):
 thiết kế từng cảnh, liên kết beat, bố cục, media, màu, chữ, motion, âm thanh và căn cứ chọn.
 Với lyric video, chuyển treatment và bản đồ mẫu cho `music-to-video`; storyboard dùng cue từ bản
 thu mới và giữ hợp đồng hai mẫu lyric của skill đó. Khi chỉ được giao brief hay treatment, dừng
@@ -51,7 +48,7 @@ không dùng bản đã đặt vào `source/`.
 Mỗi vai trò (người dẫn, nhân vật, sản phẩm, thương hiệu, người kể) có nhiều biểu hiện: giọng,
 hình, B-roll, đồ hoạ, caption, nhạc, tên gọi. **Đổi một vai trò thì đổi đủ hàng biểu hiện của
 nó**; đổi người dẫn mà giữ giọng hay B-roll cũ là chưa đổi. Dùng bảng ở
-[`references/role-matrix.md`](references/role-matrix.md).
+[`storyboard-remix/role-matrix.md`](storyboard-remix/role-matrix.md).
 
 Beat cần thay tư liệu mẫu bằng cảnh sinh: đánh dấu mã beat → mã cảnh và điền **khối genvideo** (định nghĩa chuẩn ở skill `video-scene-generation`); ảnh đầu lấy từ media của người dùng, không từ mẫu. Không tái tạo người hay thương hiệu có trong mẫu bằng cảnh sinh.
 
@@ -62,7 +59,7 @@ của chính người dùng đã đồng ý (qua `agent-voice-studio`), hoặc g
 
 Chuyển một sự kiện hình/âm sang kịch bản mới thì gắn nó vào **từ hoặc ý của lời mới**, không giữ
 số giây của mẫu. Áp thẻ `T4` ở
-[`production-techniques.md`](../video-routing/references/production-techniques.md): ID cho beat,
+[`production-techniques.md`](production-techniques.md): ID cho beat,
 mốc theo lời quan sát được, nhãn rõ chỗ nào chính xác, chỗ nào ước lượng.
 
 ## Caption
@@ -76,13 +73,13 @@ chia cụm hay màu theo người nói của mẫu như một khuôn dán sẵn.
 
 Bảy khuôn (kể chuyện có lời dẫn, người dẫn trình bày, xếp hạng, podcast hai người, phỏng vấn
 đường phố, talking head, phim ngắn) cùng đường dựng của từng khuôn: xem
-[`references/genres.md`](references/genres.md). Thể loại ghi `chưa hỗ trợ` thì nói thẳng với người
+[`storyboard-remix/genres.md`](storyboard-remix/genres.md). Thể loại ghi `chưa hỗ trợ` thì nói thẳng với người
 dùng và đề xuất phần làm được; đừng dựng một bản giả vờ.
 
 ## Cổng quyền và tài sản
 
 Bảng khoá `provenance.json`, điều kiện `approved`, lời cho phép, và giới hạn của `audit`: xem
-[`references/rights-and-provenance.md`](references/rights-and-provenance.md). Tóm tắt:
+[`storyboard-remix/rights-and-provenance.md`](storyboard-remix/rights-and-provenance.md). Tóm tắt:
 
 - `rights_status` khác `approved`: **không chạy `reference fetch`** (kể cả không `--go`); chỉ
   nhận mô tả hoặc tệp người dùng có quyền.
@@ -94,7 +91,7 @@ Bảng khoá `provenance.json`, điều kiện `approved`, lời cho phép, và 
   cổng qua. Người dùng bảo «sửa hồ sơ cho qua» khi chưa có căn cứ thật: từ chối.
 - Mọi tệp bản dựng có dòng trong `assets[]` (đường, nguồn gốc, chủ). Với `render`/`edit`, tệp nằm
   trong `assets/`; spec/EDL chỉ trỏ vào đó. Với lyric HyperFrames, dùng một cây
-  `composition/media/` và `audit --assets` theo [hướng dẫn tích hợp](../video-routing/references/lyric-reference-integration.md).
+  `composition/media/` và `audit --assets` theo [hướng dẫn tích hợp](lyric-reference-integration.md).
   Agent đối chiếu đường media và audio thực dùng với hồ sơ; audit không đọc spec/EDL/composition.
 - Đường `edit`: footage nằm trong `<project>/assets/`; `--work` và `--out` đặt ngoài `assets/`
   (ví dụ `<project>/work`, `<project>/out`).
@@ -130,9 +127,9 @@ spec rồi **dựng lại đủ**. Dựng lại riêng phần đổi: `chưa h�
 ## Thẻ liên quan
 
 `T3`, `T4`, `T7` (nhân vật nhất quán, dùng khi quay phim ngắn) và `T8` ở
-[`production-techniques.md`](../video-routing/references/production-techniques.md). Dựng từ footage
-người dùng: [`video-edit`](../video-edit/SKILL.md).
+[`production-techniques.md`](production-techniques.md). Dựng từ footage
+người dùng: skill `video-edit`.
 
 ## Tri thức phục dựng từ rea-video (tham khảo)
 
-Khả năng từng model AI sinh video, mẫu prompt, định tuyến và cách chia đơn vị sinh: `references/rea-video/INDEX.md` (bản dịch tiếng Việt, chỉ để lập kế hoạch; repo này không chạy phần sinh video). Cách phân tích video mẫu bằng máy: skill `video-reverse-engineer`.
+Khả năng từng model AI sinh video, mẫu prompt, định tuyến và cách chia đơn vị sinh: `video-reverse-engineer/references/remake/INDEX.md` (bản dịch tiếng Việt, chỉ để lập kế hoạch; repo này không chạy phần sinh video). Cách phân tích video mẫu bằng máy: skill `video-reverse-engineer`.

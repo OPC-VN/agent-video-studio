@@ -63,7 +63,7 @@
           "upstream_path": "skills/faceless-explainer",
           "upstream_hash": "39e1e4d42e9a5ebe",
           "upstream_files": 24,
-          "local_skill_sha256": "52bcade06693e2f030f2b37b1da30ff11c44e356c5c5aa5d3cef3bf5f3844e9c"
+          "local_skill_sha256": "490b8a38fa30ecfc2fc69607254537426c608e7ebcb99e640d815153d69c106a"
         },
         "figma": {
           "path": "skills/figma",
@@ -115,7 +115,7 @@
           "upstream_path": "skills/hyperframes-creative",
           "upstream_hash": "0803c90800fda4ce",
           "upstream_files": 79,
-          "local_skill_sha256": "8bea69016d9e18afd6596b23b7b273508b5b9027434e5c9f4e01aa2c34a7b401"
+          "local_skill_sha256": "da0811c5a170c26a3937bcbbb8054722977ca2a93324669ee96d2103609a6ad3"
         },
         "hyperframes-keyframes": {
           "path": "skills/hyperframes-keyframes",
@@ -329,8 +329,8 @@
         "video_studio/edit/transcribe.py",
         "video_studio/templates/news/news_video.py",
         "skills/video-reference-analysis/SKILL.md",
-        "skills/video-remix-brief/SKILL.md",
-        "skills/video-remix-brief/references/genres.md",
+        "skills/video-routing/references/storyboard-remix.md",
+        "skills/video-routing/references/storyboard-remix/genres.md",
         "docs/reference-to-remix.md",
         "video_studio/reference/__init__.py"
       ],
@@ -483,7 +483,7 @@
         "note": "1 Chặn báo nhầm (util.py fetch) đã có lý do; 3 Chặn (chatcut.md, capsule-cinema.md) nằm ngoài phạm vi cài; quét chưa đầy đủ vì 9 file media demo ngoài phạm vi"
       },
       "how": "Gói ngoài ghim SHA ở thư mục riêng, chạy bằng venv riêng qua video_studio/reference/rea.py (VLM luôn tắt); skill video-reverse-engineer là bản viết lại tiếng Việt, rút gọn; phần dựng (remake, redraw, code-remake, drive, capsule-cinema, ChatCut) không nối.",
-      "translated_docs": "Bản dịch tiếng Việt (Haiku dịch, Fable soát) của SKILL.md, references, docs, capabilities và eval/RESULTS: skills/video-reverse-engineer/references/ và skills/video-remix-brief/references/rea-video/. Mã Python và dữ liệu nhãn eval/*.yaml|json không dịch."
+      "translated_docs": "Bản dịch tiếng Việt (Haiku dịch, Fable soát) của SKILL.md, references, docs, capabilities và eval/RESULTS: skills/video-reverse-engineer/references/ (gồm references/remake/). Mã Python và dữ liệu nhãn eval/*.yaml|json không dịch."
     }
   }
 }

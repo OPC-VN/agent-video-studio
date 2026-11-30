@@ -107,7 +107,7 @@ Với mỗi beat lập bảng năm cột trong `SHORTS-PLAN.md`:
 
 ## Bước 5 — Dựng khung và ảnh tĩnh, Cổng 2
 
-1. Viết `tools/build_html.py` của short: đọc `beats.json` + `subs.json`, sinh `index.html` (từ `assets/templates/short-frame.html`) **và** `layout.json`. Không sửa tay HTML đã sinh; sửa script rồi chạy lại. Luật composition theo skill `hyperframes` và mục «Tất định kỹ thuật» của `video-storyboard-design/references/motion-layout-standard.md`.
+1. Viết `tools/build_html.py` của short: đọc `beats.json` + `subs.json`, sinh `index.html` (từ `assets/templates/short-frame.html`) **và** `layout.json`. Không sửa tay HTML đã sinh; sửa script rồi chạy lại. Luật composition theo skill `hyperframes` và mục «Tất định kỹ thuật» của `video-routing/references/storyboard-general/motion-layout-standard.md`.
 2. `python <skill>/scripts/gap_scan.py SH-A/layout.json --json` phải thoát 0; cảnh báo thì sửa hoặc ghi lý do.
 3. Lint composition, rồi chụp khung tĩnh bằng công cụ snapshot của engine: **mỗi cụm phụ đề đổi ý một khung**, thêm khung giữa các lần đổi bố cục; ghép bảng thumbnail có nhãn giây → `stills/contact-vN.png`.
 4. Tự soi theo [qa-checklist](qa-checklist.md) trước khi gửi.

@@ -1,6 +1,6 @@
 ---
 name: vlog-design
-description: "Turn a script, raw clips and an idea into a full storyboard and asset kit for a teaching or storytelling explainer that mixes a presenter or avatar, screen recordings and animation. Use when planning such a video's layouts, visuals, text motion and scene transitions before building. Not for single-mode storyboards such as news, lyric or pure footage edits (video-storyboard-design)."
+description: "Turn a script, raw clips and an idea into a full storyboard and asset kit for a teaching or storytelling explainer that mixes a presenter or avatar, screen recordings and animation. Use when planning such a video's layouts, visuals, text motion and scene transitions before building. Not for single-mode storyboards such as news, lyric or pure footage edits (video-routing, reference storyboard-general)."
 metadata:
   version: "0.1.0"
   studio_status: "draft"
@@ -21,7 +21,7 @@ metadata:
 ## Khi nào dùng
 
 - Dùng: lên storyboard, chọn bố cục, hình, hiệu ứng chữ, chuyển cảnh cho video giảng dạy, chia sẻ cộng đồng, vlog kiến thức, kể chuyện có người dẫn hoặc avatar, quay màn hình và hoạt họa.
-- Ranh giới: video **trộn** người/avatar + màn hình + hoạt họa, cần nhịp chế độ và manifest → skill này; storyboard một chế độ hoặc chung → `video-storyboard-design`.
+- Ranh giới: video **trộn** người/avatar + màn hình + hoạt họa, cần nhịp chế độ và manifest → skill này; storyboard một chế độ hoặc chung → `video-routing` (`storyboard-general.md`).
 - Không dùng: chỉ cắt/dọn footage (`video-cleanup`, `video-edit`); bản tin từ spec (`video-routing`); phân tích một video mẫu mới (`video-reference-analysis`); viết code composition (`hyperframes`).
 
 ## Quy trình (chi tiết: [workflow](references/workflow.md))
@@ -56,7 +56,7 @@ Hỏng ở bước nào thì sửa tại bước đó rồi chạy lại kiểm 
 - [text-and-infographic-motion](references/text-and-infographic-motion.md) — bước 4: hiệu ứng chữ TX, dựng infographic/sơ đồ IG.
 - [idea-to-visual](references/idea-to-visual.md) — bước 2 và 4: loại ý, thiết bị kể chuyện ST, công thức RC ý → hình.
 - [audio-patterns](references/audio-patterns.md) — bước 4–4b: nhạc nền, SFX, khoảng lặng AU.
-- Chuẩn chuyển động/bố cục explainer có avatar (icon động, liên kết chạy, chữ không chạm, nền, âm lượng): `video-storyboard-design` → `references/motion-layout-standard.md`. Kênh có `channels/<kênh>/STYLE-GUIDE.md` thì luật kênh thắng thư viện bố cục chung.
+- Chuẩn chuyển động/bố cục explainer có avatar (icon động, liên kết chạy, chữ không chạm, nền, âm lượng): `video-routing` → `references/storyboard-general/motion-layout-standard.md`. Kênh có `channels/<kênh>/STYLE-GUIDE.md` thì luật kênh thắng thư viện bố cục chung.
 - [asset-sourcing](references/asset-sourcing.md) — bước 5: nguồn icon, người, ảnh, font, màu, motion và giấy phép.
 
 ## Mẫu và script
