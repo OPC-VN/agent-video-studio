@@ -17,6 +17,20 @@ mô tả Apache-2.0 sửa đổi với điều kiện bổ sung. Trường giấ
 không xác nhận quyền copy. Sao chép code/văn bản, chuyển thể sát nguồn hoặc dùng backend cần
 đánh giá riêng; không đổi nhãn Hypit thành Apache-2.0 tiêu chuẩn.
 
+## Sửa cục bộ trên skill HyperFrames chưng cất (RQ-081, DN6)
+
+21 skill HyperFrames giữ nguyên tên và nội dung (DN1). Ngoại lệ hẹp DN6: chỉ sửa dòng trỏ tên skill
+tự viết đã gộp hoặc đổi tên, không đổi nội dung khác; `local_skill_sha256` trong `upstream.json` làm
+mới cùng commit. Lần so upstream sau phải giữ các dòng này (upstream không có các skill đích). Tên skill cũ
+của từng lần đổi ghi ở bảng đổi tên trong `CHANGELOG.md`.
+
+| Sprint | Dòng | Sửa | Duyệt |
+|---|---|---|---|
+| SPR-24 | `faceless-explainer/SKILL.md:15`, `hyperframes-creative/SKILL.md:31` | trỏ `video-routing` (`storyboard-general.md`) thay skill storyboard đã gộp | DN6 = A, Cổng 1 30/11 |
+| SPR-26 | `hyperframes-creative/SKILL.md:24,54`, `music-to-video/SKILL.md:25` | trỏ `video-library` (tên, đường) thay tên cũ của skill thư viện | DN6 = A, Cổng 1 30/11 |
+| SPR-26 | `music-to-video/SKILL.md:21,23`, `music-to-video/references/lyric-workflow.md:29` | trỏ reference `lyric-video-effects.md`, `photo-ambient-effects.md` của `video-library` thay 2 skill hiệu ứng đã gộp | DN6 = A, Cổng 1 30/11 |
+| SPR-26 | `hyperframes/SKILL.md:3,42,47,48,55,59`, `motion-graphics/SKILL.md:27,28,36,38,42`, `general-video/SKILL.md:16,18`, `media-use/SKILL.md:33,38`, `hyperframes-animation/SKILL.md:21`, `music-to-video/references/lyric-workflow.md:22` | trỏ `video-library` (tên, đường) thay tên cũ của skill thư viện; câu tự nhận «cửa vào bắt buộc» của `hyperframes` giữ nguyên | DN6 mở rộng, Đức «Duyệt A» 01/12 |
+
 ## Khi nào kiểm
 
 Kiểm thủ công trước lần mở rộng kỹ thuật có liên quan, khi có release upstream ảnh hưởng vùng

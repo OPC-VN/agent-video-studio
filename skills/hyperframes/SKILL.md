@@ -1,6 +1,6 @@
 ---
 name: hyperframes
-description: Mandatory entry point for any request to make, create, edit, animate or render a video, animation or motion graphic with HyperFrames - promo, explainer, captioned clip, title card, overlay, slideshow, Remotion port or any HyperFrames HTML composition. Also use to inspect, diagnose, validate, preview, publish or batch-render an existing project. Reads project state first, captures intent, then routes to exactly one owning workflow skill and leaves. Not for editing real footage by transcript (use video-edit) and not for picking a news layout (use video-theme-library).
+description: Mandatory entry point for any request to make, create, edit, animate or render a video, animation or motion graphic with HyperFrames - promo, explainer, captioned clip, title card, overlay, slideshow, Remotion port or any HyperFrames HTML composition. Also use to inspect, diagnose, validate, preview, publish or batch-render an existing project. Reads project state first, captures intent, then routes to exactly one owning workflow skill and leaves. Not for editing real footage by transcript (use video-edit) and not for picking a news layout (use video-library).
 ---
 
 # HyperFrames — cửa vào duy nhất
@@ -39,24 +39,24 @@ Nó **không dựng video**. Nó làm ba việc rồi đứng sang một bên:
 | Không khớp cái nào, hoặc nhiều cảnh tự do | `general-video` |
 
 Bản tin hằng ngày của repo này **không** đi qua bảng trên: nó đã có template cố định, xem
-`video-theme-library` và `docs/NEWS_V2_DESIGN.md`.
+`video-library` và `docs/NEWS_V2_DESIGN.md`.
 
 ## Khi lập hoặc sửa phân cảnh
 
 Trước khi chọn chuyển động cho các beat mới, đọc
-[`video-theme-library`](../video-theme-library/SKILL.md) để chọn layout rồi tra
-[`Prompt Motion INDEX`](../video-theme-library/assets/prompt-motion/INDEX.md).
+[`video-library`](../video-library/SKILL.md) để chọn layout rồi tra
+[`Prompt Motion INDEX`](../video-library/assets/prompt-motion/INDEX.md).
 Áp dụng cả khi trạm đã có catalog layout riêng: thư viện motion bổ sung cách chuyển động,
 không thay catalog của trạm. Lọc theo việc cảnh cần làm và vùng hiển thị trước, rồi xếp hạng
 theo `ratio_fit` của khung cần giao; tỷ lệ ưu tiên là gợi ý, không phải bộ lọc loại bỏ mọi mẫu
 ngang khi dựng dọc. Chỉ mở file của các mã `PM-<slug>` phù hợp. Trong đề xuất phân cảnh, ghi mã, tên, link xem nguồn,
 mục đích, tỷ lệ và vùng màn hình; nếu không có mẫu khớp thì thiết kế mới và nói rõ lý do.
 Các entry là prompt chuyển thể và tài liệu tham chiếu, chưa phải template đã render. Tra thêm
-bản đồ nguồn của skill `video-theme-library` để tư vấn
+bản đồ nguồn của skill `video-library` để tư vấn
 component, prompt, asset và nguồn online theo quyền, runtime và bằng chứng; việc này bổ sung,
 không thay catalog layout, Prompt Motion hay registry. Sau đó chuyển đúng một workflow đã chọn.
 
-Workflow nhận việc dựng phải theo nghĩa vụ lưu/index của `video-theme-library`. Khi project có
+Workflow nhận việc dựng phải theo nghĩa vụ lưu/index của `video-library`. Khi project có
 trạm đã chọn và được cấp quyền ghi, chủ động lưu candidate tái dùng sạch cùng prompt, asset hoặc
 link tham khảo hữu ích. Ghi nguồn, quyền, trạng thái kiểm rồi tìm lại trong chỉ mục. Quyền nguồn chưa rõ:
 chỉ lưu metadata và link với `unknown`, không chép nội dung. Chỉ tra cứu thì không ghi; chưa có

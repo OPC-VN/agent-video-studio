@@ -76,21 +76,21 @@
           "upstream_path": "skills/general-video",
           "upstream_hash": "079d3479295e27b4",
           "upstream_files": 4,
-          "local_skill_sha256": "8528b6f854f724030f2406e145e22c8a1de12245cd663b577adccd821af1c1a9"
+          "local_skill_sha256": "84acb643d6a7f1b99bb9825444e963ca5870ab39a865990950c540814ca0a624"
         },
         "hyperframes": {
           "path": "skills/hyperframes",
           "upstream_path": "skills/hyperframes",
           "upstream_hash": "05525e9c53582e4b",
           "upstream_files": 26,
-          "local_skill_sha256": "4f187c930ad6fda6adce901d369d173b9c323c6135e8b464bb9c79909e709d97"
+          "local_skill_sha256": "5bc8830a38501a523390757887f484690fa6e5b918ebaa15df999d42f7afe834"
         },
         "hyperframes-animation": {
           "path": "skills/hyperframes-animation",
           "upstream_path": "skills/hyperframes-animation",
           "upstream_hash": "479c716293a26531",
           "upstream_files": 122,
-          "local_skill_sha256": "0b6ea55e30a33a32feffcbd9d17ab3ae81044372ce2b6a1c7b13c7b76f3aa8ca"
+          "local_skill_sha256": "eeed5e93170e13a5b47bbbff61c302ea519325a5b0b3933cc92cf757f30a46e3"
         },
         "hyperframes-audio": {
           "path": "skills/hyperframes-audio",
@@ -140,14 +140,14 @@
           "upstream_path": "skills/media-use",
           "upstream_hash": "8f21655cd07a62ea",
           "upstream_files": 158,
-          "local_skill_sha256": "3579722b2ce492a04129f27b4f7f33fde76d82fb310f01f46d6d9f430946234d"
+          "local_skill_sha256": "8c450aeaade678984a982b7024de701f01d07165208f0688e0fdcf74dee55ac7"
         },
         "motion-graphics": {
           "path": "skills/motion-graphics",
           "upstream_path": "skills/motion-graphics",
           "upstream_hash": "32641ae2b94c4a8f",
           "upstream_files": 23,
-          "local_skill_sha256": "03317c6ef734bc4fbebb08465910a0c5efe8547ae84e700620d3cb301bb182f8"
+          "local_skill_sha256": "bb91ad7d45e123150cc9dcd9da1d4b7610de67f925e5f136f7790ed55ba1efbc"
         },
         "music-to-video": {
           "path": "skills/music-to-video",
