@@ -174,8 +174,8 @@ harness đọc để định tuyến. Không file nhị phân nào của upstrea
 
 Skill **không** được chép vào trạm. Mỗi skill nằm phẳng một cấp ở `skills/<tên>/SKILL.md`, và host
 đọc qua manifest plugin (`.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` khai
-`"skills": "./skills/"`). Cài plugin là host thấy đủ 40 skill dưới tên `agent-video-studio:<tên>`;
-chưa cài thì bảo agent đọc `skills/video-routing/SKILL.md`. Repo không giữ bản chép skill thứ hai —
+`"skills": "./skills/"`). Cài plugin trong Claude Code là thấy đủ 40 skill dưới tên
+`agent-video-studio:<tên>` (Codex, Antigravity: chưa kiểm); chưa cài thì bảo agent đọc `skills/video-routing/SKILL.md`. Repo không giữ bản chép skill thứ hai —
 không `.claude/skills/`, không `.agents/skills/`. Trạm dựng bằng bản cũ còn bản chép cùng
 `skills-lock.json`: `init --station DIR --migrate` **gỡ** chúng — bản cũ được lưu vào nhật ký của
 lần init nên `init --undo` trả lại được.

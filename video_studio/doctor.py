@@ -447,6 +447,8 @@ def skills_check():
                       hint="sửa tay rồi chạy lại")
     src = (data.get("sources") or {}).get(SKILLS_SOURCE) or {}
     entries = src.get("skills") or {}
+    if not isinstance(entries, dict):           # sổ sửa tay ghi danh sách tên: vẫn đối chiếu được
+        entries = {n: {} for n in entries if isinstance(n, str)}
     listed = set(entries)
 
     def _present(name):

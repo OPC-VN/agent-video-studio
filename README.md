@@ -182,8 +182,9 @@ that is what a harness reads to route. No upstream binary (font, audio, image) a
 
 Skills are **not** copied into the station. Each skill lives one level deep at
 `skills/<name>/SKILL.md`, and hosts read them through the plugin manifest (`.claude-plugin/plugin.json`
-and `.codex-plugin/plugin.json` declare `"skills": "./skills/"`). Install the plugin and your host
-sees all 40 as `agent-video-studio:<name>`; before that, tell the agent to read
+and `.codex-plugin/plugin.json` declare `"skills": "./skills/"`). Install the plugin in Claude Code
+and it sees all 40 as `agent-video-studio:<name>` (Codex and Antigravity: not checked yet); before
+that, tell the agent to read
 `skills/video-routing/SKILL.md`. The repo keeps no second copy of a skill — no `.claude/skills/`, no
 `.agents/skills/`. A station set up by an older version still holds copies plus `skills-lock.json`:
 `init --station DIR --migrate` removes them, keeping the old copies in the run journal so

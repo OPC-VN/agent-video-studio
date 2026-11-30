@@ -83,14 +83,14 @@
           "upstream_path": "skills/hyperframes",
           "upstream_hash": "05525e9c53582e4b",
           "upstream_files": 26,
-          "local_skill_sha256": "be257c3dc35917d8a39f17fbb05bda3c97bf87f80787b8c1ef4c86e0bd8c3992"
+          "local_skill_sha256": "4f187c930ad6fda6adce901d369d173b9c323c6135e8b464bb9c79909e709d97"
         },
         "hyperframes-animation": {
           "path": "skills/hyperframes-animation",
           "upstream_path": "skills/hyperframes-animation",
           "upstream_hash": "479c716293a26531",
           "upstream_files": 122,
-          "local_skill_sha256": "b923090de01c195eed6a57116ba9560da289f7eadf7632e98529459a9939127c"
+          "local_skill_sha256": "0b6ea55e30a33a32feffcbd9d17ab3ae81044372ce2b6a1c7b13c7b76f3aa8ca"
         },
         "hyperframes-audio": {
           "path": "skills/hyperframes-audio",
@@ -115,7 +115,7 @@
           "upstream_path": "skills/hyperframes-creative",
           "upstream_hash": "0803c90800fda4ce",
           "upstream_files": 79,
-          "local_skill_sha256": "1294f3b25e060e7cdd814a2f4450a00e1ea60d447039bef8c13da4a337494ef2"
+          "local_skill_sha256": "8bea69016d9e18afd6596b23b7b273508b5b9027434e5c9f4e01aa2c34a7b401"
         },
         "hyperframes-keyframes": {
           "path": "skills/hyperframes-keyframes",
@@ -147,7 +147,7 @@
           "upstream_path": "skills/motion-graphics",
           "upstream_hash": "32641ae2b94c4a8f",
           "upstream_files": 23,
-          "local_skill_sha256": "f9081d335cb7c81df973e91a395ec075cdb918f8cfbcbe648ffb66ad4791b32c"
+          "local_skill_sha256": "03317c6ef734bc4fbebb08465910a0c5efe8547ae84e700620d3cb301bb182f8"
         },
         "music-to-video": {
           "path": "skills/music-to-video",

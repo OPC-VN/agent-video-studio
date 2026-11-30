@@ -50,6 +50,23 @@ def test_every_entry_path_is_flat():
     assert lech == {}, f"path trong upstream.json không phẳng: {lech}"
 
 
+def test_local_skill_hash_matches_the_file():
+    """`local_skill_sha256` ghi trong sổ phải là băm thật của `SKILL.md` đang có trên đĩa.
+
+    Sửa một skill distill mà quên cập nhật băm thì sổ nguồn nói sai, và lần đối chiếu upstream sau
+    so với một bản không còn tồn tại (review SPR-22 RF1).
+    """
+    import hashlib
+    lech = {}
+    for name, rec in _sok()["skills"].items():
+        if "local_skill_sha256" not in rec:
+            continue
+        real = hashlib.sha256((ROOT / rec["path"] / "SKILL.md").read_bytes()).hexdigest()
+        if real != rec["local_skill_sha256"]:
+            lech[name] = real
+    assert lech == {}, f"local_skill_sha256 lệch băm thật của SKILL.md: {lech}"
+
+
 def test_source_pins_an_exact_version_not_a_moving_ref():
     src = _sok()
     assert re.fullmatch(r"v\d+\.\d+\.\d+", src["ref"]), src["ref"]
@@ -199,6 +216,17 @@ def test_doctor_ignores_own_skill_linking_upstream(tmp_path, monkeypatch):
     assert f"{len(names)} skill distill" in c["detail"]
 
 
+def test_doctor_accepts_skills_written_as_a_name_list(tmp_path, monkeypatch):
+    """Sổ sửa tay ghi `skills` là danh sách tên thay vì đối tượng: `doctor` vẫn đối chiếu, không ném."""
+    from video_studio import doctor
+    real = json.loads(UPSTREAM.read_text(encoding="utf-8"))
+    names = sorted(real["sources"][SOURCE_KEY]["skills"])
+    real["sources"][SOURCE_KEY]["skills"] = names
+    _fake_repo(tmp_path, monkeypatch, real, names)
+    c = doctor.skills_check()
+    assert c["level"] == "ok" and f"{len(names)} skill distill" in c["detail"], c
+
+
 def test_doctor_survives_unreadable_skill(tmp_path, monkeypatch):
     """`SKILL.md` không đọc được (byte hỏng) thì `doctor` bỏ qua file đó, không ném lỗi (RF7)."""
     from video_studio import doctor
@@ -210,3 +238,10 @@ def test_doctor_survives_unreadable_skill(tmp_path, monkeypatch):
     (broken / "SKILL.md").write_bytes(b"\xff\xfe> **Ngu\xe1")
     c = doctor.skills_check()
     assert c["level"] == "ok", c
+    # Bỏ qua ĐÚNG file hỏng, không dừng cả lượt quét: skill distill chưa ghi sổ xếp sau nó vẫn bị bắt.
+    late = fake_repo / "skills" / "zz-unlisted"
+    late.mkdir()
+    (late / "SKILL.md").write_text("---\nname: zz-unlisted\n---\n\n> **Nguồn:** `heygen-com/hyperframes`\n",
+                                   encoding="utf-8")
+    c = doctor.skills_check()
+    assert c["level"] == "warn" and "chưa ghi nguồn ['zz-unlisted']" in c["detail"], c
