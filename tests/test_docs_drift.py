@@ -146,7 +146,7 @@ def test_guide_runs_the_sample_the_way_expected_md_does(rel):
 
 # Tài liệu người dùng và agent đọc để cài/dùng. CHANGELOG cố ý không nằm đây: nó kể lại hành vi
 # CŨ của từng bản, nên có quyền chép câu cũ.
-STALE_DOCS = ("README.md", "README.vi.md", "GUIDE.md", "GUIDE.vi.md", "START-HERE.md",
+STALE_DOCS = ("README.md", "README.vi.md", "GUIDE.md", "GUIDE.vi.md",
               "INSTALL.md", "docs/WORKSPACE.md", "skills/video-routing/SKILL.md",
               "skills/video-routing/references/cli-guide.md",
               "docs/index.html", "docs/install/index.html")

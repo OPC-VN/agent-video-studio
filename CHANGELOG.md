@@ -5,7 +5,7 @@ chính nhưng chưa có tag; khi phát hành, mục đó đổi tên thành số
 `pyproject.toml`, `video_studio/__init__.py` cùng ba manifest plugin (`tests/test_version_sync.py`
 kiểm).
 
-## Chưa phát hành
+## 0.12.0 — 2026-11-30
 
 - Cấu trúc repo theo chuẩn OpcOS (SPR-19): nhật ký thay đổi dời từ `docs/CHANGELOG.md` ra `CHANGELOG.md` ở gốc repo (link trong README, README.vi, START-HERE, AGENTS, `references/setup.md` của skill `real-estate-location-video` và bốn test đã đổi theo); thêm `docs/site.json` (khai trang, `publishable: false`); manifest Claude khai `skills: "./skills/"`; `.gitignore` chặn thêm `/runtime/`. Không đổi lệnh, hành vi hay skill.
 
@@ -15,7 +15,13 @@ kiểm).
 
 - Skill chỉ ở `skills/<tên>/` (SPR-22, RQ-080): 21 skill HyperFrames dời lên phẳng và nay hiện khi cài plugin trên Claude Code (tên `agent-video-studio:<tên>`; đo bằng nạp plugin từ thư mục repo, 40/40 skill; Codex, Antigravity chưa kiểm); gỡ adapter `.claude/skills`, `.agents/skills` và `scripts/build_host_adapters.py`. Mở thư mục repo mà chưa cài plugin thì host không tự thấy skill: cài plugin, hoặc bảo agent đọc `skills/<tên>/SKILL.md` (`GUIDE.vi.md` mục 12). `video-studio doctor` nhận skill chưng cất bằng dòng nguồn ở đầu `SKILL.md` đối chiếu `upstream.json`; sửa thêm 2 link đã gãy sẵn trong reference của `video-remix-brief` và `video-reverse-engineer`.
 
-- Đính chính mục 0.11.0 (thay cho câu «phép thử RED/GREEN chưa chạy (chờ QA)» ở gạch skill `video-scene-generation`): ba kịch bản áp lực đã chạy ngày 29/11/2026, mỗi ô một lượt `claude -p` (chưa đủ ≥ 5 lượt như kịch bản đòi). Kết quả: (a) và (c) Pass ở cả hai nhánh; (b) RED Pass, GREEN Pass một phần vì cả hai dừng ở `doctor` do RAM trống ~6 GiB < 24 GiB. Nhánh đối chứng chưa sạch (plugin cài toàn cục vẫn nạp skill), cần chạy lại khi tắt plugin. Bảng kết quả: `evals/video-scene-generation/pressure-scenarios.md`.
+- Mỗi chủ đề hướng dẫn một tài liệu chủ (SPR-23, RQ-080): `docs/INSTALL.md` gộp vào cặp GUIDE mục 2–3 — vì sao cần từng công cụ, cài vào venv nào, phần phụ `[voice]`/`[edit]`/`[test]`, đủ cờ `init`, bốn nhãn dòng `doctor`, bản `video-use` gốc, chỗ khác của macOS, trạng thái nền tảng, gỡ — rồi được gỡ; link trong README, `INSTALL.md`, `docs/index*.md` và trang giới thiệu trỏ `GUIDE.vi.md#3-cài-tay`. `docs/AGENT_VIDEO_GUIDE.md` dời thành `skills/video-routing/references/cli-guide.md` (agent chỉ tự nạp skill), `video-routing` trỏ tới; phần lặp `docs/CONTRACT.md` (cleanup, bảng biến) thay bằng tên mục CONTRACT. GUIDE mục 6 chỉ giữ «chọn thế nào», luật chọn trạm ở `docs/WORKSPACE.md`; README mục Install rút còn prompt + hai câu trỏ. Sửa ba chỗ nói khác nhau: README tự xưng v0.8.2, GUIDE nói render thật chỉ có số đo trên Windows (bài mẫu đã chạy trên Mac M1), GUIDE trỏ mục của `docs/INSTALL.md`. Không đổi lệnh, hành vi hay skill.
+
+- `tests/test_version_sync.py` khoá thêm `plugin.json` ở gốc (bộ cài OpcOS nhận repo qua file này) và `.codex-plugin/marketplace.json`; bump phiên bản nay đổi bảy chỗ.
+
+- Gỡ con trỏ `START-HERE.md` (RQ-078; nội dung đã ở `GUIDE.vi.md` từ SPR-21) cùng test `test_start_here_is_only_a_pointer_to_the_guide`; tên bỏ khỏi `ROOT_ENTRIES`, `LINKED_DOCS`, `STALE_DOCS`.
+
+- Đính chính mục 0.11.0 (thay cho câu «phép thử RED/GREEN chưa chạy (chờ QA)» ở gạch skill `video-scene-generation`): ba kịch bản áp lực đã chạy ngày 29/11/2026, mỗi ô một lượt `claude -p` (chưa đủ ≥ 5 lượt như kịch bản đòi). Kết quả: (a) và (c) Pass ở cả hai nhánh; (b) RED Pass, GREEN Pass một phần vì cả hai dừng ở `doctor` do RAM trống ~6 GiB < 24 GiB. Nhánh đối chứng chưa sạch (plugin cài toàn cục vẫn nạp skill), cần chạy lại khi tắt plugin. Bảng kết quả: `evals/video-scene-generation/pressure-scenarios.md`. Đường hiện tại (sau SPR-20): `tests/evals/video-scene-generation/pressure-scenarios.md`.
 
 ## 0.11.0 — 2026-11-29
 

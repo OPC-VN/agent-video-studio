@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Mỗi tên một dòng để diff cho thấy đúng mục nào đổi. Ngoại lệ chuẩn v4 (giữ vì CLI, CI hay
 # prompt cài dùng lúc chạy): INSTALL.md, samples/, templates/, upstream.json, GEMINI.md, NOTICE,
-# LICENSE-APACHE. hosts/ đã gộp vào GUIDE (SPR-21); START-HERE.md chỉ còn con trỏ một bản phát hành.
+# LICENSE-APACHE. hosts/ đã gộp vào GUIDE (SPR-21); con trỏ START-HERE.md gỡ ở 0.12.0 (SPR-23, RQ-078).
 ROOT_ENTRIES = {
     ".claude",
     ".claude-plugin",
@@ -41,7 +41,6 @@ ROOT_ENTRIES = {
     "NOTICE",
     "README.md",
     "README.vi.md",
-    "START-HERE.md",
     "docs",
     "locks",
     "opcos-runtime.json",

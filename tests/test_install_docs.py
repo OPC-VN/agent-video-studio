@@ -173,7 +173,7 @@ def test_doctor_labels_in_install_md_are_the_real_labels():
 # ── liên kết ───────────────────────────────────────────────────────────────────────────
 
 # Cặp GUIDE nằm ở cả USER_DOCS lẫn GUIDE_DOCS: giữ thứ tự, bỏ trùng để mỗi file một tham số.
-LINKED_DOCS = list(dict.fromkeys(USER_DOCS + GUIDE_DOCS + [".claude/CLAUDE.md", "GEMINI.md", "START-HERE.md"]))
+LINKED_DOCS = list(dict.fromkeys(USER_DOCS + GUIDE_DOCS + [".claude/CLAUDE.md", "GEMINI.md"]))
 
 
 def test_link_check_covers_guides_and_docs():
@@ -223,13 +223,6 @@ def test_host_files_only_point_to_agents_md(rel):
     """.claude/CLAUDE.md / GEMINI.md là con trỏ, không phải bản luật thứ hai để trôi."""
     text = read(rel)
     assert "AGENTS.md" in text and len(text.splitlines()) <= 6
-
-
-def test_start_here_is_only_a_pointer_to_the_guide():
-    """START-HERE.md đã gộp vào cặp GUIDE (SPR-21); còn con trỏ một bản phát hành. Bắt: nội dung
-    cài mọc lại ở đây rồi trôi khỏi GUIDE. Bản phát hành sau gỡ file này cùng test này."""
-    text = read("START-HERE.md")
-    assert "GUIDE.vi.md" in text and "GUIDE.md" in text and len(text.splitlines()) <= 6
 
 
 @pytest.mark.parametrize("rel", ["docs/index.md", "docs/index.vi.md"])
