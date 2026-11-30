@@ -58,10 +58,10 @@ def test_provenance_and_distribution_manifest():
 
 
 def test_routing_eval_cases_are_unrun_and_balanced():
-    data = json.loads((ROOT / "evals/line-art-motion/cases.json").read_text(encoding="utf-8"))
+    data = json.loads((ROOT / "tests/evals/line-art-motion/cases.json").read_text(encoding="utf-8"))
     assert data["status"] == "not_run"
     assert data["skill_name"] == "line-art-motion"
-    assert (ROOT / "evals/line-art-motion/rubric.md").is_file()
+    assert (ROOT / "tests/evals/line-art-motion/rubric.md").is_file()
     assert sum(c["should_trigger"] for c in data["cases"]) >= 3
     assert sum(not c["should_trigger"] for c in data["cases"]) >= 3
     assert len({c["id"] for c in data["cases"]}) == len(data["cases"])
@@ -79,7 +79,7 @@ def test_routing_description_and_negative_cases():
         assert name in description
     routing = (ROOT / "skills/video-routing/SKILL.md").read_text(encoding="utf-8")
     assert "line-art-motion" in routing
-    data = json.loads((ROOT / "evals/line-art-motion/cases.json").read_text(encoding="utf-8"))
+    data = json.loads((ROOT / "tests/evals/line-art-motion/cases.json").read_text(encoding="utf-8"))
     negatives = " ".join(c["prompt"].lower() for c in data["cases"] if not c["should_trigger"])
     for term in ("lời bài hát", "ảnh tĩnh", "thư viện"):
         assert term in negatives
