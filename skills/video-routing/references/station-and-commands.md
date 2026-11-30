@@ -44,3 +44,37 @@ Trạm là nơi chứa project, seed, skill cho agent, nháp, cache — **không
 | Đóng gói / nhập dữ liệu cá nhân | `video-studio export` · `import` | chưa có trong bản này |
 
 Lệnh "chưa có" trả mã `2` kèm lời báo — đừng thử lại, báo người dùng.
+
+## Bước 1 — chọn đúng tiền kiểm
+
+- Các lệnh cần HyperFrames hoặc trạm: chạy `video-studio doctor --json` trước. Mã `3` ⇒ đọc
+  `errors` + `hint`, hướng dẫn người dùng cài phần thiếu (Node ≥ 22, ffmpeg, trạm). Đừng tự cài
+  thay khi chưa được giao.
+- `cleanup` là luồng FFmpeg độc lập; không cần doctor, Node, HyperFrames hay trạm. Nó tự báo mã
+  `3` nếu thiếu ffmpeg/ffprobe.
+- `--offline` khi không được phép gọi mạng (không chạy `npx`/`npm`).
+- `--check-updates` chỉ **báo** bản HyperFrames mới; nâng bản là việc có chủ đích (render hồi quy
+  trước, đổi `HYPERFRAMES_VERSION` sau). Không bao giờ dùng `latest`.
+
+## Bước 4 — lời đọc (narration) bằng giọng clone
+
+Mọi video có giọng đọc cần lời viết cho **tai**, không chép văn viết. Trước khi soạn `narration`, `say`,
+`lead`, `intro`, `outro`, `narration_short` hay file `--text`, đọc skill `voice-routing` của repo
+`agent-voice-studio` (nguồn chuẩn duy nhất, đừng chép lại ở đây):
+
+- **Chuẩn hoá từ nước ngoài, số phiên bản, ngày giờ, tên miền** ngay trong lời đọc (`vietnamese-tts-script.md`).
+- **Sắc thái = marker trong lời, không phải đổi giọng.** Đa dạng đến từ `[ten-marker]` đặt ở đầu câu; giọng
+  giữ nguyên. Tên marker lấy từ profile (`voice-studio profiles list --json` cho số marker;
+  tên nằm trong `<profile>.profile.json` của thư mục giọng), **không tự đặt tên**. Phân bổ theo bố cục
+  video, kiểm danh sách ở mục "Phân bổ sắc thái theo bố cục video" của `vietnamese-tts-script.md`.
+- Marker chỉ đặt ở **trường chỉ để đọc** (`narration`, `say`, `intro`, `outro`, `narration_short`, nội dung
+  `narrate --text/--file`). Trường vừa đọc vừa hiện lên màn hình hay web (`summary`/`tldr` của bản tin
+  ngày) thì KHÔNG đặt marker. Engine dựng bản tin gỡ marker khỏi phụ đề và gạch đầu dòng, nhưng đó là
+  lưới an toàn, không phải lý do để viết marker vào chữ hiển thị.
+- Profile không có marker thì viết lời không marker; marker lạ bị gỡ, không bao giờ được đọc to.
+
+## Biến môi trường
+
+`VIDEO_STATION` (gốc trạm; tên cũ `VIDEO_ROOT`) · `HYPERFRAMES_VERSION` (bản cụ thể x.y.z) ·
+`HYPERFRAMES_WORKDIR` · `NODE_DIR` · `FFMPEG_DIR` · `VIDEO_FONT` · `CHROME_BIN` ·
+`VOICE_STATION` (trạm giọng cho lồng tiếng).
