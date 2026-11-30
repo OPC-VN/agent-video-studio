@@ -16,6 +16,7 @@ Bốn thứ được canh ở đây, vì cả bốn đều hỏng **im lặng** 
 """
 import json
 import re
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -208,15 +209,58 @@ def test_merged_skills_gone():
     assert len({old for old, _, _ in merged}) == len(merged), "hai file đích ghi cùng một skill cũ"
 
 
-def _scan_files():
+def _tracked(root: Path):
+    """Tập đường tương đối (dạng `/`) Git đang theo dõi dưới `root`; `None` khi không phải repo Git.
+
+    SC4 nói về nội dung repo, nên file bị `.gitignore` bỏ qua (nháp `docs/plans/`, `.tmp/` …, chỉ có ở
+    checkout chính) không được làm đỏ test. Bản xuất `git archive` không có `.git` → `None`, lúc đó mọi
+    file trên đĩa đều là file của repo.
+    """
+    def git(*args):
+        return subprocess.run(["git", "-C", str(root), *args], capture_output=True, check=True,
+                              timeout=60).stdout
+
+    try:
+        top = git("rev-parse", "--show-toplevel").decode("utf-8", "surrogateescape").strip()
+        if Path(top).resolve() != root.resolve():
+            return None  # `root` nằm trong repo khác (vd. bản xuất giải nén dưới một checkout): coi như không có Git
+        out = git("ls-files", "-z", "--cached")
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return {p for p in out.decode("utf-8", "surrogateescape").split("\0") if p}
+
+
+def _scan_files(root: Path = ROOT):
+    tracked = _tracked(root)
+
+    def keep(p: Path) -> bool:
+        return tracked is None or p.relative_to(root).as_posix() in tracked
+
     for rel in SCAN_ROOT_FILES:
-        if (ROOT / rel).is_file():
-            yield ROOT / rel
+        if (root / rel).is_file() and keep(root / rel):
+            yield root / rel
     for d in SCAN_DIRS:
-        for p in (ROOT / d).rglob("*"):
+        for p in (root / d).rglob("*"):
             if p.is_file() and p.suffix.lower() in TEXT_SUFFIXES and "__pycache__" not in p.parts \
-                    and "node_modules" not in p.parts:
+                    and "node_modules" not in p.parts and keep(p):
                 yield p
+
+
+def _bare_hits(olds, root: Path = ROOT):
+    """`["đường:dòng"]` có tên trần của skill cũ `olds`, bỏ qua dòng «Gộp từ» và chính file test này."""
+    pat = re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, olds)) + r")(?![\w-])")
+    hits = []
+    for path in _scan_files(root):
+        if path.resolve() == Path(__file__).resolve():
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (UnicodeDecodeError, OSError):
+            continue
+        for no, line in enumerate(text.splitlines(), 1):
+            if pat.search(line) and not MERGED_LINE.match(line):
+                hits.append(f"{path.relative_to(root).as_posix()}:{no}")
+    return hits
 
 
 def test_merged_names_have_no_bare_mentions():
@@ -226,16 +270,26 @@ def test_merged_names_have_no_bare_mentions():
     olds = [old for old, _, _ in merged]
     if not olds:
         return
-    pat = re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, olds)) + r")(?![\w-])")
-    hits = []
-    for path in _scan_files():
-        if path.resolve() == Path(__file__).resolve():
-            continue
-        try:
-            text = path.read_text(encoding="utf-8")
-        except (UnicodeDecodeError, OSError):
-            continue
-        for no, line in enumerate(text.splitlines(), 1):
-            if pat.search(line) and not MERGED_LINE.match(line):
-                hits.append(f"{path.relative_to(ROOT).as_posix()}:{no}")
+    hits = _bare_hits(olds)
     assert hits == [], f"còn tên trần của skill đã gộp: {hits[:40]}"
+
+
+def test_bare_mention_scan_skips_gitignored_files(tmp_path):
+    """Hồi quy SPR-25 TK0: file bị `.gitignore` (nháp `docs/plans/` chỉ có ở checkout chính) không làm đỏ
+    SC4; file Git theo dõi thì vẫn bị bắt (đối chứng dương)."""
+    def git(*args):
+        subprocess.run(["git", "-C", str(tmp_path), *args], check=True, capture_output=True, timeout=60)
+
+    try:
+        git("init", "-q")
+    except (OSError, subprocess.SubprocessError):
+        pytest.skip("không chạy được git")
+    (tmp_path / ".gitignore").write_text("docs/plans/\n", encoding="utf-8")
+    (tmp_path / "docs" / "plans").mkdir(parents=True)
+    (tmp_path / "docs" / "plans" / "PLAN.md").write_text("dùng old-merged-skill ở đây\n", encoding="utf-8")
+    (tmp_path / "docs" / "guide.md").write_text("không có tên cũ\n", encoding="utf-8")
+    git("add", ".gitignore", "docs/guide.md")
+    assert _bare_hits(["old-merged-skill"], tmp_path) == []
+    (tmp_path / "docs" / "tracked.md").write_text("vẫn trỏ old-merged-skill\n", encoding="utf-8")
+    git("add", "docs/tracked.md")
+    assert _bare_hits(["old-merged-skill"], tmp_path) == ["docs/tracked.md:1"]
