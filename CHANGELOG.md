@@ -2,7 +2,7 @@
 
 Mỗi bản phát hành một mục, mới nhất ở trên. Mục **Chưa phát hành** gom những gì đã vào nhánh
 chính nhưng chưa có tag; khi phát hành, mục đó đổi tên thành số phiên bản, và số đó phải khớp
-`pyproject.toml`, `video_studio/__init__.py` cùng ba manifest plugin (`tests/test_version_sync.py`
+`pyproject.toml`, `video_studio/__init__.py` cùng `plugin.json` gốc, hai manifest plugin và hai `marketplace.json` (`tests/test_version_sync.py`
 kiểm).
 
 ## 0.12.0 — 2026-11-30
