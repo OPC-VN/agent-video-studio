@@ -55,7 +55,7 @@ Toàn bộ video được phân tích theo một timeline, không cắt theo c�
 
 Ngoài ra xuất `packaging/overlays.ass` (có màu, viền, vị trí, hoạt ảnh bật lên; có thể nén trực tiếp bằng `ffmpeg -vf ass=`, nhưng phải đổi font sang font của video gốc) và `packaging/timeline.json`.
 
-Font là gì, sticker có nội dung gì, phép đo điểm ảnh không xác định được; cần VLM hoặc agent xem ảnh để bổ sung. Trong các cảnh 3D, hoạt hình, có bố cục, vật thể vốn đã xuất hiện đột ngột, nên trên các cảnh này chỉ tính sticker vắt qua điểm cắt hoặc lặp vòng; các mục còn lại ghi là "nội dung hình" và xem lại bằng hình nếu cần. Kết quả đánh giá xem [eval/RESULTS.md](../eval/RESULTS.md).
+Font là gì, sticker có nội dung gì, phép đo điểm ảnh không xác định được; cần VLM hoặc agent xem ảnh để bổ sung. Trong các cảnh 3D, hoạt hình, có bố cục, vật thể vốn đã xuất hiện đột ngột, nên trên các cảnh này chỉ tính sticker vắt qua điểm cắt hoặc lặp vòng; các mục còn lại ghi là "nội dung hình" và xem lại bằng hình nếu cần. Kết quả đánh giá xem [eval/RESULTS.md](eval-results.md).
 
 ## Âm thanh
 

@@ -75,8 +75,8 @@ Nominatim/Overpass ngày 19/11 bị chặn hoặc quá tải → nhờ người 
 | Phân tích mẫu | `video-studio reference tiles/frames/transcribe` | bằng chứng = `frames.json`, `tiles.json`, transcript |
 | Tra hiệu ứng thay thế | `python scripts/motion_find.py --role transition --ratio 9:16 --q "zoom"` | thư viện Prompt Motion (mã `PM-…`, đọc file mã, không đọc `index.json`) |
 | Tra hợp nhất + quyền | `python -m video_studio.effect_library --q "<từ khoá>" --ratio 9:16` | metadata + quyền + mức kiểm |
-| Luật chuyển động nguyên tử | `skills/hyperframes/hyperframes-animation` | ghép 2–4 luật: camera lướt, chữ hiện theo dòng, stagger, vẽ nét |
-| Hợp đồng composition | `skills/hyperframes/hyperframes-core` | timeline paused, `data-*`, không `repeat:-1`, không `Math.random` |
+| Luật chuyển động nguyên tử | `skills/hyperframes-animation` | ghép 2–4 luật: camera lướt, chữ hiện theo dòng, stagger, vẽ nét |
+| Hợp đồng composition | `skills/hyperframes-core` | timeline paused, `data-*`, không `repeat:-1`, không `Math.random` |
 | Âm thanh/nhạc nền | `hyperframes-audio`, `media-use` | thêm `<audio id=…>`; nhạc phải có quyền |
 | Giọng đọc | `video-studio narrate`, skill `voice-routing` (repo giọng) | ghim profile, không `--instruct` |
 | Lưu pattern dùng lại | `video-theme-library` | thẻ liên kết + provenance, chỉ khi được giao ghi trạm |

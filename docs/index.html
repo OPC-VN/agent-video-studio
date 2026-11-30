@@ -616,11 +616,10 @@
         với cây trên đĩa — sai lệch là báo đỏ, không phải im lặng.</p>
     </div>
 
-    <p class="prose reveal">Skill <b>không</b> được chép vào trạm. Gốc repo có một adapter nhỏ cho
-      mỗi skill ở <code class="inline">.claude/skills</code> (Claude Code) và
-      <code class="inline">.agents/skills</code> (Codex, Antigravity), trỏ agent về bản gốc trong
-      <code class="inline">skills/</code> — mở thư mục repo là thấy đủ 40 skill, <code>git pull</code>
-      là có bản mới. Trạm dựng bằng bản cũ còn bản chép thì <code class="inline">init --migrate</code>
+    <p class="prose reveal">Skill <b>không</b> được chép vào trạm. Mỗi skill nằm phẳng ở
+      <code class="inline">skills/&lt;tên&gt;/</code>, host đọc qua manifest plugin — cài plugin trong
+      Claude Code là thấy đủ 40 skill dưới tên <code class="inline">agent-video-studio:&lt;tên&gt;</code>
+      (Codex, Antigravity chưa kiểm); repo không giữ bản chép skill thứ hai. Trạm dựng bằng bản cũ còn bản chép thì <code class="inline">init --migrate</code>
       gỡ chúng — bản cũ được lưu vào nhật ký, nên <code class="inline">init --undo</code> trả lại được.</p>
   </div>
 </section>

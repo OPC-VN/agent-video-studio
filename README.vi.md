@@ -166,19 +166,19 @@ preset candidate, chưa phải thư viện template GSAP hoàn chỉnh.
 `skills/` có **40 skill**: mười chín skill của chính repo này (`video-routing`, `video-edit`, `avatar-create`,
 `video-cleanup`, `video-theme-library`, `video-reference-analysis`,
 `video-remix-brief`, `lyric-video-effects`, `photo-ambient-effects`, `video-storyboard-design`, `vlog-design`, `line-art-motion`, `land-plot-map-video`, `video-reverse-engineer`, `real-estate-location-video`, `short-map-bds`, `video-long-to-shorts`, `video-scene-generation`, [`infographic-production`](skills/infographic-production/SKILL.md)) và **21 skill chưng cất từ bộ skill hiện hành của HyperFrames**
-(`skills/hyperframes/`). Bộ 21 này là bản **đã dịch sang tiếng Việt, rút gọn và biên tập lại** từ
+(phẳng ở `skills/<tên>/`, nguồn ghi ở `upstream.json`). Bộ 21 này là bản **đã dịch sang tiếng Việt, rút gọn và biên tập lại** từ
 `skills/<tên>/SKILL.md` của upstream tại một tag cụ thể — frontmatter giữ tiếng Anh vì đó là thứ
 harness đọc để định tuyến. Không file nhị phân nào của upstream (font, nhạc, ảnh) được chép vào
 đây, và thư mục `references/` của upstream cũng không. Bản nguồn đã ghim của từng skill nằm ở
 [`upstream.json`](upstream.json); `video-studio doctor` đối chiếu sổ đó với cây trên đĩa.
 
-Skill **không** được chép vào trạm. Gốc repo có một adapter nhỏ cho mỗi skill ở `.claude/skills/`
-(Claude Code) và `.agents/skills/` (Codex, Antigravity): adapter chỉ mang `name` + `description`
-của skill và trỏ agent về bản gốc trong `skills/`. Mở thư mục repo trong host là thấy đủ 40 skill;
-`git pull` là có nội dung skill mới. Thêm, xoá hay đổi mô tả skill thì chạy
-`python scripts/build_host_adapters.py`; `tests/test_host_adapters.py` đỏ khi adapter lệch nguồn.
-Trạm dựng bằng bản cũ còn bản chép cùng `skills-lock.json`: `init --station DIR --migrate` **gỡ**
-chúng — bản cũ được lưu vào nhật ký của lần init nên `init --undo` trả lại được.
+Skill **không** được chép vào trạm. Mỗi skill nằm phẳng một cấp ở `skills/<tên>/SKILL.md`, và host
+đọc qua manifest plugin (`.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` khai
+`"skills": "./skills/"`). Cài plugin trong Claude Code là thấy đủ 40 skill dưới tên
+`agent-video-studio:<tên>` (Codex, Antigravity: chưa kiểm); chưa cài thì bảo agent đọc `skills/video-routing/SKILL.md`. Repo không giữ bản chép skill thứ hai —
+không `.claude/skills/`, không `.agents/skills/`. Trạm dựng bằng bản cũ còn bản chép cùng
+`skills-lock.json`: `init --station DIR --migrate` **gỡ** chúng — bản cũ được lưu vào nhật ký của
+lần init nên `init --undo` trả lại được.
 
 ## Quy tắc
 

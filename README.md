@@ -174,20 +174,21 @@ single candidate preset; it is not a complete GSAP template library.
 `skills/` holds **40 skills**: nineteen written for this repo (`video-routing`, `video-edit`, `avatar-create`,
 `video-cleanup`, `video-theme-library`, `video-reference-analysis`,
 `video-remix-brief`, `lyric-video-effects`, `photo-ambient-effects`, `video-storyboard-design`, `vlog-design`, `line-art-motion`, `land-plot-map-video`, `video-reverse-engineer`, `real-estate-location-video`, `short-map-bds`, `video-long-to-shorts`, `video-scene-generation`, [`infographic-production`](skills/infographic-production/SKILL.md)) and **21 distilled from the current HyperFrames skill set**
-(`skills/hyperframes/`). Those 21 are translated into Vietnamese, condensed and edited from the
+(flat `skills/<name>/`, sources in `upstream.json`). Those 21 are translated into Vietnamese, condensed and edited from the
 upstream `skills/<name>/SKILL.md` at one pinned tag; the frontmatter stays in English because
 that is what a harness reads to route. No upstream binary (font, audio, image) and no upstream
 `references/` tree was copied. The pinned source of each skill lives in
 [`upstream.json`](upstream.json), and `video-studio doctor` checks that ledger against the tree.
 
-Skills are **not** copied into the station. The repo root carries one small adapter per skill in
-`.claude/skills/` (Claude Code) and `.agents/skills/` (Codex, Antigravity): it holds only the
-skill's `name` and `description` and points the agent at the original under `skills/`. Open the
-repository folder in your host and it sees all 40; `git pull` is enough to get new skill content.
-After adding, removing or re-describing a skill, run `python scripts/build_host_adapters.py`;
-`tests/test_host_adapters.py` fails when an adapter drifts from its source. A station set up by
-an older version still holds copies plus `skills-lock.json`: `init --station DIR --migrate`
-removes them, keeping the old copies in the run journal so `init --undo` puts them back.
+Skills are **not** copied into the station. Each skill lives one level deep at
+`skills/<name>/SKILL.md`, and hosts read them through the plugin manifest (`.claude-plugin/plugin.json`
+and `.codex-plugin/plugin.json` declare `"skills": "./skills/"`). Install the plugin in Claude Code
+and it sees all 40 as `agent-video-studio:<name>` (Codex and Antigravity: not checked yet); before
+that, tell the agent to read
+`skills/video-routing/SKILL.md`. The repo keeps no second copy of a skill — no `.claude/skills/`, no
+`.agents/skills/`. A station set up by an older version still holds copies plus `skills-lock.json`:
+`init --station DIR --migrate` removes them, keeping the old copies in the run journal so
+`init --undo` puts them back.
 
 ## Rules
 

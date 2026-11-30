@@ -52,7 +52,7 @@ Cả hai đường đều kết thúc ở bước 1 dưới đây: một gói m�
 | Mẫu sai đã biết | không xoá; ghi «(bỏ — lý do)» | trạng thái `bỏ` |
 
 - **Cổng người:** trước khi ghi, trình danh sách mã mới + mẫu đổi độ tin + mâu thuẫn; chỉ gộp khi người dùng gật.
-- Sửa thư viện là sửa repo `agent-video-studio`: theo quy ước của repo (chạy test, cập nhật adapter nếu đổi mô tả skill).
+- Sửa thư viện là sửa repo `agent-video-studio`: theo quy ước của repo (chạy test; skill chỉ ở `skills/<tên>/`, không có adapter để cập nhật).
 
 ## Bước 5 — Cập nhật số và kiểm máy
 

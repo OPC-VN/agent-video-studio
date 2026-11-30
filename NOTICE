@@ -19,7 +19,7 @@ Phần CHƯNG CẤT từ nguồn ngoài (mã và tài liệu viết lại, khôn
 
 - HyperFrames — bộ skill (heygen-com/hyperframes) — **Apache-2.0**, Copyright 2026 HeyGen, Inc.
   Toàn văn giấy phép: `LICENSE-APACHE` trong repo này (chép đúng file `LICENSE` ở tag `v0.8.51`).
-  21 thư mục dưới `skills/hyperframes/` là bản **đã dịch sang tiếng Việt, rút gọn và biên tập lại**
+  21 thư mục `skills/<tên>/` ghi trong `upstream.json` là bản **đã dịch sang tiếng Việt, rút gọn và biên tập lại**
   từ `skills/<tên>/SKILL.md` của upstream tại tag **v0.8.51** — đúng nghĩa vụ ghi chú "đã sửa" của
   Apache-2.0 §4(b), và mỗi file nêu rõ điều đó ngay đầu thân bài kèm hash manifest của bản gốc.
   Thư mục `references/` của upstream **không** được chép; **không** file nhị phân nào của upstream
@@ -29,7 +29,7 @@ Phần CHƯNG CẤT từ nguồn ngoài (mã và tài liệu viết lại, khôn
 - vtake-skills (https://github.com/notedit/vtake-skills) — **MIT**, Copyright (c) 2026 leeoxiang.
   Hệ thống thiết kế card của skill `talking-head-recut` ở upstream HyperFrames phỏng theo dự án
   này; upstream bắt buộc giữ ghi công, nên mục này tồn tại. Bản distill trong repo này
-  (`skills/hyperframes/talking-head-recut/SKILL.md`) là bản viết lại bằng tiếng Việt, không chứa
+  (`skills/talking-head-recut/SKILL.md`) là bản viết lại bằng tiếng Việt, không chứa
   tài sản thiết kế nào của hai dự án đó.
   Giấy phép đầy đủ: https://github.com/notedit/vtake-skills/blob/main/LICENSE
 

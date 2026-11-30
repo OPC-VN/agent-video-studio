@@ -166,7 +166,7 @@ def test_scanner_sees_the_repo():
     """Cổng phải thật sự quét được file — danh sách rỗng là xanh giả."""
     seen = {rel for rel, _ in repo_files()}
     for must in ("README.md", "video_studio/station.py", "pyproject.toml",
-                 "templates/workspace/README.md", "skills/hyperframes/hyperframes/SKILL.md"):
+                 "templates/workspace/README.md", "skills/hyperframes/SKILL.md"):
         assert must in seen, f"cổng không nhìn thấy {must}"
 
 

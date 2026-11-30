@@ -22,7 +22,6 @@ ROOT = Path(__file__).resolve().parent.parent
 # prompt cài dùng lúc chạy): INSTALL.md, samples/, templates/, upstream.json, GEMINI.md, NOTICE,
 # LICENSE-APACHE. hosts/ đã gộp vào GUIDE (SPR-21); START-HERE.md chỉ còn con trỏ một bản phát hành.
 ROOT_ENTRIES = {
-    ".agents",
     ".claude",
     ".claude-plugin",
     ".codex-plugin",

@@ -235,20 +235,20 @@ command tool. The easiest route: paste the prompt from section 1 (the original l
 ### How a host finds the skills
 
 The single source of the 40 skills is [`skills/`](skills/) in the repo; there is **no** copy in the
-station. There are three routes, each checked to a different degree — stated plainly so you do not
-assume a route nobody has tried already works:
+station. Each skill sits one level deep at `skills/<name>/SKILL.md`. There are two routes, each
+checked to a different degree — stated plainly so you do not assume a route nobody has tried
+already works:
 
 | Route | How | Status |
 |---|---|---|
-| Adapters at the repo root | Open the **repo folder** in the host. `.claude/skills/<name>/SKILL.md` (Claude Code) and `.agents/skills/<name>/SKILL.md` (Codex, Antigravity) carry only `name` + `description` and point the agent back to the real skill in `skills/` | Same pattern as the sibling data repo; a load on each real host has not been recorded for this repo yet |
-| Read straight from the repo | Tell the agent: "read `skills/video-routing/SKILL.md` and follow it" | Works in any host that can read files — the fallback when a host does not pick up the adapters |
-| Plugin manifest | `.claude-plugin/` and `.codex-plugin/` at the repo root | **Not checked** on a real host |
+| **Install the plugin** (main route) | The manifests `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json` declare `"skills": "./skills/"`. Claude Code: `claude plugin marketplace add <repo folder>`, then `claude plugin install agent-video-studio@agent-video-studio`. Skills show up as `agent-video-studio:<name>` | Claude Code: loading the plugin from the repo folder shows every skill as `agent-video-studio:<name>`. Codex and Antigravity (through the OpcOS installer): **not checked** on a real install |
+| Read straight from the repo (fallback) | Tell the agent: "read `skills/video-routing/SKILL.md` and follow it" | Works in any host that can read files — use it before the plugin is installed |
 
-`python scripts/build_host_adapters.py` generates the adapters from `skills/`; `--check` reports
-drift and `tests/test_host_adapters.py` goes red if you forget to regenerate. After `git pull`,
-reopen the host so it reads the new skill text. A station built by a release before 0.2.0 still
-holds old copies: `video-studio init --station <station> --migrate` removes them (with a log;
-`--undo` restores them).
+The repo has no `.claude/skills/` or `.agents/skills/`: opening the repo folder **without the
+plugin installed** does not make the host see the skills — install the plugin or use the fallback.
+After `git pull`, reinstall or update the plugin and reopen the host so it reads the new skill text.
+A station built by a release before 0.2.0 still holds old copies: `video-studio init --station
+<station> --migrate` removes them (with a log; `--undo` restores them).
 
 ### No host configuration is changed
 
@@ -269,10 +269,8 @@ through the line `@../AGENTS.md` (the path is relative to the file holding the `
 code/data boundary and the video rules live there. Open the **repo folder** as the working folder.
 
 **Skills:** the sure way is to tell Claude "read `skills/video-routing/SKILL.md` and follow it" —
-the routing skill points to the others. With the repo folder open, Claude Code also sees the
-`.claude/skills/` adapters at the repo root, each pointing to its real skill
-([how it works](#how-a-host-finds-the-skills)). The `.claude-plugin/` manifest is in the repo but
-not checked on a real Claude Code.
+the routing skill points to the others. With the plugin installed, Claude Code sees every skill
+as `agent-video-studio:<name>` ([how it works](#how-a-host-finds-the-skills)).
 
 **Check after installing:** have Claude run `video-studio doctor` and copy every line. `render`
 stays `NOT_CHECKED` until you build the [`samples/news-mini`](samples/news-mini/EXPECTED.md) sample.
@@ -295,9 +293,8 @@ the exact command to the user to run in an ordinary terminal and paste the resul
 default station `workspaces/` is inside the repo, so no outside writes are needed.
 
 **Skills:** the sure way is to tell Codex "read `skills/video-routing/SKILL.md` and follow it".
-With the repo folder open, Codex also sees the `.agents/skills/` adapters at the repo root, each
-pointing to its real skill ([how it works](#how-a-host-finds-the-skills)). The `.codex-plugin/`
-manifest is in the repo but not checked on a real Codex.
+The `.codex-plugin/` manifest is in the repo but not checked on a real Codex
+([how it works](#how-a-host-finds-the-skills)).
 
 **Check after installing:** `video-studio doctor`, copy every line; the
 [`samples/news-mini`](samples/news-mini/EXPECTED.md) sample if the machine has the render tools.
@@ -314,8 +311,8 @@ Antigravity reads [`GEMINI.md`](GEMINI.md), which points to [`AGENTS.md`](AGENTS
 **repo folder** as the workspace.
 
 **Skills:** the sure way is to tell the agent "read `skills/video-routing/SKILL.md` and follow it".
-With the repo folder open, the `.agents/skills/` adapters at the repo root point to each real skill
-([how it works](#how-a-host-finds-the-skills)).
+The OpcOS installer carries the plugin's skills over to Antigravity; this route is not checked on a
+real Antigravity ([how it works](#how-a-host-finds-the-skills)).
 
 **Check after installing:** `video-studio doctor`, copy every line; the
 [`samples/news-mini`](samples/news-mini/EXPECTED.md) sample if the machine has the render tools.

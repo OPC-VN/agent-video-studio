@@ -67,7 +67,7 @@ Trên máy có `OPCOS_WORKSPACES`, `--mode embedded --yes` chọn trạm trong r
 
 ## Bước 3 — chọn đúng việc
 
-- **Lyric video từ một bản nhạc**: workflow sở hữu là `hyperframes/music-to-video`;
+- **Lyric video từ một bản nhạc**: workflow sở hữu là `music-to-video`;
   khi cần chữ theo nhạc đọc thêm skill `lyric-video-effects`.
   Khi cần ảnh tĩnh có sao, đom đóm hoặc tia nắng, đọc thêm
   skill `photo-ambient-effects`. Hai skill bổ trợ không thay workflow chính.

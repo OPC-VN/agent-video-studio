@@ -269,8 +269,8 @@ trong `studio.local.json` thì chạy lại `init` giữ nguyên lựa chọn đ
 nghị đổi tên thành `workspaces`; `init` mới không bao giờ tạo thư mục số ít. Có cả hai thì
 `workspaces` thắng.
 
-`init` không chép skill vào trạm: host đọc skill từ repo qua adapter `.claude/skills` /
-`.agents/skills` ở gốc repo, nên mở **thư mục repo** là đủ ([GUIDE.vi.md mục 12](GUIDE.vi.md#host-thấy-skill-bằng-cách-nào)).
+`init` không chép skill vào trạm: host đọc skill từ `skills/` của repo qua plugin (cài plugin, hoặc
+bảo agent đọc `skills/video-routing/SKILL.md`) ([GUIDE.vi.md mục 12](GUIDE.vi.md#host-thấy-skill-bằng-cách-nào)).
 
 Gọi lệnh qua `.venv` như mục 5 (`.\.venv\Scripts\video-studio` hoặc `.venv/bin/video-studio`).
 `init` không bao giờ đoán thay: thiếu lựa chọn khi không có người trả lời thì nó in bảng hai lựa

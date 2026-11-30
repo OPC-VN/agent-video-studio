@@ -144,7 +144,7 @@ def test_migrate_moves_projects_and_leaves_others_byte_identical(tmp_path, monke
     for top in OTHER_DIRS + ("AGENT_VIDEO_GUIDE.md", "preview.ps1"):
         assert sub(after, top) == sub(before, top), top
     # skill đã chép vào trạm (trùng tên repo, hoặc có trong skills-lock.json) bị GỠ khi --migrate;
-    # host đọc skill từ repo qua adapter, trạm không giữ bản chép nào
+    # host đọc skill từ repo qua manifest plugin, trạm không giữ bản chép nào
     for tool in (".claude", ".agents"):
         for name in ("legacy-skill", "video-routing"):
             assert sub(before, os.path.join(tool, "skills", name)), "cây thử phải có skill cũ"

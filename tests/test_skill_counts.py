@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import pytest
@@ -13,9 +14,12 @@ def make_tree(root):
         path.parent.mkdir(parents=True)
         path.write_text("skill", encoding="utf-8")
     for name in ["up-1", "up-2"]:
-        path = root / "skills" / "hyperframes" / name / "SKILL.md"
+        path = root / "skills" / name / "SKILL.md"
         path.parent.mkdir(parents=True)
         path.write_text("skill", encoding="utf-8")
+    # Skill chưng cất nằm phẳng cạnh skill tự viết; nhận ra bằng danh sách trong upstream.json.
+    (root / "upstream.json").write_text(json.dumps({"sources": {"hyperframes-skills": {"skills": {
+        "up-1": {"path": "skills/up-1"}, "up-2": {"path": "skills/up-2"}}}}}), encoding="utf-8")
     (root / "skills" / "not-a-skill").mkdir()
     names = " ".join(f"own-{i}" for i in range(9))
     files = {
@@ -36,7 +40,9 @@ def test_count_matches_tree(tmp_path):
     make_tree(tmp_path)
     assert counts.count_skills(tmp_path) == (9, 2, 11)
     paths = list((ROOT / "skills").rglob("SKILL.md"))
-    upstream = sum("hyperframes" == path.relative_to(ROOT / "skills").parts[0] for path in paths)
+    listed = json.loads((ROOT / "upstream.json").read_text(encoding="utf-8"))["sources"]["hyperframes-skills"]["skills"]
+    upstream = sum(path.parent.name in listed for path in paths)
+    assert upstream == len(listed) == 21
     assert counts.count_skills(ROOT) == (len(paths) - upstream, upstream, len(paths))
 
 
