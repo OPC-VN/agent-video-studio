@@ -25,6 +25,17 @@ kiểm).
 
   `library-merge.md` sửa cho hết mâu thuẫn: gói mẫu học từ video gộp vào **catalog của trạm** `<trạm>/library/<tên>/`; `pattern-index.md` và thư viện trong repo chỉ được đọc để đối chiếu mã, đưa mẫu vào repo phải qua cổng quyền, kiểm danh tính và người dùng duyệt. Bộ eval `tests/evals/video-reverse-engineer/` → `tests/evals/video-mimic/`. Lưới test: `test_merged_names_have_no_bare_mentions` chỉ dò file Git theo dõi (file bị `.gitignore` ở checkout chính không làm đỏ), thêm `test_renamed_skill_in_place`, `test_mimic_description`, `test_mimic_methods`. Không sửa skill HyperFrames nào.
 
+- Bố cục skill RQ-081, bước 3 (SPR-26): skill chính **`video-library`** — thư viện thành phần nhỏ (layout, thẻ motion, hiệu ứng, preset chữ, nét mực, lớp phủ ảnh) để tìm trước khi tự sáng tác. Mô tả mới «Find a video style, effect or asset: …», có câu loại trừ trỏ `video-routing`, `video-mimic`; bảng tình huống tìm kiếm (cần tìm gì → mở đâu → lệnh/bộ lọc), bảng skill engine và máy tạo nội dung được gọi sau khi chọn, bảng reference «Khi nào đọc»; thân `SKILL.md` 11.576 B xuống 6.917 B. Chữ chi tiết cũ chép sang `references/search-cli.md`, `topstory-image-right.md`, `library-upkeep.md` (mới); thêm `references/library-map.md` (loại thành phần × chỗ × lệnh, bốn trục lọc, hiệu ứng bản đồ của 3 skill bất động sản, chuẩn khung dọc 9:16). Còn **34 skill** (13 của repo + 21 chưng cất). Đổi tên và gộp:
+
+  | Skill cũ | Nay ở |
+  |---|---|
+  | `video-theme-library` | đổi tên thành `video-library` (`git mv`, giữ lịch sử); `SKILL.md` viết lại tại chỗ; `references/`, `assets/` giữ chỗ |
+  | `lyric-video-effects` | `skills/video-library/references/lyric-video-effects.md` + `references/lyric-video-effects/`, `assets/lyric-video-effects/` |
+  | `line-art-motion` | `skills/video-library/references/line-art-motion.md` + `references/line-art-motion/`, `assets/line-art-motion/` |
+  | `photo-ambient-effects` | `skills/video-library/references/photo-ambient-effects.md` + `references/photo-ambient-effects/`, `assets/photo-ambient-effects/` |
+
+  Đường tới skill thư viện trong code và script gom vào một hằng `video_studio/_paths.py::LIBRARY_SKILL` (cùng `EFFECT_CATALOG`, `EFFECT_RIGHTS`, `PROMPT_MOTION_*`, `AMBIENT_ASSETS_PARTS`), thay 18 dòng ghi cứng ở 9 file; `tests/test_library_path_constant.py` canh không ghi cứng lại. Catalog `entries.json`, `distribution-rights.json`, manifest phân phối, `upstream.json`, test `.cjs` đổi theo đường mới; lệnh tìm hiệu ứng và bản phân phối không đổi cách dùng. Bộ eval `tests/evals/video-theme-library/` → `tests/evals/video-library/`; eval `line-art-motion` → `tests/evals/video-library/line-art/` (chấm theo reference được mở). Lưới test: `test_renamed_in_place` (đổi tên tại chỗ), `test_renamed_skill_in_place` kiểm `SKILL.md` thay vì thư mục (thư mục cũ còn `__pycache__` không làm đỏ giả), SC4 miễn tên cũ làm tên thư mục asset ở chỗ mới. Skill HyperFrames sửa đúng các dòng trỏ tên cũ (`hyperframes-creative`, `music-to-video`; băm trong `upstream.json` làm mới).
+
 ## 0.12.0 — 2026-11-30
 
 - Cấu trúc repo theo chuẩn OpcOS (SPR-19): nhật ký thay đổi dời từ `docs/CHANGELOG.md` ra `CHANGELOG.md` ở gốc repo (link trong README, README.vi, START-HERE, AGENTS, `references/setup.md` của skill `real-estate-location-video` và bốn test đã đổi theo); thêm `docs/site.json` (khai trang, `publishable: false`); manifest Claude khai `skills: "./skills/"`; `.gitignore` chặn thêm `/runtime/`. Không đổi lệnh, hành vi hay skill.
