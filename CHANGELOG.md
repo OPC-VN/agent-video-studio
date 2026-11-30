@@ -11,6 +11,8 @@ kiểm).
 
 - Cấu trúc repo theo chuẩn OpcOS (SPR-20): bộ eval của skill dời từ `evals/` sang `tests/evals/` (`git mv`, giữ lịch sử; các mục cũ bên dưới còn ghi đường `evals/…` là đường lúc đó). Lưới test mới: kiểm link tương đối phủ thêm `GUIDE.md`, `GUIDE.vi.md` và mọi `docs/*.md`; `tests/test_repo_layout.py` khoá tập mục ở gốc repo, nên thêm hay dời một mục gốc phải sửa danh sách trong cùng commit.
 
+- Cấu trúc repo theo chuẩn OpcOS (SPR-21): nội dung `START-HERE.md` (prompt nhờ AI cài, cài tay Windows/macOS, trạm, đọc `doctor`, bài mẫu, cập nhật/sao lưu) gộp vào `GUIDE.vi.md` và bản dịch tiếng Anh `GUIDE.md`; `START-HERE.md` còn con trỏ 5 dòng, gỡ ở bản phát hành sau. Năm trang `hosts/` gộp thành mục 12 «Ứng dụng AI (host)» của cặp GUIDE (Claude Code, Codex, Antigravity, Claude Desktop) và thư mục `hosts/` được gỡ; link trong README, AGENTS, INSTALL.md và trang cài `docs/install/` trỏ mục mới. Thêm cặp trang vào `docs/index.md` + `docs/index.vi.md`. `scripts/skill_counts.py` đọc câu số skill ở cặp GUIDE thay `hosts/README.md`. Không đổi lệnh, hành vi hay skill; `INSTALL.md` giữ nguyên chỗ, prompt cài không đổi.
+
 - Đính chính mục 0.11.0 (thay cho câu «phép thử RED/GREEN chưa chạy (chờ QA)» ở gạch skill `video-scene-generation`): ba kịch bản áp lực đã chạy ngày 29/11/2026, mỗi ô một lượt `claude -p` (chưa đủ ≥ 5 lượt như kịch bản đòi). Kết quả: (a) và (c) Pass ở cả hai nhánh; (b) RED Pass, GREEN Pass một phần vì cả hai dừng ở `doctor` do RAM trống ~6 GiB < 24 GiB. Nhánh đối chứng chưa sạch (plugin cài toàn cục vẫn nạp skill), cần chạy lại khi tắt plugin. Bảng kết quả: `evals/video-scene-generation/pressure-scenarios.md`.
 
 ## 0.11.0 — 2026-11-29
