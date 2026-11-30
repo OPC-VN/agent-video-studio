@@ -1,6 +1,6 @@
 """Tài liệu cài đặt agent-first: một prompt, một nguồn, không lệnh nguy hiểm, không lệnh ma.
 
-`INSTALL.md` ở gốc repo là bản GỐC của prompt copy-dán. README, START-HERE (và trang cài của
+`INSTALL.md` ở gốc repo là bản GỐC của prompt copy-dán. README, cặp GUIDE (và trang cài của
 website khi có) chỉ chép lại; test này bắt mọi chỗ chép lệch. Nó cũng khoá luật an toàn của
 runbook — không tải-rồi-chạy, không đổi chính sách máy — và đối chiếu mọi lệnh, cờ, tên dòng
 `doctor` mà runbook nhắc với MÃ thật, vì agent làm theo từng chữ: một lệnh đã đổi tên trong tài
@@ -23,12 +23,12 @@ PROMPT_START = {
 }
 # Nơi chép prompt: file Markdown (khối ```text) hoặc trang web (<pre id="prompt-<lang>">).
 COPIES = {
-    "vi": ["README.vi.md", "START-HERE.md"],
-    "en": ["README.md"],
+    "vi": ["README.vi.md", "GUIDE.vi.md"],
+    "en": ["README.md", "GUIDE.md"],
 }
 PAGE = "docs/install/index.html"
 MAX_PROMPT_LINES = 12
-USER_DOCS = ["INSTALL.md", "START-HERE.md", "README.md", "README.vi.md", "hosts/README.md",
+USER_DOCS = ["INSTALL.md", "GUIDE.vi.md", "GUIDE.md", "README.md", "README.vi.md", "hosts/README.md",
              "hosts/claude/README.md", "hosts/codex/README.md", "hosts/antigravity/README.md",
              "hosts/claude-desktop/README.md", "AGENTS.md"]
 # Tài liệu đọc thêm: cặp GUIDE và mọi `docs/*.md` (glob, nên tài liệu mới tự vào lưới link).
@@ -138,7 +138,7 @@ def _mentioned_commands(text):
     return set(re.findall(r"(?<![\w-])video-studio ([a-z]+)\b", text))
 
 
-@pytest.mark.parametrize("rel", ["INSTALL.md", "START-HERE.md", "AGENTS.md"])
+@pytest.mark.parametrize("rel", ["INSTALL.md", "GUIDE.vi.md", "GUIDE.md", "AGENTS.md"])
 def test_every_command_the_docs_mention_exists(rel):
     ghost = _mentioned_commands(read(rel)) - set(cli.COMMANDS)
     assert not ghost, f"{rel} nhắc lệnh không có trong video-studio: {sorted(ghost)}"
@@ -174,7 +174,8 @@ def test_doctor_labels_in_install_md_are_the_real_labels():
 
 # ── liên kết ───────────────────────────────────────────────────────────────────────────
 
-LINKED_DOCS = USER_DOCS + GUIDE_DOCS + [".claude/CLAUDE.md", "GEMINI.md"]
+# Cặp GUIDE nằm ở cả USER_DOCS lẫn GUIDE_DOCS: giữ thứ tự, bỏ trùng để mỗi file một tham số.
+LINKED_DOCS = list(dict.fromkeys(USER_DOCS + GUIDE_DOCS + [".claude/CLAUDE.md", "GEMINI.md", "START-HERE.md"]))
 
 
 def test_link_check_covers_guides_and_docs():
@@ -195,7 +196,7 @@ def test_relative_links_exist(rel):
     assert not missing, f"{rel}: link tương đối gãy {missing}"
 
 
-@pytest.mark.parametrize("rel", ["README.md", "README.vi.md", "START-HERE.md", "AGENTS.md"])
+@pytest.mark.parametrize("rel", ["README.md", "README.vi.md", "GUIDE.vi.md", "GUIDE.md", "AGENTS.md"])
 def test_entry_docs_point_to_install_md(rel):
     assert "INSTALL.md" in read(rel), f"{rel} chưa trỏ tới INSTALL.md"
 
@@ -205,6 +206,13 @@ def test_host_files_only_point_to_agents_md(rel):
     """.claude/CLAUDE.md / GEMINI.md là con trỏ, không phải bản luật thứ hai để trôi."""
     text = read(rel)
     assert "AGENTS.md" in text and len(text.splitlines()) <= 6
+
+
+def test_start_here_is_only_a_pointer_to_the_guide():
+    """START-HERE.md đã gộp vào cặp GUIDE (SPR-21); còn con trỏ một bản phát hành. Bắt: nội dung
+    cài mọc lại ở đây rồi trôi khỏi GUIDE. Bản phát hành sau gỡ file này cùng test này."""
+    text = read("START-HERE.md")
+    assert "GUIDE.vi.md" in text and "GUIDE.md" in text and len(text.splitlines()) <= 6
 
 
 def test_claude_md_lives_in_dot_claude_and_imports_agents_md():

@@ -3,7 +3,7 @@
 File này dành cho **AI agent** (Claude Code, Codex, Google Antigravity) đang cài Agent Video Studio
 giúp người dùng trên **Windows hoặc macOS**. Người dùng chỉ dán [prompt ở cuối file](#prompt-copy-dán);
 agent đọc file này và làm lần lượt từ mục 0 đến mục 10. Người muốn tự gõ lệnh xem
-[START-HERE.md](START-HERE.md); chi tiết từng công cụ ở [docs/INSTALL.md](docs/INSTALL.md).
+[GUIDE.vi.md](GUIDE.vi.md#3-cài-tay); chi tiết từng công cụ ở [docs/INSTALL.md](docs/INSTALL.md).
 
 ## 0. Phạm vi và luật an toàn
 
@@ -402,7 +402,7 @@ Chi tiết từng host: [hosts/README.md](hosts/README.md). Cập nhật: `video
 
 ## Prompt copy-dán
 
-Đây là bản gốc của prompt; README, START-HERE và website chép đúng khối này. Prompt trỏ nhánh
+Đây là bản gốc của prompt; README, cặp GUIDE và website chép đúng khối này. Prompt trỏ nhánh
 `main`, là bản phát hành mới nhất.
 
 ```text

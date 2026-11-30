@@ -119,7 +119,7 @@ Finish with a summary: repo path, station, every doctor line, software added, an
 do next.
 ```
 
-Or by hand ([START-HERE.md](START-HERE.md) has the exact Windows and macOS commands):
+Or by hand ([GUIDE.md](GUIDE.md#3-install-by-hand) has the exact Windows and macOS commands):
 
 ```bash
 git clone https://github.com/OPC-VN/agent-video-studio
@@ -147,7 +147,7 @@ always an exact version (never `latest`).
 ## Documentation
 
 - [Website](https://ducnguyen.vn/agent-video-studio/) — what it does, how to install, the rules.
-- [START-HERE.md](START-HERE.md) — first steps on Windows or macOS, and the sample to render first (Vietnamese).
+- [GUIDE.md](GUIDE.md) — first steps on Windows or macOS, the sample to render first, and day-to-day use.
 - [docs/INSTALL.md](docs/INSTALL.md) — Node, ffmpeg, fonts, and *which venv to install into*.
 - [docs/WORKSPACE.md](docs/WORKSPACE.md) — the station, the two install modes, what is safe to delete.
 - [docs/AGENT_VIDEO_GUIDE.md](docs/AGENT_VIDEO_GUIDE.md) — how an agent drives the whole thing.

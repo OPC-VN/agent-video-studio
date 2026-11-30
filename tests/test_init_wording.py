@@ -16,7 +16,7 @@ from video_studio import station
 ROOT = Path(__file__).resolve().parent.parent
 
 # Tài liệu người dùng và agent đọc để chọn lệnh `init`.
-DOCS = ["GUIDE.md", "GUIDE.vi.md", "INSTALL.md", "START-HERE.md", "docs/INSTALL.md",
+DOCS = ["GUIDE.md", "GUIDE.vi.md", "INSTALL.md", "docs/INSTALL.md",
         "docs/WORKSPACE.md", "skills/video-routing/SKILL.md"]
 
 # Câu cũ: nói `--yes` vô điều kiện là embedded (hoặc `init --yes` luôn không hỏi/không mã 2 vì dùng embedded).

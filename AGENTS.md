@@ -52,7 +52,7 @@ agent-video-studio/
 
 **Cài đặt do AI agent thực hiện:** làm đúng và đủ theo [`INSTALL.md`](INSTALL.md) — hỏi người dùng
 trước khi cài phần mềm hoặc cần quyền admin, không đổi chính sách máy, không đọc bí mật. Người tự
-cài: [`START-HERE.md`](START-HERE.md). Việc đầu tiên sau khi cài: `video-studio doctor`, rồi bài
+cài: [`GUIDE.vi.md`](GUIDE.vi.md#3-cài-tay). Việc đầu tiên sau khi cài: `video-studio doctor`, rồi bài
 mẫu `samples/news-mini/` nếu máy có đủ công cụ render.
 
 ## 3. Luật khi dựng video (luật CỨNG)

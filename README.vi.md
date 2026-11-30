@@ -111,7 +111,7 @@ Kết thúc bằng bản tóm tắt: đường dẫn repo, trạm, từng dòng 
 cần làm tiếp.
 ```
 
-Hoặc tự cài ([START-HERE.md](START-HERE.md) có lệnh đúng cho Windows và macOS):
+Hoặc tự cài ([GUIDE.vi.md](GUIDE.vi.md#3-cài-tay) có lệnh đúng cho Windows và macOS):
 
 ```bash
 git clone https://github.com/OPC-VN/agent-video-studio
@@ -139,7 +139,7 @@ Hướng dẫn từng bước cho người dùng: [GUIDE.vi.md](GUIDE.vi.md).
 ## Tài liệu
 
 - [Trang giới thiệu](https://ducnguyen.vn/agent-video-studio/) — nó làm gì, cài thế nào, quy tắc.
-- [START-HERE.md](START-HERE.md) — bước đầu trên Windows hoặc macOS, và bài mẫu nên dựng trước.
+- [GUIDE.vi.md](GUIDE.vi.md) — bước đầu trên Windows hoặc macOS, bài mẫu nên dựng trước, và cách dùng hằng ngày.
 - [docs/INSTALL.md](docs/INSTALL.md) — Node, ffmpeg, font, và **cài vào venv nào**.
 - [docs/WORKSPACE.md](docs/WORKSPACE.md) — trạm, hai chế độ cài, thứ gì xoá được.
 - [docs/AGENT_VIDEO_GUIDE.md](docs/AGENT_VIDEO_GUIDE.md) — agent lái trọn quy trình thế nào.
