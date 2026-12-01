@@ -10,11 +10,11 @@
   #art { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
   .t { position: absolute; margin: 0; white-space: nowrap; will-change: opacity; }
   #title { left: 260px; top: 70px; font-size: 62px; font-weight: 700; letter-spacing: -0.5px; }
-  #kicker { left: 262px; top: 152px; font-family: Consolas, monospace; font-size: 26px; color: #3d372f; }
+  #kicker { left: 262px; top: 152px; font-family: "Space Mono", monospace; font-size: 24px; font-weight: 700; color: #3d372f; }
   .cap { left: 260px; top: 905px; width: 1400px; white-space: normal; font-size: 40px; line-height: 1.25; border-top: 2px solid #b9ad94; padding-top: 18px; }
-  #source { left: 260px; top: 1010px; font-family: Consolas, monospace; font-size: 22px; color: #3d372f; }
+  #source { left: 260px; top: 1010px; font-family: "Space Mono", monospace; font-size: 20px; color: #3d372f; }
   .note { font-size: 38px; color: #1c4a8a; }
-  .big { font-weight: 700; font-size: 120px; color: #a8281c; }
+  .big { font-weight: 700; font-size: 108px; color: #a8281c; }
 </style>
 </head>
 <body>
@@ -44,8 +44,8 @@
   <p class="t note" id="n1" style="left:420px;top:236px">dài nhất: 64 từ</p>
   <p class="t note" id="n2" style="left:1060px;top:236px">ngắn hơn 5 từ</p>
   <p class="t note" id="n3" style="left:290px;top:440px">hai đầu đều ngắn</p>
-  <p class="t note" id="n4" style="left:1300px;top:330px">1 ô = 5 từ</p>
-  <p class="t big" id="pct" style="left:1250px;top:380px">gần 72%</p>
+  <p class="t note" id="n4" style="left:1185px;top:318px">1 ô = 5 từ</p>
+  <p class="t big" id="pct" style="left:1120px;top:368px">gần 72%</p>
   <p class="t cap" id="cap1">Hai đoạn tin chiếm 123 trong 172 từ của cả bản tin.</p>
   <p class="t cap" id="cap2">Mỗi tin dài gấp hơn hai lần phần mở đầu hay phần kết.</p>
   <p class="t" id="source">Nguồn: samples/news-mini/spec.json · đếm theo khoảng trắng</p>
@@ -105,9 +105,8 @@
 
   // dấu chì đỏ: vòng không khép quanh hai thanh tin; đường dẫn ghi chú là đường cong rung, kết thúc bằng vòng hở
   var marks = document.getElementById("marks");
-  function ringPath(cx, cy, rx, ry) { return "M" + (cx + rx * 0.92) + " " + (cy - ry * 0.38) + "A" + rx + " " + ry + " 0 1 0 " + (cx + rx * 0.99) + " " + (cy + ry * 0.12); }
-  var ringTin = el("path", { d: ringPath((bx(1) + bx(2) + BW) / 2, Y0 - 230, 470, 300), fill: "none", stroke: RED, "stroke-width": 7, "stroke-linecap": "round", "stroke-dasharray": "3200", "stroke-dashoffset": "3200" }, marks);
-  var ringSq = el("path", { d: ringPath((bx(1) + bx(2) + BW) / 2, Y0 - 100, 430, 170), fill: "none", stroke: RED, "stroke-width": 7, "stroke-linecap": "round", "stroke-dasharray": "2000", "stroke-dashoffset": "2000", opacity: 0 }, marks);
+  var ringTin = el("path", { d: "M1296 340C1265 188 685 188 650 340C618 475 622 835 695 868C775 884 1175 884 1258 866C1322 835 1328 575 1304 455", fill: "none", stroke: RED, "stroke-width": 7, "stroke-linecap": "round", "stroke-dasharray": "3200", "stroke-dashoffset": "3200" }, marks);
+  var ringSq = el("path", { d: "M1292 650C1255 545 705 545 658 655C626 730 634 845 702 868C785 882 1170 882 1255 866C1315 842 1320 755 1298 705", fill: "none", stroke: RED, "stroke-width": 7, "stroke-linecap": "round", "stroke-dasharray": "2000", "stroke-dashoffset": "2000", opacity: 0 }, marks);
   var lead1 = el("path", { d: "M600 296C612 330 624 346 " + (bx(1) + 150) + " " + (Y0 - 64 * PX - 6), stroke: BLUE, "stroke-width": 3, fill: "none", "stroke-dasharray": "300", "stroke-dashoffset": "300" }, marks);
   var lead2 = el("path", { d: "M1180 296C1170 330 1160 346 " + (bx(2) + 120) + " " + (Y0 - 59 * PX - 6), stroke: BLUE, "stroke-width": 3, fill: "none", "stroke-dasharray": "300", "stroke-dashoffset": "300" }, marks);
   var lead3 = el("path", { d: "M430 500C450 530 440 560 " + (bx(0) + 40) + " " + (Y0 - 25 * PX - 8), stroke: BLUE, "stroke-width": 3, fill: "none", "stroke-dasharray": "300", "stroke-dashoffset": "300" }, marks);

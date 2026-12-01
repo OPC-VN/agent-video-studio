@@ -6,10 +6,10 @@
 <script src="gsap.min.js"></script>
 <style>
   html, body { margin: 0; padding: 0; background: #11162b; }
-  #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #1c2340; font-family: Georgia, serif; }
+  #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #1c2340; font-family: "Playfair Display", serif; }
   #art { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
   .banner { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; box-sizing: border-box;
-            color: #f6ead0; background: #a31518; font-weight: 700; line-height: 1.12; filter: drop-shadow(0 6px 0 rgba(8,10,24,.45)); }
+            color: #f6ead0; background: #a31518; font-weight: 700; line-height: 1.32; filter: drop-shadow(0 6px 0 rgba(8,10,24,.45)); }
   .banner span { display: block; padding: 0 70px; }
 </style>
 </head>
@@ -86,8 +86,8 @@
   var midHoles = []; for (x = 90; x < 1900; x += 150) midHoles.push(poly(saw(x, 960, 70, 4, 22, false)));
   piece(mid, [poly(midPts)], midHoles, "#10142b", [-60, 760, 2040, 340]);
   var moonG = document.getElementById("moon");
-  piece(moonG, [circle(1560, 190, 84)], [circle(1596, 168, 70)], CREAM, [1440, 70, 240, 240]);
-  var starHoles = []; for (var s = 0; s < 22; s++) { var sx = 80 + rnd() * 1760, sy = 50 + rnd() * 380, sr = 3 + rnd() * 3.5; if (Math.abs(sx - 1560) < 150 && sy < 320) continue; starHoles.push([sx, sy, sr]); }
+  piece(moonG, [circle(1650, 145, 76)], [circle(1682, 125, 63)], CREAM, [1540, 40, 220, 220]);
+  var starHoles = []; for (var s = 0; s < 22; s++) { var sx = 80 + rnd() * 1760, sy = 50 + rnd() * 380, sr = 3 + rnd() * 3.5; if (Math.abs(sx - 1650) < 140 && sy < 270) continue; starHoles.push([sx, sy, sr]); }
   var starsG = el("g", { id: "stars" }, document.getElementById("far"));
   starHoles.forEach(function (p) { piece(starsG, [poly([[p[0], p[1] - p[2] * 2], [p[0] + p[2] * .55, p[1] - p[2] * .55], [p[0] + p[2] * 2, p[1]], [p[0] + p[2] * .55, p[1] + p[2] * .55], [p[0], p[1] + p[2] * 2], [p[0] - p[2] * .55, p[1] + p[2] * .55], [p[0] - p[2] * 2, p[1]], [p[0] - p[2] * .55, p[1] - p[2] * .55]])], [], CREAM, [p[0] - 20, p[1] - 20, 40, 40]); });
 
@@ -157,7 +157,7 @@
     var sp = document.createElement("span"); sp.textContent = text; d.appendChild(sp); banners.appendChild(d); return d;
   }
   var bTitle = banner("bTitle", "TRẠM VIDEO ĐÃ SẴN SÀNG", 330, 770, 1260, 150, 80);
-  var bKick = banner("bKick", "TIN MẪU THỨ NHẤT", 700, 96, 520, 74, 36);
+  var bKick = banner("bKick", "TIN MẪU THỨ NHẤT", 700, 76, 520, 74, 36);
   var caps = ["Trạm nằm trong workspace của repo", "Không cần đặt biến môi trường nào", "HyperFrames dựng từ trang HTML"];
   var bCaps = caps.map(function (t, ix) { return banner("bCap" + (ix + 1), t, XS[ix] - 270, 760, 540, 150, 40); });
   var bEnd1 = banner("bEnd1", "BẢN TIN MẪU ĐẾN ĐÂY LÀ HẾT", 260, 800, 1400, 130, 64);
@@ -191,10 +191,10 @@
   });
   // cảnh 3: chỉ đỏ nối ba ý, mặt trời lá vàng nhô lên, băng kết
   tl.to("#tpath", { strokeDashoffset: 0, duration: 2.0, ease: ST(24) }, 16.2);
-  tl.to("#sunbody", { y: 0, duration: 3.2, ease: "power1.out" }, 17.2);
-  tl.to("#sunspin", { scale: 1.07, svgOrigin: "960 250", duration: 6, ease: ST(72) }, 17.2);
-  tl.to(["#bCap1", "#bCap2", "#bCap3"], { y: 220, duration: 0.5, ease: "power1.in" }, 18.6);
-  tl.set(["#bCap1", "#bCap2", "#bCap3"], { opacity: 0 }, 19.1);
+  tl.to("#sunbody", { y: 0, duration: 2.5, ease: "power1.out" }, 17.9);
+  tl.to("#sunspin", { scale: 1.07, svgOrigin: "960 250", duration: 6.1, ease: ST(73) }, 17.9);
+  tl.to(["#bCap1", "#bCap2", "#bCap3"], { y: 220, duration: 0.5, ease: "power1.in" }, 17.3);
+  tl.set(["#bCap1", "#bCap2", "#bCap3"], { opacity: 0 }, 17.8);
   tl.set("#bEnd1", { opacity: 1 }, 19.6).fromTo("#bEnd1", { y: -200 }, { y: 0, duration: 2 / 12, ease: ST(2) }, 19.6);
   tl.set("#bEnd2", { opacity: 1 }, 20.8).fromTo("#bEnd2", { y: -140 }, { y: 0, duration: 2 / 12, ease: ST(2) }, 20.8);
   // camera: trôi chậm theo chiều ngang của hai lớp đồi, trên 24 fps

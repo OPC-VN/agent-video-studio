@@ -9,7 +9,7 @@
   #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: Inter, sans-serif; }
   #sky { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
   #gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
-  #title { position: absolute; left: 0; top: 70px; width: 100%; text-align: center; font-size: 76px; font-weight: 700; letter-spacing: 6px; color: #fff; text-shadow: 0 4px 0 rgba(40,50,100,.55); }
+  #title { position: absolute; left: 0; top: 44px; width: 100%; text-align: center; font-size: 72px; font-weight: 700; letter-spacing: 6px; color: #fff; text-shadow: 0 4px 0 rgba(40,50,100,.55); }
   #title span { display: inline-block; }
   #sub { position: absolute; left: 0; width: 100%; top: 930px; text-align: center; font-size: 46px; font-weight: 600; color: #fff; text-shadow: 0 3px 0 rgba(30,40,90,.7); }
   .chip { position: absolute; transform: translate(-50%, -100%); padding: 8px 18px; border-radius: 18px; font-weight: 800; font-size: 28px; letter-spacing: 2px; color: #1f2a5a; background: #fff6e0; box-shadow: 0 5px 0 rgba(30,40,90,.35); opacity: 0; white-space: nowrap; }
@@ -47,7 +47,7 @@ renderer.setSize(1920, 1080, false);
 renderer.setClearColor(0x000000, 0);
 const scene = new THREE.Scene();
 const cam = new THREE.OrthographicCamera(-7.4 * 16 / 9, 7.4 * 16 / 9, 7.4, -7.4, 0.1, 100);
-cam.position.set(11, 9.4, 11); cam.lookAt(0, 0.2, 0);
+cam.position.set(11, 9.4, 11); cam.lookAt(0, 0.75, 0);
 cam.updateMatrixWorld(true);
 const hemi = new THREE.HemisphereLight(0xdff1ff, 0x6a7a5a, 1.0); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff0d0, 1.7); sun.position.set(-6, 9, 4); scene.add(sun);
