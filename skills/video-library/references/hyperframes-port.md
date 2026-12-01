@@ -26,7 +26,7 @@ Cảnh báo cũng làm hỏng cổng, không chỉ lỗi. Ba cái gặp thật:
 
 ## Chữ và font
 
-- Font có tên phải khai được: engine nhúng sẵn các họ đã có trong cache (`Inter`, `Georgia`, `Consolas`, `Roboto`…). Họ mới (kể cả `"Times New Roman"` đặt làm dự phòng) làm engine **tải từ Google Fonts** lúc render đầu tiên: chỉ liệt kê họ đã cache, hoặc hỏi người dùng trước.
+- Font có tên: engine tự nhúng bằng cách **tải từ Google Fonts** lúc biên dịch (log `Fetched … from Google Fonts`), kể cả `Georgia` mà hai phim mẫu `papercut-red` và `dataviz` dùng, và mọi họ đặt làm dự phòng (thêm `"Times New Roman"` là thêm một lần tải). Máy không có mạng: chưa đo; hãy tự khai `@font-face` trỏ font cục bộ có giấy phép. Muốn bớt tải thì chỉ nêu một họ, không liệt kê dự phòng. Báo người dùng trước khi render lần đầu.
 - **Không dùng chữ nghiêng cho tiếng Việt** với `Georgia` thay thế: dấu (hỏi, huyền, sắc) lệch khỏi chữ cái. Chữ thường và chữ đậm đúng.
 - Chữ nên là phần tử HTML (không phải `<text>` SVG vẽ tay) để phép đo tương phản và bố cục đọc được.
 

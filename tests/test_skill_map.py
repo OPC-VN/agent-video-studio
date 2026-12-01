@@ -51,7 +51,7 @@ KIT_COL = {
     "Engine": "engine",
 }
 # «khi nào» trên dòng link: từ báo điều kiện (chữ Việt không dấu cũng tính).
-WHEN_WORD = re.compile(r"\b(khi|when|nếu|if|trước|sau|bước|cần|lần đầu)\b", re.I)
+WHEN_WORD = re.compile(r"\b(khi|when|nếu|if|trước khi|trước bước|lần đầu|bắt đầu)\b", re.I)
 WHEN_HEADER = re.compile(r"^(khi nào|when|đọc khi)", re.I)
 # Reference mới viết trong RQ-081 và dài hơn 100 dòng phải có `## Contents` / `## Mục lục` (SK-15).
 NEW_REFERENCES = (
@@ -274,14 +274,14 @@ def test_map_targets_exist():
     assert missing == [], f"bản đồ trỏ vào chỗ không có: {missing}"
 
 
-def test_map_declares_its_conventions_and_is_linked():
-    text = MAP.read_text(encoding="utf-8")
-    assert "## Contents" in text or "## Mục lục" in text or len(text.splitlines()) <= 100
-    assert re.search(r"\(references/skill-map\.md\)", ROUTING.read_text(encoding="utf-8")), (
-        "video-routing/SKILL.md chưa link references/skill-map.md")
-    line = next((ln for ln in ROUTING.read_text(encoding="utf-8").splitlines() if "references/skill-map.md" in ln), "")
-    assert WHEN_WORD.search(line.split("](references/skill-map.md)")[-1] + line.split("[")[0]), (
-        f"dòng link bản đồ thiếu «khi nào đọc»: {line!r}")
+def test_map_is_linked_from_routing_with_when_to_read():
+    """`video-routing/SKILL.md` link bản đồ kèm «khi nào đọc» (đúng bộ kiểm của 10 skill), và bản đồ không dài mà thiếu mục lục."""
+    assert MAP.is_file()
+    text = ROUTING.read_text(encoding="utf-8")
+    assert _link_lines(text, "references/skill-map.md"), "video-routing/SKILL.md chưa link references/skill-map.md"
+    assert _has_when(text, "references/skill-map.md"), "dòng link bản đồ thiếu «khi nào đọc»"
+    body = MAP.read_text(encoding="utf-8")
+    assert "## Contents" in body or "## Mục lục" in body or len(body.splitlines()) <= 100
 
 
 # --- 4. 10 skill tự viết đúng chuẩn ------------------------------------------------------------------------
@@ -355,3 +355,11 @@ def test_hyperframes_registry_points_to_video_library_without_moving_its_trigger
     desc = _frontmatter(SKILLS / "hyperframes-registry" / "SKILL.md")["description"]
     assert desc.startswith("Search, install and wire registry"), desc[:40]
     assert "video-library" in desc, "description của hyperframes-registry chưa trỏ `video-library` (DN23)"
+
+
+def test_when_to_read_check_has_a_negative_control():
+    """Đối chứng âm (review SPR-28 RF4): dòng link không nói khi nào thì phải đỏ, dòng có «khi …» hoặc bảng «Khi nào đọc» thì xanh."""
+    assert not _has_when("Xem [x](references/a.md) để biết thêm các bước.", "references/a.md")
+    assert not _has_when("| [x](references/a.md) | tài liệu về cách cắt |", "references/a.md")
+    assert _has_when("Khi cần chọn công cụ: [x](references/a.md).", "references/a.md")
+    assert _has_when("| Khi nào đọc | Reference |\n|---|---|\n| cắt cảnh | [x](references/a.md) |", "references/a.md")

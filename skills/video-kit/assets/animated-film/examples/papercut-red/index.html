@@ -197,7 +197,7 @@
   tl.set(["#bCap1", "#bCap2", "#bCap3"], { opacity: 0 }, 19.1);
   tl.set("#bEnd1", { opacity: 1 }, 19.6).fromTo("#bEnd1", { y: -200 }, { y: 0, duration: 2 / 12, ease: ST(2) }, 19.6);
   tl.set("#bEnd2", { opacity: 1 }, 20.8).fromTo("#bEnd2", { y: -140 }, { y: 0, duration: 2 / 12, ease: ST(2) }, 20.8);
-  // camera: trôi chậm theo chiều ngang của hai lớp đồi (視差), trên 24 fps
+  // camera: trôi chậm theo chiều ngang của hai lớp đồi, trên 24 fps
   tl.to("#far", { x: -60, duration: 24, ease: ST(576) }, 0);
   tl.to("#mid", { x: -140, duration: 24, ease: ST(576) }, 0);
   window.__timelines = window.__timelines || {};

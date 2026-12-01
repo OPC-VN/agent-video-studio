@@ -53,7 +53,7 @@ Mỗi kit là một reference cấp một của `video-kit`; chi tiết, quy t�
 
 | Kit | Mở khuôn | Thư viện mở | Engine |
 |---|---|---|---|
-| `animated-film` | `video-library/assets/film-styles/style-index.json` | `video-library/references/film-styles.md`, `video-library/references/hyperframes-port.md` | `hyperframes` |
+| `animated-film` | `video-routing/assets/storyboard.md`, `video-routing/assets/brief.md` | `video-library/references/film-styles.md`, `video-library/assets/film-styles/style-index.json`, `video-library/references/hyperframes-port.md` | `hyperframes` |
 | `lyric` | `music-to-video/assets/storyboard-still.md`, `music-to-video/references/lyric-workflow.md` | `video-library/references/lyric-video-effects.md`, `video-library/references/photo-ambient-effects.md` | `music-to-video` |
 | `news` | `video-routing/assets/storyboard.md`, `video-routing/assets/brief.md` | `video-routing/references/news-image-search.md`, `video-library/references/topstory-image-right.md` | `video-studio render` |
 | `real-estate` | `video-kit/references/real-estate/location/storyboard-template.md`, `video-kit/references/real-estate/location/research-brief.md` | `video-kit/references/real-estate/short-map/effect-library.md`, `video-library/references/library-map.md` | `hyperframes` |

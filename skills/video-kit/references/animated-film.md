@@ -25,7 +25,7 @@ Ghi công khi công bố một phim làm theo phong cách của thư viện: «L
 
 - **Ngữ pháp thị giác** lấy từ `STYLE.md` của `lemo-opuscar` (CC-BY-NC-4.0 kèm quyền dùng làm phim của chính bạn, kể cả phim thương mại hay cho khách; chỉ mục MIT nằm trong repo). **Không chép chữ `STYLE.md` vào repo, vào storyboard công bố hay vào sản phẩm bán**: được đọc, làm theo, chuyển thể. Hai phong cách do tác giả ngoài đóng góp (`crayon-world`, `memphis-diorama`) ghi thêm tên ở trường `by` của chỉ mục.
 - **Mã dựng tự viết**, không chép mã demo của thư viện. Nếu sau này port một đoạn mã demo thì tra `REUSE.toml` của đúng file đó, giữ dòng bản quyền và ghi nguồn trong project.
-- **Font:** chỉ họ đã có trong cache của engine (`Inter`, `Georgia`, `Consolas`, `Roboto`…) hoặc font có giấy phép ghi trong project; họ mới làm engine tải từ mạng lúc render đầu (xem `hyperframes-port.md`).
+- **Font:** engine nhúng font bằng cách tải từ Google Fonts lúc render (hai phim mẫu dùng `Georgia`, phim 3 dùng `Inter`): cần mạng, và nên báo người dùng trước. Muốn không phụ thuộc mạng thì khai `@font-face` trỏ font cục bộ có giấy phép ghi trong project (xem `hyperframes-port.md`).
 - Phong cách `needs_image: true` (`comic-history`, `manga-panels`, `text-flash-cuts`) cần ảnh do người dùng cung cấp; kit không sinh ảnh. Người thật, giọng thật: chỉ khi có lời đồng ý ghi trong hồ sơ (`avatar-create`, `voice-routing`). Video mẫu của người khác chỉ cho cấu trúc, qua `video-mimic`.
 
 ## 2. Bất biến sáng tạo
@@ -54,7 +54,7 @@ Nội dung bằng chữ (kịch bản ngắn hay dữ liệu có nguồn), slug 
 ## 6. Kiểm duyệt
 
 - **Kiểm tĩnh:** `video-studio render` chạy `check --strict` trước khi render (lint, bố cục, tương phản chữ); cảnh báo cũng làm hỏng cổng. Dò `Math.random`, `Date`, `requestAnimationFrame`, `repeat: -1` trong composition (`tests/test_animated_film_kit.py` làm cho ba phim mẫu).
-- **Render hai lần và so băm từng khung** (`ffmpeg -f framemd5`); khác nhau ở bất kỳ khung nào là không tất định, sửa trước khi giao. Ba phim mẫu: xem `evidence/` của sprint SPR-28.
+- **Render hai lần và so băm từng khung** (`ffmpeg -f framemd5`); khác nhau ở bất kỳ khung nào là không tất định, sửa trước khi giao. Bằng chứng của ba phim mẫu (băm khung, contact sheet) nằm ở hồ sơ sprint SPR-28, ngoài repo.
 - **Xem trọn bản render thật**, kèm contact sheet 12 khung (`ffmpeg … tile=4x3`): lỗi chữ cắt, dấu tiếng Việt lệch, vật chồng nhau chỉ hiện trong ảnh. Cổng người duyệt: người dùng xem và trả lời bằng chữ trong chat; chưa duyệt thì không ghi tập vào sổ.
 
 ## 7. Tập cũ và tài sản kế thừa

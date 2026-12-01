@@ -82,3 +82,9 @@ def test_forbidden_pattern_catches_clock_and_random():
                 "new THREE.Clock()", "gsap.to(x,{repeat:-1})", "gsap.to(x,{repeat : -1})"):
         assert FORBIDDEN.search(bad), bad
     assert not FORBIDDEN.search("gsap.to(x,{repeat:2}); const t = proxy.t;")
+
+
+@pytest.mark.parametrize("slug", sorted(SLUGS))
+def test_example_uses_only_vietnamese_and_english(slug):
+    """Luật ngôn ngữ của repo: không có ngôn ngữ thứ ba (review SPR-28 RF3: một comment từng có chữ Hán)."""
+    assert not re.search(r"[぀-ヿ㐀-鿿가-힯]", _html(slug)), f"{slug}: có chữ CJK"
