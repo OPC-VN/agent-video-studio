@@ -58,6 +58,11 @@ MERGED_INTO = {
     "skills/video-library/references/lyric-video-effects.md": "SPR-26",
     "skills/video-library/references/line-art-motion.md": "SPR-26",
     "skills/video-library/references/photo-ambient-effects.md": "SPR-26",
+    # kit của `video-kit`: `SKILL.md` cũ của mỗi skill thành reference cấp hai của kit (SPR-29)
+    "skills/video-kit/references/vlog/vlog-design.md": "SPR-29",
+    "skills/video-kit/references/real-estate/location.md": "SPR-29",
+    "skills/video-kit/references/real-estate/land-plot.md": "SPR-29",
+    "skills/video-kit/references/real-estate/short-map.md": "SPR-29",
 }
 
 # Skill đổi tên: tên mới → (file đích giữ `SKILL.md` cũ, sprint). Tên cũ đọc từ dòng «Gộp từ» của file đích.
