@@ -2,7 +2,7 @@
 name: video-library
 description: "Find a video style, effect or asset: look up, choose, advise on, reuse or save small video building blocks - layouts and templates, motion references (Prompt Motion), effect components and presets, GSAP recipes, lyric typography A/B/C and line icons, seekable ink line-art characters, still-photo ambient overlays (sun rays, lens flare, dust, fireflies), online library links. Station catalog first, otherwise the repo catalog; check provenance, rights and evidence; save reusable patterns only where writing is allowed. Not for running the whole video process (video-routing), learning a sample video (video-mimic), rendering, narration or footage editing."
 metadata:
-  version: "0.12.0"
+  version: "0.13.0"
   author: agent-video-studio
 ---
 
@@ -31,7 +31,8 @@ video, và **không sửa catalog khi chỉ đang tra**.
 | chữ chạy theo lời, icon nét vẽ, phổ âm thanh | [lyric-video-effects.md](references/lyric-video-effects.md) | `--q lyric` |
 | nhân vật, vật nét mực chuyển động thủ tục, tua được | [line-art-motion.md](references/line-art-motion.md) | `--q line-art` |
 | ảnh tĩnh có tia nắng, lens flare, bụi, đom đóm | [photo-ambient-effects.md](references/photo-ambient-effects.md) | `--q "sun rays"` |
-| phong cách phim cả bộ (sách tranh, bảng phấn, giấy cắt, sơ đồ nét, 3D mô hình…) | [film-styles.md](references/film-styles.md) | `video-studio styles list --category "line"` |
+| phong cách phim cả bộ (sách tranh, bảng phấn, giấy cắt, sơ đồ nét, 3D mô hình…) | [film-styles.md](references/film-styles.md) | `video-studio styles list --category "line"`; dựng thành phim: kit `animated-film` của `video-kit` |
+| mẫu bố cục, chuyển cảnh, chữ, ý → hình cho vlog và video dạy học (kit `vlog`) | [pattern-index.md](assets/vlog-catalog/pattern-index.md), [library-contract.md](assets/vlog-catalog/library-contract.md) trong `assets/vlog-catalog/` | đọc chỉ mục mã mẫu trước, mở đúng file chủ đề |
 | công thức GSAP (draw, morph, split text, flip…) | [gsap-recipes.md](references/gsap-recipes.md) | `--q gsap` |
 | prompt, asset, thư viện online, nguồn mới | [effect-sources.md](references/effect-sources.md) | thẻ liên kết `reference_only` |
 
@@ -96,4 +97,5 @@ người dùng đã duyệt.
 | [line-art-motion.md](references/line-art-motion.md) | nét mực thủ tục |
 | [photo-ambient-effects.md](references/photo-ambient-effects.md) | lớp phủ ảnh tĩnh |
 | [film-styles.md](references/film-styles.md) | chọn phong cách phim, hoặc người dùng nhắc «phong cách lemo» |
+| [hyperframes-port.md](references/hyperframes-port.md) | chuyển một cảnh demo (canvas, three.js, SVG, `window.render(t)`) sang composition HyperFrames render tất định |
 | [topstory-image-right.md](references/topstory-image-right.md) | Top Story ảnh phải |

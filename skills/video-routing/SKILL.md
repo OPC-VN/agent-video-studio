@@ -2,7 +2,7 @@
 name: video-routing
 description: "Make any video - start here: the entry point and routing table for every video request (explainer, lesson, data news, lyric, vlog, real-estate, short, remake of a reference video, animated film in a chosen style). Runs the end-to-end process brief → storyboard → style → build → check → handoff, sends each step to the right skill, and owns general storyboards, storyboards that adapt an analysed reference video, style choice, and the video-studio station and CLI (doctor, init, render, narrate). Not for writing a HyperFrames composition once the storyboard is set (hyperframes) or cutting footage by hand (video-edit)."
 metadata:
-  version: "0.12.0"
+  version: "0.13.0"
   author: agent-video-studio
 ---
 
@@ -28,6 +28,7 @@ Chi tiết từng bước, đầu ra và các nhánh rút gọn: [`video-workflo
 | làm video, chưa rõ loại | `video-routing` | `video-workflow.md`, `product-profiles.md` |
 | storyboard một video mới | `video-routing` | `storyboard-general.md` |
 | chọn phong cách, theme | `video-routing` | `style-choosing.md` |
+| phim hoạt hình theo một phong cách phim (giấy cắt, đồ thị kể chuyện, đảo low-poly, bảng phấn…) | `video-library`, `video-kit` | `film-styles.md`, `animated-film.md` |
 | video dạy học trộn người hay avatar + màn hình + hoạt hoạ; tập mới của chuỗi vlog | `video-kit` | `vlog.md` |
 | làm giống video mẫu, cần nhanh (transcript + lưới khung) | `video-mimic` | `video-reference-analysis.md` |
 | làm video của mình theo video mẫu đã phân tích | `video-routing` | `storyboard-remix.md` |

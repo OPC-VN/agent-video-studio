@@ -1,8 +1,8 @@
 ---
 name: video-kit
-description: "Make the next video of a series: pick a kit (vlog, real-estate, lyric, news), reuse the shared assets and look of earlier episodes kept in the station, storyboard by the kit's template, build with the kit's engine skill, then log the new episode. Also retrieves an old episode's intro, logo or music for a new one, and holds the real-estate map videos (project location, land plot, moving map). Not for learning from someone else's video (video-mimic), finding one effect or style (video-library), cutting footage (video-edit) or a one-off video with no series (video-routing)."
+description: "Make the next video of a series: pick a kit (vlog, real-estate, lyric, news, animated-film), reuse the shared assets and look of earlier episodes kept in the station, storyboard by the kit's template, build with the kit's engine skill, then log the new episode. Also retrieves an old episode's intro, logo or music for a new one, and holds the real-estate map videos (project location, land plot, moving map). Not for learning from someone else's video (video-mimic), finding one effect or style (video-library), cutting footage (video-edit) or a one-off video with no series (video-routing)."
 metadata:
-  version: "0.12.0"
+  version: "0.13.0"
   author: agent-video-studio
 ---
 
@@ -18,6 +18,7 @@ Skill chính thứ tư của bộ video. `video-routing` dẫn quy trình; `vide
 | `real-estate` | bất động sản 9:16 trên bản đồ thật: dự án, lô đất, bản đồ chuyển động | `hyperframes` + script bản đồ của kit | [real-estate.md](references/real-estate.md) |
 | `lyric` | lyric video từ một bản nhạc | `music-to-video` | [lyric.md](references/lyric.md) |
 | `news` | bản tin dữ liệu 16:9 và short 9:16 từ một spec | `video-studio render` | [news.md](references/news.md) |
+| `animated-film` | phim hoạt hình 20–60 s theo một phong cách phim (`style: <slug>`) | `hyperframes` (cảnh 3D thêm `three`) | [animated-film.md](references/animated-film.md) |
 
 Chưa có kit hợp việc, hoặc video chỉ làm một lần: quay về `video-routing`. Muốn biến một video mẫu của người khác thành kit: học bằng `video-mimic` trước, rồi viết kit theo [kit-template.md](assets/kit-template.md).
 
@@ -63,3 +64,4 @@ Cần intro, logo động, nhạc, bố cục của tập trước: đọc `epis
 | [real-estate.md](references/real-estate.md) | video bất động sản 9:16 trên bản đồ thật: chọn cách dựng `location`, `land-plot`, `short-map`, hoặc phối |
 | [lyric.md](references/lyric.md) | lyric video từ một bản nhạc: trỏ `music-to-video`, thư viện chữ và hiệu ứng lyric |
 | [news.md](references/news.md) | bản tin dữ liệu 16:9 + short 9:16 từ spec; deep-dive một tin hoặc kho mã (chỉ trỏ tới template tin có sẵn) |
+| [animated-film.md](references/animated-film.md) | phim hoạt hình theo một phong cách phim: chọn slug, dựng bằng HyperFrames, ba phim mẫu |

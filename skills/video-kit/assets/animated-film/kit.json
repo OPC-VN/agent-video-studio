@@ -1,0 +1,22 @@
+{
+  "kit": "animated-film",
+  "series": "stylized-animated-short",
+  "ratio": ["16:9"],
+  "duration_s": {"min": 20, "max": 60},
+  "engine_skill": "hyperframes",
+  "storyboard": "video-routing/assets/storyboard.md",
+  "brief": "video-routing/assets/brief.md",
+  "library_entries": [
+    "video-library/references/film-styles.md",
+    "video-library/assets/film-styles/style-index.json",
+    "video-library/references/hyperframes-port.md"
+  ],
+  "style": "film-style",
+  "voice": "none",
+  "rights": [
+    "film-style-attribution",
+    "style-docs-cc-by-nc-no-copy",
+    "font-license",
+    "no-copy-of-reference-footage"
+  ]
+}

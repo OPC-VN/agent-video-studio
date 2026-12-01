@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="vi" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<title>Đảo low-poly: từ đặc tả đến video</title>
+<script src="gsap.min.js"></script>
+<style>
+  html, body { margin: 0; padding: 0; background: #bfe3f2; }
+  #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: Inter, sans-serif; }
+  #sky { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  #gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  #title { position: absolute; left: 0; top: 70px; width: 100%; text-align: center; font-size: 76px; font-weight: 700; letter-spacing: 6px; color: #fff; text-shadow: 0 4px 0 rgba(40,50,100,.55); }
+  #title span { display: inline-block; }
+  #sub { position: absolute; left: 0; width: 100%; top: 930px; text-align: center; font-size: 46px; font-weight: 600; color: #fff; text-shadow: 0 3px 0 rgba(30,40,90,.7); }
+  .chip { position: absolute; transform: translate(-50%, -100%); padding: 8px 18px; border-radius: 18px; font-weight: 800; font-size: 28px; letter-spacing: 2px; color: #1f2a5a; background: #fff6e0; box-shadow: 0 5px 0 rgba(30,40,90,.35); opacity: 0; white-space: nowrap; }
+</style>
+</head>
+<body>
+<!-- Phim mẫu 3/3 của kit animated-film. Phong cách `lowpoly-island` (nhóm 3D & Miniature): thế giới thu nhỏ bằng khối phẳng,
+     camera trực giao góc isometric, không phối cảnh; vật xuất hiện bằng cú nảy; ánh sáng (không phải texture) báo giờ trong ngày.
+     Toàn bộ khung hình là hàm thuần của thời điểm tua t: không Math.random (PRNG có seed), không Date, không đồng hồ three,
+     không requestAnimationFrame. Nội dung: samples/news-mini, câu «Engine đọc đặc tả này, sinh trang HTML …, rồi gọi HyperFrames». -->
+<div id="root" data-composition-id="film" data-start="0" data-duration="24" data-width="1920" data-height="1080">
+  <div id="sky"></div>
+  <canvas id="gl" width="1920" height="1080"></canvas>
+  <div id="title">TRẠM VIDEO ĐÃ SẴN SÀNG</div>
+  <div class="chip" id="c1">ĐẶC TẢ JSON</div>
+  <div class="chip" id="c2">TRANG HTML</div>
+  <div class="chip" id="c3">HYPERFRAMES</div>
+  <div class="chip" id="c4">VIDEO MP4</div>
+  <div id="sub"></div>
+</div>
+<script type="module">
+import * as THREE from "./three.module.js";
+
+function mul(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const rnd = mul(20261201);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const smooth = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+const lerp = (a, b, u) => a + (b - a) * u;
+const pop = (t, t0) => { const s = t - t0; return s <= 0 ? 0 : 1 - Math.exp(-7 * s) * Math.cos(11 * s); };          // nảy ~25 %, tắt dần
+const rise = (s) => s <= 0 ? 0 : s >= 1 ? 1 : (s < 0.55 ? 1 - Math.pow(1 - s / 0.55, 3) : 1 + 0.1 * Math.exp(-5 * (s - 0.55) / 0.45) * Math.sin((s - 0.55) / 0.45 * Math.PI * 2.5)); // lên từ dưới rồi dao động tắt dần
+
+const canvas = document.getElementById("gl");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setSize(1920, 1080, false);
+renderer.setClearColor(0x000000, 0);
+const scene = new THREE.Scene();
+const cam = new THREE.OrthographicCamera(-7.4 * 16 / 9, 7.4 * 16 / 9, 7.4, -7.4, 0.1, 100);
+cam.position.set(11, 9.4, 11); cam.lookAt(0, 0.2, 0);
+cam.updateMatrixWorld(true);
+const hemi = new THREE.HemisphereLight(0xdff1ff, 0x6a7a5a, 1.0); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff0d0, 1.7); sun.position.set(-6, 9, 4); scene.add(sun);
+
+const std = (color, extra) => new THREE.MeshStandardMaterial(Object.assign({ color, flatShading: true, roughness: 0.92, metalness: 0 }, extra || {}));
+const R = 1, SQ3 = Math.sqrt(3);
+const axial = (q, r) => [SQ3 * R * (q + r / 2), 1.5 * R * r];
+
+// --- đảo: cột lục giác (thân tối + nắp sáng, chừa khe nhỏ để thấy đường nối) ---
+const tiles = [];
+const topCols = [0xe9d8a4, 0xa9d684, 0x93c973, 0x80ba66];     // cát, cỏ nhạt, cỏ, cỏ đậm theo vòng
+const sideCols = [0xb89c62, 0x6e9c52, 0x62924a, 0x578243];
+for (let q = -3; q <= 3; q++) for (let r = -3; r <= 3; r++) {
+  const d = Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)); if (d > 3) continue;
+  const [x, z] = axial(q, r), h = [1.35, 1.15, 0.95, 0.7][d] + (rnd() - 0.5) * 0.12, jit = (rnd() - 0.5) * 0.05;
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(R * 0.96, R * 0.96, h - 0.06, 6), std(sideCols[d]));
+  body.position.y = (h - 0.06) / 2; g.add(body);
+  const capCol = new THREE.Color(topCols[d]).offsetHSL(0, 0, jit);
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(R * 0.96, R * 0.96, 0.08, 6), std(capCol));
+  cap.position.y = h - 0.04; g.add(cap);
+  g.position.set(x, 0, z); scene.add(g);
+  tiles.push({ g, h, delay: 0.3 + d * 0.38 + rnd() * 0.12, x, z });
+}
+const topAt = (q, r) => { const [x, z] = axial(q, r), d = Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)); return { x, z, y: [1.35, 1.15, 0.95, 0.7][d] }; };
+
+// --- biển: lưới phẳng, mỗi tam giác tự ánh, sóng là tổng sin ---
+const seaGeo = new THREE.PlaneGeometry(46, 46, 46, 46).toNonIndexed(); seaGeo.rotateX(-Math.PI / 2);
+const seaBase = Float32Array.from(seaGeo.attributes.position.array);
+const sea = new THREE.Mesh(seaGeo, std(0x4aa3c8, { roughness: 0.55 })); sea.position.y = 0.05; scene.add(sea);
+const wave = (x, z, t) => 0.09 * Math.sin(x * 0.9 + t * 1.3) + 0.07 * Math.sin(z * 1.2 - t * 1.0 + 1.3) + 0.04 * Math.sin((x + z) * 1.7 + t * 2.1);
+const ring = new THREE.Mesh(new THREE.CylinderGeometry(R * 3.5 * SQ3 * 0.62 + 1.55, R * 3.5 * SQ3 * 0.62 + 1.55, 0.03, 48, 1, true), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.0 })); scene.add(ring);
+
+// --- ba công trình + thuyền ---
+const prop = (parent, geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); parent.add(m); return m; };
+const winMat = [std(0xfff0b0, { emissive: 0xffc860, emissiveIntensity: 0 }), std(0xfff0b0, { emissive: 0xffc860, emissiveIntensity: 0 })];
+
+// 1) nhà (đặc tả)
+const P1 = topAt(-1, 1), house = new THREE.Group();
+prop(house, new THREE.BoxGeometry(1.3, 0.9, 1.1), std(0xf4eadb), 0, 0.45, 0);
+const roof = prop(house, new THREE.CylinderGeometry(0.01, 0.95, 0.75, 4), std(0xd9604a), 0, 1.27, 0); roof.rotation.y = Math.PI / 4; roof.scale.set(1.18, 1, 1);
+prop(house, new THREE.BoxGeometry(0.3, 0.5, 0.05), std(0x8a5a3a), 0, 0.25, 0.56);
+prop(house, new THREE.BoxGeometry(0.28, 0.28, 0.05), winMat[0], -0.42, 0.55, 0.56); prop(house, new THREE.BoxGeometry(0.28, 0.28, 0.05), winMat[1], 0.42, 0.55, 0.56);
+house.position.set(P1.x, P1.y, P1.z); scene.add(house);
+// 2) cối xay gió (trang HTML)
+const P2 = topAt(1, -2), mill = new THREE.Group();
+prop(mill, new THREE.CylinderGeometry(0.55, 0.85, 1.9, 6), std(0xf1ddb8), 0, 0.95, 0);
+prop(mill, new THREE.ConeGeometry(0.7, 0.8, 6), std(0xd9604a), 0, 2.3, 0);
+const hub = new THREE.Group(); hub.position.set(0, 1.7, 0.78); mill.add(hub);
+for (let b = 0; b < 4; b++) { const blade = prop(hub, new THREE.BoxGeometry(0.28, 1.5, 0.06), std(0xfff6e4), 0, 0.85, 0); const pv = new THREE.Group(); hub.remove(blade); pv.rotation.z = b * Math.PI / 2; pv.add(blade); hub.add(pv); }
+prop(mill, new THREE.BoxGeometry(0.3, 0.42, 0.05), winMat[0], 0, 1.0, 0.7);
+mill.position.set(P2.x, P2.y, P2.z); scene.add(mill);
+// 3) hải đăng (HyperFrames)
+const P3 = topAt(3, -2), light = new THREE.Group();
+prop(light, new THREE.CylinderGeometry(0.45, 0.7, 1.4, 8), std(0xf7f1e6), 0, 0.7, 0);
+prop(light, new THREE.CylinderGeometry(0.5, 0.46, 0.34, 8), std(0xd9604a), 0, 1.0, 0);
+prop(light, new THREE.CylinderGeometry(0.4, 0.48, 0.5, 8), std(0xf7f1e6), 0, 1.65, 0);
+prop(light, new THREE.CylinderGeometry(0.3, 0.3, 0.48, 8), winMat[0], 0, 2.15, 0);
+prop(light, new THREE.ConeGeometry(0.42, 0.45, 8), std(0xd9604a), 0, 2.62, 0);
+light.position.set(P3.x, P3.y, P3.z); scene.add(light);
+// chùm sáng: dải hướng camera + vầng mờ rộng hơn, mờ dần theo khoảng cách
+const bc = document.createElement("canvas"); bc.width = 256; bc.height = 64; const bg = bc.getContext("2d");
+const gr = bg.createLinearGradient(0, 0, 256, 0); gr.addColorStop(0, "rgba(255,240,180,0.95)"); gr.addColorStop(1, "rgba(255,240,180,0)"); bg.fillStyle = gr; bg.fillRect(0, 0, 256, 64);
+const gv = bg.createLinearGradient(0, 0, 0, 64); gv.addColorStop(0, "rgba(0,0,0,1)"); gv.addColorStop(0.5, "rgba(0,0,0,0)"); gv.addColorStop(1, "rgba(0,0,0,1)"); bg.globalCompositeOperation = "destination-out"; bg.fillStyle = gv; bg.fillRect(0, 0, 256, 64);
+const beamTex = new THREE.CanvasTexture(bc);
+const beamMat = new THREE.MeshBasicMaterial({ map: beamTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, opacity: 0 });
+const beamGeo = new THREE.PlaneGeometry(7, 1.3); beamGeo.translate(3.5, 0, 0); beamGeo.rotateX(-Math.PI / 2);
+const beam = new THREE.Mesh(beamGeo, beamMat); beam.position.set(0, 2.15, 0); light.add(beam);
+// 4) thuyền (video MP4)
+const boat = new THREE.Group();
+const hull = prop(boat, new THREE.BoxGeometry(1.7, 0.3, 0.7), std(0xd9604a), 0, 0.15, 0);
+prop(boat, new THREE.BoxGeometry(1.4, 0.14, 0.52), std(0xf1ddb8), 0, 0.34, 0);
+prop(boat, new THREE.CylinderGeometry(0.035, 0.035, 1.5, 5), std(0x8a5a3a), 0, 1.0, 0);
+const sail = prop(boat, new THREE.ConeGeometry(0.6, 1.3, 3), std(0xfff6e4), 0.25, 1.1, 0); sail.rotation.y = Math.PI / 2; sail.scale.set(0.5, 1, 1);
+scene.add(boat);
+
+// --- vị trí thuyền, thời gian trong ngày, chip, phụ đề: hàm thuần của t ---
+const SKY = [[0, [0xbfe3f2, 0xf5efdc]], [9, [0xbfe3f2, 0xf5efdc]], [13, [0x8087c9, 0xf6b184]], [17, [0x1c2250, 0x5b4a8c]], [24, [0x151a42, 0x4c3f80]]];
+const col = (h) => new THREE.Color(h);
+function skyAt(t) { for (let i = 0; i < SKY.length - 1; i++) { const a = SKY[i], b = SKY[i + 1]; if (t <= b[0]) { const u = smooth(a[0], b[0], t); return [col(a[1][0]).lerp(col(b[1][0]), u), col(a[1][1]).lerp(col(b[1][1]), u)]; } } const l = SKY[SKY.length - 1]; return [col(l[1][0]), col(l[1][1])]; }
+const css = (c) => "#" + c.getHexString();
+const skyEl = document.getElementById("sky");
+const chips = [["c1", house, 1.95, 2.6], ["c2", mill, 3.0, 4.6], ["c3", light, 3.35, 8.6], ["c4", boat, 2.2, 14.6]];
+const tmp = new THREE.Vector3();
+const subs = [[2.2, 6.2, "Engine đọc đặc tả JSON"], [6.4, 11.0, "sinh trang HTML theo template bản tin"], [11.2, 16.0, "rồi gọi HyperFrames để dựng thành video"], [16.4, 24, "Bản tin mẫu: trạm video đã chạy đúng"]];
+const subEl = document.getElementById("sub");
+const boatAt = (t) => { const u = smooth(13.5, 19.5, t); return [lerp(11.2, 6.6, u), lerp(-4.4, -1.2, u)]; };
+
+function draw(t) {
+  // tiles nảy lên theo vòng
+  for (const k of tiles) { const s = (t - k.delay) / 0.9, r = rise(s); k.g.position.y = (s <= 0 ? -5 : -4.2 * (1 - r)); k.g.visible = s > 0; }
+  // sóng
+  const pos = seaGeo.attributes.position.array;
+  for (let i = 0; i < pos.length; i += 3) pos[i + 1] = wave(seaBase[i], seaBase[i + 2], t);
+  seaGeo.attributes.position.needsUpdate = true;
+  // công trình nảy theo pop()
+  const sc = (g, t0) => { const s = pop(t, t0); g.scale.setScalar(Math.max(0.0001, s)); g.visible = s > 0; };
+  sc(house, 2.6); sc(mill, 4.6); sc(light, 8.6);
+  hub.rotation.z = -t * 0.9;
+  // thuyền: lướt vào, nhấp nhô cùng hàm sóng; lái hướng về đảo
+  const [bx, bz] = boatAt(t), bs = pop(t, 14.6);
+  boat.position.set(bx, 0.05 + wave(bx, bz, t) + 0.02, bz); boat.rotation.y = Math.atan2(bz, -bx); boat.rotation.z = 0.05 * Math.sin(t * 1.7);
+  boat.scale.setScalar(Math.max(0.0001, bs)); boat.visible = bs > 0;
+  // giờ trong ngày
+  const [zen, hor] = skyAt(t);
+  skyEl.style.background = "linear-gradient(180deg," + css(zen) + " 0%," + css(hor) + " 100%)";
+  const night = smooth(11.5, 16.5, t), dusk = smooth(8.5, 12.5, t);
+  sun.intensity = lerp(1.7, 0.18, dusk * 0.6 + night * 0.4); sun.color.set(0xfff0d0).lerp(col(0xffa070), dusk).lerp(col(0x8a94ff), night);
+  hemi.intensity = lerp(1.0, 0.32, dusk * 0.5 + night * 0.5); hemi.color.set(0xdff1ff).lerp(col(0x9aa0e0), night);
+  hemi.groundColor.set(0x6a7a5a).lerp(col(0x2a2f58), night);
+  sea.material.color.set(0x4aa3c8).lerp(col(0x24508c), night * 0.9);
+  winMat.forEach((m) => { m.emissiveIntensity = 2.2 * night; });
+  beamMat.opacity = 0.9 * smooth(12.5, 15.5, t) * (pop(t, 8.6) > 0 ? 1 : 0); beam.rotation.y = -(t * 1.1);
+  // chip ghim vào đỉnh công trình (chiếu về màn hình)
+  chips.forEach(([id, obj, hgt, t0]) => {
+    const e = document.getElementById(id), s = pop(t, t0);
+    tmp.set(obj.position.x, obj.position.y + hgt * Math.max(0, s), obj.position.z).project(cam);
+    e.style.left = ((tmp.x * 0.5 + 0.5) * 1920).toFixed(1) + "px"; e.style.top = ((-tmp.y * 0.5 + 0.5) * 1080 - 6).toFixed(1) + "px";
+    e.style.opacity = clamp((t - t0 - 0.1) / 0.25).toFixed(3);
+  });
+  // phụ đề theo mốc (hàm thuần của t, giữ ≥ 1,8 s)
+  let line = ""; for (const [a, b, s] of subs) if (t >= a && t < b) line = s;
+  if (subEl.textContent !== line) subEl.textContent = line;
+  renderer.render(scene, cam);
+}
+
+// tiêu đề: từng chữ trồi lên như ô lục giác trồi khỏi mặt nước (GSAP, tua được)
+const title = document.getElementById("title"), txt = title.textContent; title.textContent = "";
+const spans = [...txt].map((ch) => { const s = document.createElement("span"); s.textContent = ch === " " ? " " : ch; title.appendChild(s); return s; });
+window.__timelines = window.__timelines || {};
+const proxy = { t: 0 };
+gsap.set(title, { opacity: 0 });
+const tl = gsap.timeline({ paused: true });
+tl.to(proxy, { t: 24, duration: 24, ease: "none", onUpdate: () => draw(proxy.t) }, 0);
+tl.set(spans, { opacity: 0 }, 0);
+tl.fromTo(spans, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "back.out(2.4)", stagger: 0.045 }, 17.2);
+tl.to(title, { opacity: 1, duration: 0.01 }, 17.2);
+draw(0);
+window.__timelines["film"] = tl;
+</script>
+</body>
+</html>

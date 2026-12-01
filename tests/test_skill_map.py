@@ -56,6 +56,8 @@ WHEN_HEADER = re.compile(r"^(khi nào|when|đọc khi)", re.I)
 # Reference mới viết trong RQ-081 và dài hơn 100 dòng phải có `## Contents` / `## Mục lục` (SK-15).
 NEW_REFERENCES = (
     "skills/video-routing/references/skill-map.md",
+    "skills/video-kit/references/animated-film.md",
+    "skills/video-library/references/hyperframes-port.md",
 )
 
 

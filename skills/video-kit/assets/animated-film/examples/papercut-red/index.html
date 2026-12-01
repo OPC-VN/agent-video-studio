@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="vi" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<title>Giấy cắt đỏ: Trạm video đã sẵn sàng</title>
+<script src="gsap.min.js"></script>
+<style>
+  html, body { margin: 0; padding: 0; background: #11162b; }
+  #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #1c2340; font-family: Georgia, serif; }
+  #art { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .banner { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; box-sizing: border-box;
+            color: #f6ead0; background: #a31518; font-weight: 700; line-height: 1.12; filter: drop-shadow(0 6px 0 rgba(8,10,24,.45)); }
+  .banner span { display: block; padding: 0 70px; }
+</style>
+</head>
+<body>
+<!-- Phim mẫu 1/3 của kit animated-film. Phong cách `papercut-red` (nhóm Traditional Crafts): mọi thứ là giấy cắt, không nét
+     vẽ, không gradient; chi tiết nằm ở phần bị cắt đi (mask = lỗ thật). Nhân vật bước 12 fps, camera và bay trên 24 fps.
+     Mọi hoa văn sinh từ mã (không ảnh); PRNG có seed, không đồng hồ, không Math.random. Nội dung: samples/news-mini, tin 1. -->
+<div id="root" data-composition-id="film" data-start="0" data-duration="24" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="cut" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.016" numOctaves="2" seed="7" result="wob"/>
+        <feDisplacementMap in="SourceGraphic" in2="wob" scale="5" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="3" result="fib"/>
+        <feColorMatrix in="fib" type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 0 1" result="grey"/>
+        <feBlend in="shape" in2="grey" mode="soft-light" result="grain"/>
+        <feComposite in="grain" in2="shape" operator="in" result="paper"/>
+        <feGaussianBlur in="shape" stdDeviation="3.2" result="blur"/>
+        <feOffset in="blur" dx="3" dy="6" result="off"/>
+        <feFlood flood-color="#05071a" flood-opacity="0.55"/>
+        <feComposite in2="off" operator="in" result="shadow"/>
+        <feMerge><feMergeNode in="shadow"/><feMergeNode in="paper"/></feMerge>
+      </filter>
+      <filter id="grainBg" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="11" result="n"/>
+        <feColorMatrix in="n" type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 0 1" result="g"/>
+        <feBlend in="SourceGraphic" in2="g" mode="soft-light"/>
+      </filter>
+    </defs>
+    <rect id="ground" x="0" y="0" width="1920" height="1080" fill="#1c2340" filter="url(#grainBg)"/>
+    <g id="far" data-layout-allow-overflow></g>
+    <g id="mid" data-layout-allow-overflow></g>
+    <g id="moon"></g>
+    <g id="sun" data-layout-allow-overflow></g>
+    <g id="thread"></g>
+    <g id="icons"></g>
+    <g transform="translate(960 460)" data-layout-allow-overflow><g id="rosette" data-layout-allow-overflow><g id="rosin"></g></g></g>
+  </svg>
+  <div id="banners"></div>
+</div>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var RED = "#cf2220", RED_FAR = "#a11a1d", CREAM = "#efe0bd", GOLD = "#e2b23f";
+  function mul(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var rnd = mul(20261201);
+  function el(tag, attrs, parent) { var n = document.createElementNS(NS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; }
+  function f(n) { return Math.round(n * 10) / 10; }
+  function circle(cx, cy, r) { return "M" + f(cx - r) + " " + f(cy) + "a" + r + " " + r + " 0 1 0 " + 2 * r + " 0a" + r + " " + r + " 0 1 0 " + -2 * r + " 0z"; }
+  function poly(pts) { return "M" + pts.map(function (p) { return f(p[0]) + " " + f(p[1]); }).join("L") + "z"; }
+  function rot(p, a) { var c = Math.cos(a), s = Math.sin(a); return [p[0] * c - p[1] * s, p[0] * s + p[1] * c]; }
+  function saw(x0, y, w, n, h, up) { var pts = [[x0, y]]; for (var i = 0; i < n; i++) { pts.push([x0 + (i + 0.5) * w / n, y + (up ? -h : h)]); pts.push([x0 + (i + 1) * w / n, y]); } return pts; }
+  // một mảnh giấy: shapes (trắng) trừ holes (đen) bằng mask => lỗ thật; cut.filter thêm vân, mép rung, bóng giấy
+  var uid = 0;
+  function piece(parent, shapes, holes, fill, box) {
+    var id = "m" + (++uid), g = el("g", { filter: "url(#cut)" }, parent);
+    var mask = el("mask", { id: id, maskUnits: "userSpaceOnUse", x: box[0], y: box[1], width: box[2], height: box[3] }, g);
+    el("rect", { x: box[0], y: box[1], width: box[2], height: box[3], fill: "#000" }, mask);
+    shapes.forEach(function (d) { el("path", { d: d, fill: "#fff" }, mask); });
+    holes.forEach(function (d) { el("path", { d: d, fill: "#000" }, mask); });
+    el("rect", { x: box[0], y: box[1], width: box[2], height: box[3], fill: fill, mask: "url(#" + id + ")" }, g);
+    return g;
+  }
+
+  // --- nền: hai lớp đồi giấy chàm (một họ giấy khác với đỏ), trăng giấy kem ---
+  var far = document.getElementById("far"), mid = document.getElementById("mid");
+  var farPts = [[-40, 1100], [-40, 720]], x;
+  for (x = -40; x <= 2000; x += 160) { farPts.push([x + 80, 640 + 50 * Math.sin(x / 260)]); farPts.push([x + 160, 730 + 24 * Math.cos(x / 190)]); }
+  farPts.push([2000, 1100]);
+  piece(far, [poly(farPts)], [], "#161c38", [-60, 560, 2040, 560]);
+  var midPts = [[-40, 1100], [-40, 860]];
+  for (x = -40; x <= 2000; x += 96) { midPts.push([x + 48, 800 + 30 * Math.sin(x / 150 + 1)]); midPts.push([x + 96, 868 + 14 * Math.cos(x / 120)]); }
+  midPts.push([2000, 1100]);
+  var midHoles = []; for (x = 90; x < 1900; x += 150) midHoles.push(poly(saw(x, 960, 70, 4, 22, false)));
+  piece(mid, [poly(midPts)], midHoles, "#10142b", [-60, 760, 2040, 340]);
+  var moonG = document.getElementById("moon");
+  piece(moonG, [circle(1560, 190, 84)], [circle(1596, 168, 70)], CREAM, [1440, 70, 240, 240]);
+  var starHoles = []; for (var s = 0; s < 22; s++) { var sx = 80 + rnd() * 1760, sy = 50 + rnd() * 380, sr = 3 + rnd() * 3.5; if (Math.abs(sx - 1560) < 150 && sy < 320) continue; starHoles.push([sx, sy, sr]); }
+  var starsG = el("g", { id: "stars" }, document.getElementById("far"));
+  starHoles.forEach(function (p) { piece(starsG, [poly([[p[0], p[1] - p[2] * 2], [p[0] + p[2] * .55, p[1] - p[2] * .55], [p[0] + p[2] * 2, p[1]], [p[0] + p[2] * .55, p[1] + p[2] * .55], [p[0], p[1] + p[2] * 2], [p[0] - p[2] * .55, p[1] + p[2] * .55], [p[0] - p[2] * 2, p[1]], [p[0] - p[2] * .55, p[1] - p[2] * .55]])], [], CREAM, [p[0] - 20, p[1] - 20, 40, 40]); });
+
+  // --- hoa văn đoàn hoa (rosette) 8 cánh: vành yin/yang, cánh sen, răng cưa ---
+  var CX = 0, CY = 0, R = 250;
+  var rosShapes = [circle(CX, CY, R)], rosHoles = [], i, a;
+  var ring = []; for (i = 0; i < 48; i++) { a = i / 48 * Math.PI * 2; ring.push([CX + (R + (i % 2 ? 0 : 26)) * Math.cos(a), CY + (R + (i % 2 ? 0 : 26)) * Math.sin(a)]); }
+  rosShapes = [poly(ring)];
+  for (i = 0; i < 8; i++) {
+    a = i / 8 * Math.PI * 2;
+    var k;
+    // cánh sen: giọt nước (hai cung) quay quanh tâm
+    var d = [[60, 0], [110, -34], [176, 0], [110, 34]];
+    rosHoles.push(poly(d.map(function (p) { var q = rot(p, a); return [CX + q[0], CY + q[1]]; })));
+    var c2 = rot([205, 0], a + Math.PI / 8); rosHoles.push(circle(CX + c2[0], CY + c2[1], 15));
+    var sw = []; for (k = 0; k < 5; k++) { var q = rot([218 + (k % 2 ? 0 : 0), (k - 2) * 15], a); sw.push(circle(CX + q[0], CY + q[1], 4.5)); }
+    rosHoles = rosHoles.concat(sw);
+    var t1 = rot([30, 0], a), t2 = rot([46, 11], a), t3 = rot([46, -11], a);
+    rosHoles.push(poly([[CX + t1[0], CY + t1[1]], [CX + t2[0], CY + t2[1]], [CX + t3[0], CY + t3[1]]]));
+  }
+  rosHoles.push(circle(CX, CY, 20));
+  var rosette = piece(document.getElementById("rosin"), rosShapes, rosHoles, RED, [CX - R - 60, CY - R - 60, 2 * R + 120, 2 * R + 120]);
+
+  // --- ba biểu tượng giấy cắt cho ba ý của tin ---
+  var iconsG = document.getElementById("icons"), ICON_Y = 440, XS = [380, 960, 1540];
+  function house(cx, cy) { // trạm nằm trong workspace: nhà mái răng cưa, cửa, trăng khuyết trên mái
+    var S = [poly([[cx - 150, cy - 10], [cx, cy - 150], [cx + 150, cy - 10]]), poly([[cx - 118, cy - 20], [cx + 118, cy - 20], [cx + 118, cy + 130], [cx - 118, cy + 130]]), poly([[cx - 175, cy + 130], [cx + 175, cy + 130], [cx + 175, cy + 152], [cx - 175, cy + 152]])];
+    var H = [poly([[cx - 26, cy + 130], [cx - 26, cy + 56], [cx, cy + 36], [cx + 26, cy + 56], [cx + 26, cy + 130]]), poly(saw(cx - 108, cy - 10, 216, 9, 18, false)), circle(cx, cy - 70, 22), circle(cx + 9, cy - 76, 17)];
+    [-72, 72].forEach(function (dx) { H.push(poly([[cx + dx - 24, cy + 20], [cx + dx + 24, cy + 20], [cx + dx + 24, cy + 70], [cx + dx - 24, cy + 70]])); });
+    return piece(iconsG, S, H, RED, [cx - 200, cy - 180, 400, 360]);
+  }
+  function cloud(cx, cy) { // không cần biến môi trường: mây có đường cắt xoáy, không có biểu tượng cài đặt
+    var S = [circle(cx - 80, cy + 20, 70), circle(cx + 10, cy - 34, 92), circle(cx + 100, cy + 22, 66), poly([[cx - 150, cy + 20], [cx + 166, cy + 20], [cx + 166, cy + 86], [cx - 150, cy + 86]])];
+    var H = [];
+    for (var j = 0; j < 7; j++) H.push(circle(cx - 108 + j * 36, cy + 62, 8));
+    H.push("M" + (cx - 40) + " " + (cy - 20) + "a30 30 0 1 1 30 32a18 18 0 1 0 -16 -22z");
+    H.push("M" + (cx + 56) + " " + (cy + 4) + "a22 22 0 1 1 22 24a13 13 0 1 0 -12 -16z");
+    return piece(iconsG, S, H, RED, [cx - 220, cy - 160, 440, 320]);
+  }
+  function gear(cx, cy) { // HyperFrames dựng từ trang HTML: bánh răng
+    var pts = [], n = 12, ri = 118, ro = 158;
+    for (var j = 0; j < n * 4; j++) { var ang = j / (n * 4) * Math.PI * 2, rr = (j % 4 < 2) ? ro : ri; pts.push([cx + rr * Math.cos(ang), cy + rr * Math.sin(ang)]); }
+    var H = [circle(cx, cy, 30)];
+    for (var m = 0; m < 6; m++) { var aa = m / 6 * Math.PI * 2 + 0.2; H.push(poly([[0, 0], [10, 38], [-10, 38]].map(function (p) { var q = rot([p[0], p[1] + 70], aa); return [cx + q[0], cy + q[1]]; }))); }
+    for (m = 0; m < 12; m++) { var a3 = m / 12 * Math.PI * 2; H.push(circle(cx + 100 * Math.cos(a3), cy + 100 * Math.sin(a3), 6)); }
+    return piece(iconsG, [poly(pts)], H, RED, [cx - 190, cy - 190, 380, 380]);
+  }
+  var icon1 = house(XS[0], ICON_Y), icon2 = cloud(XS[1], ICON_Y), icon3 = gear(XS[2], ICON_Y);
+  [icon1, icon2, icon3].forEach(function (g, ix) { g.setAttribute("id", "icon" + (ix + 1)); });
+
+  // --- sợi chỉ đỏ nối ba ý, mặt trời lá vàng (khoảnh khắc cuối), rays răng cưa ---
+  var threadG = document.getElementById("thread");
+  var tp = el("path", { id: "tpath", d: "M" + (XS[0] + 120) + " " + (ICON_Y + 210) + "C" + (XS[0] + 330) + " " + (ICON_Y + 330) + " " + (XS[1] - 330) + " " + (ICON_Y + 330) + " " + (XS[1] - 120) + " " + (ICON_Y + 210) + "S" + (XS[2] - 330) + " " + (ICON_Y + 90) + " " + (XS[2] - 130) + " " + (ICON_Y + 205), fill: "none", stroke: RED, "stroke-width": 11, "stroke-linecap": "round", "stroke-dasharray": "1400", "stroke-dashoffset": "1400" }, threadG);
+  var sunG = document.getElementById("sun");
+  var sunPts = []; for (i = 0; i < 40; i++) { a = i / 40 * Math.PI * 2; var rr = (i % 2) ? 120 : 165; sunPts.push([960 + rr * Math.cos(a), 250 + rr * Math.sin(a)]); }
+  // mặt trời vẽ quanh gốc (0,0), GSAP lái vị trí bằng x, y
+  var sun = el("g", { id: "sunbody" }, sunG), spin = el("g", { id: "sunspin" }, sun);
+  var sunPiece = piece(spin, [poly(sunPts)], [circle(960, 250, 76)], GOLD, [700, 40, 520, 420]);
+  // --- băng chữ (giấy đỏ đậm hơn nền đỏ để chữ kem giữ được), đáy cắt răng cưa ---
+  var banners = document.getElementById("banners");
+  function banner(id, text, x, y, w, h, size, tilt) {
+    var d = document.createElement("div"); d.className = "banner"; d.id = id;
+    var pts = ["0% 0%"], n = Math.max(6, Math.round(w / 56)), q;
+    for (q = 0; q <= n; q++) pts.push((q / n * 100).toFixed(1) + "% " + (q % 2 ? "100%" : "92%"));
+    pts.push("100% 0%");
+    d.style.cssText = "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px;font-size:" + size + "px;clip-path:polygon(" + pts.join(",") + ");";
+    var sp = document.createElement("span"); sp.textContent = text; d.appendChild(sp); banners.appendChild(d); return d;
+  }
+  var bTitle = banner("bTitle", "TRẠM VIDEO ĐÃ SẴN SÀNG", 330, 770, 1260, 150, 80);
+  var bKick = banner("bKick", "TIN MẪU THỨ NHẤT", 700, 96, 520, 74, 36);
+  var caps = ["Trạm nằm trong workspace của repo", "Không cần đặt biến môi trường nào", "HyperFrames dựng từ trang HTML"];
+  var bCaps = caps.map(function (t, ix) { return banner("bCap" + (ix + 1), t, XS[ix] - 270, 760, 540, 150, 40); });
+  var bEnd1 = banner("bEnd1", "BẢN TIN MẪU ĐẾN ĐÂY LÀ HẾT", 260, 800, 1400, 130, 64);
+  var bEnd2 = banner("bEnd2", "Nếu thấy đủ hai cảnh tin, bộ cài đã chạy đúng.", 480, 940, 960, 84, 38);
+
+  // --- timeline: một timeline có thể tua; nhân vật bước 12 fps (steps), camera và bay trên 24 fps ---
+  var tl = gsap.timeline({ paused: true });
+  var ST = function (n) { return "steps(" + n + ")"; };
+  XS.forEach(function (x0, ix) { gsap.set("#icon" + (ix + 1), { opacity: 0, svgOrigin: x0 + " " + ICON_Y }); });
+  gsap.set("#sunbody", { y: 1000 });
+  gsap.set(["#rosette"], { opacity: 0 });
+  var allBanners = ["#bTitle", "#bKick", "#bCap1", "#bCap2", "#bCap3", "#bEnd1", "#bEnd2"];
+  gsap.set(allBanners, { opacity: 0 });
+  // mở: đoàn hoa bung từng nếp (4 bước 12 fps)
+  tl.set("#rosette", { opacity: 1 }, 0.5);
+  tl.fromTo("#rosin", { scale: 0.08 }, { scale: 1, duration: 0.5, ease: ST(6) }, 0.5);
+  tl.to("#rosin", { scale: 1.15, duration: 1 / 12, ease: "none" }, 1.0).to("#rosin", { scale: 1, duration: 1 / 12, ease: "none" }, 1 + 1 / 12);
+  tl.to("#rosin", { scale: 1.06, duration: 5.2, ease: ST(62) }, 1.3);
+  tl.set("#bKick", { opacity: 1 }, 2.0).fromTo("#bKick", { y: -90 }, { y: 0, duration: 2 / 12, ease: ST(2) }, 2.0);
+  tl.set("#bTitle", { opacity: 1 }, 2.7).fromTo("#bTitle", { y: -160 }, { y: 0, duration: 2 / 12, ease: ST(2) }, 2.7);
+  // rời cảnh 1: giấy bay đi (24 fps), mờ không dùng
+  tl.to("#bTitle", { y: 260, duration: 0.5, ease: "power1.in" }, 6.4).set("#bTitle", { opacity: 0 }, 6.9);
+  tl.to("#bKick", { y: -220, duration: 0.5, ease: "power1.in" }, 6.4).set("#bKick", { opacity: 0 }, 6.9);
+  tl.to("#rosette", { y: -900, duration: 0.7, ease: "power2.in" }, 6.4);
+  // cảnh 2: ba biểu tượng lần lượt "dán" lên, mỗi cái kèm băng chữ
+  [[7.0, "#icon1", "#bCap1"], [9.8, "#icon2", "#bCap2"], [12.6, "#icon3", "#bCap3"]].forEach(function (c) {
+    tl.set(c[1], { opacity: 1 }, c[0]);
+    tl.fromTo(c[1], { scale: 0.25, rotation: -14 }, { scale: 1.12, rotation: 0, duration: 0.25, ease: ST(3) }, c[0]);
+    tl.to(c[1], { scale: 1, duration: 1 / 12, ease: "none" }, c[0] + 0.25);
+    tl.set(c[2], { opacity: 1 }, c[0] + 0.4).fromTo(c[2], { y: -80 }, { y: 0, duration: 2 / 12, ease: ST(2) }, c[0] + 0.4);
+  });
+  // cảnh 3: chỉ đỏ nối ba ý, mặt trời lá vàng nhô lên, băng kết
+  tl.to("#tpath", { strokeDashoffset: 0, duration: 2.0, ease: ST(24) }, 16.2);
+  tl.to("#sunbody", { y: 0, duration: 3.2, ease: "power1.out" }, 17.2);
+  tl.to("#sunspin", { scale: 1.07, svgOrigin: "960 250", duration: 6, ease: ST(72) }, 17.2);
+  tl.to(["#bCap1", "#bCap2", "#bCap3"], { y: 220, duration: 0.5, ease: "power1.in" }, 18.6);
+  tl.set(["#bCap1", "#bCap2", "#bCap3"], { opacity: 0 }, 19.1);
+  tl.set("#bEnd1", { opacity: 1 }, 19.6).fromTo("#bEnd1", { y: -200 }, { y: 0, duration: 2 / 12, ease: ST(2) }, 19.6);
+  tl.set("#bEnd2", { opacity: 1 }, 20.8).fromTo("#bEnd2", { y: -140 }, { y: 0, duration: 2 / 12, ease: ST(2) }, 20.8);
+  // camera: trôi chậm theo chiều ngang của hai lớp đồi (視差), trên 24 fps
+  tl.to("#far", { x: -60, duration: 24, ease: ST(576) }, 0);
+  tl.to("#mid", { x: -140, duration: 24, ease: ST(576) }, 0);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["film"] = tl;
+})();
+</script>
+</body>
+</html>
