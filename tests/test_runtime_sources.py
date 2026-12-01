@@ -38,10 +38,13 @@ def test_runtime_source_is_ledgered(key):
         assert entry["terms_read_via"]
         assert entry["redistribution"]
     else:
-        assert entry["status"] == "planned"
+        # SPR-27: three is pinned in the runtime lock; the ledger must equal the lock.
+        assert entry["status"] == "active"
         assert entry["version"] == "0.187.0"
         assert entry["license"] == "MIT"
-        assert entry["pinned_sha256"] is None
+        lock = json.loads((ROOT / "video_studio/locks/runtime-libs.json").read_text(encoding="utf-8"))
+        assert entry["pinned_sha256"] == lock["packages"]["three"]["tarball_sha256"]
+        assert entry["version"] == lock["packages"]["three"]["version"]
 
 
 def test_gsap_ledger_matches_code():

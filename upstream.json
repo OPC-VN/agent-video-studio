@@ -366,14 +366,14 @@
     },
     "threejs-runtime": {
       "relationship": "runtime_dependency",
-      "status": "planned",
+      "status": "active",
       "repo": "mrdoob/three.js",
       "version": "0.187.0",
       "license": "MIT",
       "code_copied": false,
       "binaries_copied": 0,
-      "pinned_sha256": null,
-      "how": "Chưa dùng; dự kiến người dùng cấp file theo hash vào trạm, không phân phối trong repo."
+      "pinned_sha256": "ff540832ded0cfe919764d24a3d88f3e2a05f23303f876423e4f893841e90728",
+      "how": "Gọi lúc chạy; repo không chứa hay phân phối lại thư viện. Khoá ở video_studio/locks/runtime-libs.json (gói three, hai tệp three.module.js và three.core.js), cấp vào trạm bằng `video-studio libs fetch three --yes`, kiểm SHA-256 và npm integrity. Phép thử xác định canvas/three.js: tests/test_render_determinism.py (SPR-27)."
     },
     "openmotion-reference": {
       "repo": "nexu-io/openmotion",

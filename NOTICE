@@ -13,7 +13,7 @@ Bản này KHÔNG phát hành lại code, skill, font, ảnh hay video của bê
   https://gsap.com/community/standard-license/, đọc ngày 14/11/2026 qua công cụ tóm tắt,
   chưa đối chiếu từng chữ). Repo không phân phối lại; GSAP 3.15.0 được cấp vào trạm
   hoặc từ file người dùng và kiểm SHA-256 trước khi dựng.
-- three.js (mrdoob/three.js) — MIT. Chưa dùng; dự kiến cấp theo hash vào trạm, không nằm trong repo.
+- three.js (mrdoob/three.js) — MIT. Gọi lúc chạy, bản ghim 0.187.0; cấp theo hash vào trạm (`video-studio libs fetch three`), không nằm trong repo.
 
 Phần CHƯNG CẤT từ nguồn ngoài (mã và tài liệu viết lại, không phải bản sao nguyên văn):
 

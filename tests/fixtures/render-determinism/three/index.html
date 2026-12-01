@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <title>determinism fixture: three.js</title>
+    <script src="gsap.min.js"></script>
+    <style>
+      html, body { margin: 0; padding: 0; width: 1920px; height: 1080px; overflow: hidden; background: #101820; }
+      #master-root { position: relative; width: 1920px; height: 1080px; }
+      canvas { position: absolute; left: 0; top: 0; }
+    </style>
+  </head>
+  <body>
+    <!-- Fixture of tests/test_render_determinism.py. The WebGL frame is a pure function of the
+         seek time t: no Math.random, no Date, no performance.now, no requestAnimationFrame,
+         no THREE.Clock. three comes from the pinned runtime lock (video-studio libs fetch three). -->
+    <div id="master-root" data-composition-id="master" data-width="1920" data-height="1080"
+         data-start="0" data-duration="2">
+      <canvas id="c" width="1920" height="1080" data-start="0" data-duration="2"></canvas>
+      <script type="module">
+        import * as THREE from "./three.module.js";
+        window.__timelines = window.__timelines || {};
+        const canvas = document.getElementById("c");
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
+        renderer.setSize(1920, 1080, false);
+        renderer.setClearColor(0x101820, 1);
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, 1920 / 1080, 0.1, 100);
+        camera.position.set(0, 0, 9);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+        const sun = new THREE.DirectionalLight(0xffd9a0, 2.2);
+        sun.position.set(4, 5, 6);
+        scene.add(sun);
+        const knot = new THREE.Mesh(
+          new THREE.TorusKnotGeometry(1.6, 0.5, 160, 24),
+          new THREE.MeshStandardMaterial({ color: 0xff9a3c, roughness: 0.4, metalness: 0.2 })
+        );
+        scene.add(knot);
+        const cube = new THREE.Mesh(
+          new THREE.BoxGeometry(1.2, 1.2, 1.2),
+          new THREE.MeshBasicMaterial({ color: 0x3cc8ff })
+        );
+        scene.add(cube);
+        function draw(t) {
+          knot.rotation.set(t * 0.8, t * 1.1, 0);
+          cube.position.set(Math.cos(t * 2) * 4, Math.sin(t * 2) * 2, 0);
+          cube.rotation.set(t * 1.5, t * 0.7, 0);
+          renderer.render(scene, camera);
+        }
+        const proxy = { t: 0 };
+        const tl = gsap.timeline({ paused: true });
+        tl.to(proxy, { t: 2, duration: 2, ease: "none", onUpdate: () => draw(proxy.t) }, 0);
+        draw(0);
+        window.__timelines["master"] = tl;
+      </script>
+    </div>
+  </body>
+</html>

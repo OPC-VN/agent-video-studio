@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <title>determinism fixture: canvas 2D</title>
+    <script src="gsap.min.js"></script>
+    <style>
+      html, body { margin: 0; padding: 0; width: 1920px; height: 1080px; overflow: hidden; background: #101820; }
+      #master-root { position: relative; width: 1920px; height: 1080px; }
+      canvas { position: absolute; left: 0; top: 0; }
+    </style>
+  </head>
+  <body>
+    <!-- Fixture of tests/test_render_determinism.py. The canvas is a pure function of the seek
+         time t: no Math.random, no Date, no performance.now, no requestAnimationFrame. -->
+    <div id="master-root" data-composition-id="master" data-width="1920" data-height="1080"
+         data-start="0" data-duration="2">
+      <canvas id="c" width="1920" height="1080" data-start="0" data-duration="2"></canvas>
+      <script>
+        window.__timelines = window.__timelines || {};
+        const canvas = document.getElementById("c");
+        const g = canvas.getContext("2d");
+        function draw(t) {
+          g.globalCompositeOperation = "source-over";
+          const bg = g.createLinearGradient(0, 0, 1920, 1080);
+          bg.addColorStop(0, "#101820");
+          bg.addColorStop(1, "#243b55");
+          g.fillStyle = bg;
+          g.fillRect(0, 0, 1920, 1080);
+          g.globalCompositeOperation = "lighter";
+          for (let i = 0; i < 12; i++) {
+            const a = t * 1.7 + i * 0.5236;
+            const x = 960 + Math.cos(a) * (200 + i * 28);
+            const y = 540 + Math.sin(a * 1.3) * (120 + i * 22);
+            const r = 40 + 6 * Math.sin(t * 3 + i);
+            const rg = g.createRadialGradient(x, y, 0, x, y, r * 2);
+            rg.addColorStop(0, "rgba(255,180,60,0.85)");
+            rg.addColorStop(1, "rgba(255,180,60,0)");
+            g.fillStyle = rg;
+            g.beginPath();
+            g.arc(x, y, r * 2, 0, Math.PI * 2);
+            g.fill();
+          }
+          g.globalCompositeOperation = "source-over";
+          g.save();
+          g.translate(960, 540);
+          g.rotate(t * 0.9);
+          g.strokeStyle = "rgba(245,247,250,0.9)";
+          g.lineWidth = 6;
+          g.beginPath();
+          for (let k = 0; k < 6; k++) {
+            const ang = (k / 6) * Math.PI * 2;
+            g.lineTo(Math.cos(ang) * 170, Math.sin(ang) * 170);
+          }
+          g.closePath();
+          g.stroke();
+          g.restore();
+          g.fillStyle = "#f5f7fa";
+          g.font = "bold 72px Arial, sans-serif";
+          g.textAlign = "center";
+          g.fillText("canvas 2D " + t.toFixed(2), 960, 960);
+        }
+        const proxy = { t: 0 };
+        const tl = gsap.timeline({ paused: true });
+        tl.to(proxy, { t: 2, duration: 2, ease: "none", onUpdate: () => draw(proxy.t) }, 0);
+        draw(0);
+        window.__timelines["master"] = tl;
+      </script>
+    </div>
+  </body>
+</html>
