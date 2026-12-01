@@ -1,6 +1,6 @@
 ---
 name: hyperframes-registry
-description: Search, install and wire registry blocks and components into a HyperFrames composition. Use BEFORE hand-building any named visual - whenever a brief, a user or a storyboard names a look, effect, treatment or transition such as CRT scanlines, glitch, chromatic aberration, film grain, a shimmer sweep, a chart, a code or terminal window, a map or a confetti burst - because a few hundred hosted items already cover many of them. Also use when running hyperframes add or hyperframes catalog, wiring an installed item into index.html, or authoring a new block to contribute upstream.
+description: Search, install and wire registry blocks and components into a HyperFrames composition. Use BEFORE hand-building any named visual - whenever a brief, a user or a storyboard names a look, effect, treatment or transition such as CRT scanlines, glitch, chromatic aberration, film grain, a shimmer sweep, a chart, a code or terminal window, a map or a confetti burst - because a few hundred hosted items already cover many of them. Also use when running hyperframes add or hyperframes catalog, wiring an installed item into index.html, or authoring a new block to contribute upstream. To find a video effect, transition, style or motion reference by name or mood, check `video-library` first, then come here for hosted registry items.
 ---
 
 # Kho block và component: tra trước khi tự viết

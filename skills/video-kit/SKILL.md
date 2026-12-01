@@ -1,6 +1,9 @@
 ---
 name: video-kit
 description: "Make the next video of a series: pick a kit (vlog, real-estate, lyric, news), reuse the shared assets and look of earlier episodes kept in the station, storyboard by the kit's template, build with the kit's engine skill, then log the new episode. Also retrieves an old episode's intro, logo or music for a new one, and holds the real-estate map videos (project location, land plot, moving map). Not for learning from someone else's video (video-mimic), finding one effect or style (video-library), cutting footage (video-edit) or a one-off video with no series (video-routing)."
+metadata:
+  version: "0.12.0"
+  author: agent-video-studio
 ---
 
 # Làm tập mới của một chuỗi theo bộ mẫu (kit)

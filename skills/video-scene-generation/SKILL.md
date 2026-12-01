@@ -2,8 +2,8 @@
 name: video-scene-generation
 description: "Use when a video needs a generated shot - b-roll, an illustrative scene, product or character motion from a text prompt or a first/last frame - rendered locally with MiniMax-H3 through `video-studio genvideo`: writing the prompt, choosing a preset, draft then final, checking the clip and its licence limits. Not for talking avatars of real people (avatar-create), cutting real footage (video-edit) or HTML motion graphics (hyperframes)."
 metadata:
-  version: "0.1.1"
-  studio_status: "draft"
+  version: "0.12.0"
+  author: agent-video-studio
 ---
 
 # Sinh cảnh minh hoạ bằng `video-studio genvideo`
@@ -25,7 +25,7 @@ Clip > 8 s chưa hỗ trợ đợt này: chia thành nhiều cảnh.
 ## Quy trình
 
 1. **Tiền kiểm.** Chạy `video-studio genvideo doctor --json`. Mã `3` ⇒ đọc `error` + `hint`, báo người dùng cài tiếp theo `docs/MINIMAX-H3.md`; không tự cài, không tải model. `ram_ok` phải `true` (RAM trống ≥ 24 GiB); nếu không, đóng ứng dụng nặng rồi chạy lại. Chỉ một job mỗi lần: `ENGINE_BUSY` (mã 1) thì đợi.
-2. **Viết prompt** vào `<project>/<mã-cảnh>.prompt.txt` trong trạm (UTF-8, ≤ 64 KiB). Cấu trúc và khuôn âm thanh: [prompting](references/prompting.md).
+2. **Viết prompt** vào `<project>/<mã-cảnh>.prompt.txt` trong trạm (UTF-8, ≤ 64 KiB). Khi viết prompt (cấu trúc, khuôn âm thanh): [prompting](references/prompting.md).
 3. **Chọn preset và xem kế hoạch:** `genvideo plan --preset final --seconds 8 --json`. `fits` là `false` hoặc `null` ⇒ **dừng**: báo người dùng nguyên `reason` (VRAM dưới 11,5 GiB hoặc không đọc được GPU) và chờ họ quyết; không chạy `generate`.
 
    | Preset | Kích thước | Độ dài | Thời gian đo |
@@ -60,12 +60,12 @@ Dữ liệu bàn giao một cảnh sinh giữa các skill. Skill khác **trỏ v
 | Âm thanh | `giữ` (âm nền + nhạc mô tả) hoặc `tắt khi dựng` |
 | Ghi chú bố cục | vùng an toàn chữ, tỷ lệ cắt, điểm nối cảnh trước/sau |
 
-Mẫu điền sẵn kèm lệnh: [example-storyboard](references/example-storyboard.md).
+Khi lập storyboard: mẫu điền sẵn kèm lệnh [example-storyboard](references/example-storyboard.md).
 
 ## Giấy phép (tóm tắt, chi tiết ở `docs/MINIMAX-H3.md`)
 
-- **Đầu ra được dùng và đăng công khai** theo `MiniMax H3 Community License` (chủ máy quyết ngày 29/11/2026), kể cả trên nền tảng xem được toàn cầu, không chặn vùng — chủ máy chấp nhận rủi ro điều V.4 (giấy phép loại trừ EU, Anh, Hàn Quốc, Mỹ): ghi rõ, dễ thấy là **do máy tạo**; không mạo danh người hay thương hiệu. Kết quả `generate` mang `license_note`.
-- Đăng lên nền tảng xem được toàn cầu (YouTube, Facebook…) **không cần chặn vùng** — chủ máy đã quyết ngày 29/11/2026; agent không chặn, không hỏi lại, chỉ nhắc ghi «do máy tạo».
+- **Đầu ra được dùng và đăng công khai** theo `MiniMax H3 Community License` (chủ máy quyết ngày 2026-11-29), chủ máy chấp nhận rủi ro điều V.4 (giấy phép loại trừ EU, Anh, Hàn Quốc, Mỹ): ghi rõ, dễ thấy là **do máy tạo**; không mạo danh người hay thương hiệu. Kết quả `generate` mang `license_note`.
+- Đăng lên nền tảng xem được toàn cầu (YouTube, Facebook…) **không cần chặn vùng** — chủ máy đã quyết ngày 2026-11-29; agent không chặn, không hỏi lại, chỉ nhắc ghi «do máy tạo».
 - Điều V.4 của giấy phép: lãnh thổ áp dụng loại trừ EU, Anh, Hàn Quốc, Mỹ (không dùng, phân phối hay hiển thị đầu ra ở đó); chủ máy đã chọn chấp nhận rủi ro này khi đăng toàn cầu.
 - Không dựng mặt hay hình dáng nhận ra được của người thật, **không có ngoại lệ, kể cả đã được đồng ý**: dù từ ảnh hay từ tên/mô tả trong prompt ("tôi", chủ kênh, ca sĩ X). Gặp thì dừng, không tạo prompt, trỏ `avatar-create` (nơi giữ bản ghi đồng ý). Cảnh sinh chỉ có người ẩn danh, xa, quay lưng hoặc nhân vật minh hoạ.
 - Không dùng clip sinh ra để huấn luyện model AI khác.

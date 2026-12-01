@@ -1,6 +1,9 @@
 ---
 name: video-routing
 description: "Make any video - start here: the entry point and routing table for every video request (explainer, lesson, data news, lyric, vlog, real-estate, short, remake of a reference video, animated film in a chosen style). Runs the end-to-end process brief → storyboard → style → build → check → handoff, sends each step to the right skill, and owns general storyboards, storyboards that adapt an analysed reference video, style choice, and the video-studio station and CLI (doctor, init, render, narrate). Not for writing a HyperFrames composition once the storyboard is set (hyperframes) or cutting footage by hand (video-edit)."
+metadata:
+  version: "0.12.0"
+  author: agent-video-studio
 ---
 
 # Làm video: bắt đầu ở đây
@@ -63,6 +66,7 @@ Luật riêng từng việc (genvideo, avatar, cleanup, FFmpeg, bất động s�
 | [`news-image-search.md`](references/news-image-search.md) | video tin cần ảnh thật của chủ thể |
 | [`lyric-reference-integration.md`](references/lyric-reference-integration.md) | lyric video có video mẫu |
 | [`routing-details.md`](references/routing-details.md) | bảng tình huống đã chỉ skill nhưng cần luật riêng của việc đó |
+| [`skill-map.md`](references/skill-map.md) | cần biết một skill mở gì hoặc trỏ tới đâu (bản đồ kích hoạt, bảng kit) |
 
 Khuôn dùng chung ở `assets/`: `brief.md`, `treatment.md`, `storyboard.md`, `storyboard-academic.md`, `storyboard-template.md`, `process-template.md`.
 

@@ -1,13 +1,16 @@
 ---
 name: video-cleanup
 description: Use when an agent must inspect, preview, remove, blur, cover, or crop a region in an existing local video with the video-studio cleanup command. Not for invisible watermarks, provenance metadata, VFR/HDR footage, or model-based inpainting.
+metadata:
+  version: "0.12.0"
+  author: agent-video-studio
 ---
 
 # Chỉnh vùng trong video local
 
 Để định tuyến loại sản phẩm và cách báo QA cho đúng tình huống, xem
-[`video-routing`](../video-routing/SKILL.md) và thẻ QA trong
-[`production-techniques.md`](../video-routing/references/production-techniques.md). Recipe đó
+`video-routing` và thẻ QA trong
+`production-techniques.md` của skill đó (`references/`). Recipe đó
 không mở rộng contract `cleanup verify` được mô tả ở đây.
 
 `video-studio cleanup` xử lý trực tiếp bằng FFmpeg. Tác vụ này không cần HyperFrames, Node,

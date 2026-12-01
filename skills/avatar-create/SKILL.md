@@ -1,6 +1,9 @@
 ---
 name: avatar-create
 description: "Use when someone wants a talking-head avatar of themselves or of a person who agreed in writing: recording or preparing the idle clip, setting up the local lip-sync engine (LatentSync, or MuseTalk for drafts), making footage speak a new WAV, fixing a dark or blurry mouth, scoring lip-sync, or saving and reusing an avatar profile for a new lesson video. Also when asked to skip the checks, use someone else's photo, store face material in the repo, or upload a face to an online video generator."
+metadata:
+  version: "0.12.0"
+  author: agent-video-studio
 ---
 
 # Tạo avatar nói — một cửa vào
@@ -9,7 +12,7 @@ Nhánh con của `video-routing`. Đầu ra là một MP4: người trong clip n
 
 Xác định đang ở bước nào, nạp **đúng một** reference cho bước đó:
 
-| Đang làm | Nạp |
+| Khi nào đọc | Reference |
 |---|---|
 | Lần đầu dựng avatar cho một người, quay clip nền, lập hoặc sửa hồ sơ, ghi lời đồng ý, cần prompt cho công cụ tạo video AI | [avatar-profile](references/avatar-profile.md) |
 | Chấm một bản dựng, so hai cấu hình, quyết định giao hay dựng lại | [avatar-quality](references/avatar-quality.md) |

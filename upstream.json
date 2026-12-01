@@ -127,7 +127,8 @@
           "path": "skills/hyperframes-registry",
           "upstream_path": "skills/hyperframes-registry",
           "upstream_hash": "51e6dba95a8dfb45",
-          "upstream_files": 12
+          "upstream_files": 12,
+          "local_skill_sha256": "4b09452f581498f9112d9cb92cbae5906f39cdfb8e99163f6fd0c10ae68d76fc"
         },
         "hyperframes-studio": {
           "path": "skills/hyperframes-studio",

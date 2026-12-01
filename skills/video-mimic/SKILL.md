@@ -1,6 +1,9 @@
 ---
 name: video-mimic
 description: "Mimic a sample video, not copy: learn a reference or viral video's structure, beats, rhythm, transitions, text layout and palette from evidence, then remake it with the user's own content. Quick method: whole transcript and frame grid into an evidence-backed beat map, no engine. Deep method: shot-by-shot decomposition with the pinned rea-video analyser (which shots are filmed, AI, 3D, code-rendered or screen recordings; cuts, camera, overlays, sound cues), comparing a remake against the original, or distilling a corpus of one genre into a coded pattern library. Hands the beat map to video-routing for the remix storyboard. Never reuses the sample's footage, people, voice, music or logo. Not for cutting a finished long video into shorts (use video-long-to-shorts), not for downloading videos or editing footage, and never with a vision-model (VLM) endpoint switched on."
+metadata:
+  version: "0.12.0"
+  author: agent-video-studio
 ---
 
 # Học theo video mẫu (mimic, không sao chép)
@@ -72,6 +75,7 @@ trích nguyên câu, nói rõ nó nằm ở đâu, báo người dùng và khôn
 | [`library-merge.md`](references/library-merge.md) | gộp gói mẫu vào catalog của trạm |
 | [`taxonomy.md`](references/taxonomy.md), [`review.md`](references/review.md) | phân loại cách làm một cảnh; nhìn ảnh rồi gộp kết luận |
 | [`remake/INDEX.md`](references/remake/INDEX.md) | phục dựng bằng model AI sinh video (chỉ lập kế hoạch) |
+| [`install.md`](references/install.md) | `decompose` thoát mã 3: cài và ghim rea-video |
 
 ## Dừng khi
 

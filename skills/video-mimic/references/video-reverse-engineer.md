@@ -55,16 +55,16 @@ Bản **đã dịch và biên tập** từ tài liệu tiếng Trung của upstr
 
 | File | Dùng khi |
 |---|---|
-| [`docs-agents`](docs-agents.md), [`dev-aspects`](docs-dev-aspects.md), [`dev-evaluation`](docs-dev-evaluation.md), [`test-job`](eval-agent-test-job.md), [`test-readme`](eval-agent-test-readme.md) | phát triển và thử nghiệm của upstream (dev) |
-| [`audio.md`](audio.md) | nguồn âm thanh: giọng, nhạc, âm nhấn; cách soát |
-| [`docs-decompose.md`](docs-decompose.md) | `decompose` làm gì, từng bước |
-| [`docs-videomd.md`](docs-videomd.md) | định dạng gói VIDEO.md |
-| [`docs-what-it-detects.md`](docs-what-it-detects.md) | những gì máy phát hiện được và giới hạn |
-| [`eval-results.md`](eval-results.md) | kết quả đánh giá của upstream (chỉ là chỉ dấu) |
-| [`materials.md`](materials.md) | tư liệu thật của người dùng: nhận biết và soát |
-| [`memory.md`](memory.md) | ghi nhớ điều người dùng sửa và tuỳ chọn |
-| [`output-template.md`](output-template.md) | khuôn bàn giao cho người dùng |
-| [`quy-trinh-chi-tiet.md`](quy-trinh-chi-tiet.md) | quy trình gốc đầy đủ của skill upstream (dịch) |
+| [`docs-agents`](rea-video/docs-agents.md), [`dev-aspects`](rea-video/docs-dev-aspects.md), [`dev-evaluation`](rea-video/docs-dev-evaluation.md), [`test-job`](rea-video/eval-agent-test-job.md), [`test-readme`](rea-video/eval-agent-test-readme.md) | phát triển và thử nghiệm của upstream (dev) |
+| [`audio.md`](rea-video/audio.md) | nguồn âm thanh: giọng, nhạc, âm nhấn; cách soát |
+| [`docs-decompose.md`](rea-video/docs-decompose.md) | `decompose` làm gì, từng bước |
+| [`docs-videomd.md`](rea-video/docs-videomd.md) | định dạng gói VIDEO.md |
+| [`docs-what-it-detects.md`](rea-video/docs-what-it-detects.md) | những gì máy phát hiện được và giới hạn |
+| [`eval-results.md`](rea-video/eval-results.md) | kết quả đánh giá của upstream (chỉ là chỉ dấu) |
+| [`materials.md`](rea-video/materials.md) | tư liệu thật của người dùng: nhận biết và soát |
+| [`memory.md`](rea-video/memory.md) | ghi nhớ điều người dùng sửa và tuỳ chọn |
+| [`output-template.md`](rea-video/output-template.md) | khuôn bàn giao cho người dùng |
+| [`quy-trinh-chi-tiet.md`](rea-video/quy-trinh-chi-tiet.md) | quy trình gốc đầy đủ của skill upstream (dịch) |
 | [`review.md`](review.md) | xem ảnh rồi gộp kết luận; luật dung hợp; video đã chuyển mã |
 | [`taxonomy.md`](taxonomy.md) | 11 loại cách làm một cảnh, gia công AI, bảng dễ nhầm, ngưỡng |
 | [`install.md`](install.md) | cài rea-video ghim SHA vào venv riêng |

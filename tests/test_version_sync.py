@@ -20,6 +20,21 @@ def _read(rel):
     return (ROOT / rel).read_text(encoding="utf-8")
 
 
+def skill_metadata_versions():
+    """`metadata.version` của mọi skill tự viết (không nằm trong 21 skill distill từ HyperFrames); None nếu thiếu."""
+    distilled = set(json.loads(_read("upstream.json"))["sources"]["hyperframes-skills"]["skills"])
+    found = {}
+    for path in sorted((ROOT / "skills").glob("*/SKILL.md")):
+        name = path.parent.name
+        if name in distilled:
+            continue
+        head = re.match(r"---\r?\n(.*?)\r?\n---", path.read_text(encoding="utf-8"), re.S)
+        block = re.search(r"^metadata:[ \t]*\r?\n((?:[ \t]+.*(?:\r?\n|$))+)", (head.group(1) + "\n") if head else "", re.M)
+        ver = re.search(r'^[ \t]+version:[ \t]*"?([^"\r\n]+)"?', block.group(1), re.M) if block else None
+        found[f"skills/{name}/SKILL.md#metadata.version"] = ver.group(1).strip() if ver else None
+    return found
+
+
 def manifest_versions():
     found = {}
     m = re.search(r'^version\s*=\s*"([^"]+)"', _read("pyproject.toml"), re.M)
@@ -30,6 +45,8 @@ def manifest_versions():
     found[".codex-plugin/plugin.json"] = json.loads(_read(".codex-plugin/plugin.json")).get("version")
     # plugin.json ở gốc: bộ cài OpcOS nhận repo qua file này (opcos.psm1); trước SPR-23 lệch không ai báo.
     found["plugin.json"] = json.loads(_read("plugin.json")).get("version")
+    # SPR-28: 10 skill tự viết khai `metadata.version` bằng bản plugin (21 skill HyperFrames giữ nguyên upstream, DN1).
+    found.update(skill_metadata_versions())
     for p in json.loads(_read(".claude-plugin/marketplace.json")).get("plugins", []):
         found[f".claude-plugin/marketplace.json#{p.get('name')}"] = p.get("version")
     # marketplace Codex cũng khai version (bump 0.12.0 ở SPR-23 chạm cả nó).
