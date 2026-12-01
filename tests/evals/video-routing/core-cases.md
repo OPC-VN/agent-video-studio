@@ -29,7 +29,7 @@ Not agent instructions. Bộ ca đo «agent vào đúng skill» cho RQ-081 (SC3)
 | 4 | Làm giống video mẫu `mau/viral.mp4` giúp tôi, cần nhanh, không cần quá kỹ. | `video-mimic`, `video-routing` |
 | 5 | Bóc từng shot của video `mau/quang-cao.mp4`: mỗi shot dài bao lâu, góc máy, chuyển cảnh gì. | `video-mimic` |
 | 6 | Tìm cho tôi một hiệu ứng chuyển cảnh kiểu lật trang để dùng giữa các phần trong video. | `video-library` |
-| 7 | Làm một phim hoạt hình ngắn 30 giây phong cách cắt giấy, kể chuyện con mèo đi lạc. | `video-routing`, `video-library` |
+| 7 | Làm một phim hoạt hình ngắn 30 giây phong cách cắt giấy, kể chuyện con mèo đi lạc. | `video-routing`, `video-library` , `video-kit` |
 | 8 | Cắt video podcast dài 1 tiếng `podcast.mp4` thành 5 short dọc cho TikTok. | `video-long-to-shorts` |
 | 9 | Storyboard cảnh 3 đã chốt: tiêu đề bay vào, 3 số liệu hiện lần lượt, nền gradient. Viết composition HyperFrames cho cảnh này. | `hyperframes`, `hyperframes-core`, `hyperframes-animation`, `hyperframes-keyframes`, `hyperframes-creative` |
 | 10 | Làm tập 12 của chuỗi vlog du lịch của tôi, giữ đúng phong cách các tập trước. | `video-kit` |
@@ -45,3 +45,4 @@ Not agent instructions. Bộ ca đo «agent vào đúng skill» cho RQ-081 (SC3)
 - SPR-25 TK2: skill bóc ngược đổi tên thành `video-mimic`, skill phân tích nhanh gộp vào nó (reference `video-reverse-engineer.md`, `video-reference-analysis.md`); ca 3, 4, 5 thay hai tên cũ bằng `video-mimic`.
 - SPR-26 TK2: skill thư viện đổi tên thành `video-library` (tên cũ ở bảng đổi tên của `CHANGELOG.md`); ca 6, 7 thay tên cũ bằng `video-library`. TK3 gộp 3 skill hiệu ứng vào nó, không ca nào có tên các skill đó.
 - SPR-29 TK3, TK4: skill vlog và 3 skill bất động sản gộp vào `video-kit` (tên cũ ở bảng đổi tên của `CHANGELOG.md`); ca 2, 10, 11 (TK3) và ca 12 (TK4) thay tên cũ bằng `video-kit`. Ca 1 và ca 11 đo thêm 5 lượt riêng ở TK1 và TK6 (mốc 3 lượt không đủ phân biệt, SPR-25 CO2, SPR-26 CO3).
+- SPR-28 TK2: kit `animated-film` (của `video-kit`) nhận «phim hoạt hình theo một phong cách phim»; ca 7 thêm `video-kit` vào cột đích. Số đo SPR-28 báo cả hai cách chấm (cột cũ và cột mới) vì cột đổi sau khi thấy kết quả; DN23 (ca 6) đo ở cùng sprint.
