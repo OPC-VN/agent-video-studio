@@ -25,7 +25,7 @@ Ghi công khi công bố một phim làm theo phong cách của thư viện: «L
 
 - **Ngữ pháp thị giác** lấy từ `STYLE.md` của `lemo-opuscar` (CC-BY-NC-4.0 kèm quyền dùng làm phim của chính bạn, kể cả phim thương mại hay cho khách; chỉ mục MIT nằm trong repo). **Không chép chữ `STYLE.md` vào repo, vào storyboard công bố hay vào sản phẩm bán**: được đọc, làm theo, chuyển thể. Hai phong cách do tác giả ngoài đóng góp (`crayon-world`, `memphis-diorama`) ghi thêm tên ở trường `by` của chỉ mục.
 - **Mã dựng tự viết**, không chép mã demo của thư viện. Nếu sau này port một đoạn mã demo thì tra `REUSE.toml` của đúng file đó, giữ dòng bản quyền và ghi nguồn trong project.
-- **Font:** engine nhúng font bằng cách tải từ Google Fonts lúc render (hai phim mẫu dùng `Georgia`, phim 3 dùng `Inter`): cần mạng, và nên báo người dùng trước. Muốn không phụ thuộc mạng thì khai `@font-face` trỏ font cục bộ có giấy phép ghi trong project (xem `hyperframes-port.md`).
+- **Font:** engine nhúng font bằng cách tải từ Google Fonts lúc render (`papercut-red` dùng `Playfair Display`, `dataviz` dùng `Georgia` + `Space Mono`, `lowpoly-island` dùng `Inter`): cần mạng, và nên báo người dùng trước. Muốn không phụ thuộc mạng thì khai `@font-face` trỏ font cục bộ có giấy phép ghi trong project (xem `hyperframes-port.md`).
 - Phong cách `needs_image: true` (`comic-history`, `manga-panels`, `text-flash-cuts`) cần ảnh do người dùng cung cấp; kit không sinh ảnh. Người thật, giọng thật: chỉ khi có lời đồng ý ghi trong hồ sơ (`avatar-create`, `voice-routing`). Video mẫu của người khác chỉ cho cấu trúc, qua `video-mimic`.
 
 ## 2. Bất biến sáng tạo
