@@ -296,7 +296,7 @@ RUNTIME_REPO_KEY = "agent-video-studio"
 _RUNTIME_KEY = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 
 
-def runtime_root(environ=None, home=None, isfile=None):
+def runtime_root(environ=None, home=None, isfile=None, repo_fallback=False):
     """Gốc R của tài nguyên chạy OpcOS, hoặc None khi máy không có OpcOS.
 
     Luật đích (hợp đồng runtime-resource-v1): `$OPCOS_RUNTIME` → `$OPCOS_ROOT/runtime` →
@@ -318,10 +318,19 @@ def runtime_root(environ=None, home=None, isfile=None):
     opcos = os.path.join(home, "OpcOS")
     if isfile(os.path.join(opcos, "paths.json")):
         return os.path.join(opcos, "runtime")
+    if repo_fallback:
+        # Nhánh cài riêng (RUNTIME-INSTALL.md mục 10): máy không có OpcOS thì tài nguyên nằm ở `runtime/`
+        # cạnh bản clone repo (gitignored). Chỉ bật khi người gọi xin: các engine cũ giữ đường lùi riêng.
+        repo = (environ.get("VIDEO_STUDIO_REPO") or "").strip()
+        repo = os.path.expanduser(repo) if repo else None
+        if repo is None and environ is os.environ:
+            repo = existing_repo()
+        if repo and os.path.isdir(repo):
+            return os.path.join(repo, "runtime")
     return None
 
 
-def runtime_resource(category, resource_key, environ=None, home=None, isfile=None):
+def runtime_resource(category, resource_key, environ=None, home=None, isfile=None, repo_fallback=False):
     """`R/<category>/agent-video-studio/<resource_key>` hoặc None khi máy không có OpcOS.
 
     Khoá sai (rỗng, có dấu ngăn đường, `..`, khoảng trắng) ⇒ `ValueError` — kiểm TRƯỚC khi tính R,
@@ -330,7 +339,7 @@ def runtime_resource(category, resource_key, environ=None, home=None, isfile=Non
     for label, key in (("category", category), ("resource_key", resource_key)):
         if not isinstance(key, str) or not _RUNTIME_KEY.match(key) or key.endswith("."):
             raise ValueError(f"{label} không hợp lệ: {key!r}")
-    root = runtime_root(environ, home, isfile)
+    root = runtime_root(environ, home, isfile, repo_fallback)
     if not root:
         return None
     return os.path.join(root, category, RUNTIME_REPO_KEY, resource_key)

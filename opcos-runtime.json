@@ -35,6 +35,12 @@
       "category": "engines",
       "key": "freevideo-h3",
       "install": {"kind": "files"}
+    },
+    {
+      "scope": "own",
+      "category": "engines",
+      "key": "lemo-opuscar",
+      "install": {"kind": "files"}
     }
   ]
 }

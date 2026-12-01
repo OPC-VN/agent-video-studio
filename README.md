@@ -65,6 +65,7 @@ Entries are references to adapt, not templates that were render-tested.
 | Command | Does |
 |---|---|
 | `video-studio libs` | Inspect and provision pinned runtime libraries: `status`, `plan`, `fetch` and `path`. Downloads require `--yes`; verified existing files are kept. |
+| `video-studio styles` | Film styles of the lemo-opuscar library: `fetch` (needs `--yes`; pinned commit, content goes to your runtime, never into this repo), `list`, `show`. |
 | `video-studio doctor` | Checks Node ≥ 22, npx, the pinned HyperFrames build, its headless Chromium, ffmpeg/ffprobe, the Inter font, the station and `station.json`. `--check-updates` only *reports* a newer HyperFrames. |
 | `video-studio init` | Lays out a station (`embedded` inside the repo, or `separate` outside it), writes `station.json`. `--migrate` adopts an older station layout (and removes skill copies an older version left there), `--dry-run` prints the plan without writing, `--undo` reverses the last run from its journal. |
 | `video-studio render` | A JSON spec (`schema_version: 1`) → MP4s from a template: `news`, `news-weekly`, `topstory`, `repo-today`, or `effect-preview`. News templates need `[voice]` and pinned GSAP in the station (or a verified file override); missing GSAP exits 3. `effect-preview` also uses pinned GSAP and renders a silent 16:9 synthetic overlay. The limited HTML checks are not a network sandbox. |

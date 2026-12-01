@@ -1,0 +1,26 @@
+{
+  "schema": "agent-video-studio-lock/1",
+  "resource": "engines/lemo-opuscar",
+  "purpose": "Film style library (docs per style) fetched at run time into the user's runtime, never copied into this repo (SPR-27, RQ-081)",
+  "upstream": {
+    "repo": "lemomo-ai/lemo-opuscar",
+    "url": "https://github.com/lemomo-ai/lemo-opuscar.git",
+    "sha": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+    "license_index": "MIT",
+    "license_docs": "CC-BY-NC-4.0",
+    "license_note": "style.json is MIT (REUSE.toml table 1); every Markdown file is CC-BY-NC-4.0 with an additional permission for making films (LICENSE), so STYLE.md is fetched to the user's runtime and never committed here",
+    "inspect_report": "workshop/records/lemo-opuscar/inspect/2026-11-30-439b98af0.md",
+    "sparse": [
+      "/styles/*/style.json",
+      "/styles/*/STYLE.md",
+      "/LICENSE",
+      "/REUSE.toml"
+    ],
+    "exclude_slugs": ["archive-lighttable", "living-screencast"],
+    "exclude_reasons": {
+      "archive-lighttable": "the inspect report rates three findings Chan on its demo FACTS.md (F4-F6, DNS-leak pattern); PLAN 6.4 excludes the slug",
+      "living-screencast": "its demo files sit under third-party licence tables of REUSE.toml (mascot code and pictures); PLAN 6.4 excludes the slug"
+    },
+    "skip_dirs": ["_template"]
+  }
+}

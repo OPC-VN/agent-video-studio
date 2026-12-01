@@ -61,6 +61,7 @@ Các mẫu là tham chiếu để chuyển thể, không phải template đã ki
 | Lệnh | Làm gì |
 |---|---|
 | `video-studio libs` | Kiểm và cấp thư viện runtime đã ghim: `status`, `plan`, `fetch`, `path`. Tải cần `--yes`; giữ tệp đã có sau khi kiểm. |
+| `video-studio styles` | Phong cách phim của thư viện lemo-opuscar: `fetch` (cần `--yes`; commit ghim, nội dung vào runtime của bạn, không vào repo này), `list`, `show`. |
 | `video-studio doctor` | Kiểm Node ≥ 22, npx, bản HyperFrames đang ghim, Chromium headless của nó, ffmpeg/ffprobe, font Inter, trạm và `station.json`. `--check-updates` chỉ *báo* bản HyperFrames mới. |
 | `video-studio init` | Dựng trạm (`embedded` trong repo, hoặc `separate` ngoài repo), ghi `station.json`. `--migrate` nhận một trạm bố cục cũ (và gỡ bản skill bản cũ đã chép vào đó), `--dry-run` in kế hoạch không ghi gì, `--undo` đảo lần chạy gần nhất theo nhật ký. |
 | `video-studio render` | spec JSON (`schema_version: 1`) → MP4 theo template: `news`, `news-weekly`, `topstory`, `repo-today`, hoặc `effect-preview`. Template tin cần `[voice]` và GSAP ghim trong trạm (hoặc file thay thế đã kiểm); thiếu GSAP trả mã 3. `effect-preview` cũng dùng GSAP ghim và dựng lớp hiệu ứng tổng hợp 16:9 không âm thanh. Kiểm HTML giới hạn không phải sandbox mạng. |
