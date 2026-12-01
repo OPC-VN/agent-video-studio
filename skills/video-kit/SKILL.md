@@ -1,6 +1,6 @@
 ---
 name: video-kit
-description: "Make the next video of a series: pick a kit (vlog, real-estate, lyric, news, animated-film), reuse the shared assets and look of earlier episodes kept in the station, storyboard by the kit's template, build with the kit's engine skill, then log the new episode. Also retrieves an old episode's intro, logo or music for a new one, holds the real-estate map videos (project location, land plot, moving map), and holds short stylized animated films (20-60 s: paper-cut, chalkboard, low-poly, dataviz — one-off or series). Not for learning from someone else's video (video-mimic), finding one standalone effect (video-library), cutting footage (video-edit) or a freeform video outside any kit (video-routing)."
+description: "Make the next video of a series: pick a kit (vlog, real-estate, lyric, news, animated-film), reuse the shared assets and look of earlier episodes kept in the station, storyboard by the kit's template, build with the kit's engine skill, then log the new episode. Also retrieves an old episode's intro, logo or music for a new one, holds the real-estate map videos (project location, land plot, moving map), and provides the animated-film kit (20-60 s stylized films: paper-cut, chalkboard, low-poly, dataviz) once brief, storyboard and style are routed via video-routing and video-library (or as a series). Not for learning from someone else's video (video-mimic), finding one standalone effect (video-library), cutting footage (video-edit), or starting a one-off video without a brief/storyboard yet (video-routing)."
 metadata:
   version: "0.13.0"
   author: agent-video-studio
@@ -20,7 +20,7 @@ Skill chính thứ tư của bộ video. `video-routing` dẫn quy trình; `vide
 | `news` | bản tin dữ liệu 16:9 và short 9:16 từ một spec | `video-studio render` | [news.md](references/news.md) |
 | `animated-film` | phim hoạt hình ngắn 20–60 s theo một phong cách phim (giấy cắt, đồ thị, 3D low-poly…; làm một lần hoặc chuỗi, `style: <slug>`) | `hyperframes` (cảnh 3D thêm `three`) | [animated-film.md](references/animated-film.md) |
 
-Chưa có kit hợp việc, hoặc video tự do làm một lần không theo kit nào: quay về `video-routing`. Muốn biến một video mẫu của người khác thành kit: học bằng `video-mimic` trước, rồi viết kit theo [kit-template.md](assets/kit-template.md).
+Chưa có kit hợp việc, hoặc video tự do làm một lần không theo kit nào: quay về `video-routing`. Video làm một lần chưa có brief/storyboard hay chưa chọn slug phong cách (kể cả phim hoạt hình ngắn dùng kit `animated-film`): gọi `video-routing` (lập brief, storyboard) và `video-library` (`film-styles.md`) trước hoặc cùng lúc với kit. Muốn biến một video mẫu của người khác thành kit: học bằng `video-mimic` trước, rồi viết kit theo [kit-template.md](assets/kit-template.md).
 
 ## Làm tập mới
 

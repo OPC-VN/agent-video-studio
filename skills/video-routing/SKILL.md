@@ -1,6 +1,6 @@
 ---
 name: video-routing
-description: "Make any video - start here: the entry point and routing table for any new video or short animated film before writing code or HyperFrames HTML (animated story, paper-cut, chalkboard, low-poly, explainer, lesson, data news, lyric, vlog, real-estate, remake). Runs brief → storyboard → style → build → check → handoff, routes each step to the right skill, and owns storyboards, style choice, and the video-studio station and CLI (doctor, init, render, narrate). Not for the next episode of an existing series or real-estate maps (video-kit), writing a HyperFrames composition once the storyboard is set (hyperframes), or cutting footage (video-edit)."
+description: "Make any video - start here: the entry point and routing table for any new video or short animated film before writing code or HyperFrames HTML (animated story, paper-cut, chalkboard, low-poly, explainer, lesson, data news, lyric, vlog, real-estate, remake). For a one-off animated film in a film style, start here to route brief/storyboard → video-library (film-styles) → video-kit (animated-film). Runs brief → storyboard → style → build → check → handoff, and owns storyboards, style choice, and the video-studio station and CLI (doctor, init, render, narrate). Not for the next episode of an existing series or real-estate maps (video-kit), writing a HyperFrames composition once the storyboard is set (hyperframes), or cutting footage (video-edit)."
 metadata:
   version: "0.13.0"
   author: agent-video-studio
