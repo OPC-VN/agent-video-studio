@@ -1,0 +1,18 @@
+{
+  "kit": "real-estate",
+  "series": "real-estate-map-video",
+  "ratio": ["9:16"],
+  "duration_s": {"min": 30, "max": 75},
+  "engine_skill": "hyperframes",
+  "storyboard": "video-kit/references/real-estate/location/storyboard-template.md",
+  "brief": "video-kit/references/real-estate/location/research-brief.md",
+  "library_entries": [
+    "video-kit/references/real-estate/location/effects-recipes.md",
+    "video-kit/references/real-estate/land-plot/effects-map.md",
+    "video-kit/references/real-estate/short-map/effect-library.md",
+    "video-library/references/library-map.md"
+  ],
+  "style": "kit-fixed",
+  "voice": "cloned-voice",
+  "rights": ["map-imagery-license", "sourced-facts", "no-price-promise", "owner-confirms-facts", "3d-illustration-label"]
+}

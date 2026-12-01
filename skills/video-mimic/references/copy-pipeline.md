@@ -14,7 +14,7 @@ video mẫu (tệp cục bộ, đã rõ quyền)
   → reference-map.md                            bảng beat: mốc, lời, hình, chữ, màu, hiệu ứng, bằng chứng @khung
   ↘ (học để làm loạt video) reference-patterns.md → gộp vào thư viện vlog (video-library): references/library-merge.md
   → video-routing › storyboard-remix.md         brief, treatment, storyboard (nội dung và tư liệu CỦA NGƯỜI DÙNG)
-  → engine sẵn có                               land-plot-map-video (bản đồ), HyperFrames, narrate, edit, theme library
+  → engine sẵn có                               kit real-estate (bản đồ), HyperFrames, narrate, edit, theme library
   → video-studio render                         bản dựng
   → reference decompose bản dựng + compare      bảng lệch so với mẫu → sửa → lặp
 ```
@@ -26,7 +26,7 @@ video mẫu (tệp cục bộ, đã rõ quyền)
 | `video/rhythm.md`: mốc `change`/`cut` theo khung (`@N`) | ứng viên ranh beat; độ dài từng beat | `reference-map.md` cột «Thời điểm» |
 | `video/timeline.md`: camera, chuyển cảnh, nhãn «made~» | loại chuyển động mỗi cảnh (tĩnh/lướt/zoom) | thẻ cảnh: trường «Chuyển cảnh» (mẫu chung) hoặc mã TR (storyboard kit `vlog`) |
 | `video/look.md` | khung hình, ánh sáng, màu (cảnh quay thật) | brief; cảnh quay thật → `video-edit` |
-| `video/packaging.md` + `packaging/timeline.json` | chữ phủ, nhãn, sticker, âm nhấn: thời điểm, kiểu | lớp chữ HyperFrames; mẫu `land-plot-map-video` |
+| `video/packaging.md` + `packaging/timeline.json` | chữ phủ, nhãn, sticker, âm nhấn: thời điểm, kiểu | lớp chữ HyperFrames; mẫu `land-plot` của kit `real-estate` |
 | `video/sound.md` | giọng/nhạc/âm nhấn, có bắt nhịp | `narrate`, nhạc có quyền; gói mẫu mục 6 → nhóm AU của thư viện vlog (`video-library`) |
 | `video/remake.md` | kế hoạch **dùng model sinh** (Seedance…) | **bỏ**: dựng bằng engine của repo này |
 

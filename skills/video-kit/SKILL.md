@@ -12,7 +12,7 @@ Skill chính thứ tư của bộ video. `video-routing` dẫn quy trình; `vide
 | Kit | Chuỗi nào | Engine dựng | Đọc |
 |---|---|---|---|
 | `vlog` | giảng dạy, vlog kiến thức, kể chuyện: người hoặc avatar + màn hình + hoạt hoạ | `hyperframes`, `video-edit` | [vlog.md](references/vlog.md) |
-| `real-estate` | bất động sản 9:16 trên bản đồ thật: dự án, lô đất, bản đồ chuyển động | `hyperframes` + script bản đồ của kit | `references/real-estate.md` |
+| `real-estate` | bất động sản 9:16 trên bản đồ thật: dự án, lô đất, bản đồ chuyển động | `hyperframes` + script bản đồ của kit | [real-estate.md](references/real-estate.md) |
 | `lyric` | lyric video từ một bản nhạc | `music-to-video` | `references/lyric.md` |
 | `news` | bản tin dữ liệu 16:9 và short 9:16 từ một spec | `video-studio render` | `references/news.md` |
 
@@ -48,6 +48,7 @@ Cần intro, logo động, nhạc, bố cục của tập trước: đọc `epis
 ## Script
 
 - `scripts/pace_check.py <pacing.md> [--profile presenter|animation]`: kiểm nhịp cảnh của kit `vlog` (chạy, không cần đọc). Thoát 0 đạt, 1 lỗi nhịp, 2 không đọc được bảng.
+- `scripts/real-estate/short-map/`: `capture-map.mjs` (quay bản đồ từng khung bằng Chrome headless), `build.py` (dựng project HyperFrames từ job + ảnh quay), `mix.py` (trộn lời và hiệu ứng âm thanh) của cách dựng `short-map`; chạy theo [short-map.md](references/real-estate/short-map.md). Script của hai cách dựng còn lại nằm ở `assets/real-estate/location/` và `assets/real-estate/land-plot/`.
 
 ## Reference
 
@@ -56,3 +57,4 @@ Cần intro, logo động, nhạc, bố cục của tập trước: đọc `epis
 | [kit-template.md](assets/kit-template.md) | viết một kit mới hoặc sửa kit: bảy mục bắt buộc |
 | [kit.schema.json](assets/kit.schema.json) | thêm hay sửa `kit.json` của kit |
 | [vlog.md](references/vlog.md) | làm tập mới của chuỗi giảng dạy, vlog, kể chuyện |
+| [real-estate.md](references/real-estate.md) | video bất động sản 9:16 trên bản đồ thật: chọn cách dựng `location`, `land-plot`, `short-map`, hoặc phối |

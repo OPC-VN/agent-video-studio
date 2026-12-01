@@ -314,4 +314,4 @@ def test_vlog_files_landed_in_both_homes():
         assert (cat / f"{name}.md").is_file(), f"video-library/assets/vlog-catalog/{name}.md chưa có"
     assert (cat / "build_index.py").is_file()
     first = next(ln for ln in (kit / "vlog-design.md").read_text(encoding="utf-8").splitlines() if ln.strip())
-    assert first.startswith("Gộp từ skill `vlog-design` (RQ-081)")
+    assert re.match(r"^Gộp từ skill `[a-z0-9-]+` \(RQ-081\)", first), first

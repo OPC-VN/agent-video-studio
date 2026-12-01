@@ -43,7 +43,7 @@ Các mục dưới đây chưa dời vào thư viện; ghi ở đây để tìm 
 
 | Thành phần | Ở đâu hiện nay | Ghi chú |
 |---|---|---|
-| hiệu ứng bản đồ đất nền (polygon phát sáng, đường đo, bán kính 5 phút) | `skills/land-plot-map-video/references/effects-map.md` | sang kit `real-estate` của `video-kit` ở SPR-29 |
-| công thức hiệu ứng video vị trí bất động sản | `skills/real-estate-location-video/references/effects-recipes.md` | sang kit `real-estate` ở SPR-29 |
-| thư viện hiệu ứng bản đồ vệ tinh khung dọc | `skills/short-map-bds/references/effect-library.md` | sang kit `real-estate` ở SPR-29 |
+| hiệu ứng bản đồ đất nền (polygon phát sáng, đường đo, bán kính 5 phút) | `skills/video-kit/references/real-estate/land-plot/effects-map.md` | kit `real-estate` của `video-kit`, cách dựng `land-plot` |
+| công thức hiệu ứng video vị trí bất động sản | `skills/video-kit/references/real-estate/location/effects-recipes.md` | kit `real-estate` của `video-kit`, cách dựng `location` |
+| thư viện hiệu ứng bản đồ vệ tinh khung dọc | `skills/video-kit/references/real-estate/short-map/effect-library.md` | kit `real-estate` của `video-kit`, cách dựng `short-map` |
 | chuẩn bố cục khung dọc 9:16 (vùng an toàn, phụ đề đáy, icon động) | `skills/video-long-to-shorts/references/vertical-layout.md` | chuẩn chung cho mọi short dọc |

@@ -375,7 +375,7 @@ command tool. The easiest route: paste the prompt from section 1 (the original l
 
 ### How a host finds the skills
 
-The single source of the 34 skills is [`skills/`](skills/) in the repo; there is **no** copy in the
+The single source of the 31 skills is [`skills/`](skills/) in the repo; there is **no** copy in the
 station. Each skill sits one level deep at `skills/<name>/SKILL.md`. There are two routes, each
 checked to a different degree — stated plainly so you do not assume a route nobody has tried
 already works:

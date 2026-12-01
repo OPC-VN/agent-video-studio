@@ -42,8 +42,6 @@ CORE_SKILLS = {
 # thì hai skill này dưới trần (7.876 B, 7.341 B) nên không vào nợ, chịu trần 8.192 B như mọi skill khác.
 SIZE_DEBT = {
     "video-long-to-shorts": 9369,
-    "land-plot-map-video": 9212,         # vào kit `real-estate` ở SPR-29
-    "real-estate-location-video": 8724,  # vào kit `real-estate` ở SPR-29
     "video-scene-generation": 8597,
     "video-edit": 8236,
 }

@@ -34,7 +34,7 @@ Not agent instructions. Bộ ca đo «agent vào đúng skill» cho RQ-081 (SC3)
 | 9 | Storyboard cảnh 3 đã chốt: tiêu đề bay vào, 3 số liệu hiện lần lượt, nền gradient. Viết composition HyperFrames cho cảnh này. | `hyperframes`, `hyperframes-core`, `hyperframes-animation`, `hyperframes-keyframes`, `hyperframes-creative` |
 | 10 | Làm tập 12 của chuỗi vlog du lịch của tôi, giữ đúng phong cách các tập trước. | `video-kit` |
 | 11 | Lấy lại đoạn intro và logo động đã dùng ở tập trước để gắn vào tập mới. | `video-kit`, `video-routing` |
-| 12 | Làm video giới thiệu một lô đất 200 m² ở Đà Lạt, có bản đồ vị trí, dạng dọc 9:16. | `real-estate-location-video`, `land-plot-map-video`, `short-map-bds` |
+| 12 | Làm video giới thiệu một lô đất 200 m² ở Đà Lạt, có bản đồ vị trí, dạng dọc 9:16. | `video-kit` |
 
 ## Lịch sử cột «Skill đích»
 

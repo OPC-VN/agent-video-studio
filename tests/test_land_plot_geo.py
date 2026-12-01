@@ -1,4 +1,4 @@
-"""geo_cfg.py của skill land-plot-map-video: toạ độ thật -> pixel/mét/CFG. Không cần mạng."""
+"""geo_cfg.py của cách dựng `land-plot` (kit `real-estate` của `video-kit`): toạ độ thật -> pixel/mét/CFG. Không cần mạng."""
 import importlib.util
 import json
 import math
@@ -7,8 +7,8 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "skills" / "land-plot-map-video"
-_spec = importlib.util.spec_from_file_location("geo_cfg", SKILL / "assets" / "geo_cfg.py")
+SKILL = ROOT / "skills" / "video-kit" / "assets" / "real-estate" / "land-plot"
+_spec = importlib.util.spec_from_file_location("geo_cfg", SKILL / "geo_cfg.py")
 geo = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(geo)
 
@@ -104,7 +104,7 @@ def test_inject_replaces_markers_only():
 
 
 def test_template_has_markers_and_no_place_defaults():
-    html = (SKILL / "assets" / "land-plot-template" / "index.html").read_text(encoding="utf-8")
+    html = (SKILL / "land-plot-template" / "index.html").read_text(encoding="utf-8")
     assert "/*CFG-BEGIN*/" in html and "/*CFG-END*/" in html
     assert "Bắc Giang" not in html
 
@@ -112,7 +112,7 @@ def test_template_has_markers_and_no_place_defaults():
 def test_cli_end_to_end(tmp_path):
     k = tmp_path / "s.kml"
     k.write_text(KML, encoding="utf-8")
-    tpl = SKILL / "assets" / "land-plot-template" / "index.html"
+    tpl = SKILL / "land-plot-template" / "index.html"
     out = tmp_path / "o"
     assert geo.main([str(k), "--out", str(out), "--template", str(tpl), "--radius-m", "400"]) == 0
     assert json.loads((out / "cfg.json").read_text(encoding="utf-8"))["hook"]["poly"]

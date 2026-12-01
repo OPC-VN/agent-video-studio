@@ -35,7 +35,7 @@ Chi tiết từng bước, đầu ra và các nhánh rút gọn: [`video-workflo
 | đổi video dài thành loạt short dọc | `video-long-to-shorts` | — |
 | cắt footage quay thật; xoá vùng hay logo trong video | `video-edit`, `video-cleanup` | — |
 | avatar nói; cảnh sinh bằng AI; infographic | `avatar-create`, `video-scene-generation`, `infographic-production` | — |
-| video bất động sản: dự án, lô đất, bản đồ chuyển động | `real-estate-location-video`, `land-plot-map-video`, `short-map-bds` | — |
+| video bất động sản: dự án, lô đất, bản đồ chuyển động | `video-kit` | `real-estate.md` |
 | video từ dữ liệu (bản tin, deep-dive); lồng tiếng video câm | `video-routing` | `cli-guide.md`, `news-image-search.md` |
 | trạm, cài đặt, lệnh `video-studio` | `video-routing` | `station-and-commands.md`, `cli-guide.md` |
 | viết composition HyperFrames (gồm 20 skill HyperFrames chủ đề) | `hyperframes` | — |

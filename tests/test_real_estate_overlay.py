@@ -1,12 +1,14 @@
-"""osm_overlay.py + script portable của skill real-estate-location-video. Không cần mạng."""
+"""osm_overlay.py + script portable của cách dựng `location` (kit `real-estate` của `video-kit`). Không cần mạng."""
 import importlib.util
 import json
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SK = ROOT / "skills" / "real-estate-location-video"
-_spec = importlib.util.spec_from_file_location("osm_overlay", SK / "assets" / "osm_overlay.py")
+KIT = ROOT / "skills" / "video-kit"
+SK = KIT / "assets" / "real-estate" / "location"
+REF = KIT / "references" / "real-estate" / "location"
+_spec = importlib.util.spec_from_file_location("osm_overlay", SK / "osm_overlay.py")
 ov = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(ov)
 
@@ -37,7 +39,7 @@ def test_svg_paths_one_path_per_visible_piece():
 
 
 def test_scripts_portable_no_machine_paths():
-    for f in (SK / "assets").glob("*"):
+    for f in SK.glob("*"):
         if f.suffix in {".mjs", ".py", ".json", ".html"}:
             t = f.read_text(encoding="utf-8")
             assert not re.search(r"[A-Za-z]:[/\\]Users[/\\]", t), f"{f.name} còn đường dẫn máy"
@@ -45,10 +47,13 @@ def test_scripts_portable_no_machine_paths():
 
 
 def test_skill_files_exist():
-    for n in ("SKILL.md", "references/setup.md", "references/effects-recipes.md", "references/workflow.md"):
-        assert (SK / n).is_file(), n
-    head = (SK / "SKILL.md").read_text(encoding="utf-8").split("---")[1]
-    assert "name: real-estate-location-video" in head
+    """Reference của cách dựng còn đủ; `location.md` bắt đầu bằng dòng «Gộp từ skill … (RQ-081)» (khẳng định cũ là
+    frontmatter `name:` của skill; skill đã gộp nên đổi sang dòng «Gộp từ»)."""
+    for n in ("setup.md", "effects-recipes.md", "workflow.md"):
+        assert (REF / n).is_file(), n
+    entry = KIT / "references" / "real-estate" / "location.md"
+    first = next(ln for ln in entry.read_text(encoding="utf-8").splitlines() if ln.strip())
+    assert re.match(r"^Gộp từ skill `[a-z0-9-]+` \(RQ-081\)", first), first
 
 
 def test_water_outline_traces_lake_from_mask(tmp_path):
@@ -56,7 +61,7 @@ def test_water_outline_traces_lake_from_mask(tmp_path):
     pytest.importorskip("numpy")
     pytest.importorskip("scipy")
     from PIL import Image, ImageDraw
-    spec = importlib.util.spec_from_file_location("water_outline", SK / "assets" / "water_outline.py")
+    spec = importlib.util.spec_from_file_location("water_outline", SK / "water_outline.py")
     wo = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(wo)
     im = Image.new("L", (1080, 1920), 0)
@@ -75,7 +80,7 @@ def test_water_outline_traces_lake_from_mask(tmp_path):
 
 def test_camera_path_examples_are_valid():
     """camera_paths.example.json: mỗi spec có khoá camera tăng dần theo t và z/lat/lon hợp lệ."""
-    data = json.loads((SK / "assets" / "camera_paths.example.json").read_text(encoding="utf-8"))
+    data = json.loads((SK / "camera_paths.example.json").read_text(encoding="utf-8"))
     specs = {k: v for k, v in data.items() if not k.startswith("_")}
     assert len(specs) >= 6
     for name, sp in specs.items():
@@ -87,7 +92,7 @@ def test_camera_path_examples_are_valid():
 
 
 def test_template_has_no_infinite_repeat_or_pulsing_pin():
-    html = (SK / "assets" / "draft2_template.html").read_text(encoding="utf-8")
+    html = (SK / "draft2_template.html").read_text(encoding="utf-8")
     assert "repeat: -1" not in html and "repeat:-1" not in html
     pin = html[html.index('e.t === "pin"'):html.index('e.t === "dash"')]
     assert "repeat" not in pin   # ghim không còn vòng sóng lặp

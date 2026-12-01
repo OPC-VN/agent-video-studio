@@ -44,7 +44,7 @@ cho agent. Bản tin 16:9 + short 9:16 từ một spec JSON, lồng tiếng qua 
 agent-video-studio/
 ├─ video_studio/          package: CLI, trạm, doctor, render, edit, narrate, uninstall
 │  └─ templates/news/        họ template bản tin (news, news-weekly, topstory, repo-today)
-├─ skills/                34 skill (13 của repo + 21 chưng cất từ HyperFrames, ghi nguồn ở `upstream.json`) (số đếm: `python scripts/skill_counts.py --check`)
+├─ skills/                31 skill (10 của repo + 21 chưng cất từ HyperFrames, ghi nguồn ở `upstream.json`) (số đếm: `python scripts/skill_counts.py --check`)
 ├─ templates/             seed project HyperFrames + cây mẫu của một trạm mới
 ├─ samples/news-mini/     bài mẫu + kết quả kỳ vọng (EXPECTED.md)
 ├─ scripts/               vỏ tiện ích (.ps1 cho Windows, .sh cho macOS)
