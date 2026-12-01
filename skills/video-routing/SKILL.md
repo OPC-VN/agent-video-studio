@@ -1,6 +1,6 @@
 ---
 name: video-routing
-description: "Make any video - start here: the entry point and routing table for every video request (explainer, lesson, data news, lyric, vlog, real-estate, short, remake of a reference video, animated film in a chosen style). Runs the end-to-end process brief → storyboard → style → build → check → handoff, sends each step to the right skill, and owns general storyboards, storyboards that adapt an analysed reference video, style choice, and the video-studio station and CLI (doctor, init, render, narrate). Not for writing a HyperFrames composition once the storyboard is set (hyperframes) or cutting footage by hand (video-edit)."
+description: "Make any video - start here: the entry point and routing table for any new video or short animated film before writing code or HyperFrames HTML (animated story, paper-cut, chalkboard, low-poly, explainer, lesson, data news, lyric, vlog, real-estate, remake). Runs brief → storyboard → style → build → check → handoff, routes each step to the right skill, and owns storyboards, style choice, and the video-studio station and CLI (doctor, init, render, narrate). Not for the next episode of an existing series or real-estate maps (video-kit), writing a HyperFrames composition once the storyboard is set (hyperframes), or cutting footage (video-edit)."
 metadata:
   version: "0.13.0"
   author: agent-video-studio
@@ -28,7 +28,7 @@ Chi tiết từng bước, đầu ra và các nhánh rút gọn: [`video-workflo
 | làm video, chưa rõ loại | `video-routing` | `video-workflow.md`, `product-profiles.md` |
 | storyboard một video mới | `video-routing` | `storyboard-general.md` |
 | chọn phong cách, theme | `video-routing` | `style-choosing.md` |
-| phim hoạt hình theo một phong cách phim (giấy cắt, đồ thị kể chuyện, đảo low-poly, bảng phấn…) | `video-library`, `video-kit` | `film-styles.md`, `animated-film.md` |
+| phim hoạt hình ngắn theo một phong cách phim (giấy cắt, đồ thị kể chuyện, đảo low-poly, bảng phấn…; làm một lần hoặc chuỗi) | `video-kit`, `video-library` | `animated-film.md`, `film-styles.md` |
 | video dạy học trộn người hay avatar + màn hình + hoạt hoạ; tập mới của chuỗi vlog | `video-kit` | `vlog.md` |
 | làm giống video mẫu, cần nhanh (transcript + lưới khung) | `video-mimic` | `video-reference-analysis.md` |
 | làm video của mình theo video mẫu đã phân tích | `video-routing` | `storyboard-remix.md` |
@@ -50,7 +50,7 @@ Luật riêng từng việc (genvideo, avatar, cleanup, FFmpeg, bất động s�
 
 ## Phân vai với `hyperframes`
 
-`video-routing` lo từ brief tới storyboard và phong cách; khi storyboard đã chốt và việc là viết HTML, CSS, chuyển động của composition, `hyperframes` nhận việc. Composition HyperFrames render qua `video-studio render` (ghim bản HyperFrames cụ thể, không bao giờ `latest`).
+`video-routing` lo từ brief tới storyboard và phong cách; khi storyboard đã chốt và việc là viết HTML, CSS, chuyển động của composition, `hyperframes` nhận việc. Với phim hoạt hình ngắn theo phong cách phim hoặc video mới chưa chốt storyboard, đi qua `video-routing` / `video-kit` (`animated-film`) và `video-library` (`film-styles.md`) trước — không vào thẳng `hyperframes` hay `general-video`. Composition HyperFrames render qua `video-studio render` (ghim bản HyperFrames cụ thể, không bao giờ `latest`).
 
 ## Reference
 
