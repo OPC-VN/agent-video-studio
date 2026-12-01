@@ -602,6 +602,20 @@
       </table>
     </div>
 
+    <h3 class="sub reveal">Bộ mẫu chuỗi video (<code>video-kit</code>)</h3>
+    <div class="tbl-wrap reveal" tabindex="0">
+      <table class="tbl">
+        <thead><tr><th>Kit</th><th>Chuỗi nội dung &amp; engine</th></tr></thead>
+        <tbody>
+          <tr><td class="lbl">vlog</td><td>giảng dạy, vlog kiến thức, kể chuyện (người dẫn hoặc avatar + màn hình + hoạt họa) bằng <code>hyperframes</code> / <code>video-edit</code></td></tr>
+          <tr><td class="lbl">real-estate</td><td>bất động sản 9:16 trên bản đồ thật (dự án, lô đất, bản đồ chuyển động) bằng <code>hyperframes</code></td></tr>
+          <tr><td class="lbl">lyric</td><td>lyric video từ một bản nhạc bằng <code>music-to-video</code></td></tr>
+          <tr><td class="lbl">news</td><td>bản tin dữ liệu 16:9 và short 9:16 từ spec bằng <code>video-studio render</code></td></tr>
+          <tr><td class="lbl m">animated-film</td><td>phim hoạt hình 20–60 s tỉ lệ 16:9 theo một phong cách phim (<code>style: &lt;slug&gt;</code> từ <code>video-studio styles</code>) bằng <code>hyperframes</code> (cảnh 3D thêm <code>three</code>). Ba phim mẫu dùng nội dung <code>samples/news-mini</code> nằm ở <code class="inline">skills/video-kit/assets/animated-film/examples/</code>: <code>papercut-red</code> (Traditional Crafts, giấy cắt 2D SVG có lỗ <code>mask</code> + <code>gsap</code>), <code>dataviz</code> (Data &amp; Maps, đồ họa dữ liệu SVG + chữ HTML + <code>gsap</code>) và <code>lowpoly-island</code> (3D &amp; Miniature, đảo isometric <code>three</code> + <code>gsap</code>).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <div class="note warn reveal">
       <p><strong>31 skill = 10 skill của chính repo này + 21 skill chưng cất từ upstream.</strong>
         Các skill riêng gồm <code class="inline">video-routing</code>, <code class="inline">video-edit</code>,

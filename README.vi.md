@@ -135,10 +135,16 @@ và reference [`storyboard-general.md`](skills/video-routing/references/storyboa
 theo từng cảnh, có lựa chọn hình, cue chuyển động, nguồn và chỉ dẫn bàn giao. Reference tra
 `video-library`; storyboard là thiết kế, chưa phải bằng chứng video đã render.
 
-[`video-kit`](skills/video-kit/SKILL.md) làm tập mới của một chuỗi video theo bộ mẫu (kit `vlog`, `real-estate`, `lyric`, `news`). Kit `vlog` đưa lời thoại, clip thô và ý tưởng
+[`video-kit`](skills/video-kit/SKILL.md) làm tập mới của một chuỗi video theo bộ mẫu (kit `vlog`, `real-estate`, `lyric`, `news`, `animated-film`). Kit `vlog` đưa lời thoại, clip thô và ý tưởng
 của video giảng dạy hoặc kể chuyện (người dẫn hay avatar + quay màn hình + hoạt họa) thành storyboard
 có mã mẫu, manifest tài nguyên và khung hình chính đã duyệt, dựa trên thư viện bố cục, hình, chữ động
-và chuyển chế độ học từ video mẫu.
+và chuyển chế độ học từ video mẫu. Kit
+[`animated-film`](skills/video-kit/references/animated-film.md) dựng phim hoạt hình 20–60 s
+tỉ lệ 16:9 bằng HyperFrames theo một phong cách phim (`style: <slug>` từ `video-studio styles`),
+kèm ba phim mẫu cùng nội dung `samples/news-mini` ở `skills/video-kit/assets/animated-film/examples/`:
+`papercut-red` (Traditional Crafts — giấy cắt 2D SVG có lỗ `mask`, `gsap`), `dataviz` (Data & Maps —
+đồ họa dữ liệu SVG và chữ HTML, `gsap`), và `lowpoly-island` (3D & Miniature — đảo 3D isometric
+trực giao dùng `three` + `gsap`).
 
 [Hướng dẫn nguồn hiệu ứng](skills/video-library/references/effect-sources.md#tiếp-nhận-nguồn-hiệu-ứng-mới)
 chỉ nơi đặt reference, mã dùng lại và template mới, cùng cách ghi quyền và bằng chứng kiểm.

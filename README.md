@@ -143,10 +143,16 @@ the right skill, and its reference [`storyboard-general.md`](skills/video-routin
 storyboard with visual choices, motion cues, sources and handoff instructions. It consults
 `video-library`; a storyboard is a design, not proof of a rendered video.
 
-[`video-kit`](skills/video-kit/SKILL.md) makes the next video of a series from a kit (`vlog`, `real-estate`, `lyric`, `news`). Its `vlog` kit takes a script, raw clips and an idea
+[`video-kit`](skills/video-kit/SKILL.md) makes the next video of a series from a kit (`vlog`, `real-estate`, `lyric`, `news`, `animated-film`). Its `vlog` kit takes a script, raw clips and an idea
 for a teaching or storytelling explainer (presenter or avatar + screen recordings + animation) to a
 coded storyboard, an asset manifest and approved keyframes, using a pattern library of layouts,
-visuals, text motion and mode-switch transitions learned from reference videos.
+visuals, text motion and mode-switch transitions learned from reference videos. Its
+[`animated-film`](skills/video-kit/references/animated-film.md) kit builds 20–60 s 16:9 animated
+shorts in HyperFrames around one film style (`style: <slug>` from `video-studio styles`), and ships
+three ready-to-render examples from `samples/news-mini` at `skills/video-kit/assets/animated-film/examples/`:
+`papercut-red` (Traditional Crafts, 2D layered paper-cut SVG with masks and `gsap`), `dataviz` (Data
+& Maps, data-driven SVG and HTML typography with `gsap`), and `lowpoly-island` (3D & Miniature,
+orthographic isometric `three` + `gsap`).
 
 For new effect sources, the [effect source guide](skills/video-library/references/effect-sources.md#tiếp-nhận-nguồn-hiệu-ứng-mới)
 maps references, reusable code and templates to their locations and records rights and verification.
