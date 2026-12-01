@@ -1,0 +1,16 @@
+{
+  "kit": "news",
+  "series": "data-news-bulletin",
+  "ratio": ["16:9", "9:16"],
+  "duration_s": {"min": 30, "max": 600},
+  "engine_skill": "video-routing",
+  "storyboard": "video-routing/assets/storyboard.md",
+  "brief": "video-routing/assets/brief.md",
+  "library_entries": [
+    "video-routing/references/news-image-search.md",
+    "video-library/references/topstory-image-right.md"
+  ],
+  "style": "brand-theme",
+  "voice": "cloned-voice",
+  "rights": ["source-attribution", "image-license", "brand-declared", "no-copy-of-others-footage"]
+}

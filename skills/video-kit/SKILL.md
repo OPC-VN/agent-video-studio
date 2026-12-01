@@ -13,8 +13,8 @@ Skill chính thứ tư của bộ video. `video-routing` dẫn quy trình; `vide
 |---|---|---|---|
 | `vlog` | giảng dạy, vlog kiến thức, kể chuyện: người hoặc avatar + màn hình + hoạt hoạ | `hyperframes`, `video-edit` | [vlog.md](references/vlog.md) |
 | `real-estate` | bất động sản 9:16 trên bản đồ thật: dự án, lô đất, bản đồ chuyển động | `hyperframes` + script bản đồ của kit | [real-estate.md](references/real-estate.md) |
-| `lyric` | lyric video từ một bản nhạc | `music-to-video` | `references/lyric.md` |
-| `news` | bản tin dữ liệu 16:9 và short 9:16 từ một spec | `video-studio render` | `references/news.md` |
+| `lyric` | lyric video từ một bản nhạc | `music-to-video` | [lyric.md](references/lyric.md) |
+| `news` | bản tin dữ liệu 16:9 và short 9:16 từ một spec | `video-studio render` | [news.md](references/news.md) |
 
 Chưa có kit hợp việc, hoặc video chỉ làm một lần: quay về `video-routing`. Muốn biến một video mẫu của người khác thành kit: học bằng `video-mimic` trước, rồi viết kit theo [kit-template.md](assets/kit-template.md).
 
@@ -58,3 +58,5 @@ Cần intro, logo động, nhạc, bố cục của tập trước: đọc `epis
 | [kit.schema.json](assets/kit.schema.json) | thêm hay sửa `kit.json` của kit |
 | [vlog.md](references/vlog.md) | làm tập mới của chuỗi giảng dạy, vlog, kể chuyện |
 | [real-estate.md](references/real-estate.md) | video bất động sản 9:16 trên bản đồ thật: chọn cách dựng `location`, `land-plot`, `short-map`, hoặc phối |
+| [lyric.md](references/lyric.md) | lyric video từ một bản nhạc: trỏ `music-to-video`, thư viện chữ và hiệu ứng lyric |
+| [news.md](references/news.md) | bản tin dữ liệu 16:9 + short 9:16 từ spec; deep-dive một tin hoặc kho mã (chỉ trỏ tới template tin có sẵn) |

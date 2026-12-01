@@ -1,0 +1,17 @@
+{
+  "kit": "lyric",
+  "series": "lyric-video-per-song",
+  "ratio": ["16:9", "9:16"],
+  "duration_s": {"min": 60, "max": 420},
+  "engine_skill": "music-to-video",
+  "storyboard": "music-to-video/assets/storyboard-still.md",
+  "brief": "music-to-video/references/lyric-workflow.md",
+  "library_entries": [
+    "video-library/references/lyric-video-effects.md",
+    "video-library/references/photo-ambient-effects.md",
+    "video-routing/references/lyric-reference-integration.md"
+  ],
+  "style": "kit-fixed",
+  "voice": "provided-recording",
+  "rights": ["track-rights", "lyrics-rights", "media-license", "font-license"]
+}

@@ -12,6 +12,7 @@ Skill này nhận các việc «làm giống video này», «bóc từng shot»,
 `reference-map.md` (bảng beat có bằng chứng) và, khi học để làm loạt, một gói mẫu cho mỗi video. Cửa vào quy
 trình vẫn là `video-routing`: bản đồ beat sang `storyboard-remix.md` của `video-routing` để lập brief và
 storyboard. Mọi lệnh là `video-studio reference <hành động>`; tham số lấy từ `--help`, đừng đoán.
+Nâng kết quả học thành kit làm loạt: theo khuôn `kit-template.md` của skill `video-kit`. Chuỗi của chính mình (làm tập mới, lấy lại tài sản tập cũ) không phải việc học video mẫu: sang `video-kit`.
 
 ## Chọn phương pháp
 
