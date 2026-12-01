@@ -1,0 +1,21 @@
+{
+  "slug": "gamma-craft",
+  "num": "3",
+  "en": "Gamma Craft",
+  "cn": "x",
+  "category_en": "Traditional Crafts",
+  "category_cn": "x",
+  "film": "Fixture film",
+  "film_cn": "x",
+  "line": "Fixture sentence that must never reach the index.",
+  "line_cn": "x",
+  "uses": [
+    "Stories"
+  ],
+  "frame_sec": 4.0,
+  "dur": 10.0,
+  "by": {
+    "name": "Fixture Author",
+    "url": "https://example.invalid/author"
+  }
+}

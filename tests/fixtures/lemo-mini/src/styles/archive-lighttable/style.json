@@ -1,0 +1,17 @@
+{
+  "slug": "archive-lighttable",
+  "num": "90",
+  "en": "Archive Light Table",
+  "cn": "x",
+  "category_en": "Instruments & Evidence",
+  "category_cn": "x",
+  "film": "Fixture film",
+  "film_cn": "x",
+  "line": "Fixture sentence that must never reach the index.",
+  "line_cn": "x",
+  "uses": [
+    "History"
+  ],
+  "frame_sec": 4.0,
+  "dur": 10.0
+}

@@ -1,0 +1,3 @@
+# Excluded one
+
+Fixture text.
