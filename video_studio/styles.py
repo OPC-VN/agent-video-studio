@@ -17,6 +17,7 @@ import json
 import os
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -32,6 +33,8 @@ INDEX_KEYS = ("slug", "en", "aka", "category_en", "uses", "by", "needs_image", "
 _SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 _SHA = re.compile(r"^[0-9a-f]{40}$")
 _GIT_TIMEOUT = 900
+_CJK = re.compile(r"[\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\u3040-\u30ff]")
+_STYLE_MD = re.compile(r"^styles/([a-z0-9]+(?:-[a-z0-9]+)*)/STYLE\.md$")
 _ALLOWED_FILES = re.compile(r"^(?:LICENSE|REUSE\.toml|styles/[a-z0-9]+(?:-[a-z0-9]+)*/(?:style\.json|STYLE\.md))$")
 
 
@@ -108,7 +111,8 @@ def _entry(style, slug, excluded):
         if not isinstance(by, dict) or not isinstance(by.get("name"), str):
             raise ContractError(f"style.json của {slug}: 'by' không hợp lệ")
         by = {"name": by["name"], "url": by["url"]} if isinstance(by.get("url"), str) else {"name": by["name"]}
-    return {"slug": slug, "en": style["en"], "aka": text_list("aka"), "category_en": style["category_en"],
+    aka = [a for a in text_list("aka") if not _CJK.search(a)]      # chữ Hán là ngôn ngữ thứ ba: không vào chỉ mục
+    return {"slug": slug, "en": style["en"], "aka": aka, "category_en": style["category_en"],
             "uses": text_list("uses"), "by": by, "needs_image": "image-generation" in text_list("needs"),
             "frame_sec": style["frame_sec"], "dur": style["dur"],
             "style_md": None if slug in excluded else f"styles/{slug}/STYLE.md"}
@@ -145,16 +149,29 @@ def load_index():
         raise ContractError(f"Không đọc được chỉ mục phong cách phim: {exc}") from exc
     if not isinstance(data, list) or any(not isinstance(e, dict) or set(e) != set(INDEX_KEYS) for e in data):
         raise ContractError("Chỉ mục phong cách phim sai khuôn khoá")
+    for e in data:
+        ok = (isinstance(e["slug"], str) and _SLUG.fullmatch(e["slug"])
+              and all(isinstance(e[k], str) for k in ("en", "category_en"))
+              and all(isinstance(e[k], list) and all(isinstance(x, str) for x in e[k]) for k in ("aka", "uses"))
+              and isinstance(e["needs_image"], bool)
+              and all(isinstance(e[k], (int, float)) and not isinstance(e[k], bool) for k in ("frame_sec", "dur"))
+              and (e["by"] is None or (isinstance(e["by"], dict) and isinstance(e["by"].get("name"), str)
+                                       and isinstance(e["by"].get("url", ""), str)))
+              and (e["style_md"] is None or (isinstance(e["style_md"], str)
+                                            and (m := _STYLE_MD.fullmatch(e["style_md"])) and m.group(1) == e["slug"])))
+        if not ok:
+            raise ContractError(f"Chỉ mục phong cách phim: mục {e.get('slug')!r} sai kiểu hoặc sai đường style_md")
     return data
 
 
 # ── fetch ────────────────────────────────────────────────────────────────────────────────
 
-def _git_env(template_dir):
+def _git_env(template_dir, allow_file=False):
     """Môi trường git sạch: không biến GIT_* nào của người gọi, không cấu hình hệ thống hay người dùng."""
     env = {k: v for k, v in os.environ.items() if not k.upper().startswith("GIT_")}
     env.update({"GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull, "GIT_TERMINAL_PROMPT": "0",
-                "GIT_TEMPLATE_DIR": template_dir, "GIT_ALLOW_PROTOCOL": "https:file"})
+                "GIT_TEMPLATE_DIR": template_dir,
+                "GIT_ALLOW_PROTOCOL": "https:file" if allow_file else "https"})
     return env
 
 
@@ -171,6 +188,14 @@ def _run(git, args, cwd, env, hooks, stdin=None, check=True):
         tail = "\n".join((done.stderr or "").strip().splitlines()[-6:])
         raise EngineError(f"git {' '.join(args[:2])} hỏng (mã {done.returncode}): {tail}")
     return done.stdout.strip()
+
+
+def _rmtree(path):
+    """Xoá cây thư mục kể cả tệp chỉ-đọc của `.git` (Windows không xoá được nếu không bỏ cờ trước)."""
+    def clear(func, target, _exc):
+        os.chmod(target, stat.S_IWRITE)
+        func(target)
+    shutil.rmtree(path, onerror=clear)
 
 
 def _tracked(git, cwd, env, hooks):
@@ -205,7 +230,7 @@ def fetch(dest=None, *, source=None, sha=None):
         raise ContractError(f"Đích {dest} không phải thư mục")
     hooks = tempfile.mkdtemp(prefix="vs-nohooks-")
     try:
-        env = _git_env(hooks)
+        env = _git_env(hooks, allow_file=not source.startswith("https://"))   # `file` chỉ cho kiểm thử
         if dest.exists() and any(dest.iterdir()):
             if not (dest / ".git").is_dir():
                 raise ContractError(f"Đích {dest} không rỗng và không phải bản fetch của lệnh này; "
@@ -229,14 +254,15 @@ def fetch(dest=None, *, source=None, sha=None):
             if head != sha:
                 raise ContractError(f"Nguồn trả SHA {head[:12]}, khoá ghim {sha[:12]}")
             files = _listing(stage)
-            stray = [p for p in files if not _ALLOWED_FILES.fullmatch(p)]
+            blocked = set(lock["exclude_slugs"]) | set(lock["skip_dirs"])
+            stray = [p for p in files if not _ALLOWED_FILES.fullmatch(p) or p.split("/")[1:2] and p.split("/")[1] in blocked]
             if stray:
                 raise ContractError("Có tệp ngoài đường cho phép sau fetch: " + ", ".join(stray[:5]))
             if dest.exists():
                 dest.rmdir()
             os.replace(stage, dest)
         except BaseException:
-            shutil.rmtree(stage, ignore_errors=True)
+            _rmtree(stage)
             raise
         return {"sha": sha, "dest": str(dest), "already": False, "files": files}
     finally:
@@ -250,7 +276,7 @@ def _excluded():
 
 
 def _available(entry, dest):
-    return bool(entry["style_md"]) and os.path.isfile(os.path.join(dest, *entry["style_md"].split("/")))
+    return dest is not None and bool(entry["style_md"]) and os.path.isfile(os.path.join(dest, *entry["style_md"].split("/")))
 
 
 def _parser():
@@ -270,7 +296,11 @@ def _parser():
 
 
 def _list(args):
-    index, dest = load_index(), dest_dir()
+    index = load_index()
+    try:
+        dest = dest_dir()
+    except StationMissing:
+        dest = None                       # chỉ mục nằm trong gói: không có runtime thì chỉ là «chưa tải»
     items = []
     for entry in index:
         hay = " ".join([entry["slug"], entry["en"], *entry["aka"], *entry["uses"], entry["category_en"]]).lower()

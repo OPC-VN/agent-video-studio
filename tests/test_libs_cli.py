@@ -30,7 +30,7 @@ def package(tmp_path, monkeypatch):
 
 def test_plan_no_network_and_confirmation(package):
     station, lock, blob, calls, fetcher = package
-    assert set(libs.fetch_plan([], station)[0]['libs']) == set(lock['libs'])
+    assert {n for plan in libs.fetch_plan([], station) for n in plan['libs']} == set(lock['libs'])   # gsap + three (SPR-27)
     assert libs.fetch_plan(['gsap'], station)[0]['libs'] == ['gsap']
     with pytest.raises(ContractError): libs.fetch(['gsap'], False, station=station, fetcher=fetcher)
     assert not calls

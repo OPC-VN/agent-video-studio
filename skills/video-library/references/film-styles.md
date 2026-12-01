@@ -21,6 +21,8 @@ Hai phong cách bị loại khỏi bản tải: `archive-lighttable`, `living-sc
 | tải nội dung (một lần) | `video-studio styles fetch --yes` | khoảng 2,7 MB từ GitHub, commit ghim; không có `--yes` thì chỉ in kế hoạch, mã 2 |
 | đọc một phong cách | `video-studio styles show <slug>` | in hồ sơ + đường tới `STYLE.md`; mở file đó bằng công cụ đọc file |
 
+`fetch` chạy git với môi trường sạch (không đọc gitconfig của bạn, để không chạy hook hay bộ lọc lạ), nên proxy hoặc chứng chỉ đặt trong gitconfig không áp: sau proxy công ty hãy đặt biến môi trường `HTTPS_PROXY`, nếu không `fetch` thoát mã 1.
+
 Mã thoát: 0 xong · 2 slug sai hoặc bị loại, thiếu `--yes`, SHA lệch · 3 thiếu `git` hoặc chưa tải · 1 mạng hay git hỏng. Thiếu OpcOS thì nội dung nằm ở `runtime/` cạnh bản clone repo.
 
 ## 15 nhóm → loại video

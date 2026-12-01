@@ -36,6 +36,11 @@ def source_repo(tmp_path):
     """A local git repo shaped like the library, built from the fixture tree. -> (file URL, commit SHA)."""
     src = tmp_path / "source"
     shutil.copytree(FIXTURE, src)
+    # A script a careless installer would run. Written here, not kept in the tree: a committed *.sh
+    # would join the repo's shell-script gate (tests/test_ps1_portable.py).
+    script = src / "plugin" / "skills" / "fixture" / "scripts" / "setup.sh"
+    script.parent.mkdir(parents=True)
+    script.write_bytes(b'#!/bin/sh\necho ran > "$FIXTURE_MARKER"\n')
     _git(src, "init", "-q", ".")
     _git(src, "config", "uploadpack.allowAnySHA1InWant", "true")
     _git(src, "add", "-A")
@@ -323,3 +328,66 @@ def test_reference_counts_every_category_like_the_index():
 def test_skill_links_the_reference_with_a_when_to_read_row():
     skill = (ROOT / "skills" / "video-library" / "SKILL.md").read_text(encoding="utf-8")
     assert "[film-styles.md](references/film-styles.md) | chọn phong cách phim" in skill
+
+
+# ── after review (SPR-27 RF): exclusions rechecked, strict index loading, cleanup, list without runtime ──
+
+CJK = styles._CJK
+
+
+def test_index_drops_non_latin_aliases():
+    built = {e["slug"]: e for e in styles.build_index(FIXTURE / "styles")}
+    assert built["alpha-sketch"]["aka"] == ["Alpha"]            # the Chinese alias in the fixture is dropped
+    assert not CJK.search(INDEX.read_text(encoding="utf-8"))
+
+
+@needs_git
+def test_fetch_rechecks_the_excluded_slugs_after_checkout(tmp_path, source_repo, monkeypatch):
+    """If a git build ignored the sparse negations, the post-checkout check must still refuse and clean up."""
+    url, sha = source_repo
+    monkeypatch.setattr(styles, "_patterns", lambda up: list(up["sparse"]))     # no negations: everything matches
+    dest = tmp_path / "rt" / "lemo"
+    with pytest.raises(ContractError):
+        styles.fetch(dest, source=url, sha=sha)
+    assert not dest.exists()
+    assert [p.name for p in dest.parent.iterdir()] == [], "the staging directory was left behind"
+
+
+@needs_git
+def test_fetch_refuses_a_destination_that_holds_other_files(tmp_path, source_repo):
+    url, sha = source_repo
+    dest = tmp_path / "lemo"
+    dest.mkdir()
+    (dest / "notes.txt").write_text("mine", encoding="utf-8")
+    with pytest.raises(ContractError):
+        styles.fetch(dest, source=url, sha=sha)
+    assert [p.name for p in dest.iterdir()] == ["notes.txt"]            # untouched, no .git inserted
+
+
+def test_fetch_allows_the_file_protocol_only_for_a_local_source():
+    assert styles._git_env("x")["GIT_ALLOW_PROTOCOL"] == "https"
+    assert styles._git_env("x", allow_file=True)["GIT_ALLOW_PROTOCOL"] == "https:file"
+
+
+@pytest.mark.parametrize("patch", [{"style_md": "../../x"}, {"style_md": "styles/other/STYLE.md"},
+                                   {"slug": 5}, {"dur": "long"}, {"needs_image": "yes"}, {"by": {"url": 3}}])
+def test_load_index_rejects_a_malformed_entry(tmp_path, monkeypatch, patch):
+    entry = dict(styles.build_index(FIXTURE / "styles")[0], **patch)
+    bad = tmp_path / "index.json"
+    bad.write_text(json.dumps([entry]), encoding="utf-8")
+    monkeypatch.setattr(styles, "index_path", lambda: str(bad))
+    with pytest.raises(ContractError):
+        styles.load_index()
+
+
+def test_list_works_without_any_runtime_root(tmp_path, monkeypatch, capsys):
+    index = tmp_path / "index.json"
+    index.write_text(json.dumps(styles.build_index(FIXTURE / "styles")), encoding="utf-8")
+    monkeypatch.setattr(styles, "index_path", lambda: str(index))
+
+    def no_root():
+        raise StationMissing("no runtime root")
+    monkeypatch.setattr(styles, "dest_dir", no_root)
+    assert styles.main(["list", "--json"]) == 0
+    items = _last_json(capsys)["items"]
+    assert len(items) == 5 and not any(e["available"] for e in items)
