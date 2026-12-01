@@ -1,6 +1,6 @@
 # Kit `news` — bản tin dữ liệu 16:9 và short 9:16 từ một spec
 
-**Khi nào dùng:** chuỗi bản tin ngày, recap tuần, deep-dive một tin hoặc một kho mã, dựng từ spec JSON bằng họ template tin có sẵn. **Engine:** `video-studio render` (HyperFrames ghim bản), không phải một skill dựng riêng. Kit này **chỉ trỏ** tới code và tài liệu đã có; không dời file tin nào. Thêm ở SPR-29 sau cùng, sau khi đã kiểm `git log` và `git status` để không va với việc tin đang làm.
+**Khi nào dùng:** chuỗi bản tin ngày, recap tuần, deep-dive một tin hoặc một kho mã, dựng từ spec JSON bằng họ template tin có sẵn. **Engine:** `video-studio render` (HyperFrames ghim bản), không phải một skill dựng riêng. Kit này **chỉ trỏ** tới code và tài liệu đã có; không dời file tin nào.
 
 Đường đi một tập:
 

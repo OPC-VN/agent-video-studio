@@ -40,7 +40,7 @@ Không dùng: `tile.openstreetmap.org` và Nominatim (bị chặn/quá tải ở
    _paths.mjs  earth_run.mjs  maplibre_shots.mjs  three_d_capture.mjs  extract_osm.mjs  geo-capture.html
    osm_overlay.py  build_composition.example.py  earth_job.example.json
 ```
-`osm_overlay.py` tự tìm `geo_cfg.py` của cách dựng `land-plot` (cùng kit); nếu chép ra ngoài repo thì đặt `GEO_CFG_PATH`.
+`osm_overlay.py` tự tìm `geo_cfg.py` của cách dựng `land-plot` (cùng kit); nếu chép ra ngoài repo thì đặt `GEO_CFG_PATH`. Ba ví dụ `build_*.example.py` tìm `land-plot/` và `location/` từ thư mục `assets/real-estate/` của kit; chép ra `<project>/tools/` thì đặt biến `REAL_ESTATE_ASSETS` trỏ tới thư mục đó.
 Trạm và project theo `video-routing`: file dữ liệu riêng (KML, JSON toạ độ, shot raw) ở trạm, **không** commit.
 
 ## 4. Kiểm sau khi cài (làm theo thứ tự)

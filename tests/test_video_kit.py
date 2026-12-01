@@ -256,19 +256,21 @@ def test_real_estate_scripts_resolve():
 
     examples = sorted((KIT / "assets" / "real-estate" / "location").glob("build_*.example.py"))
     assert len(examples) == 4, [e.name for e in examples]
-    pat_sk = re.compile(r'SK = os\.environ\.get\("SKILLS_DIR"\) or os\.path\.normpath\(os\.path\.join\(HERE, ([^)]*)\)\)')
+    pat_sk = re.compile(r'SK = os\.environ\.get\("REAL_ESTATE_ASSETS"\) or os\.path\.normpath\(os\.path\.join\(HERE, ([^)]*)\)\)')
     pat_ins = re.compile(r"sys\.path\.insert\(0, os\.path\.join\(SK, ([^)]*)\)\)")
-    bad = []
+    bad, checked = [], 0
     for f in examples:
         text = f.read_text(encoding="utf-8")
         m = pat_sk.search(text)
         if not m:
             continue  # `build_composition.example.py` không tự định vị
+        checked += 1
         sk = Path(os.path.normpath(os.path.join(f.parent, *ast.literal_eval("(" + m.group(1) + ",)"))))
         for parts in pat_ins.findall(text):
             target = sk.joinpath(*ast.literal_eval("(" + parts + ",)"))
             if not target.is_dir():
                 bad.append(f"{f.name}: {target}")
+    assert checked == 3, f"phải kiểm đúng 3 ví dụ tự định vị (draft2, v2, v3), kiểm được {checked}: regex không còn khớp?"
     assert bad == [], f"build_*.example.py chèn sys.path vào thư mục không có: {bad}"
 
 

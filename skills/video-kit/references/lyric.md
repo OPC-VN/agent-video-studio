@@ -27,7 +27,7 @@ Theo độ dài bài hát; 16:9 mặc định, 9:16 cho bản dọc. Khoảng th
 
 ## 5. Yêu cầu vật liệu
 
-Bản nhạc (hoặc audio trích), lời (tách trạng thái chữ và thời điểm), ảnh/clip của người dùng nếu có, font có đủ dấu tiếng Việt. Một project, một cây media: `source/`, `evidence/`, `provenance.json`, `lyrics.md`, `cues.json`, `media-ledger.md`, storyboard nằm trong project của trạm. Không cần tài sản nào cũng ra được video: chữ, hình khối, màu và chuyển động là đủ; ảnh và clip là phần thêm.
+Bản nhạc (hoặc audio trích), lời (tách trạng thái chữ và thời điểm), ảnh/clip của người dùng nếu có, font có đủ dấu tiếng Việt. Một project, một cây media: `source/`, `evidence/`, `provenance.json` (project theo video mẫu, như `lyric-reference-integration.md`) hoặc `provenance.md` (project lyric thường, như `lyric-workflow.md`), `lyrics.md`, `cues.json`, `media-ledger.md`, storyboard nằm trong project của trạm. Không cần tài sản nào cũng ra được video: chữ, hình khối, màu và chuyển động là đủ; ảnh và clip là phần thêm.
 
 ## 6. Kiểm duyệt
 

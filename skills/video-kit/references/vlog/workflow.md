@@ -77,7 +77,7 @@ Project nằm trong trạm (`video-studio` chọn trạm; không ghi vào repo):
   - Mỗi chương mở bằng thẻ chương (LY-11) hoặc câu hỏi lớn (LY-13). Video < 3 phút hoặc mục < 30 s: thay thẻ chương bằng pill bước «N/tổng» (TX-09) đặt trong cảnh, không dựng cảnh chương riêng.
   - Cột TR ghi một mã chính; chuyển ghép ghi `TR-03+TR-07`.
   - Một beat thường tách 1–3 cảnh; ghi mã beat ở cột `Beat` của bảng nhịp.
-- Ghi bảng vào `pacing.md` rồi chạy `python scripts/pace_check.py <project>/pacing.md --profile presenter` (hoặc `animation`); sửa đến khi không còn lỗi, hoặc ghi lý do giữ.
+- Ghi bảng vào `pacing.md` rồi chạy `python skills/video-kit/scripts/pace_check.py <project>/pacing.md --profile presenter` (hoặc `animation`); sửa đến khi không còn lỗi, hoặc ghi lý do giữ.
 - Xong khi: `pace_check` thoát 0 hoặc mọi cảnh báo có lý do.
 
 ## Bước 4 — Thiết kế cảnh
