@@ -313,6 +313,8 @@
     "skills/video-library/assets/prompt-motion/source/templates-metadata.json": "231ad1a9647671797f6bed78c60e7227170900113f4ae549f7aa2690ab6bb404",
     "skills/video-library/assets/prompt-motion/source/terra-70-normalized.json": "f845c20686a950c06d3faeabdbaafafccb13724f1153513003f3d2c32caeb218",
     "skills/video-library/assets/prompt-motion/source/terra-analysis.json": "98c80d4c6878fe7bc684a7df61a5935f920ea842b45901907a38c5098b728cfa",
+    "skills/video-library/assets/vlog-catalog/library-contract.md": "64aaa4e5a5f01950bcb3d264c710d10a256cb64f070c5708c1b6383af45776ca",
+    "skills/video-library/assets/vlog-catalog/pattern-index.md": "5cd5a3b11920ad704ed30f7ff428ccb4db6fa43d1c2153a19bc1cbc57ac60e67",
     "skills/video-library/assets/vlog-catalog/text-and-infographic-motion.md": "fd4bc792ea9a8efad985c48ef92f8a793658030cddca8942cf7d7854e362c221",
     "skills/video-library/references/effect-sources.md": "f32aafa89d1e43b484b60ee6f1460b69b7929bab17da830711ec2ed6d50fb491",
     "skills/video-library/references/film-styles.md": "a8a170e7e3d28cce1bb36a2f8709cd66db8f303f0411b2abd8d871fc9578877f",
@@ -803,6 +805,8 @@
     "skills/video-library/references/film-styles.md",
     "skills/video-library/assets/film-styles/style-index.json",
     "skills/video-routing/references/skill-map.md",
-    "skills/video-library/references/hyperframes-port.md"
+    "skills/video-library/references/hyperframes-port.md",
+    "skills/video-library/assets/vlog-catalog/pattern-index.md",
+    "skills/video-library/assets/vlog-catalog/library-contract.md"
   ]
 }
