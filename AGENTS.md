@@ -28,7 +28,8 @@ Skill chính: `video-routing` là cửa vào của mọi việc làm video — g
 tình huống chỉ việc nào đi skill nào; `video-mimic` học theo video mẫu của người khác (học cấu trúc,
 nhịp, hiệu ứng để dựng lại bằng nội dung của mình, không sao chép tư liệu); `video-library` là thư viện
 thành phần nhỏ (layout, thẻ motion, hiệu ứng, preset chữ, nét mực, lớp phủ ảnh) để tìm trước khi tự
-sáng tác. Skill tự viết mới đặt tên bắt đầu bằng `video-`; bộ video theo
+sáng tác; `video-kit` làm tập mới của một chuỗi theo bộ mẫu (kit `vlog`, `real-estate`, `lyric`, `news`:
+đọc kit, lấy tài sản tập cũ ở trạm, dựng bằng engine kit chỉ định). Skill tự viết mới đặt tên bắt đầu bằng `video-`; bộ video theo
 nhóm nội dung hay theo chuỗi là kit (một reference), không phải skill riêng; skill engine giữ tên
 upstream. Thêm skill mới thì thêm dòng vào bảng tình huống của `video-routing` — quên là
 `tests/test_routing_table.py` đỏ.
