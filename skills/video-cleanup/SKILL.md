@@ -2,7 +2,7 @@
 name: video-cleanup
 description: Use when an agent must inspect, preview, remove, blur, cover, or crop a region in an existing local video with the video-studio cleanup command. Not for invisible watermarks, provenance metadata, VFR/HDR footage, or model-based inpainting.
 metadata:
-  version: "0.12.0"
+  version: "0.13.0"
   author: agent-video-studio
 ---
 

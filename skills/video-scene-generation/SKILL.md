@@ -2,7 +2,7 @@
 name: video-scene-generation
 description: "Use when a video needs a generated shot - b-roll, an illustrative scene, product or character motion from a text prompt or a first/last frame - rendered locally with MiniMax-H3 through `video-studio genvideo`: writing the prompt, choosing a preset, draft then final, checking the clip and its licence limits. Not for talking avatars of real people (avatar-create), cutting real footage (video-edit) or HTML motion graphics (hyperframes)."
 metadata:
-  version: "0.12.0"
+  version: "0.13.0"
   author: agent-video-studio
 ---
 

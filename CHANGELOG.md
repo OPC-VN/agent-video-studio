@@ -5,7 +5,33 @@ chính nhưng chưa có tag; khi phát hành, mục đó đổi tên thành số
 `pyproject.toml`, `video_studio/__init__.py` cùng `plugin.json` gốc, hai manifest plugin và hai `marketplace.json` (`tests/test_version_sync.py`
 kiểm).
 
-## Chưa phát hành
+## 0.13.0 — 2026-12-01
+
+- Bố cục skill RQ-081, bước 6 và là bản phát hành cuối của chương trình (SPR-28): **bản đồ kích hoạt**, **metadata chuẩn** cho 10 skill tự viết, kit **`animated-film`** với 3 phim mẫu. Tổng kết cả chương trình RQ-081: từ 40 xuống **31 skill** quanh bốn skill chính (`video-routing`, `video-mimic`, `video-library`, `video-kit`).
+  - `skills/video-routing/references/skill-map.md`: một dòng cho mỗi skill (tầng, kích hoạt khi = 32 ký tự đầu của `description`, reference mở kèm «khi nào», khuôn/asset, thư viện/kit trỏ tới, engine) và một bảng kit riêng; `tests/test_skill_map.py` giữ bản đồ khớp cây thư mục thật (thêm skill mà quên dòng là test đỏ).
+  - 10 skill tự viết khai `metadata.version` (bằng bản plugin, `tests/test_version_sync.py` kiểm lệch) và `metadata.author: agent-video-studio`; `studio.py check` 0 lỗi (`infographic-production` sửa mô tả chưa quote và link ra ngoài thư mục skill, `video-cleanup` sửa 2 link); mọi `references/*.md` cấp một được link từ `SKILL.md` kèm «khi nào đọc»; 14 tài liệu rea-video của `video-mimic` dời xuống `references/rea-video/` (`git mv`).
+  - Kit `animated-film`: `references/animated-film.md` + `assets/animated-film/kit.json`, tham số `style: <slug>` lấy từ chỉ mục 99 phong cách; ba phim mẫu 24 s ở ba nhóm (`papercut-red` giấy cắt 2D, `dataviz` đồ thị kể chuyện, `lowpoly-island` 3D three.js) dùng nội dung `samples/news-mini`, mã nguồn ở `assets/animated-film/examples/`. Reference mới `video-library/references/hyperframes-port.md`: các bẫy khi chuyển cảnh demo sang HyperFrames (tua được, `check --strict`, tương phản, font, three.js).
+  - DN23: thêm một câu vào cuối `description` của `hyperframes-registry` (tìm hiệu ứng, chuyển cảnh, phong cách thì tra `video-library` trước); 32 ký tự đầu giữ nguyên; ghi ở `docs/UPSTREAM-UPDATES.md`, `local_skill_sha256` thêm vào `upstream.json`.
+
+  Bảng đổi tên toàn chương trình RQ-081 (SPR-24 … SPR-29), để tra tên cũ:
+
+  | Skill cũ | Nay ở |
+  |---|---|
+  | `video-storyboard-design` | `video-routing`: `references/storyboard-general.md` |
+  | `video-remix-brief` | `video-routing`: `references/storyboard-remix.md` |
+  | `video-reverse-engineer` | đổi tên thành `video-mimic`; `SKILL.md` cũ thành `references/video-reverse-engineer.md` (phương pháp sâu) |
+  | `video-reference-analysis` | `video-mimic`: `references/video-reference-analysis.md` (phương pháp nhanh) |
+  | `video-theme-library` | đổi tên thành `video-library` |
+  | `lyric-video-effects` | `video-library`: `references/lyric-video-effects.md` |
+  | `line-art-motion` | `video-library`: `references/line-art-motion.md` |
+  | `photo-ambient-effects` | `video-library`: `references/photo-ambient-effects.md` |
+  | `vlog-design` | `video-kit`: kit `vlog` (`references/vlog.md`) |
+  | `real-estate-location-video`, `land-plot-map-video`, `short-map-bds` | `video-kit`: kit `real-estate` (3 cách dựng `location`, `land-plot`, `short-map`) |
+  | (mới) | `video-kit` (skill chính thứ tư), kèm kit `animated-film` ở bản này |
+
+  Mười skill gộp, hai đổi tên, một skill mới (`video-kit`). Bản này **chưa tag, chưa cài lại plugin**: việc đó do người dùng ra lệnh riêng.
+
+  Chi tiết từng bước trước của RQ-081 (SPR-24 … SPR-29, gom vào bản này):
 
 - Bố cục skill RQ-081, bước 1 (SPR-24): `video-routing` thành **cửa vào** của mọi việc làm video — mô tả mới «Make any video - start here: …», quy trình 6 bước (brief → storyboard → phong cách → dựng → kiểm → bàn giao), **bảng tình huống** chỉ việc nào đi skill nào, bảng reference có cột «Khi nào đọc», câu phân vai với `hyperframes`; thân `SKILL.md` từ 12.200 B xuống 6.905 B (trần 8.192 B). Chữ chi tiết cũ chép nguyên sang `references/routing-details.md` (mới) và `references/station-and-commands.md`; thêm `references/style-choosing.md` (theme thương hiệu hay phong cách phim). Còn **38 skill** (17 của repo + 21 chưng cất). Hai skill gộp thành reference của `video-routing`; tên cũ không còn là skill:
 
