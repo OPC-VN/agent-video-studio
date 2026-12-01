@@ -25,7 +25,7 @@ Luật:
 - Cột thời gian luôn ghi đủ «m:ss–m:ss», không vượt thời lượng video; số liệu ở mục 4 để trống nếu không chắc (máy sẽ tính bằng `corpus_extract.py stats`).
 - Thân tiếng Việt, thuật ngữ giữ tiếng Anh. Ghi file bằng công cụ Write, không bằng lệnh shell dài.
 
-Bảng mã hiện có: đọc `skills/vlog-design/references/pattern-index.md` (một dòng mỗi mã). Khi một cảnh khớp rõ một mẫu, ghi mã vào cột «mã ứng viên»; không chắc thì để trống — việc phân loại cuối làm ở bước gộp.
+Bảng mã hiện có: đọc `skills/video-library/assets/vlog-catalog/pattern-index.md` (một dòng mỗi mã). Khi một cảnh khớp rõ một mẫu, ghi mã vào cột «mã ứng viên»; không chắc thì để trống — việc phân loại cuối làm ở bước gộp.
 
 Đầu ra: MỘT file `EVID/scene-log.md`:
 1. Đầu file: tên video, thời lượng, loại, giao diện tổng (màu nền, kiểu font, màu đoán dạng hex, tỉ lệ), phần

@@ -1,6 +1,6 @@
 # Bảng mã mẫu (sinh tự động — đừng sửa tay)
 
-> **Kết luận:** mọi mã mẫu của thư viện, một dòng mỗi mã. Đọc file này trước khi tra file chi tiết; khuôn và luật mã ở `library-contract.md`. Sinh lại: `python scripts/build_index.py`.
+> **Kết luận:** mọi mã mẫu của thư viện, một dòng mỗi mã. Đọc file này trước khi tra file chi tiết; khuôn và luật mã ở `library-contract.md`. Sinh lại: `python build_index.py`.
 
 Tỉ lệ khung: **16:9** (mọi vị trí, kích thước là % khung 1920×1080).
 

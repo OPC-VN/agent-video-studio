@@ -1,6 +1,6 @@
 # Học từ một bộ video mẫu dài → thư viện mẫu tái dùng
 
-> **Kết luận:** muốn **làm ra nhiều video cùng thể loại**, đừng mổ từng video rồi chép: gom 3–6 video mẫu theo loại, trích dữ liệu bằng máy, cho model rẻ ghi nhật ký cảnh, soi dày quanh chỗ đổi cảnh, rồi chưng cất thành **thư viện mẫu có mã** (bố cục, hình, chữ, chuyển cảnh, công thức ý → hình). Thư viện này là đầu vào của skill `vlog-design`.
+> **Kết luận:** muốn **làm ra nhiều video cùng thể loại**, đừng mổ từng video rồi chép: gom 3–6 video mẫu theo loại, trích dữ liệu bằng máy, cho model rẻ ghi nhật ký cảnh, soi dày quanh chỗ đổi cảnh, rồi chưng cất thành **thư viện mẫu có mã** (bố cục, hình, chữ, chuyển cảnh, công thức ý → hình). Thư viện này là đầu vào của kit `vlog` (`video-kit`).
 
 Quy trình đã chạy thật trên 5 video giảng dạy / kể chuyện (≈ 78 phút): ra 639 dòng nhật ký cảnh, 45 lưới soi dày ở 5–10 khung/giây (24 dòng ghi chép cơ chế), và 137 mẫu có mã. Số đo ở cuối file.
 
@@ -81,12 +81,12 @@ Nhật ký 2 s **không thấy cơ chế chuyển** (blur 0.1 s, người co th�
 
 ## Bước 6 — Kiểm chứng và tích hợp vào skill
 
-- **Thư viện đã có** (học thêm một hay nhiều video): bước 5 ra một gói mẫu mỗi video (`../assets/reference-patterns.md`) rồi gộp theo [`library-merge.md`](library-merge.md); không ghi thẳng thư viện. Khuôn mẫu, độ tin, luật mã: `skills/vlog-design/references/library-contract.md`.
+- **Thư viện đã có** (học thêm một hay nhiều video): bước 5 ra một gói mẫu mỗi video (`../assets/reference-patterns.md`) rồi gộp theo [`library-merge.md`](library-merge.md); không ghi thẳng thư viện. Khuôn mẫu, độ tin, luật mã: `skills/video-library/assets/vlog-catalog/library-contract.md`.
 
 - **Kiểm chứng trước khi tích hợp:** Opus rút ngẫu nhiên ≈ 10% mẫu, mở khung/lưới ở mốc bằng chứng, đối chiếu mô tả; mọi con số phải có nhãn đo / ước / suy ra; mã bố cục gán trong công thức phải khớp loại video làm bằng chứng (ví dụ không gán bố cục «thế giới minh hoạ» cho bằng chứng từ video UI mock).
 - **Phản biện độc lập:** một model khác (Fable) review thư viện + skill trước khi dùng thật; lần đầu chạy quy trình này, review bắt được: cổng nhịp mâu thuẫn số đo, một mốc vượt thời lượng video, nhãn chế độ sai làm lệch tỉ lệ, chiều quay về toàn khung chưa đo (đo xong thì ngược với giả định).
 
-- Thư viện vào catalog của trạm `<trạm>/library/<tên-thư-viện>/`. Đưa vào `skills/<skill-đích>/references/` chỉ theo [`library-merge.md`](library-merge.md) bước 4 (qua cổng quyền, kiểm danh tính đạt, người dùng duyệt đúng danh sách); skill đích có quy trình dùng thư viện, mẫu điền và script kiểm (ví dụ `vlog-design` có `pace_check.py`).
+- Thư viện vào catalog của trạm `<trạm>/library/<tên-thư-viện>/`. Đưa vào `skills/<skill-đích>/references/` chỉ theo [`library-merge.md`](library-merge.md) bước 4 (qua cổng quyền, kiểm danh tính đạt, người dùng duyệt đúng danh sách); skill đích có quy trình dùng thư viện, mẫu điền và script kiểm (ví dụ kit `vlog` của `video-kit` có `pace_check.py`).
 - Kiểm trước khi giao:
   - mã: mọi `XX-NN` được nhắc đều có định nghĩa (grep tiêu đề hoặc dòng in đậm);
   - danh tính: grep tên kênh/người/sản phẩm của bộ mẫu và đường dẫn máy; chạy `tests/test_no_identity_leak.py`;

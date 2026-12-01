@@ -143,7 +143,7 @@ the right skill, and its reference [`storyboard-general.md`](skills/video-routin
 storyboard with visual choices, motion cues, sources and handoff instructions. It consults
 `video-library`; a storyboard is a design, not proof of a rendered video.
 
-[`vlog-design`](skills/vlog-design/SKILL.md) takes a script, raw clips and an idea
+[`video-kit`](skills/video-kit/SKILL.md) makes the next video of a series from a kit (`vlog`, `real-estate`, `lyric`, `news`). Its `vlog` kit takes a script, raw clips and an idea
 for a teaching or storytelling explainer (presenter or avatar + screen recordings + animation) to a
 coded storyboard, an asset manifest and approved keyframes, using a pattern library of layouts,
 visuals, text motion and mode-switch transitions learned from reference videos.
@@ -155,7 +155,7 @@ single candidate preset; it is not a complete GSAP template library.
 
 `skills/` holds **34 skills**: thirteen written for this repo (`video-routing`, `video-edit`, `avatar-create`,
 `video-cleanup`, `video-library`,
-`vlog-design`, `land-plot-map-video`, `video-mimic`, `real-estate-location-video`, `short-map-bds`, `video-long-to-shorts`, `video-scene-generation`, [`infographic-production`](skills/infographic-production/SKILL.md)) and **21 distilled from the current HyperFrames skill set**
+`video-kit`, `land-plot-map-video`, `video-mimic`, `real-estate-location-video`, `short-map-bds`, `video-long-to-shorts`, `video-scene-generation`, [`infographic-production`](skills/infographic-production/SKILL.md)) and **21 distilled from the current HyperFrames skill set**
 (flat `skills/<name>/`, sources in `upstream.json`). Those 21 are translated into Vietnamese, condensed and edited from the
 upstream `skills/<name>/SKILL.md` at one pinned tag; the frontmatter stays in English because
 that is what a harness reads to route. No upstream binary (font, audio, image) and no upstream

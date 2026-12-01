@@ -1,6 +1,6 @@
 # Gộp mẫu từ một hoặc nhiều video vào catalog thư viện ở trạm
 
-> **Kết luận:** mỗi video học xong ra **một gói mẫu** (`../assets/reference-patterns.md`); gói được gộp dần vào **catalog của trạm** `<trạm>/library/<tên>/` theo hợp đồng `skills/vlog-design/references/library-contract.md` (DN10, RQ-081). Thư viện trong repo (`pattern-index.md` và các file mẫu của skill `vlog-design`) chỉ được **đọc** để đối chiếu mã; không ai ghi thẳng vào thư viện; danh sách mã mới phải được người dùng duyệt.
+> **Kết luận:** mỗi video học xong ra **một gói mẫu** (`../assets/reference-patterns.md`); gói được gộp dần vào **catalog của trạm** `<trạm>/library/<tên>/` theo hợp đồng `skills/video-library/assets/vlog-catalog/library-contract.md` (DN10, RQ-081). Thư viện trong repo (`pattern-index.md` và các file mẫu của `video-library/assets/vlog-catalog/`) chỉ được **đọc** để đối chiếu mã; không ai ghi thẳng vào thư viện; danh sách mã mới phải được người dùng duyệt.
 
 ## Contents
 - Hai đường vào
@@ -30,7 +30,7 @@ Cả hai đường đều kết thúc ở bước 1 dưới đây: một gói m�
 ## Bước 2 — Đối chiếu với bảng mã
 
 - **Kiểm tỉ lệ khung trước:** thư viện bố cục là 16:9. Video tỉ lệ khác chỉ gộp các mẫu không phụ thuộc khung (TX, MO, AU, RC…); mẫu LY và số vị trí/kích thước của nó vào file riêng theo tỉ lệ (hợp đồng, mục Tỉ lệ khung).
-- Mở `skills/vlog-design/references/pattern-index.md` **chỉ để đọc** (không sửa file trong repo ở bước này), cùng sổ mã của catalog trạm; so từng dòng theo luật «khớp trước, tạo sau» của hợp đồng: khớp cả «trông thế nào» và «khi dùng» → mã cũ; cùng cấu trúc khác hình thức → biến thể `NNa`; không khớp → `XX-NEW-n` với đủ 9 trường ở mục 3.
+- Mở `skills/video-library/assets/vlog-catalog/pattern-index.md` **chỉ để đọc** (không sửa file trong repo ở bước này), cùng sổ mã của catalog trạm; so từng dòng theo luật «khớp trước, tạo sau» của hợp đồng: khớp cả «trông thế nào» và «khi dùng» → mã cũ; cùng cấu trúc khác hình thức → biến thể `NNa`; không khớp → `XX-NEW-n` với đủ 9 trường ở mục 3.
 - Ghi mục 4 (bằng chứng nâng bậc) và mục 5 (mâu thuẫn).
 - Xong khi: không còn dòng nào chưa phân loại.
 
@@ -52,12 +52,12 @@ Cả hai đường đều kết thúc ở bước 1 dưới đây: một gói m�
 | Mẫu sai đã biết | không xoá; ghi «(bỏ — lý do)» | trạng thái `bỏ` |
 
 - **Cổng người:** trước khi ghi, trình danh sách mã mới + mẫu đổi độ tin + mâu thuẫn; chỉ gộp khi người dùng gật.
-- Gộp ở bước này chỉ ghi vào catalog của trạm. **Đưa một mẫu vào thư viện trong repo** (`pattern-index.md`, file mẫu của `vlog-design`) là việc riêng, chỉ khi đủ ba điều: qua cổng quyền (`rights_status` = `approved` trong `provenance.json`; tư liệu gốc `reference` không phải nguồn dựng, `video_studio/reference/gate.py`), kiểm danh tính ở bước 3 đạt, và người dùng duyệt đúng danh sách mẫu đó. Khi đó sửa repo `agent-video-studio` theo quy ước của repo (chạy test; skill chỉ ở `skills/<tên>/`, không có adapter để cập nhật).
+- Gộp ở bước này chỉ ghi vào catalog của trạm. **Đưa một mẫu vào thư viện trong repo** (`pattern-index.md`, file mẫu của `video-library/assets/vlog-catalog/`) là việc riêng, chỉ khi đủ ba điều: qua cổng quyền (`rights_status` = `approved` trong `provenance.json`; tư liệu gốc `reference` không phải nguồn dựng, `video_studio/reference/gate.py`), kiểm danh tính ở bước 3 đạt, và người dùng duyệt đúng danh sách mẫu đó. Khi đó sửa repo `agent-video-studio` theo quy ước của repo (chạy test; skill chỉ ở `skills/<tên>/`, không có adapter để cập nhật).
 
 ## Bước 5 — Cập nhật số và kiểm máy
 
 - Tính lại tỉ lệ chế độ bằng `corpus_extract.py stats` cho mọi video trong sổ; ghi vào catalog của trạm. Bảng `layout-library.md` §4 và cột «Căn cứ» của bảng ngưỡng ở `workflow.md` bước 3 trong repo chỉ đổi khi có việc đưa vào repo ở bước 4 (ngưỡng chỉ đổi khi người dùng duyệt).
-- Khi có sửa repo: chạy `python scripts/build_index.py --check` trong skill `vlog-design` (index khớp tiêu đề thư viện) và `python -m pytest -q tests/test_vlog_design_library.py`.
+- Khi có sửa repo: chạy `python skills/video-library/assets/vlog-catalog/build_index.py --check` (index khớp tiêu đề thư viện) và `python -m pytest -q tests/test_vlog_design_library.py`.
 - Xong khi: kiểm máy xanh; ghi một dòng vào `<trạm>/library/<tên>/README.md`: ngày, video đã gộp, số mã mới, số mẫu nâng bậc.
 
 ## Ai làm gì

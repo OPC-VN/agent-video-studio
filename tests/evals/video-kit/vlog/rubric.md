@@ -1,4 +1,4 @@
-# vlog-design — rubric chấm
+# video-kit, kit vlog — rubric chấm
 
 Not agent instructions. Dùng để chấm đầu ra của các case trong `cases.json`.
 

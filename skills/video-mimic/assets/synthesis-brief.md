@@ -16,7 +16,7 @@ IG dựng infographic/sơ đồ · ST thiết bị kể chuyện · RC công th�
 Luật viết:
 - Thân tiếng Việt, thuật ngữ giữ tiếng Anh kèm giải nghĩa ngắn lần đầu.
 - KHÔNG tên người, tên kênh, tên sản phẩm của video mẫu, KHÔNG đường dẫn máy, trích lời ≤ 12 chữ.
-- Khuôn mẫu, 9 trường, độ tin, luật mã: theo `skills/vlog-design/references/library-contract.md` (không tự đặt khuôn khác).
+- Khuôn mẫu, 9 trường, độ tin, luật mã: theo `skills/video-library/assets/vlog-catalog/library-contract.md` (không tự đặt khuôn khác).
 - **Thư viện đã có:** đầu ra là gói mẫu theo `assets/reference-patterns.md` (mỗi video một gói) và đề xuất gộp; KHÔNG ghi thẳng file thư viện. Chỉ khi tạo thư viện **lần đầu** mới ghi file thư viện, vẫn theo hợp đồng.
 - Số đo lấy từ bằng chứng; ước lượng ghi «≈»; không có bằng chứng ghi «suy ra».
 - File > 100 dòng mở đầu bằng `## Contents`; câu đầu file là «Kết luận: …».

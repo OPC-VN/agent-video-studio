@@ -19,7 +19,7 @@
       "id": "video-mimic-merge-one",
       "kind": "typical",
       "should_trigger": true,
-      "prompt": "Học thêm video mẫu mới này rồi bổ sung vào thư viện vlog-design.",
+      "prompt": "Học thêm video mẫu mới này rồi bổ sung vào thư viện vlog của video-library.",
       "expected_behaviors": [
         "Lập gói assets/reference-patterns.md cho video (mã Vnn mới), đối chiếu pattern-index.md, mẫu mới đặt XX-NEW-n đủ 9 trường.",
         "Kiểm chứng ≈10% + mọi mẫu mới, trình danh sách mã mới chờ người dùng duyệt trước khi ghi thư viện.",

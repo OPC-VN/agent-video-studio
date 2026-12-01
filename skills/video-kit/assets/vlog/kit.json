@@ -1,0 +1,16 @@
+{
+  "kit": "vlog",
+  "series": "explainer-or-storytelling-series",
+  "ratio": ["16:9"],
+  "duration_s": {"min": 60, "max": 900},
+  "engine_skill": "hyperframes",
+  "storyboard": "video-kit/assets/vlog/storyboard.md",
+  "brief": "video-kit/assets/vlog/brief.md",
+  "library_entries": [
+    "video-library/assets/vlog-catalog/pattern-index.md",
+    "video-library/assets/vlog-catalog/library-contract.md"
+  ],
+  "style": "kit-fixed",
+  "voice": "cloned-voice",
+  "rights": ["avatar-consent", "asset-license", "no-copy-of-reference-footage"]
+}

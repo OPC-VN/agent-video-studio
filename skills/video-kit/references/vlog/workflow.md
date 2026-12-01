@@ -42,26 +42,26 @@ Project nằm trong trạm (`video-studio` chọn trạm; không ghi vào repo):
 
 ## Bước 0 — Kiểm đầu vào
 
-- Làm: đọc lời thoại trọn vẹn; viết `brief.md` từ [mẫu brief](../assets/templates/brief.md): người xem, mục tiêu, thông điệp một câu, độ dài, định dạng (16:9 mặc định), bộ kênh, quyền dùng mặt/giọng, điều chưa biết.
+- Làm: đọc lời thoại trọn vẹn; viết `brief.md` từ [mẫu brief](../../assets/vlog/brief.md): người xem, mục tiêu, thông điệp một câu, độ dài, định dạng (16:9 mặc định), bộ kênh, quyền dùng mặt/giọng, điều chưa biết.
 - Xong khi: brief đủ mục, mọi chỗ thiếu ghi «chưa có» kèm cách bù.
 - Dừng nếu: dùng mặt hay giọng một người thật mà chưa có lời đồng ý trong hồ sơ avatar/giọng → hỏi người dùng.
 
 ## Bước 1 — Kiểm kê clip thô
 
-- Làm: với mỗi clip chạy `video-studio cleanup inspect --input <clip> --json`; clip có lời thì lấy transcript (skill `video-mimic`, `references/video-reference-analysis/transcript.md`). Ghi `clips.md` theo [mẫu](../assets/templates/clip-inventory.md): loại (người nói / màn hình / nền), đoạn dùng được (từ–đến), khung hình người (toàn thân, nửa người, cận), nền (sạch, cần tách nền), chất lượng tiếng.
+- Làm: với mỗi clip chạy `video-studio cleanup inspect --input <clip> --json`; clip có lời thì lấy transcript (skill `video-mimic`, `references/video-reference-analysis/transcript.md`). Ghi `clips.md` theo [mẫu](../../assets/vlog/clip-inventory.md): loại (người nói / màn hình / nền), đoạn dùng được (từ–đến), khung hình người (toàn thân, nửa người, cận), nền (sạch, cần tách nền), chất lượng tiếng.
 - Không có clip: ghi rõ; người nói thay bằng avatar dựng bằng skill `avatar-create` hoặc bố cục không người; màn hình thì lập **shot list cần quay** (thao tác, độ dài, độ phân giải, ẩn thông tin riêng).
 - Xong khi: mỗi beat sau này có nguồn hình hoặc nằm trong danh sách cần quay/tạo.
 
 ## Bước 2 — Bảng beat
 
-- Làm: chia lời thoại thành beat theo [mẫu](../assets/templates/beat-sheet.md). Một beat = một ý người xem phải hiểu, 1–3 câu, ≈ 6–15 s. Ước thời lượng: tiếng Việt đọc thường ≈ 4 âm tiết/giây (**ước, chưa đo**: đo lại từ transcript có mốc hoặc audio giọng của kênh rồi ghi vào brief). Từ ngoại đếm theo cách đọc (Excel = 2, AI = 2, email = 2). Câu móc (hook) mở đầu 3–5 s được làm beat riêng ngắn hơn 6 s.
-- Gán **loại ý** cho mỗi beat theo [idea-to-visual](idea-to-visual.md) (giới thiệu, đặt vấn đề, khái niệm, quy trình, so sánh, số liệu, công cụ, demo, chuyện kể, cảnh báo, kết luận, CTA) và gạch chân **danh từ cụ thể** sẽ thành hình.
+- Làm: chia lời thoại thành beat theo [mẫu](../../assets/vlog/beat-sheet.md). Một beat = một ý người xem phải hiểu, 1–3 câu, ≈ 6–15 s. Ước thời lượng: tiếng Việt đọc thường ≈ 4 âm tiết/giây (**ước, chưa đo**: đo lại từ transcript có mốc hoặc audio giọng của kênh rồi ghi vào brief). Từ ngoại đếm theo cách đọc (Excel = 2, AI = 2, email = 2). Câu móc (hook) mở đầu 3–5 s được làm beat riêng ngắn hơn 6 s.
+- Gán **loại ý** cho mỗi beat theo [idea-to-visual](../../../video-library/assets/vlog-catalog/idea-to-visual.md) (giới thiệu, đặt vấn đề, khái niệm, quy trình, so sánh, số liệu, công cụ, demo, chuyện kể, cảnh báo, kết luận, CTA) và gạch chân **danh từ cụ thể** sẽ thành hình.
 - Gom beat thành chương (3–6 chương cho video 10–15 phút); mỗi chương mở bằng một câu hỏi hoặc tiêu đề.
 - Xong khi: tổng thời lượng ước khớp mục tiêu ±10%, mọi beat có loại ý.
 
 ## Bước 3 — Kế hoạch chế độ và nhịp
 
-- Làm: gán chế độ hình cho từng beat: **P** người toàn khung · **PA** người + hoạt họa/slide · **A** hoạt họa · **S** màn hình · **PS** người + màn hình · **AS** hoạt họa trên màn hình. Luật chọn ở [layout-library](layout-library.md), mục phối người + màn hình + hoạt họa.
+- Làm: gán chế độ hình cho từng beat: **P** người toàn khung · **PA** người + hoạt họa/slide · **A** hoạt họa · **S** màn hình · **PS** người + màn hình · **AS** hoạt họa trên màn hình. Luật chọn ở [layout-library](../../../video-library/assets/vlog-catalog/layout-library.md), mục phối người + màn hình + hoạt họa.
 - **Bảng ngưỡng chung** (nguồn duy nhất; file thư viện chỉ ghi số quan sát và trỏ về đây; sửa trong brief nếu kênh muốn khác):
 
 | Ngưỡng | Hồ sơ `presenter` (có người dẫn/avatar) | Hồ sơ `animation` (thiên hoạt họa) | Căn cứ |
@@ -82,12 +82,12 @@ Project nằm trong trạm (`video-studio` chọn trạm; không ghi vào repo):
 
 ## Bước 4 — Thiết kế cảnh
 
-- Làm: mỗi beat chọn một công thức RC ở [idea-to-visual](idea-to-visual.md), rồi chốt:
-  - bố cục LY ([layout-library](layout-library.md)), vị trí người/màn hình/khối chữ;
-  - hình VO và chuyển động khối MO ([visual-vocabulary](visual-vocabulary.md));
-  - chữ TX và cách dựng infographic IG ([text-and-infographic-motion](text-and-infographic-motion.md));
-  - chuyển cảnh TR vào và ra ([transitions-mode-switch](transitions-mode-switch.md)).
-- Viết `STORYBOARD.md` theo **[mẫu storyboard sản xuất](../assets/templates/storyboard.md)** (8 mục; thẻ cảnh ở mục 6). Mẫu chung của trạm (`../video-routing/assets/storyboard.md`) chỉ là tham chiếu tinh thần, không điền; quan hệ hai mẫu ở [scene-card](../assets/templates/scene-card.md). Mục 4 (bảng giọng) và 5 (take avatar) điền ở bước 4b ngay sau đây; mục 7 (gói xuất bản) ở bước 5b.
+- Làm: mỗi beat chọn một công thức RC ở [idea-to-visual](../../../video-library/assets/vlog-catalog/idea-to-visual.md), rồi chốt:
+  - bố cục LY ([layout-library](../../../video-library/assets/vlog-catalog/layout-library.md)), vị trí người/màn hình/khối chữ;
+  - hình VO và chuyển động khối MO ([visual-vocabulary](../../../video-library/assets/vlog-catalog/visual-vocabulary.md));
+  - chữ TX và cách dựng infographic IG ([text-and-infographic-motion](../../../video-library/assets/vlog-catalog/text-and-infographic-motion.md));
+  - chuyển cảnh TR vào và ra ([transitions-mode-switch](../../../video-library/assets/vlog-catalog/transitions-mode-switch.md)).
+- Viết `STORYBOARD.md` theo **[mẫu storyboard sản xuất](../../assets/vlog/storyboard.md)** (8 mục; thẻ cảnh ở mục 6). Mẫu chung của trạm (`../video-routing/assets/storyboard.md`) chỉ là tham chiếu tinh thần, không điền; quan hệ hai mẫu ở [scene-card](../../assets/vlog/scene-card.md). Mục 4 (bảng giọng) và 5 (take avatar) điền ở bước 4b ngay sau đây; mục 7 (gói xuất bản) ở bước 5b.
 - Luật: mỗi cảnh **một điểm nhìn chính**; chữ trên hình ≤ 7 từ mỗi khối, giữ ≥ 1.5 s + 0.35 s/từ (ngưỡng chung); mọi thứ của bước tương lai ẩn trước cue lời; biên đạo neo vào **mã câu V**, không neo vào giây tuyệt đối khi đã có bảng giọng.
 - Storyboard ≤ 15 cảnh được gộp các trường [G] (Âm, Caption, 9:16, QA); trường [B] không bỏ.
 - Xong khi: mọi cảnh có đủ trường [B] của thẻ mục 6 và mã LY/VO/TX/IG/TR; không ô trống không giải thích.
@@ -102,8 +102,8 @@ Project nằm trong trạm (`video-studio` chọn trạm; không ghi vào repo):
 
 ## Bước 5 — Bộ tài nguyên
 
-- Làm: quét toàn bộ thẻ cảnh, lập `assets/MANIFEST.md` theo [mẫu](../assets/templates/asset-manifest.md): icon, hình người, vật thể, ảnh, font, màu, motion component, clip cần quay, take người cần ghi.
-- Lấy nguồn theo [asset-sourcing](asset-sourcing.md): một họ icon, một phong cách nhân vật, font có đủ dấu tiếng Việt; ảnh AI chỉ khi không có nguồn mở, prompt khoá phong cách chung (màu, nét, góc nhìn, nền).
+- Làm: quét toàn bộ thẻ cảnh, lập `assets/MANIFEST.md` theo [mẫu](../../assets/vlog/asset-manifest.md): icon, hình người, vật thể, ảnh, font, màu, motion component, clip cần quay, take người cần ghi.
+- Lấy nguồn theo [asset-sourcing](../../../video-library/assets/vlog-catalog/asset-sourcing.md): một họ icon, một phong cách nhân vật, font có đủ dấu tiếng Việt; ảnh AI chỉ khi không có nguồn mở, prompt khoá phong cách chung (màu, nét, góc nhìn, nền).
 - Tải hay tạo tài nguyên là thao tác ra ngoài: chỉ làm khi người dùng đã cho phép trong phiên; ghi nguồn + giấy phép từng dòng.
 - Manifest dùng **một dãy ID `AS01…`** chung với storyboard; thêm loại giọng, nhạc, SFX, thumbnail, take avatar. Mọi ID trong thẻ cảnh, bảng giọng, bảng take, gói xuất bản phải có dòng trong manifest.
 - Xong khi: mọi dòng manifest có trạng thái (có sẵn / cần tải / cần tạo / cần quay / cần người duyệt) và nguồn; không ID mồ côi hai phía.

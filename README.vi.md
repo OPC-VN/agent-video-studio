@@ -135,7 +135,7 @@ và reference [`storyboard-general.md`](skills/video-routing/references/storyboa
 theo từng cảnh, có lựa chọn hình, cue chuyển động, nguồn và chỉ dẫn bàn giao. Reference tra
 `video-library`; storyboard là thiết kế, chưa phải bằng chứng video đã render.
 
-[`vlog-design`](skills/vlog-design/SKILL.md) đưa lời thoại, clip thô và ý tưởng
+[`video-kit`](skills/video-kit/SKILL.md) làm tập mới của một chuỗi video theo bộ mẫu (kit `vlog`, `real-estate`, `lyric`, `news`). Kit `vlog` đưa lời thoại, clip thô và ý tưởng
 của video giảng dạy hoặc kể chuyện (người dẫn hay avatar + quay màn hình + hoạt họa) thành storyboard
 có mã mẫu, manifest tài nguyên và khung hình chính đã duyệt, dựa trên thư viện bố cục, hình, chữ động
 và chuyển chế độ học từ video mẫu.
@@ -147,7 +147,7 @@ preset candidate, chưa phải thư viện template GSAP hoàn chỉnh.
 
 `skills/` có **34 skill**: mười ba skill của chính repo này (`video-routing`, `video-edit`, `avatar-create`,
 `video-cleanup`, `video-library`,
-`vlog-design`, `land-plot-map-video`, `video-mimic`, `real-estate-location-video`, `short-map-bds`, `video-long-to-shorts`, `video-scene-generation`, [`infographic-production`](skills/infographic-production/SKILL.md)) và **21 skill chưng cất từ bộ skill hiện hành của HyperFrames**
+`video-kit`, `land-plot-map-video`, `video-mimic`, `real-estate-location-video`, `short-map-bds`, `video-long-to-shorts`, `video-scene-generation`, [`infographic-production`](skills/infographic-production/SKILL.md)) và **21 skill chưng cất từ bộ skill hiện hành của HyperFrames**
 (phẳng ở `skills/<tên>/`, nguồn ghi ở `upstream.json`). Bộ 21 này là bản **đã dịch sang tiếng Việt, rút gọn và biên tập lại** từ
 `skills/<tên>/SKILL.md` của upstream tại một tag cụ thể — frontmatter giữ tiếng Anh vì đó là thứ
 harness đọc để định tuyến. Không file nhị phân nào của upstream (font, nhạc, ảnh) được chép vào

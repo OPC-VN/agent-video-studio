@@ -1,13 +1,13 @@
 # Storyboard sản xuất — <mã-tập>
 
-> **Kết luận:** file này thay mẫu chung `../video-routing/assets/storyboard.md` cho video **người/avatar + màn hình + hoạt hoạ** (skill `vlog-design`). Giữ tinh thần mẫu chung (mốc là ước lượng, không ô trống không giải thích) nhưng thêm bốn thứ mẫu chung không có: **bảng giọng có marker**, **bảng take avatar**, **mã mẫu thư viện trên mỗi thẻ cảnh**, **gói xuất bản**. Mẫu chung không bị sửa.
+> **Kết luận:** file này thay mẫu chung `../video-routing/assets/storyboard.md` cho video **người/avatar + màn hình + hoạt hoạ** (kit `vlog` của `video-kit`). Giữ tinh thần mẫu chung (mốc là ước lượng, không ô trống không giải thích) nhưng thêm bốn thứ mẫu chung không có: **bảng giọng có marker**, **bảng take avatar**, **mã mẫu thư viện trên mỗi thẻ cảnh**, **gói xuất bản**. Mẫu chung không bị sửa.
 
 ## Cách điền
 
 - **Bắt buộc** (đánh dấu **[B]**): không điền thì bước kế tiếp không chạy được. **Gộp được** (đánh dấu **[G]**): storyboard ≤ 15 cảnh được gộp thành một dòng cho mỗi cảnh.
 - Ô chưa biết ghi «chưa có» + cách bù; ô không áp dụng ghi «—» + lý do ngắn. Không để trống.
 - Mốc thời gian là **ước** cho đến khi mục 4 có cột «giây đo» (sau khi có WAV); sau đó cột đo thắng.
-- Mã mẫu (LY, VO, MO, TX, IG, TR, RC, AU) lấy từ thư viện `vlog-design`; mã không có trong `pattern-index.md` thì không dùng.
+- Mã mẫu (LY, VO, MO, TX, IG, TR, RC, AU) lấy từ thư viện vlog (`video-library/assets/vlog-catalog/`); mã không có trong `pattern-index.md` thì không dùng.
 - Không ghi tên người, đường dẫn máy, secret. Tên profile giọng và hồ sơ avatar là tên trong trạm, được ghi.
 
 ## 1. Brief và quyết định
@@ -135,7 +135,7 @@ Storyboard ≤ 15 cảnh được **gộp** các trường đánh dấu [G] (Âm
 
 ## 8. Kế hoạch dựng **[B]**
 
-Thứ tự (mỗi bước ghi Xong khi; chi tiết ở `references/workflow.md`):
+Thứ tự (mỗi bước ghi Xong khi; chi tiết ở `references/vlog/workflow.md`):
 
 1. **Giọng:** tổng hợp từng câu V → ASR nghe lại theo câu → sửa cách viết câu lỗi (mục 4 cột WAV).
 2. **Đo mốc:** điền «giây đo», tính lại mốc cảnh mục 3 và neo cue mục 6.

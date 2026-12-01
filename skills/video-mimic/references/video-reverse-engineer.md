@@ -14,7 +14,7 @@ Gộp từ skill `video-reverse-engineer` (RQ-081). Phương pháp **sâu** củ
 Phương pháp này **bổ trợ** phương pháp nhanh [`video-reference-analysis.md`](video-reference-analysis.md) (bản đồ beat có bằng chứng) và `video-routing` (`storyboard-remix.md`); cửa vào quy trình vẫn là
 `video-routing`. Quy trình đầy đủ «copy → giống»: [`copy-pipeline.md`](copy-pipeline.md).
 
-**Cả bộ video dài cùng thể loại → thư viện mẫu có mã** (bố cục, chuyển cảnh, chữ, ý → hình) cho skill `vlog-design`: theo [`corpus-study.md`](corpus-study.md) (`../assets/corpus_extract.py`, hai brief). Mỗi video → gói `../assets/reference-patterns.md`, gộp theo [`library-merge.md`](library-merge.md).
+**Cả bộ video dài cùng thể loại → thư viện mẫu có mã** (bố cục, chuyển cảnh, chữ, ý → hình) cho kit `vlog` của `video-kit`: theo [`corpus-study.md`](corpus-study.md) (`../assets/corpus_extract.py`, hai brief). Mỗi video → gói `../assets/reference-patterns.md`, gộp theo [`library-merge.md`](library-merge.md).
 
 ## Điều kiện và cổng
 
@@ -70,7 +70,7 @@ Bản **đã dịch và biên tập** từ tài liệu tiếng Trung của upstr
 | [`install.md`](install.md) | cài rea-video ghim SHA vào venv riêng |
 | [`copy-pipeline.md`](copy-pipeline.md) | quy trình «copy → dựng giống» và tiêu chí đo |
 | [`corpus-study.md`](corpus-study.md) | học cả bộ video mẫu dài → thư viện mẫu có mã; số đo, cạm bẫy |
-| [`library-merge.md`](library-merge.md) | gộp gói mẫu một/nhiều video vào thư viện `vlog-design` |
+| [`library-merge.md`](library-merge.md) | gộp gói mẫu một/nhiều video vào thư viện vlog (`video-library`) |
 
 Phục dựng bằng model AI sinh video: [`remake/INDEX.md`](remake/INDEX.md) (chỉ lập kế hoạch). Thuật ngữ đã chốt: 拆解 = phân rã, 复刻 = phục dựng, 实拍 = quay thật, 花字 = chữ nhấn, 转场 = chuyển cảnh.
 

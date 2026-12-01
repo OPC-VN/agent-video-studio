@@ -106,7 +106,7 @@
       "should_trigger": false,
       "prompt": "Từ lời thoại tập 4 và ba clip quay màn hình, lên storyboard video dài 16:9 có avatar.",
       "expected_behaviors": [
-        "Không dùng skill này; chuyển sang vlog-design. Chỉ đề nghị làm short sau khi video dài đã giao."
+        "Không dùng skill này; chuyển sang video-kit. Chỉ đề nghị làm short sau khi video dài đã giao."
       ],
       "fixtures": []
     }

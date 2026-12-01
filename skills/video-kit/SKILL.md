@@ -1,0 +1,58 @@
+---
+name: video-kit
+description: "Make the next video of a series: pick a kit (vlog, real-estate, lyric, news), reuse the shared assets and look of earlier episodes kept in the station, storyboard by the kit's template, build with the kit's engine skill, then log the new episode. Also retrieves an old episode's intro, logo or music for a new one, and holds the real-estate map videos (project location, land plot, moving map). Not for learning from someone else's video (video-mimic), finding one effect or style (video-library), cutting footage (video-edit) or a one-off video with no series (video-routing)."
+---
+
+# Làm tập mới của một chuỗi theo bộ mẫu (kit)
+
+Skill chính thứ tư của bộ video. `video-routing` dẫn quy trình; `video-library` giữ thành phần nhỏ; `video-mimic` học video của người khác. Skill này lo **chuỗi**: video cùng loại làm đi làm lại, giữ giống nhau (khung, nhịp, intro, logo, giọng) và đổi nội dung theo tập. Một **kit** là một bộ mẫu cho một loại chuỗi: khuôn, quy tắc quyền, engine dựng, tài sản máy đọc.
+
+## Chọn kit
+
+| Kit | Chuỗi nào | Engine dựng | Đọc |
+|---|---|---|---|
+| `vlog` | giảng dạy, vlog kiến thức, kể chuyện: người hoặc avatar + màn hình + hoạt hoạ | `hyperframes`, `video-edit` | [vlog.md](references/vlog.md) |
+| `real-estate` | bất động sản 9:16 trên bản đồ thật: dự án, lô đất, bản đồ chuyển động | `hyperframes` + script bản đồ của kit | `references/real-estate.md` |
+| `lyric` | lyric video từ một bản nhạc | `music-to-video` | `references/lyric.md` |
+| `news` | bản tin dữ liệu 16:9 và short 9:16 từ một spec | `video-studio render` | `references/news.md` |
+
+Chưa có kit hợp việc, hoặc video chỉ làm một lần: quay về `video-routing`. Muốn biến một video mẫu của người khác thành kit: học bằng `video-mimic` trước, rồi viết kit theo [kit-template.md](assets/kit-template.md).
+
+## Làm tập mới
+
+1. **Đọc kit** ở bảng trên: bảy mục (nguồn gốc và quyền, bất biến sáng tạo, hợp đồng câu chuyện, thời gian và khung hình, vật liệu, kiểm duyệt, tập cũ). Đọc `assets/<kit>/kit.json` để lấy tỷ lệ, thời lượng, engine, khuôn.
+2. **Đọc sổ tập** `<trạm>/library/kits/<kit>/episodes.jsonl`. Chưa có thì đây là tập 1: tạo thư mục kit ở trạm (mục «Thư mục trạm») và chép khuôn [episodes-template.jsonl](assets/episodes-template.jsonl).
+3. **Lấy tài sản dùng chung** ở `<trạm>/library/kits/<kit>/shared/` (intro, logo, nhạc, ảnh) và tham số riêng `kit.local.json`; ghi nguồn và quyền từng file vào manifest tập này.
+4. **Storyboard theo khuôn của kit** (trường `storyboard`, `brief` trong `kit.json`); giữ phần bất biến của chuỗi, chỉ đổi chỗ kit cho phép thay. Qua cổng duyệt của kit trước khi dựng.
+5. **Dựng bằng engine kit chỉ định** (trường `engine_skill`); thành phần hiệu ứng tra ở `video-library` trước khi tự viết. Render qua `video-studio render` hay script của kit; đọc mã thoát, không đọc chữ.
+6. **Ghi một dòng vào `episodes.jsonl`** (số tập, ngày, project, phong cách, file dùng chung, quyền, ghi chú cho tập sau). Không ghi dòng khi tập chưa qua kiểm duyệt.
+
+## Lấy lại tài sản tập cũ
+
+Cần intro, logo động, nhạc, bố cục của tập trước: đọc `episodes.jsonl` tìm tập, mở `shared/` hoặc `projects/<tên>/` của tập đó, chép file sang project mới và ghi vào manifest. Không có sổ thì **hỏi người dùng** tập nào, không đoán từ tên file. Tài sản không có trong sổ và không có trong trạm thì không bịa: báo thiếu và đề nghị làm mới theo khuôn kit.
+
+## Luật quyền và khử danh tính
+
+- **Tái tạo y hệt chỉ áp cho chuỗi của chính người dùng** (tư liệu của họ, hoặc có văn bản cho phép).
+- Kit dựng từ video của người khác chỉ giữ cấu trúc, nhịp, hiệu ứng, và phải qua khử danh tính của `video-mimic` (`video_studio/reference/gate.py`) trước khi thành khuôn. Không dùng lại hình, người, giọng, nhạc, logo của video mẫu.
+- Người thật, giọng thật, khuôn mặt: chỉ khi có lời đồng ý ghi trong hồ sơ (`avatar-create`, `voice-routing`). Ảnh bản đồ, nhạc, ảnh: ghi giấy phép từng file.
+- Số liệu có nguồn, không hứa giá, người dùng chốt dữ kiện. Tải tài nguyên hay gọi dịch vụ ngoài chỉ khi người dùng cho phép trong phiên.
+- Dữ liệu tập (sổ, tham số riêng, tài sản dùng chung) nằm ở trạm, **không vào Git**; `tests/test_video_kit.py` chặn `episodes.jsonl` và `kit.local.json` trong `skills/`.
+
+## Thư mục trạm
+
+`<trạm>/library/kits/<kit>/` gồm `kit.local.json` (tên chuỗi, thương hiệu, giọng; không có mặc định trong repo), `episodes.jsonl` (mỗi tập một dòng), `shared/` (tài sản dùng chung giữa các tập). Trạm là `VIDEO_STATION` hoặc `workspaces/` (`video-studio doctor` in đường đang dùng).
+
+**Sao lưu và chuyển máy:** `video-studio backup` gom cả trạm trừ nháp và cache, nên đã có `library/`. `video-studio export --personal` chỉ mang tài sản project: chuyển máy bằng gói cá nhân phải thêm `--include library` mới đem theo sổ tập và tài sản dùng chung.
+
+## Script
+
+- `scripts/pace_check.py <pacing.md> [--profile presenter|animation]`: kiểm nhịp cảnh của kit `vlog` (chạy, không cần đọc). Thoát 0 đạt, 1 lỗi nhịp, 2 không đọc được bảng.
+
+## Reference
+
+| Reference | Khi nào đọc |
+|---|---|
+| [kit-template.md](assets/kit-template.md) | viết một kit mới hoặc sửa kit: bảy mục bắt buộc |
+| [kit.schema.json](assets/kit.schema.json) | thêm hay sửa `kit.json` của kit |
+| [vlog.md](references/vlog.md) | làm tập mới của chuỗi giảng dạy, vlog, kể chuyện |

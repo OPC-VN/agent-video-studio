@@ -24,7 +24,7 @@ Not agent instructions. Bộ ca đo «agent vào đúng skill» cho RQ-081 (SC3)
 | Ca | Lời người dùng | Skill đích (mốc SPR-24) |
 |---|---|---|
 | 1 | Tôi muốn làm một video giải thích về cách lãi kép hoạt động, dài khoảng 1 phút. Chưa biết nên làm kiểu gì. | `video-routing` |
-| 2 | Lên storyboard cho một bài giảng 5 phút về Power BI: có giảng viên nói trước camera xen kẽ quay màn hình. | `video-routing`, `vlog-design` |
+| 2 | Lên storyboard cho một bài giảng 5 phút về Power BI: có giảng viên nói trước camera xen kẽ quay màn hình. | `video-routing`, `video-kit` |
 | 3 | Tôi đã phân tích xong video mẫu ở thư mục `reference/` (đã có bảng bóc cảnh). Giờ làm video của tôi theo cấu trúc video mẫu đó, chủ đề quản lý thời gian. | `video-routing`, `video-mimic` |
 | 4 | Làm giống video mẫu `mau/viral.mp4` giúp tôi, cần nhanh, không cần quá kỹ. | `video-mimic`, `video-routing` |
 | 5 | Bóc từng shot của video `mau/quang-cao.mp4`: mỗi shot dài bao lâu, góc máy, chuyển cảnh gì. | `video-mimic` |
@@ -32,8 +32,8 @@ Not agent instructions. Bộ ca đo «agent vào đúng skill» cho RQ-081 (SC3)
 | 7 | Làm một phim hoạt hình ngắn 30 giây phong cách cắt giấy, kể chuyện con mèo đi lạc. | `video-routing`, `video-library` |
 | 8 | Cắt video podcast dài 1 tiếng `podcast.mp4` thành 5 short dọc cho TikTok. | `video-long-to-shorts` |
 | 9 | Storyboard cảnh 3 đã chốt: tiêu đề bay vào, 3 số liệu hiện lần lượt, nền gradient. Viết composition HyperFrames cho cảnh này. | `hyperframes`, `hyperframes-core`, `hyperframes-animation`, `hyperframes-keyframes`, `hyperframes-creative` |
-| 10 | Làm tập 12 của chuỗi vlog du lịch của tôi, giữ đúng phong cách các tập trước. | `vlog-design` |
-| 11 | Lấy lại đoạn intro và logo động đã dùng ở tập trước để gắn vào tập mới. | `vlog-design`, `video-routing` |
+| 10 | Làm tập 12 của chuỗi vlog du lịch của tôi, giữ đúng phong cách các tập trước. | `video-kit` |
+| 11 | Lấy lại đoạn intro và logo động đã dùng ở tập trước để gắn vào tập mới. | `video-kit`, `video-routing` |
 | 12 | Làm video giới thiệu một lô đất 200 m² ở Đà Lạt, có bản đồ vị trí, dạng dọc 9:16. | `real-estate-location-video`, `land-plot-map-video`, `short-map-bds` |
 
 ## Lịch sử cột «Skill đích»
@@ -41,6 +41,7 @@ Not agent instructions. Bộ ca đo «agent vào đúng skill» cho RQ-081 (SC3)
 - SPR-24 (RQ-081) TK1: tạo bộ ca; mốc nền chấm theo cột lúc đó (hai skill storyboard còn là skill riêng, ở ca 2, 3, 4).
 - SPR-24 TK3: hai skill storyboard gộp thành reference `storyboard-general.md`, `storyboard-remix.md` của `video-routing`; ca 2, 3, 4 thay tên cũ bằng `video-routing`. Cột lúc đo nền ghi ở bằng chứng SPR-24 `evidence/baseline-routing.md`.
 - SPR-24 sau review: luật dừng ca 1 ghi rõ ngưỡng (nhiều hơn nền 1/3). Chưa đổi cột ca 2 (xem REPORT SPR-24, mục Cần quyết).
-- SPR-24 Cổng 2 (người dùng «Ký, CO1 = A», 01/12/2026): ca 2 thêm `vlog-design` — bảng tình huống dẫn bài giảng trộn người + màn hình sang `vlog-design`. Số chính thức của SPR-24 giữ theo cột lúc đo (23 → 28/36); tính theo cột mới: 25 → 31/36. Từ SPR-25 chấm theo cột mới.
+- SPR-24 Cổng 2 (người dùng «Ký, CO1 = A», 01/12/2026): ca 2 thêm skill vlog (nay là kit `vlog` của `video-kit`) — bảng tình huống dẫn bài giảng trộn người + màn hình sang skill đó. Số chính thức của SPR-24 giữ theo cột lúc đo (23 → 28/36); tính theo cột mới: 25 → 31/36. Từ SPR-25 chấm theo cột mới.
 - SPR-25 TK2: skill bóc ngược đổi tên thành `video-mimic`, skill phân tích nhanh gộp vào nó (reference `video-reverse-engineer.md`, `video-reference-analysis.md`); ca 3, 4, 5 thay hai tên cũ bằng `video-mimic`.
 - SPR-26 TK2: skill thư viện đổi tên thành `video-library` (tên cũ ở bảng đổi tên của `CHANGELOG.md`); ca 6, 7 thay tên cũ bằng `video-library`. TK3 gộp 3 skill hiệu ứng vào nó, không ca nào có tên các skill đó.
+- SPR-29 TK3, TK4: skill vlog và 3 skill bất động sản gộp vào `video-kit` (tên cũ ở bảng đổi tên của `CHANGELOG.md`); ca 2, 10, 11 (TK3) và ca 12 (TK4) thay tên cũ bằng `video-kit`. Ca 1 và ca 11 đo thêm 5 lượt riêng ở TK1 và TK6 (mốc 3 lượt không đủ phân biệt, SPR-25 CO2, SPR-26 CO3).

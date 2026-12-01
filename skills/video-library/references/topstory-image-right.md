@@ -7,7 +7,7 @@ Khi brief yêu cầu ảnh cố định bên phải, chọn `top_story.visual_la
 Storyboard có mở, các chương và kết. Mỗi cảnh ghi riêng:
 
 - **Cột trái:** tiêu đề, ngay dưới là 2–4 hành động ngắn. Mỗi hành động có một icon đúng nghĩa.
-  Tham chiếu [mẫu infographic Vlog Design](../../vlog-design/references/text-and-infographic-motion.md)
+  Tham chiếu [mẫu infographic Vlog Design](../assets/vlog-catalog/text-and-infographic-motion.md)
   để chọn luồng quy trình, timeline, so sánh hoặc biểu đồ. HyperFrames lần lượt hiện thẻ và tạo
   chuyển động icon theo nhịp. GIF, khi có, là tham chiếu hoặc nguồn thiết kế chuyển động.
 - **Cột phải:** một ảnh tĩnh cục bộ liên quan trực tiếp tới cảnh, giữ nguyên tỷ lệ và có credit.

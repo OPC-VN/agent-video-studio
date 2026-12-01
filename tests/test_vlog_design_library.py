@@ -1,13 +1,12 @@
-"""Thư viện mẫu vlog-design khớp hợp đồng: index sinh tự động khớp tiêu đề, mỗi mẫu đủ trường và có độ tin."""
+"""Thư viện mẫu vlog (`video-library/assets/vlog-catalog/`, kit `vlog` của `video-kit`) khớp hợp đồng: index sinh tự động khớp tiêu đề, mỗi mẫu đủ trường và có độ tin."""
 import importlib.util
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILL = ROOT / "skills" / "vlog-design"
-REFS = SKILL / "references"
+REFS = ROOT / "skills" / "video-library" / "assets" / "vlog-catalog"
 
-spec = importlib.util.spec_from_file_location("build_index", SKILL / "scripts" / "build_index.py")
+spec = importlib.util.spec_from_file_location("build_index", REFS / "build_index.py")
 bi = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bi)
 

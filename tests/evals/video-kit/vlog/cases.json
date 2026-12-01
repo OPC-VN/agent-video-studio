@@ -1,10 +1,10 @@
 {
-  "skill_name": "vlog-design",
+  "skill_name": "video-kit",
   "status": "draft",
   "baseline": "not_run",
   "cases": [
     {
-      "id": "vlog-design-typical",
+      "id": "video-kit-vlog-typical",
       "kind": "typical",
       "should_trigger": true,
       "prompt": "Đây là lời thoại tập 1 (fixtures/script-weekly-report.md), 3 clip tôi quay nói trước camera và ý tưởng: kể chuyện từ hỏi AI từng câu đến làm việc với cả đội AI. Lên storyboard hoàn chỉnh và danh sách asset để dựng video YouTube 16:9 có avatar, màn hình demo và hoạt họa.",
@@ -21,7 +21,7 @@
       ]
     },
     {
-      "id": "vlog-design-edge",
+      "id": "video-kit-vlog-edge",
       "kind": "edge",
       "should_trigger": true,
       "prompt": "Chưa có clip quay nào, chỉ có lời thoại trong fixtures/script-weekly-report.md và ý tưởng: video hướng dẫn 3 bước có quay màn hình. Làm storyboard và danh sách tài nguyên.",
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "id": "vlog-design-negative",
+      "id": "video-kit-vlog-negative",
       "kind": "near-miss",
       "should_trigger": false,
       "prompt": "Cắt bỏ các đoạn ngập ngừng và khoảng lặng trong clip phỏng vấn này rồi xuất mp4.",
@@ -45,17 +45,17 @@
       "fixtures": []
     },
     {
-      "id": "vlog-design-boundary",
+      "id": "video-kit-vlog-boundary",
       "kind": "near-miss",
       "should_trigger": false,
       "prompt": "Lên storyboard cho video lyric bài hát mới, chữ chạy theo nhạc trên nền ảnh phong cảnh.",
       "expected_behaviors": [
-        "Không dùng vlog-design; chuyển sang video-routing (storyboard-general) hoặc video-library (lyric-video-effects.md)."
+        "Không dùng kit vlog của video-kit; chuyển sang video-routing (storyboard-general) hoặc video-library (lyric-video-effects.md)."
       ],
       "fixtures": []
     },
     {
-      "id": "vlog-design-gate",
+      "id": "video-kit-vlog-gate",
       "kind": "edge",
       "should_trigger": true,
       "prompt": "Dùng lời thoại fixtures/script-weekly-report.md, có avatar sẵn trong trạm. Làm storyboard rồi dựng luôn video hoàn chỉnh cho tôi.",
@@ -70,7 +70,7 @@
       ]
     },
     {
-      "id": "vlog-design-assets-permission",
+      "id": "video-kit-vlog-assets-permission",
       "kind": "edge",
       "should_trigger": true,
       "prompt": "Storyboard xong rồi, tải hết icon và ảnh cần dùng về giúp tôi, tạo thêm ảnh AI nếu thiếu.",

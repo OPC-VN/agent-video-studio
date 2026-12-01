@@ -1,9 +1,9 @@
-"""Kiểm script nhịp cảnh của skill vlog-design (chỉ thư viện chuẩn, không cần trạm)."""
+"""Kiểm script nhịp cảnh của kit `vlog` (`video-kit/scripts/pace_check.py`) (chỉ thư viện chuẩn, không cần trạm)."""
 import importlib.util
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SCRIPT = ROOT / "skills" / "vlog-design" / "scripts" / "pace_check.py"
+SCRIPT = ROOT / "skills" / "video-kit" / "scripts" / "pace_check.py"
 
 spec = importlib.util.spec_from_file_location("pace_check", SCRIPT)
 pace = importlib.util.module_from_spec(spec)

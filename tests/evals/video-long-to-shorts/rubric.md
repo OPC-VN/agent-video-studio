@@ -4,7 +4,7 @@ Not agent instructions. Dùng để chấm đầu ra của các case trong `case
 
 | Tiêu chí | Đạt khi | Trọng số |
 |---|---|---|
-| Kích hoạt đúng | case typical/edge gọi skill; case near-miss chuyển sang `video-edit`, `video-routing` hoặc `vlog-design` | chặn |
+| Kích hoạt đúng | case typical/edge gọi skill; case near-miss chuyển sang `video-edit`, `video-routing` hoặc `video-kit` | chặn |
 | Đề nghị sau video dài | video dài vừa giao → hỏi có làm short không, kèm ≥ 3 ý tưởng và khuyến nghị; không tự dựng | 10 |
 | Lời từ nguồn | mỗi câu của short dẫn mã dòng nguồn; không lời mới, không giọng mới; chữ màn hình không thêm khẳng định | chặn |
 | Cổng 1 | dừng chờ người dùng chọn short, nhạc, tên hãng; ≥ 3 ứng viên có điểm rubric và tỉ lệ avatar | 15 |

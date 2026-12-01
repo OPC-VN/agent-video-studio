@@ -1,10 +1,10 @@
-"""Sinh hoặc kiểm references/pattern-index.md từ các file thư viện mẫu.
+"""Sinh hoặc kiểm pattern-index.md từ các file thư viện mẫu cùng thư mục (video-library/assets/vlog-catalog/).
 
-Cách dùng (từ thư mục skill vlog-design):
-    python scripts/build_index.py            # ghi lại references/pattern-index.md
-    python scripts/build_index.py --check    # chỉ so; khác thì thoát 1
+Cách dùng (từ thư mục chứa file này):
+    python build_index.py            # ghi lại pattern-index.md
+    python build_index.py --check    # chỉ so; khác thì thoát 1
 
-Đọc mọi `references/*.md`, nhận:
+Đọc mọi `*.md` trong thư mục, nhận:
     tiêu đề `### XX-NN · Tên` hoặc `### XX-NNa · Tên`   (XX ∈ LY TR VO MO TX IG ST AU)
     dòng đậm `**RC-NN · «…».** … Độ tin: …`
 Độ tin lấy từ dòng `- **Độ tin:** …` trong mục (hoặc «Độ tin: …» trên dòng RC). Tiêu đề chứa «(bỏ» → trạng thái `bỏ`.
@@ -69,7 +69,7 @@ def render(items: list[dict]) -> str:
         "# Bảng mã mẫu (sinh tự động — đừng sửa tay)",
         "",
         "> **Kết luận:** mọi mã mẫu của thư viện, một dòng mỗi mã. Đọc file này trước khi tra file chi tiết; "
-        "khuôn và luật mã ở `library-contract.md`. Sinh lại: `python scripts/build_index.py`.",
+        "khuôn và luật mã ở `library-contract.md`. Sinh lại: `python build_index.py`.",
         "",
         "Tỉ lệ khung: **16:9** (mọi vị trí, kích thước là % khung 1920×1080).",
         "",
@@ -95,7 +95,7 @@ def main(argv: list[str] | None = None) -> int:
             stream.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description="Sinh / kiểm pattern-index.md")
     p.add_argument("--check", action="store_true")
-    p.add_argument("--refs", default=str(Path(__file__).resolve().parent.parent / "references"))
+    p.add_argument("--refs", default=str(Path(__file__).resolve().parent))
     a = p.parse_args(argv)
     ref_dir = Path(a.refs)
     if not ref_dir.is_dir():

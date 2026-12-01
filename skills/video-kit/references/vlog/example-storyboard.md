@@ -1,6 +1,6 @@
 # Ví dụ storyboard sản xuất điền sẵn (rút gọn)
 
-> **Kết luận:** đây là ví dụ điền theo [`storyboard.md`](../assets/templates/storyboard.md) cho một video hướng dẫn 90 s «giao báo cáo tuần cho trợ lý AI», rút còn **4 cảnh** (P mở đầu, PA, PS demo, P kết CTA) nhưng đủ cả 8 mục. Rút gọn từ một lượt chạy thử, viết chung: không tên người, kênh, sản phẩm thật; mọi số giây là **ước** (≈ 4 âm tiết/giây, chưa đo bằng audio); chưa nghe, chưa render, chưa chạy lip-sync. Dùng để xem **độ chi tiết mỗi trường**, không để chép nội dung.
+> **Kết luận:** đây là ví dụ điền theo [`storyboard.md`](../../assets/vlog/storyboard.md) cho một video hướng dẫn 90 s «giao báo cáo tuần cho trợ lý AI», rút còn **4 cảnh** (P mở đầu, PA, PS demo, P kết CTA) nhưng đủ cả 8 mục. Rút gọn từ một lượt chạy thử, viết chung: không tên người, kênh, sản phẩm thật; mọi số giây là **ước** (≈ 4 âm tiết/giây, chưa đo bằng audio); chưa nghe, chưa render, chưa chạy lip-sync. Dùng để xem **độ chi tiết mỗi trường**, không để chép nội dung.
 
 ## Contents
 1. Brief và quyết định · 2. Thiết kế chung · 3. Bản đồ cảnh · 4. Bảng giọng · 5. Bảng take avatar · 6. Thẻ cảnh · 7. Gói xuất bản · 8. Kế hoạch dựng

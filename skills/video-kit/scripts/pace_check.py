@@ -3,9 +3,9 @@
 Cách dùng:
     python pace_check.py <pacing.md> [--profile presenter|animation] [--person-min N] [--person-max N]
                          [--p-max 15] [--max-same-layout 3] [--max-scene 20] [--switch-max 45]
-                         [--absent-max 60] [--index references/pattern-index.md] [--json]
+                         [--absent-max 60] [--index skills/video-library/assets/vlog-catalog/pattern-index.md] [--json]
 
-Ngưỡng mặc định lấy từ bảng ngưỡng chung (references/workflow.md, bước 3):
+Ngưỡng mặc định lấy từ bảng ngưỡng chung (references/vlog/workflow.md, bước 3):
     presenter: người xuất hiện 60–90%, người vắng liên tục ≤ absent-max giây (cảnh báo);
     animation: người xuất hiện 30–60%, không kiểm người vắng.
     --person-min / --person-max ghi đè khoảng của hồ sơ.

@@ -1,6 +1,6 @@
 # Hợp đồng thư viện mẫu
 
-> **Kết luận:** mọi mẫu trong thư viện `vlog-design` (và mọi gói mẫu do `video-mimic` sinh ra) theo **một** khuôn: tiêu đề `### XX-NN · Tên`, 9 trường cố định, một nhãn độ tin. Nhờ vậy học thêm một hay nhiều video chỉ là **gộp** vào thư viện, không viết lại.
+> **Kết luận:** mọi mẫu trong thư viện vlog (`video-library/assets/vlog-catalog/`) (và mọi gói mẫu do `video-mimic` sinh ra) theo **một** khuôn: tiêu đề `### XX-NN · Tên`, 9 trường cố định, một nhãn độ tin. Nhờ vậy học thêm một hay nhiều video chỉ là **gộp** vào thư viện, không viết lại.
 
 ## Contents
 - Tỉ lệ khung
@@ -91,5 +91,5 @@ Quy trình gộp nằm ở skill `video-mimic`, file `references/library-merge.m
 
 ## Kiểm máy
 
-- `python scripts/pace_check.py <pacing.md> --index references/pattern-index.md`: mã LY trong bảng nhịp phải có trong index và không ở trạng thái `bỏ`.
+- `python skills/video-kit/scripts/pace_check.py <pacing.md> --index skills/video-library/assets/vlog-catalog/pattern-index.md`: mã LY trong bảng nhịp phải có trong index và không ở trạng thái `bỏ`.
 - Khi sửa thư viện: mọi tiêu đề `### XX-NN · ` có một dòng index và ngược lại (test `tests/test_vlog_design_library.py`).

@@ -25,7 +25,7 @@ Chi tiết từng bước, đầu ra và các nhánh rút gọn: [`video-workflo
 | làm video, chưa rõ loại | `video-routing` | `video-workflow.md`, `product-profiles.md` |
 | storyboard một video mới | `video-routing` | `storyboard-general.md` |
 | chọn phong cách, theme | `video-routing` | `style-choosing.md` |
-| video dạy học trộn người hay avatar + màn hình + hoạt hoạ; tập mới của chuỗi vlog | `vlog-design` | `workflow.md` |
+| video dạy học trộn người hay avatar + màn hình + hoạt hoạ; tập mới của chuỗi vlog | `video-kit` | `vlog.md` |
 | làm giống video mẫu, cần nhanh (transcript + lưới khung) | `video-mimic` | `video-reference-analysis.md` |
 | làm video của mình theo video mẫu đã phân tích | `video-routing` | `storyboard-remix.md` |
 | bóc từng shot, đo nhịp video mẫu bằng máy; học cả bộ video | `video-mimic` | `video-reverse-engineer.md` |
