@@ -14,6 +14,14 @@ Bản này KHÔNG phát hành lại code, skill, font, ảnh hay video của bê
   chưa đối chiếu từng chữ). Repo không phân phối lại; GSAP 3.15.0 được cấp vào trạm
   hoặc từ file người dùng và kiểm SHA-256 trước khi dựng.
 - three.js (mrdoob/three.js) — MIT. Gọi lúc chạy, bản ghim 0.187.0; cấp theo hash vào trạm (`video-studio libs fetch three`), không nằm trong repo.
+- Lemo-Opuscar (https://github.com/lemomo-ai/lemo-opuscar) — thư viện phong cách phim của Lemomo (LemoLab).
+  Hai phong cách do tác giả ngoài đóng góp: `memphis-diorama` của EianLu, `crayon-world` của 2nd1st. Repo này giữ
+  MỘT chỉ mục (`skills/video-library/assets/film-styles/style-index.json`) chỉ gồm trường dữ liệu của `style.json`,
+  giấy phép MIT, Copyright 2026 Lemomo (LemoLab). Tài liệu `STYLE.md` của từng phong cách là CC-BY-NC-4.0 kèm quyền
+  dùng làm phim (LICENSE của thư viện) và KHÔNG nằm trong repo: `video-studio styles fetch --yes` tải chúng về runtime
+  của người dùng ở commit ghim 439b98af08b04400f8fd8a8dd19cd773c0c96532, không chạy mã nào của thư viện.
+  Ghi công khi dùng phong cách: «Lemo-Opuscar by Lemomo (LemoLab)» kèm đường dẫn kho và tên giấy phép; hai phong cách
+  đóng góp ghi thêm tên tác giả. Phim, ảnh và demo của thư viện không được tải.
 
 Phần CHƯNG CẤT từ nguồn ngoài (mã và tài liệu viết lại, không phải bản sao nguyên văn):
 

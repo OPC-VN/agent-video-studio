@@ -262,3 +262,64 @@ def test_private_runtime_branch_is_opt_in(tmp_path):
     # an OpcOS root still wins over the private branch
     assert _env.runtime_root(environ={**env, "OPCOS_RUNTIME": "/r"}, home=home, isfile=lambda p: False,
                              repo_fallback=True) == "/r"
+
+
+# ── the committed index and the reference (SC7) ──────────────────────────────────────────
+
+INDEX = ROOT / "skills" / "video-library" / "assets" / "film-styles" / "style-index.json"
+REFERENCE = ROOT / "skills" / "video-library" / "references" / "film-styles.md"
+
+
+def _committed():
+    return json.loads(INDEX.read_text(encoding="utf-8"))
+
+
+def test_committed_index_has_99_styles_97_open():
+    index = _committed()
+    assert len(index) == 99 and len({e["slug"] for e in index}) == 99
+    assert all(set(e) == INDEX_KEYS for e in index)
+    assert sum(1 for e in index if e["style_md"]) == 97
+    assert {e["slug"] for e in index if e["style_md"] is None} == set(EXCLUDED)
+    assert len({e["category_en"] for e in index}) == 15
+    assert sorted(e["by"]["name"] for e in index if e["by"]) == ["2nd1st", "EianLu"]
+    assert sorted(e["slug"] for e in index if e["needs_image"]) == ["comic-history", "manga-panels", "text-flash-cuts"]
+    assert "_template" not in {e["slug"] for e in index} and "my-style" not in {e["slug"] for e in index}
+
+
+def test_committed_index_holds_no_non_mit_field():
+    raw = INDEX.read_text(encoding="utf-8")
+    for key in ('"line"', '"line_cn"', '"film"', '"film_cn"', '"cn"', '"category_cn"', '"num"'):
+        assert key not in raw
+    for e in _committed():
+        assert e["style_md"] in (None, f"styles/{e['slug']}/STYLE.md")
+
+
+def test_index_matches_the_lock_exclusions():
+    excluded = set(styles.load_lock()["upstream"]["exclude_slugs"])
+    assert excluded == {e["slug"] for e in _committed() if e["style_md"] is None}
+
+
+def test_the_real_index_loads_through_the_command():
+    assert styles.index_path() == str(INDEX)
+    assert len(styles.load_index()) == 99
+
+
+def test_no_style_document_text_is_committed():
+    found = [p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.md")
+             if p.name == "STYLE.md" and "fixtures" not in p.relative_to(ROOT).parts and ".git" not in p.relative_to(ROOT).parts
+             and ".tmp" not in p.relative_to(ROOT).parts]
+    assert not found, f"CC-BY-NC text must stay in the runtime: {found}"
+
+
+def test_reference_counts_every_category_like_the_index():
+    import collections
+    counts = collections.Counter(e["category_en"] for e in _committed())
+    text = REFERENCE.read_text(encoding="utf-8")
+    for category, n in counts.items():
+        assert f"| {category} | {n} |" in text, f"{category}: expected {n}"
+    assert "**Khi nào đọc:**" in text
+
+
+def test_skill_links_the_reference_with_a_when_to_read_row():
+    skill = (ROOT / "skills" / "video-library" / "SKILL.md").read_text(encoding="utf-8")
+    assert "[film-styles.md](references/film-styles.md) | chọn phong cách phim" in skill

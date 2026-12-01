@@ -3,7 +3,7 @@
   "files": {
     "LICENSE": "e88bcd3b759b6cd4ab3af87b564db29ba093df49de02d676d5cad2f36e7fcb2f",
     "LICENSE-APACHE": "4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8",
-    "NOTICE": "686ff1df40abc8615e3461834cc34850e95946d9832e339f31dda35c973e13ec",
+    "NOTICE": "1e79fad43417901c7694f49a6f44bfce01eaff49438c8f4c17d4d9d910a2ccf8",
     "README.md": "a905d388937750f117677e8633436cad2707d1fee01b19a35e3269e37432ad6a",
     "docs/CONTRACT.md": "297210e08f3ef45fc5524a5f3f3105bf43a1cede8f12353ed72e10cee4025061",
     "docs/THEME-LIBRARY.md": "f3a70eea8d9e7917628647d8c1bbd8846642669f55a905ce506c6379ab9651c3",
@@ -27,9 +27,10 @@
     "skills/video-cleanup/SKILL.md": "cc4cc6d50906a29acf8e01fe0abb03a4727e178b5d6d75b644b07df2bb0c18fe",
     "skills/video-edit/SKILL.md": "95d5ca1d27d8cc0f81f9524b6598a4eafb4105a4749c5d446327bbe4c57d056e",
     "skills/video-edit/references/ffmpeg-tool-index.md": "cbfd580a5d7b3360cd5583f9332690f5c0b422bd187dc0f36d4f775dac1cd0eb",
-    "skills/video-library/SKILL.md": "9dc27ce531d4b2305c3a8ba88188cdabd126704d73f3e2c8476d8ac42c431d81",
+    "skills/video-library/SKILL.md": "cc0762c9d436b838b7db5ce48ff1e1d227dfc564393c267827703dfbceb5bfd4",
     "skills/video-library/assets/effect-library/distribution-rights.json": "b6d44d83b1f46c960945743165ff87be3e13f01a85e572952ea4f26ac713898c",
     "skills/video-library/assets/effect-library/entries.json": "5060ed902451c3a829204f36c75e4d73900830c45b6b07b43baea93b943483c4",
+    "skills/video-library/assets/film-styles/style-index.json": "60789c383065761fcdb1b31340fe636071e141e6d2974eeeccb7caee1688488f",
     "skills/video-library/assets/gsap-recipes/core-draw.js": "6d6ccfd499b14c6160af703582263e04cf3ad65c51973e3f2bdebceda4ddfb2d",
     "skills/video-library/assets/gsap-recipes/custom-ease.mjs": "4b06549c9f27cdfbaadb37b1b65ff0207df35591441ae9fd9e4d441a21a1608c",
     "skills/video-library/assets/gsap-recipes/draw-svg.mjs": "c48ea236dde928e669f04ab61f4499ed1b518f528c02f7777c95776791682dae",
@@ -313,6 +314,7 @@
     "skills/video-library/assets/prompt-motion/source/terra-70-normalized.json": "f845c20686a950c06d3faeabdbaafafccb13724f1153513003f3d2c32caeb218",
     "skills/video-library/assets/prompt-motion/source/terra-analysis.json": "98c80d4c6878fe7bc684a7df61a5935f920ea842b45901907a38c5098b728cfa",
     "skills/video-library/references/effect-sources.md": "f32aafa89d1e43b484b60ee6f1460b69b7929bab17da830711ec2ed6d50fb491",
+    "skills/video-library/references/film-styles.md": "056137561d1aeffcfff96c94aab5aa573ab1f128c52ee583f9878e6a791ce6c5",
     "skills/video-library/references/gsap-core-draw.md": "31139ac1ff8717570b94c0567f2d87aa3e10f5061b9a832fcbca3c90c0b4e38c",
     "skills/video-library/references/gsap-recipes.md": "86797aab8d50537fa558f337cba8ff3519264ebf48a445fbadfc671a56cec24b",
     "skills/video-library/references/library-map.md": "1f06e85f0edf4915073820b981c3b3553566970c9fed9898bdce8d0ceffa1593",
@@ -366,7 +368,7 @@
     "skills/video-routing/references/style-choosing.md": "c764dd48ae7b20067032aa233f454438394fe1f97b19c5e6366f3a7045f1d8de",
     "skills/video-routing/references/video-workflow.md": "cf91291e28adff883bef964688e8d6af57efd7d1cfdd5e5ab3953c54cbd49ff6",
     "skills/vlog-design/references/text-and-infographic-motion.md": "fd4bc792ea9a8efad985c48ef92f8a793658030cddca8942cf7d7854e362c221",
-    "upstream.json": "c259509a8a54029a22ea39ee4644351940b7a9c60af16aeaeb7df282e7eb7363",
+    "upstream.json": "292e2b080570050e6c8025565dfe783b8acde3a778c58c6578654021db9e30b1",
     "video_studio/__init__.py": "14fb4463a24a9a14e6061d60a7effe683e2d0d47e33de96dc6d3b6e2e4cf41ec",
     "video_studio/__main__.py": "13a1a5b340cdcfc1902b62be90e508c7c71886000d5bf087e7854aadf09fb35e",
     "video_studio/_env.py": "f13915f2d2d133133d35933517bd2b24b0e7054e0046c32d3cf70a2f5c03abcc",
@@ -795,6 +797,8 @@
     "skills/video-library/references/library-map.md",
     "skills/video-library/references/search-cli.md",
     "skills/video-library/references/topstory-image-right.md",
-    "skills/video-library/references/library-upkeep.md"
+    "skills/video-library/references/library-upkeep.md",
+    "skills/video-library/references/film-styles.md",
+    "skills/video-library/assets/film-styles/style-index.json"
   ]
 }

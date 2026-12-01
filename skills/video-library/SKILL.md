@@ -28,6 +28,7 @@ video, và **không sửa catalog khi chỉ đang tra**.
 | chữ chạy theo lời, icon nét vẽ, phổ âm thanh | [lyric-video-effects.md](references/lyric-video-effects.md) | `--q lyric` |
 | nhân vật, vật nét mực chuyển động thủ tục, tua được | [line-art-motion.md](references/line-art-motion.md) | `--q line-art` |
 | ảnh tĩnh có tia nắng, lens flare, bụi, đom đóm | [photo-ambient-effects.md](references/photo-ambient-effects.md) | `--q "sun rays"` |
+| phong cách phim cả bộ (sách tranh, bảng phấn, giấy cắt, sơ đồ nét, 3D mô hình…) | [film-styles.md](references/film-styles.md) | `video-studio styles list --category "line"` |
 | công thức GSAP (draw, morph, split text, flip…) | [gsap-recipes.md](references/gsap-recipes.md) | `--q gsap` |
 | prompt, asset, thư viện online, nguồn mới | [effect-sources.md](references/effect-sources.md) | thẻ liên kết `reference_only` |
 
@@ -91,4 +92,5 @@ người dùng đã duyệt.
 | [lyric-video-effects.md](references/lyric-video-effects.md) | chữ lyric, icon nét vẽ, phổ âm thanh |
 | [line-art-motion.md](references/line-art-motion.md) | nét mực thủ tục |
 | [photo-ambient-effects.md](references/photo-ambient-effects.md) | lớp phủ ảnh tĩnh |
+| [film-styles.md](references/film-styles.md) | chọn phong cách phim, hoặc người dùng nhắc «phong cách lemo» |
 | [topstory-image-right.md](references/topstory-image-right.md) | Top Story ảnh phải |

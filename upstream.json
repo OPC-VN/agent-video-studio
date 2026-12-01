@@ -434,6 +434,36 @@
       "checked_on": "2026-11-19",
       "how": "Nguồn tham khảo ý tưởng về chuyển động nét vẽ; các asset local được viết lại sạch từ mô tả toán, không chép mã hoặc asset nguồn. Một media bị cắt khi quét; không tiếp nhận mã, installer, config, package, script, media hay asset."
     },
+    "lemo-opuscar": {
+      "repo": "lemomo-ai/lemo-opuscar",
+      "ref": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+      "license": "MIT cho style.json (REUSE.toml bảng 1); CC-BY-NC-4.0 kèm quyền làm phim cho tài liệu Markdown; CC-BY-4.0 cho phim và ảnh (không tải)",
+      "relationship": "runtime_data",
+      "status": "active",
+      "code_copied": false,
+      "assets_copied": false,
+      "inspect": {
+        "verdict": "Đạt trên phạm vi tải (Không đạt trên toàn cây)",
+        "scanned_on": "2026-12-01",
+        "scope": "196 tệp: 97 style.json + 97 STYLE.md + LICENSE + REUSE.toml",
+        "full_tree_report": "workshop/records/lemo-opuscar/inspect/2026-11-30-439b98af0.md",
+        "ancestry": "reachable"
+      },
+      "local_paths": [
+        "skills/video-library/assets/film-styles/style-index.json",
+        "video_studio/locks/lemo-opuscar.json",
+        "video_studio/styles.py"
+      ],
+      "upstream_paths": [
+        "styles/*/style.json",
+        "styles/*/STYLE.md",
+        "LICENSE",
+        "REUSE.toml"
+      ],
+      "excluded": ["styles/archive-lighttable/", "styles/living-screencast/", "styles/_template/"],
+      "checked_on": "2026-12-01",
+      "how": "Chỉ mục trong repo chỉ giữ trường dữ liệu MIT của style.json (slug, en, aka, category_en, uses, by, needs, frame_sec, dur); không `line`, không `film`, không chữ Trung. Chữ STYLE.md KHÔNG nằm trong repo: `video-studio styles fetch --yes` tải về runtime của người dùng ở commit ghim, không chạy hook hay script của thư viện. Không tiếp nhận mã, bộ cài, config, demo, phim hay ảnh."
+    },
     "rea-video": {
       "repo": "JuneYaooo/rea-video",
       "ref": "ac470773188574833b839be17abee6162201ddf9",
