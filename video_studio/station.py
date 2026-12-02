@@ -52,6 +52,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import tempfile
 import zipfile
 from typing import NamedTuple, Optional
 
@@ -763,20 +764,32 @@ class _Run:
         self.record({"op": "write", "path": rel, "backup": backup, "sha256": _sha256(path)})
 
     def create_file(self, rel, data):
-        """Tạo độc quyền; chỉ ghi nhật ký sau khi ghi đủ, dọn file dở khi thất bại."""
+        """Ghi file tạm cùng thư mục, rồi công bố độc quyền vào đích."""
         path = _p(self.st, rel)
         self.ensure_dirs(rel)
+        fd, temp = tempfile.mkstemp(prefix=".video-studio-", dir=os.path.dirname(path))
         try:
-            f = open(path, "xb")
-        except FileExistsError as exc:
-            raise ContractError(f"xung đột: {path} đã xuất hiện sau khi lập kế hoạch") from exc
-        try:
+            try:
+                f = os.fdopen(fd, "wb")
+            except BaseException:
+                os.close(fd)
+                raise
             with f:
-                f.write(data)
-        except BaseException:
-            os.remove(path)
-            raise
-        self.record({"op": "create", "path": rel, "sha256": hashlib.sha256(data).hexdigest()})
+                if f.write(data) != len(data):
+                    raise OSError("ghi file chưa đủ byte")
+            try:
+                if os.name == "nt":
+                    # Windows rename từ chối đích đã có, kể cả trên ổ không hỗ trợ hard link.
+                    os.rename(temp, path)
+                    temp = None
+                else:
+                    os.link(temp, path)
+            except FileExistsError as exc:
+                raise ContractError(f"xung đột: {path} đã xuất hiện sau khi lập kế hoạch") from exc
+            self.record({"op": "create", "path": rel, "sha256": hashlib.sha256(data).hexdigest()})
+        finally:
+            if temp is not None:
+                os.unlink(temp)
 
     def copy_file(self, src_file, rel, transform=None, exclusive=False):
         if exclusive:

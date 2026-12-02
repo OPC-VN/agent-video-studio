@@ -674,24 +674,75 @@ def test_create_journal_hash_is_of_written_bytes_if_file_changes(tmp_path, monke
 
 @pytest.mark.parametrize("failure", ["write", "close"])
 def test_create_file_removes_partial_file_after_write_or_close_failure(tmp_path, monkeypatch, failure):
-    import builtins
-    real_open = builtins.open
+    real_fdopen = os.fdopen
     class FailingFile:
-        def __init__(self, path):
-            self.file = real_open(path, "xb")
+        def __init__(self, fd):
+            self.file = real_fdopen(fd, "wb")
         def __enter__(self):
             return self
         def write(self, data):
-            self.file.write(data[:2])
             if failure == "write":
+                self.file.write(data[:2])
                 raise OSError("write failed")
+            return self.file.write(data)
         def __exit__(self, exc_type, exc, tb):
             self.file.close()
             if failure == "close":
                 raise OSError("close failed")
-    monkeypatch.setattr(station, "open", lambda path, mode: FailingFile(path), raising=False)
+    monkeypatch.setattr(station.os, "fdopen", lambda fd, mode: FailingFile(fd))
     run = station._Run(str(tmp_path))
     with pytest.raises(OSError, match="failed"):
         run.create_file("README.md", b"initial")
     assert not (tmp_path / "README.md").exists()
+    assert not list(tmp_path.glob(".video-studio-*"))
     assert not run.ops
+
+
+@pytest.mark.parametrize("failure", ["write", "close"])
+@pytest.mark.parametrize("mode", ["embedded", "separate"])
+def test_init_write_failure_preserves_concurrent_atomic_save(repo, tmp_path, monkeypatch, failure, mode):
+    target = repo / "workspaces" if mode == "embedded" else tmp_path / "trạm ngoài"
+    user_bytes = b"user bytes"
+    original_fdopen = os.fdopen
+    original_create = station._Run.create_file
+
+    class FailingFile:
+        def __init__(self, fd):
+            self.file = original_fdopen(fd, "wb")
+
+        def __enter__(self):
+            return self
+
+        def write(self, data):
+            if failure == "write":
+                self.file.write(data[:2])
+                raise OSError("write failed")
+            return self.file.write(data)
+
+        def __exit__(self, exc_type, exc, tb):
+            self.file.close()
+            replacement = tmp_path / "editor-save"
+            replacement.write_bytes(user_bytes)
+            os.replace(replacement, target / "station.json")
+            if failure == "close":
+                raise OSError("close failed")
+
+    def create_file(run, rel, data):
+        if rel != "station.json":
+            return original_create(run, rel, data)
+        with monkeypatch.context() as patch:
+            patch.setattr(station.os, "fdopen", lambda fd, mode: FailingFile(fd))
+            return original_create(run, rel, data)
+
+    monkeypatch.setattr(station._Run, "create_file", create_file)
+    args = ["--mode", mode] if mode == "embedded" else ["--station", str(target)]
+    assert station.init_main([*args, "--json"]) == 1
+    assert (target / "station.json").read_bytes() == user_bytes
+    assert not list(target.rglob(".video-studio-*"))
+    journal_path, = (target / ".video-studio" / "runs").glob("*/journal.json")
+    journal = json.loads(journal_path.read_text(encoding="utf-8"))
+    assert journal["status"] == "rolled-back"
+    created = {op["path"] for op in journal["ops"] if op["op"] == "create"}
+    assert "README.md" in created
+    assert all(not (target / rel).exists() for rel in created)
+    assert not (repo / "studio.local.json").exists()
