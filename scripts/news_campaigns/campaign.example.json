@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "campaign_id": "example-weekly",
+  "job": "weekly-ai-news",
+  "enabled": false,
+  "brand": {
+    "a": "Example",
+    "b": "News",
+    "site": "https://example.invalid/news/",
+    "accent": "#00F0FF"
+  },
+  "logo": "assets/logo.png",
+  "cover": "weekly-digest",
+  "voice_profile_hint": null,
+  "publish": {
+    "mode": "review-only",
+    "candidate_destinations": []
+  }
+}
