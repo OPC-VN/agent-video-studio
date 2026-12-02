@@ -1,0 +1,119 @@
+{
+  "duration_s": 18,
+  "seed": 15937,
+  "story_purpose": "Ấm lúc tìm sách, thoáng khi đọc bảng, giải tỏa lúc nhận sách.",
+  "voice": {
+    "source": "provided-or-designed",
+    "language": "vi",
+    "role_id": "narrator",
+    "keywords": [
+      "ấm",
+      "gần mic",
+      "nhịp kể vừa",
+      "rõ từng ký tự của mã"
+    ]
+  },
+  "music": {
+    "source": "generated-local",
+    "engine": "node-procedural",
+    "mood": "dây kéo mềm, tiết chế, hơi tò mò",
+    "duck_gain": 0.32,
+    "gain": 0.042,
+    "chords": [
+      {
+        "at_s": 0,
+        "hold_s": 6.77,
+        "notes": [
+          50,
+          57,
+          65
+        ]
+      },
+      {
+        "at_s": 5.8,
+        "hold_s": 7.1,
+        "notes": [
+          48,
+          55,
+          62
+        ]
+      },
+      {
+        "at_s": 11.6,
+        "hold_s": 6.4,
+        "notes": [
+          50,
+          57,
+          69
+        ]
+      }
+    ]
+  },
+  "room": {
+    "source": "generated-local",
+    "purpose": "Nền phòng kín mờ qua ba cú máy",
+    "gain": 0.037
+  },
+  "foley": [
+    {
+      "cue_id": "scan",
+      "shot_id": "scan",
+      "line_id": "L01",
+      "at_s": 2.52,
+      "purpose": "Âm quét gọn khi tia chạm thẻ",
+      "duration_s": 0.23,
+      "frequency_hz": 750,
+      "attack_s": 0.009,
+      "decay_s": 0.071,
+      "noise_mix": 0.13,
+      "damping": 0.15,
+      "color": "bright",
+      "gain": 0.14
+    },
+    {
+      "cue_id": "arrive",
+      "shot_id": "lookup",
+      "line_id": "L02",
+      "at_s": 10.8,
+      "purpose": "Một tiếng gỗ gọn khi bật nhấn hàng",
+      "duration_s": 0.17,
+      "frequency_hz": 300,
+      "attack_s": 0.006,
+      "decay_s": 0.047,
+      "noise_mix": 0.28,
+      "damping": 0.21,
+      "color": "bright",
+      "gain": 0.135
+    },
+    {
+      "cue_id": "slide",
+      "shot_id": "handoff",
+      "line_id": "L03",
+      "at_s": 15.68,
+      "purpose": "Bìa giấy nhám lướt qua tay",
+      "duration_s": 0.47,
+      "frequency_hz": 132,
+      "attack_s": 0.07,
+      "decay_s": 0.24,
+      "noise_mix": 0.94,
+      "damping": 0.54,
+      "color": "dark",
+      "gain": 0.145
+    },
+    {
+      "cue_id": "settle",
+      "shot_id": "handoff",
+      "line_id": "L03",
+      "at_s": 16.95,
+      "purpose": "Cuốn sách rơi trọng lượng vào tay",
+      "duration_s": 0.19,
+      "frequency_hz": 112,
+      "attack_s": 0.008,
+      "decay_s": 0.059,
+      "noise_mix": 0.36,
+      "damping": 0.32,
+      "color": "dark",
+      "gain": 0.105
+    }
+  ]
+}

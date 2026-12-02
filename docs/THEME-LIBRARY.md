@@ -34,6 +34,7 @@ thuộc các tier S/A/B của catalog này. Catalog của trạm vẫn quyết �
 | N điểm / tính năng / lý do | §4 | `pillars` (S) · `bullets-cards` (S) | `bullets-cards` (S) · `tags-pills` (A) |
 | Quy trình / lộ trình / chuỗi sự kiện | §4 | `flow` (S) · `timeline` (A) | `process-chips` (S) · `orbit-loop` (NEW) |
 | A đối đầu B | §5 | `versus` (S) | `versus` (S) · `racing-dots` (NEW) · `screenshot-vs` (NEW) |
+| Cảnh kể chuyện nối diễn xuất với bảng dữ liệu | [Thư viện kể chuyện](../skills/video-library/references/cinematic-storytelling.md) | `paper-shadow-theatre` · ví dụ 18 s | dựng riêng bố cục dọc |
 | Xếp hạng / điểm số | §3 | `bars` (S) | `bars` (S) |
 | Phát ngôn / nhận định | §4 | `quote` (S) | `quote` (S) |
 | Demo sản phẩm / clip nguồn | §7 | `clip-embed` (S) · `hero` Ken-Burns (S) | `hero-fill` + clip (S) |

@@ -1,0 +1,131 @@
+{
+  "version": "1.0",
+  "title": "Một cuốn sách, một mã",
+  "format": {
+    "ratio": "16:9",
+    "fps": 30,
+    "duration_frames": 540
+  },
+  "style": {
+    "id": "paper-shadow-theatre",
+    "materials": [
+      "bóng cắt",
+      "giấy phủ hạt"
+    ],
+    "light": "ánh hổ phách ngược trên nền xanh mực",
+    "depth": "mặt phẳng xếp lớp",
+    "camera": "trung cảnh quầy, chính diện bảng, trung cận nhận sách"
+  },
+  "cast": [
+    {
+      "id": "linh",
+      "role": "Thủ thư",
+      "age_band": "trưởng thành",
+      "action_trait": "Khép khuỷu, đưa sách chậm và chờ xác nhận.",
+      "silhouette": "tóc búi, vai áo xám, nghiêng về phải",
+      "voice": {
+        "mode": "quiet-on-this-shot",
+        "keywords": [
+          "điềm tĩnh",
+          "thanh rõ",
+          "nhịp vừa"
+        ]
+      }
+    },
+    {
+      "id": "an",
+      "role": "Người đến mượn sách",
+      "age_band": "thiếu niên",
+      "action_trait": "Chờ tín hiệu rồi đưa tay đỡ.",
+      "silhouette": "tóc ngắn, áo xanh mực, nhìn về trái",
+      "voice": {
+        "mode": "quiet-on-this-shot",
+        "keywords": [
+          "tò mò",
+          "ấm",
+          "giọng trẻ"
+        ]
+      }
+    },
+    {
+      "id": "narrator",
+      "role": "Người kể",
+      "age_band": "người trưởng thành trẻ",
+      "action_trait": "Liên kết ba hành động qua cùng mã sách.",
+      "silhouette": "offscreen",
+      "voice": {
+        "mode": "designed-or-provided",
+        "language": "vi",
+        "keywords": [
+          "gần mic",
+          "ấm",
+          "rõ ký tự",
+          "nhịp vừa"
+        ]
+      }
+    }
+  ],
+  "motif": {
+    "id": "book-db104",
+    "label": "DB-104",
+    "visual": "bìa xanh, thẻ giấy màu mật ong, bản đồ sao"
+  },
+  "shots": [
+    {
+      "shot_id": "scan",
+      "line_id": "L01",
+      "in_frame": 0,
+      "out_frame": 180,
+      "mode": "layered-3d",
+      "action": "Thủ thư đưa sách tới máy quét",
+      "state_after": "Đã đọc mã",
+      "assets": [
+        "book-db104"
+      ],
+      "cue_ids": [
+        "scan"
+      ]
+    },
+    {
+      "shot_id": "lookup",
+      "line_id": "L02",
+      "in_frame": 180,
+      "out_frame": 360,
+      "mode": "2d",
+      "action": "Hạt đi từ thẻ vào hàng",
+      "state_after": "Đã xác định bản còn sách",
+      "assets": [
+        "book-db104"
+      ],
+      "cue_ids": [
+        "arrive"
+      ]
+    },
+    {
+      "shot_id": "handoff",
+      "line_id": "L03",
+      "in_frame": 360,
+      "out_frame": 540,
+      "mode": "layered-3d",
+      "action": "An đưa tay đỡ sách",
+      "state_after": "Sách trong tay An",
+      "assets": [
+        "book-db104"
+      ],
+      "cue_ids": [
+        "slide",
+        "settle"
+      ]
+    }
+  ],
+  "preflight": {
+    "strategy": "local-render-before-final",
+    "references": [
+      "góc quầy trước quét",
+      "bảng trước và khi tới đích",
+      "tay nhận và cạnh sách"
+    ],
+    "asset_role": "reference-only"
+  },
+  "sound_profile": "paper-shadow-theatre/sound-profile.json"
+}

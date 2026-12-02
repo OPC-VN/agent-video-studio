@@ -21,6 +21,8 @@ phong cách; `video-mimic` học video mẫu rồi gửi pattern về đây. Ski
 Đọc file đó — **không làm theo trí nhớ**, vì thư viện đổi theo từng đợt dựng. Không trộn hai catalog trong cùng một
 video, và **không sửa catalog khi chỉ đang tra**.
 
+Đọc [phong cách và chuyển động kể chuyện](references/cinematic-storytelling.md) khi cần khóa phong cách phim, cắt theo hành động, nối bảng hoặc dùng cảnh 3D cùng đồ họa 2D.
+
 ## Bảng tình huống tìm kiếm
 
 | Cần tìm | Mở | Lệnh / bộ lọc |

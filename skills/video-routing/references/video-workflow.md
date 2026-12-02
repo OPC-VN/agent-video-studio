@@ -81,6 +81,10 @@ materialize thành thư mục project; không tuyên bố đã lưu khi thao tá
 Không chuyển ảnh, nhạc, font, tên hay lời riêng vào repo; đề xuất đưa vào plugin cần review riêng.
 Một preview hoặc thẻ tham chiếu không chứng minh component có thể render hay đã tái dùng.
 
+## Nhánh kể chuyện có diễn xuất
+
+Với tin, chuyện hoặc khái niệm cần nhân vật và hệ quả, dùng [quy trình kể chuyện](storytelling.md) cho brief, storyboard, nhánh khung tĩnh và thiết kế âm. Chọn một style qua Video Library rồi mở kit `video-story-telling`. Với đoạn kiểm rủi ro được yêu cầu riêng, dựng đúng các cú máy cần nghiệm thu và ghi phạm vi kiểm trong bàn giao.
+
 ## Quy ước duyệt theo đoạn và giọng mới
 
 Áp cho video dài có người dẫn/avatar; chi tiết ở [chuẩn chuyển động và bố cục](storyboard-general/motion-layout-standard.md).

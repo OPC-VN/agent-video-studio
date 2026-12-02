@@ -1,0 +1,25 @@
+{
+  "kit": "video-story-telling",
+  "series": "narrated-cinematic-story",
+  "ratio": [
+    "16:9"
+  ],
+  "duration_s": {
+    "min": 15,
+    "max": 240
+  },
+  "engine_skill": "hyperframes",
+  "storyboard": "video-kit/assets/video-story-telling/storyboard.md",
+  "brief": "video-kit/assets/video-story-telling/brief.md",
+  "library_entries": [
+    "video-library/references/cinematic-storytelling.md",
+    "video-kit/assets/video-story-telling/audio.md"
+  ],
+  "style": "film-style",
+  "voice": "tts",
+  "rights": [
+    "per-asset-provenance",
+    "no-copy-of-reference-footage",
+    "voice-consent-when-needed"
+  ]
+}

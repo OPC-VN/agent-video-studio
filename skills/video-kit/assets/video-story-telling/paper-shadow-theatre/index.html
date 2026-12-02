@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Kịch bóng giấy</title>
+<script src="gsap.min.js"></script>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+<style>
+html,body,main{width:1280px;height:720px;margin:0;overflow:hidden;background:#13151b}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+canvas[hidden]{display:none}
+</style></head><body>
+<main data-composition-id="paper-shadow-theatre" data-start="0" data-duration="18" data-width="1280" data-height="720">
+<canvas id="room" width="1280" height="720"></canvas>
+<canvas id="proof" width="1280" height="720" hidden></canvas>
+</main><script type="module">
+import { draw } from "./film.mjs";
+const clock = {time: 0};
+const timeline = gsap.timeline({paused:true});
+timeline.to(clock, {time:18,duration:18,ease:"none",onUpdate:()=>draw(clock.time)});
+window.__timelines = window.__timelines || {};
+window.__timelines["paper-shadow-theatre"] = timeline;
+window.storyInspection = {draw};
+draw(0);
+</script></body></html>

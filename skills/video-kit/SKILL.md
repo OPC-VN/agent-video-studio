@@ -18,6 +18,7 @@ Skill chính thứ tư của bộ video. `video-routing` dẫn quy trình; `vide
 | `real-estate` | bất động sản 9:16 trên bản đồ thật: dự án, lô đất, bản đồ chuyển động | `hyperframes` + script bản đồ của kit | [real-estate.md](references/real-estate.md) |
 | `lyric` | lyric video từ một bản nhạc | `music-to-video` | [lyric.md](references/lyric.md) |
 | `news` | bản tin dữ liệu 16:9 và short 9:16 từ một spec | `video-studio render` | [news.md](references/news.md) |
+| `video-story-telling` | phim có lời kể, nhân vật, diễn xuất và đồ họa minh chứng; tập đầu hoặc cả chuỗi | `hyperframes` + GSAP + Three.js | [video-story-telling.md](references/video-story-telling.md) |
 | `animated-film` | phim hoạt hình ngắn 20–60 s theo một phong cách phim (giấy cắt, đồ thị, 3D low-poly…; làm một lần hoặc chuỗi, `style: <slug>`) | `hyperframes` (cảnh 3D thêm `three`) | [animated-film.md](references/animated-film.md) |
 
 Chưa có kit hợp việc, hoặc video tự do làm một lần không theo kit nào: quay về `video-routing`. Video làm một lần chưa có brief/storyboard hay chưa chọn slug phong cách (kể cả phim hoạt hình ngắn dùng kit `animated-film`): gọi `video-routing` (lập brief, storyboard) và `video-library` (`film-styles.md`) trước hoặc cùng lúc với kit. Muốn biến một video mẫu của người khác thành kit: học bằng `video-mimic` trước, rồi viết kit theo [kit-template.md](assets/kit-template.md).
@@ -65,3 +66,4 @@ Cần intro, logo động, nhạc, bố cục của tập trước: đọc `epis
 | [lyric.md](references/lyric.md) | lyric video từ một bản nhạc: trỏ `music-to-video`, thư viện chữ và hiệu ứng lyric |
 | [news.md](references/news.md) | bản tin dữ liệu 16:9 + short 9:16 từ spec; deep-dive một tin hoặc kho mã (chỉ trỏ tới template tin có sẵn) |
 | [animated-film.md](references/animated-film.md) | phim hoạt hình theo một phong cách phim: chọn slug, dựng bằng HyperFrames, ba phim mẫu |
+| [video-story-telling.md](references/video-story-telling.md) | khi kể chuyện có cast, camera, 2D/3D và âm theo hành động |

@@ -5,6 +5,10 @@ chính nhưng chưa có tag; khi phát hành, mục đó đổi tên thành số
 `pyproject.toml`, `video_studio/__init__.py` cùng `plugin.json` gốc, hai manifest plugin và hai `marketplace.json` (`tests/test_version_sync.py`
 kiểm).
 
+## Chưa phát hành
+
+- Video Routing có nhánh kể chuyện từ brief và lời kể liền đến hồ sơ nhân vật, khung hình tham chiếu và dựng. Kit `video-story-telling` có mẫu storyboard, thiết kế âm theo câu chuyện, style `paper-shadow-theatre` và ví dụ HyperFrames có âm tổng hợp tại chỗ. Xem [kế hoạch tích hợp](docs/storytelling-roadmap.md).
+
 ## 0.14.0 — 2026-12-02
 
 - Khi khởi tạo trạm mới hoặc đích rỗng, dùng cây nguồn `templates/workspaces/`. Cả hai cách cài đều dựng cây mẫu và demo. Bản cài từ clone báo lỗi trước khi ghi nếu thiếu tài nguyên bắt buộc. Lượt khởi tạo giữ tệp do người dùng vừa tạo.
