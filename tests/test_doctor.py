@@ -2,7 +2,9 @@
 mạng, không cần Node/ffmpeg thật, và kiểm được đúng argv mà doctor sẽ chạy."""
 import datetime
 import json
+import shlex
 import subprocess
+from types import SimpleNamespace
 
 import pytest
 
@@ -537,9 +539,47 @@ def test_render_is_always_reported_as_not_checked(machine, good_station, capsys)
     rc, out, err = run(["--json"], capsys)
     res = last_json(out)
     c = _check(res, "render")
-    assert rc == 0 and c["level"] == "not_checked" and "samples/news-mini" in c["hint"]
+    assert rc == 0 and c["level"] == "not_checked" and "spec.json" in c["hint"]
     assert "render" in res["not_checked"] and "render" not in res["warnings"]
     assert "[NOT_CHECKED] render" in err
+
+
+def test_sample_hint_quotes_powershell_single_quote_variants(monkeypatch):
+    monkeypatch.setattr(doctor, "os", SimpleNamespace(name="nt"))
+    quotes = "'\u2018\u2019\u201a\u201b"
+    value = "studio " + quotes
+    expected = "'" + "studio " + "".join(quote * 2 for quote in quotes) + "'"
+    assert doctor._sample_path_arg(value) == expected
+
+
+def test_render_hint_works_outside_the_repo(tmp_path, monkeypatch):
+    source = tmp_path / "Repo có dấu"
+    sample = source / "samples" / "news-mini"
+    sample.mkdir(parents=True)
+    (source / "pyproject.toml").touch()
+    (sample / "spec.json").touch()
+    (sample / "brand.json").touch()
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    monkeypatch.chdir(outside)
+    monkeypatch.setattr(doctor._env, "package_repo", lambda: str(source))
+
+    command = doctor.render_check()["hint"].split(chr(96))[1]
+    args = shlex.split(command)
+    assert args[args.index("--input") + 1] == str(sample / "spec.json")
+    assert args[args.index("--brand") + 1] == str(sample / "brand.json")
+
+
+@pytest.mark.parametrize("has_source", [False, True])
+def test_render_hint_with_missing_sample_points_to_the_guide(tmp_path, monkeypatch, has_source):
+    if has_source:
+        (tmp_path / "pyproject.toml").touch()
+    monkeypatch.setattr(doctor._env, "package_repo", lambda: str(tmp_path))
+
+    hint = doctor.render_check()["hint"]
+    assert "GUIDE.vi.md" in hint
+    assert "https://github.com/OPC-VN/agent-video-studio" in hint
+    assert "--input" not in hint
 
 
 @pytest.mark.parametrize("flags", [[], ["--offline"]])

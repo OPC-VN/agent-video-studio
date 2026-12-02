@@ -2,7 +2,7 @@
 name: video-long-to-shorts
 description: "Turn a finished long video into a set of 9:16 shorts or reels rebuilt from its own source (narration, avatar takes, icons): propose short ideas, cut voice at measured points, design balanced vertical infographic layouts with animated icons, get still frames approved, then render and QA. Use when asked to make shorts, reels or vertical clips from a long video, and right after a long video is delivered, to offer shorts. Not for cropping footage only (video-edit), news shorts from a spec (video-routing), or storyboarding a new long video (video-kit)."
 metadata:
-  version: "0.13.0"
+  version: "0.14.0"
   author: agent-video-studio
 ---
 

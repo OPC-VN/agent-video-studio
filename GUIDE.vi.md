@@ -282,6 +282,15 @@ cho mọi trường hợp khác (máy đặt `OPCOS_WORKSPACES`, chạy không n
 trạm `workspace` số ít của bản cũ) và cây thư mục của trạm:
 [docs/WORKSPACE.md](docs/WORKSPACE.md#hai-chế-độ-đặt-trạm).
 
+Để chọn rõ vị trí khi cài mới, chạy một trong các lệnh sau từ repo sau khi cài package. Thay đường trạm ngoài bằng thư mục cục bộ bạn chọn; đặt đường có khoảng trắng trong dấu nháy. Lựa chọn trạm đã có có thể gây xung đột, xem [luật chọn trạm](docs/WORKSPACE.md#hai-chế-độ-đặt-trạm).
+
+| Hệ điều hành | Trạm trong repo | Trạm ở thư mục riêng |
+|---|---|---|
+| Windows PowerShell | `.\.venv\Scripts\video-studio init --mode embedded --yes` → `<repo>/workspaces/` | `.\.venv\Scripts\video-studio init --station "C:\Video Station"` → `C:\Video Station` |
+| macOS Terminal | `.venv/bin/video-studio init --mode embedded --yes` → `<repo>/workspaces/` | `.venv/bin/video-studio init --station "$HOME/Video Station"` → `$HOME/Video Station` |
+
+Bản clone dùng `templates/workspaces/` làm nguồn cây trạm và `templates/_seed/` làm nguồn project demo. Đây là mẫu nguồn; trạm được chọn chứa dữ liệu riêng của bạn. Gói wheel thông thường không kèm hai cây khởi tạo ở gốc: dùng bản clone/cài editable như trên để dựng trạm mới.
+
 ## 7. Nhận một trạm có sẵn
 
 Trạm bố cục cũ (thư mục `news/`, `topstory/` nằm ngay ở gốc) chuyển sang bố cục mới bằng:

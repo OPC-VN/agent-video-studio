@@ -2,7 +2,7 @@
 name: infographic-production
 description: "Use when creating a reusable static infographic, diagram-led social visual, or infographic layer for video from a brief: choose the information layout, generate bespoke visual assets, composite editable text, and QA the export. Not for campaign publishing, full slide decks, or general video editing (video-routing)."
 metadata:
-  version: "0.13.0"
+  version: "0.14.0"
   author: agent-video-studio
 ---
 

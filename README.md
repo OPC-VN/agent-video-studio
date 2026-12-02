@@ -6,7 +6,7 @@ A video-production engine an AI agent can drive: HTML/CSS/GSAP compositions rend
 [HyperFrames](https://github.com/heygen-com/hyperframes), wrapped in an installable Python package
 with one CLI, `video-studio`.
 
-> **Status: v0.13.0.** This build ships the station layout, the machine check,
+> **Status: v0.14.0.** This build ships the station layout, the machine check,
 > the migration tool, the news template family, narration, preview, footage editing, and
 > local cleanup for existing clips, and `export` / `import` for moving station data between machines. Every command in the table
 > below is backed by real code.
@@ -19,11 +19,23 @@ without it and says plainly that the video capability is missing rather than fai
 The **voice** station (`agent-voice-studio`) is the same: without it, silent renders still
 work, you just cannot add narration. There is no required install order and no bundle.
 
+## Quick start
+
+1. [Ask an AI agent to install](GUIDE.md#1-let-an-ai-install-it), or [install by hand](GUIDE.md#3-install-by-hand) on Windows or macOS.
+2. Choose an [embedded or separate station](GUIDE.md#6-choose-where-the-station-lives), then run `video-studio doctor`.
+3. Follow the [first news sample](GUIDE.md#5-the-first-sample) and check the resulting MP4. Rendering with narration needs the optional voice studio.
+
+## Workflow
+
+From brief to storyboard, choose a style and assets, build, check, and deliver. `video-mimic` supports the storyboard, `video-library` the visual choices, and `video-kit` the build; `video-long-to-shorts` can follow delivery. The [ecosystem guide](ECOSYSTEM.md) explains handoffs to other studios.
+
+![Six-step video workflow from brief to delivery, with mimic, library and kit supporting the process and an optional long-to-shorts branch](https://github.com/OPC-VN/agent-video-studio/releases/download/v0.14.0/infographic-en-16x9.png)
+
 ## Get started in the OpcOS ecosystem
 
 Follow INSTALL.md and review the workstation checks. Start with a silent title scene, preview its timing and render an MP4. Play the exported file to check the text and duration.
 
-[Detailed guide](INSTALL.md) · [Explore OpcOS](https://opc-vn.github.io/opcos/)
+[User guide](GUIDE.md) · [Agent installation runbook](INSTALL.md) · [Explore OpcOS](https://opc-vn.github.io/opcos/)
 
 ## What is in this build
 

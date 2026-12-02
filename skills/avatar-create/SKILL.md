@@ -2,7 +2,7 @@
 name: avatar-create
 description: "Use when someone wants a talking-head avatar of themselves or of a person who agreed in writing: recording or preparing the idle clip, setting up the local lip-sync engine (LatentSync, or MuseTalk for drafts), making footage speak a new WAV, fixing a dark or blurry mouth, scoring lip-sync, or saving and reusing an avatar profile for a new lesson video. Also when asked to skip the checks, use someone else's photo, store face material in the repo, or upload a face to an online video generator."
 metadata:
-  version: "0.13.0"
+  version: "0.14.0"
   author: agent-video-studio
 ---
 

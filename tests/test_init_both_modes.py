@@ -548,3 +548,150 @@ def test_a_failing_pull_keeps_everything(repo, monkeypatch):
     with pytest.raises(Exception) as e:
         station.update()
     assert "Không xoá gì" in str(e.value)
+
+
+@pytest.mark.parametrize("mode", ["embedded", "separate"])
+@pytest.mark.parametrize("precreated", [False, True])
+def test_fresh_station_includes_complete_source_tree(repo, tmp_path, mode, precreated):
+    target = repo / "workspaces" if mode == "embedded" else tmp_path / "trạm mới"
+    if precreated:
+        target.mkdir()
+    station.do_init(**({"mode": mode} if mode == "embedded" else {"station": str(target)}))
+    for rel in ("README.md", "projects/_example/README.md", "templates/README.md",
+                "demo/index.html", "demo/hyperframes.json", "demo/meta.json", "demo/package.json"):
+        assert (target / rel).is_file(), rel
+    assert not (target / "station.sample.json").exists()
+
+
+def test_hidden_file_means_existing_station(repo, tmp_path):
+    target = tmp_path / "existing"
+    target.mkdir()
+    (target / ".keep").write_text("user", encoding="utf-8")
+    station.do_init(station=str(target))
+    assert not (target / "README.md").exists()
+    assert (target / ".keep").read_text(encoding="utf-8") == "user"
+
+
+@pytest.mark.parametrize("missing", ["workspaces", "workspaces/README.md", "_seed/index.html", "empty_seed"])
+def test_incomplete_checkout_fails_before_writes(repo, tmp_path, monkeypatch, missing):
+    source = tmp_path / "source"
+    import shutil
+    source.mkdir()
+    (source / "pyproject.toml").write_text("", encoding="utf-8")
+    shutil.copytree(Path(station._env.package_repo()) / "templates", source / "templates")
+    path = source / "templates" / ("_seed" if missing == "empty_seed" else missing)
+    if path.is_dir():
+        shutil.rmtree(path)
+        if missing == "empty_seed":
+            path.mkdir()
+    else:
+        path.unlink()
+    monkeypatch.setattr(station._env, "package_repo", lambda: str(source))
+    target = tmp_path / "target"
+    assert station.init_main(["--station", str(target), "--json"]) == 3
+    assert not target.exists()
+    assert not (repo / "studio.local.json").exists()
+
+
+@pytest.mark.parametrize("rel", ["README.md", "demo/index.html", "station.json"])
+def test_new_file_race_preserves_user_data_and_rolls_back(repo, tmp_path, monkeypatch, rel):
+    target = tmp_path / "target"
+    original = station._execute
+    def race(st, plan):
+        path = target / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"user bytes")
+        return original(st, plan)
+    monkeypatch.setattr(station, "_execute", race)
+    with pytest.raises(ContractError):
+        station.do_init(station=str(target))
+    assert (target / rel).read_bytes() == b"user bytes"
+    journals = list((target / ".video-studio" / "runs").glob("*/journal.json"))
+    assert len(journals) == 1
+    journal = json.loads(journals[0].read_text(encoding="utf-8"))
+    assert journal["status"] == "rolled-back"
+    created = [op["path"] for op in journal["ops"] if op["op"] == "create"]
+    if rel != "README.md":
+        assert created
+    assert all(not (target / name).exists() for name in created)
+    assert not (repo / "studio.local.json").exists()
+
+
+def test_wheel_without_checkout_templates_can_make_skeleton(repo, tmp_path, monkeypatch):
+    wheel = tmp_path / "site-packages"
+    wheel.mkdir()
+    monkeypatch.setattr(station._env, "package_repo", lambda: str(wheel))
+    target = tmp_path / "target"
+    station.do_init(station=str(target))
+    assert (target / "station.json").is_file()
+    assert not (target / "README.md").exists()
+
+
+@pytest.mark.parametrize("rel", ["workspaces/README.md", "workspaces/projects/_example/README.md",
+                                 "workspaces/templates/README.md", "_seed/index.html",
+                                 "_seed/hyperframes.json", "_seed/meta.json", "_seed/package.json"])
+def test_empty_required_source_is_code_three_before_writes(repo, tmp_path, monkeypatch, rel):
+    import shutil
+    source = tmp_path / "source"
+    source.mkdir()
+    (source / "pyproject.toml").touch()
+    shutil.copytree(Path(station._env.package_repo()) / "templates", source / "templates")
+    (source / "templates" / rel).write_bytes(b"")
+    monkeypatch.setattr(station._env, "package_repo", lambda: str(source))
+    target = tmp_path / "target"
+    assert station.init_main(["--station", str(target), "--json"]) == 3
+    assert not target.exists()
+    assert not (repo / "studio.local.json").exists()
+
+
+def test_marker_created_during_planning_is_not_overwritten(repo, tmp_path, monkeypatch):
+    target = tmp_path / "target"
+    original = station._station_json
+    def concurrent_marker(st, mode, version, projects_rel):
+        data, changed = original(st, mode, version, projects_rel)
+        target.mkdir(exist_ok=True)
+        (target / "station.json").write_bytes(b"user marker")
+        return data, changed
+    monkeypatch.setattr(station, "_station_json", concurrent_marker)
+    assert station.init_main(["--station", str(target), "--json"]) == 2
+    assert (target / "station.json").read_bytes() == b"user marker"
+    assert not (repo / "studio.local.json").exists()
+
+
+def test_create_journal_hash_is_of_written_bytes_if_file_changes(tmp_path, monkeypatch):
+    import hashlib
+    run = station._Run(str(tmp_path))
+    original_record = run.record
+    def concurrent_edit(op):
+        (tmp_path / "README.md").write_bytes(b"user edit")
+        original_record(op)
+    monkeypatch.setattr(run, "record", concurrent_edit)
+    run.create_file("README.md", b"initial")
+    assert run.ops[-1]["sha256"] == hashlib.sha256(b"initial").hexdigest()
+    station._undo_ops(str(tmp_path), run.ops)
+    assert (tmp_path / "README.md").read_bytes() == b"user edit"
+
+
+@pytest.mark.parametrize("failure", ["write", "close"])
+def test_create_file_removes_partial_file_after_write_or_close_failure(tmp_path, monkeypatch, failure):
+    import builtins
+    real_open = builtins.open
+    class FailingFile:
+        def __init__(self, path):
+            self.file = real_open(path, "xb")
+        def __enter__(self):
+            return self
+        def write(self, data):
+            self.file.write(data[:2])
+            if failure == "write":
+                raise OSError("write failed")
+        def __exit__(self, exc_type, exc, tb):
+            self.file.close()
+            if failure == "close":
+                raise OSError("close failed")
+    monkeypatch.setattr(station, "open", lambda path, mode: FailingFile(path), raising=False)
+    run = station._Run(str(tmp_path))
+    with pytest.raises(OSError, match="failed"):
+        run.create_file("README.md", b"initial")
+    assert not (tmp_path / "README.md").exists()
+    assert not run.ops

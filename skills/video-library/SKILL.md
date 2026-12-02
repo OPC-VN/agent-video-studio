@@ -2,7 +2,7 @@
 name: video-library
 description: "Find a video style, effect or asset: look up, choose, advise on, reuse or save small video building blocks - layouts and templates, motion references (Prompt Motion), effect components and presets, GSAP recipes, lyric typography A/B/C and line icons, seekable ink line-art characters, still-photo ambient overlays (sun rays, lens flare, dust, fireflies), online library links. Station catalog first, otherwise the repo catalog; check provenance, rights and evidence; save reusable patterns only where writing is allowed. Not for running the whole video process (video-routing), learning a sample video (video-mimic), rendering, narration or footage editing."
 metadata:
-  version: "0.13.0"
+  version: "0.14.0"
   author: agent-video-studio
 ---
 

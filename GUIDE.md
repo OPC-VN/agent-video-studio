@@ -300,6 +300,15 @@ rules for every other case (a machine that sets `OPCOS_WORKSPACES`, unattended r
 station that already holds data, an older singular `workspace` station) and the station's folder
 tree: [docs/WORKSPACE.md](docs/WORKSPACE.md#hai-chế-độ-đặt-trạm) (Vietnamese).
 
+To select a location explicitly on a new setup, run one of these from the repo after installing the package. Replace the separate path with a local folder you choose; quote paths containing spaces. Existing station selections can cause a conflict, as explained in [the station rules](docs/WORKSPACE.md#hai-chế-độ-đặt-trạm).
+
+| System | Embedded in the repo | Separate folder |
+|---|---|---|
+| Windows PowerShell | `.\.venv\Scripts\video-studio init --mode embedded --yes` → `<repo>/workspaces/` | `.\.venv\Scripts\video-studio init --station "C:\Video Station"` → `C:\Video Station` |
+| macOS Terminal | `.venv/bin/video-studio init --mode embedded --yes` → `<repo>/workspaces/` | `.venv/bin/video-studio init --station "$HOME/Video Station"` → `$HOME/Video Station` |
+
+The clone's `templates/workspaces/` supplies the station folders; `templates/_seed/` supplies the demo project. These are source templates, while the chosen station holds your private work. The standard wheel does not include these root initialization templates: use the clone/editable setup above to initialize a new station.
+
 ## 7. Adopt an existing station
 
 An older layout (`news/`, `topstory/` directly at the station root) moves to the new layout with:

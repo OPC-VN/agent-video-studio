@@ -117,7 +117,7 @@ def test_migrate_moves_the_new_layout(repo, tmp_path):
 HIDDEN = re.compile(r"(?<![\w])\.(video|voice|marketing)(?![\w-])")
 SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "__pycache__", ".pytest_cache", ".worktrees",
              ".tmp", "build"}
-#: Dữ liệu người dùng/nháp chỉ bị bỏ qua Ở GỐC repo — `templates/workspace/` (cây mẫu chép vào trạm
+#: Dữ liệu người dùng/nháp chỉ bị bỏ qua Ở GỐC repo — `templates/workspaces/` (cây mẫu chép vào trạm
 #: người dùng) vẫn phải được quét.
 ROOT_SKIP_DIRS = {"workspaces", "workspace", "out", "work", "scratch", "cache"}
 SKIP_FILES = {"tests/test_workspaces_layout.py", ".env", "studio.local.json"}
@@ -182,10 +182,10 @@ def test_the_scanner_catches_an_injected_string_without_git(tmp_path, name, form
 
 def test_the_scanner_covers_the_template_tree_but_not_root_level_user_data(tmp_path):
     form = "~/." + "video"
-    (tmp_path / "templates" / "workspace").mkdir(parents=True)
-    (tmp_path / "templates" / "workspace" / "README.md").write_text(form + "\n", encoding="utf-8")
-    assert _hidden_hits(tmp_path)[0] == ["templates/workspace/README.md:1"]
-    (tmp_path / "templates" / "workspace" / "README.md").write_text("sạch\n", encoding="utf-8")
+    (tmp_path / "templates" / "workspaces").mkdir(parents=True)
+    (tmp_path / "templates" / "workspaces" / "README.md").write_text(form + "\n", encoding="utf-8")
+    assert _hidden_hits(tmp_path)[0] == ["templates/workspaces/README.md:1"]
+    (tmp_path / "templates" / "workspaces" / "README.md").write_text("sạch\n", encoding="utf-8")
     (tmp_path / "workspace").mkdir()
     (tmp_path / "workspace" / "note.txt").write_text(form + "\n", encoding="utf-8")   # dữ liệu người dùng
     assert _hidden_hits(tmp_path)[0] == []
@@ -207,8 +207,8 @@ def test_nested_app_worktrees_are_skipped_but_the_rest_of_dot_claude_is_scanned(
 
 
 def test_the_real_template_tree_is_scanned():
-    names = [rel for rel, _t in _walk_text_files(ROOT) if rel.startswith("templates/workspace/")]
-    assert names, "cây mẫu `templates/workspace/` phải nằm trong phạm vi quét"
+    names = [rel for rel, _t in _walk_text_files(ROOT) if rel.startswith("templates/workspaces/")]
+    assert names, "cây mẫu `templates/workspaces/` phải nằm trong phạm vi quét"
 
 
 def test_attribute_access_is_not_mistaken_for_a_hidden_folder(tmp_path):

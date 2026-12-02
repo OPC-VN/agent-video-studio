@@ -83,5 +83,8 @@ tmp/
 *.local.*
 *.log
 
-# Plan/thiết kế nội bộ không thuộc repo public
-docs/plans/
+# Cây làm việc phụ của agent và hồ sơ nội bộ
+/.worktrees/
+/.claude/worktrees/
+/docs/plans/
+/docs/evidence/

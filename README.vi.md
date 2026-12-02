@@ -1,17 +1,12 @@
 # agent-video-studio
 
-Reference tái dùng: [chữ lyrics A/B/C, chống cắt nét script và icon nét vẽ](skills/video-library/references/lyric-video-effects.md),
-và [lớp phủ cho ảnh tĩnh, có tia nắng từ góc](skills/video-library/references/photo-ambient-effects.md).
-Hai bộ bổ trợ workflow nhạc; không kèm font hay media riêng. Phạm vi đã kiểm và giới hạn nằm trong
-từng skill. Bổ sung mã nguồn cục bộ chưa đồng nghĩa đã cài bản plugin mới.
-
 *[English](README.md)* · [Trang giới thiệu](https://ducnguyen.vn/agent-video-studio/)
 
 Engine dựng video cho agent: composition HTML/CSS/GSAP được
 [HyperFrames](https://github.com/heygen-com/hyperframes) render ra MP4, bọc trong một package
 Python cài được với một lệnh duy nhất, `video-studio`.
 
-> **Trạng thái: v0.13.0.** Bản này có bố cục trạm, lệnh kiểm máy, công cụ di trú,
+> **Trạng thái: v0.14.0.** Bản này có bố cục trạm, lệnh kiểm máy, công cụ di trú,
 > họ template bản tin, lồng tiếng, xem trước, chỉnh footage, và `export` / `import` để mang dữ
 > liệu trạm sang máy khác, cùng tính năng cleanup video local. Mọi lệnh trong bảng dưới đều đã có mã thật.
 
@@ -22,13 +17,30 @@ mặt — nhưng quy trình đó chạy bình thường khi bạn chưa cài, v�
 video thay vì nổ giữa chừng. Trạm **giọng** (`agent-voice-studio`) cũng vậy: thiếu nó thì render
 câm vẫn chạy, chỉ là không lồng tiếng được. Không có thứ tự cài bắt buộc, không có "bộ ba".
 
+## Bắt đầu nhanh
+
+1. [Nhờ agent cài](GUIDE.vi.md#1-nhờ-ai-cài-giúp) hoặc [tự cài](GUIDE.vi.md#3-cài-tay) trên Windows hay macOS.
+2. Chọn [trạm trong hoặc ngoài repo](GUIDE.vi.md#6-chọn-chỗ-đặt-trạm), rồi chạy `video-studio doctor`.
+3. Làm theo [bài mẫu bản tin đầu tiên](GUIDE.vi.md#5-bài-mẫu-đầu-tiên) và kiểm tra MP4. Bản có lời đọc cần studio giọng tùy chọn.
+
+## Quy trình
+
+Từ yêu cầu đến kịch bản phân cảnh, chọn phong cách và tài sản, dựng, kiểm tra rồi bàn giao. `video-mimic` hỗ trợ kịch bản, `video-library` hỗ trợ lựa chọn hình ảnh, `video-kit` hỗ trợ dựng; có thể dùng `video-long-to-shorts` sau bàn giao. Xem [ranh giới và cách bàn giao giữa các studio](ECOSYSTEM.md).
+
+![Quy trình sáu bước từ yêu cầu đến bàn giao, có mimic, library, kit hỗ trợ và nhánh tùy chọn chuyển video dài thành short](https://github.com/OPC-VN/agent-video-studio/releases/download/v0.14.0/infographic-en-16x9.png)
+
 ## Bắt đầu trong hệ OpcOS
 
 Theo hướng dẫn cài cho Windows hoặc macOS và xem kết quả kiểm tra môi trường. Dựng một cảnh giới thiệu có tiêu đề và không có lời đọc. Xem trước, xuất MP4 rồi kiểm tra chữ và thời lượng.
 
-[Hướng dẫn chi tiết](INSTALL.md) · [Tìm hiểu hệ OpcOS](https://opc-vn.github.io/opcos/)
+[Hướng dẫn sử dụng](GUIDE.vi.md) · [Hướng dẫn cài dành cho agent](INSTALL.md) · [Tìm hiểu hệ OpcOS](https://opc-vn.github.io/opcos/)
 
 ## Bản này có gì
+
+Reference tái dùng: [chữ lyrics A/B/C, chống cắt nét script và icon nét vẽ](skills/video-library/references/lyric-video-effects.md),
+và [lớp phủ cho ảnh tĩnh, có tia nắng từ góc](skills/video-library/references/photo-ambient-effects.md).
+Hai bộ bổ trợ workflow nhạc; không kèm font hay media riêng. Phạm vi đã kiểm và giới hạn nằm trong
+từng skill. Bổ sung mã nguồn cục bộ chưa đồng nghĩa đã cài bản plugin mới.
 
 Thư viện hiệu ứng local có thể tra cứu reference và, trên Windows, lưu hoặc đưa lại một file vào
 project qua `python -m video_studio.effect_library` với trạm được chọn tường minh. Trên Windows,

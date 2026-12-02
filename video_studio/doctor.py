@@ -32,12 +32,14 @@ import importlib.util
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
 import traceback
+from pathlib import Path
 
-from . import API_VERSION, _env, contract
+from . import API_VERSION, __version__, _env, contract
 
 MIN_NODE = 22
 # Bản ghim già hơn ngần này ngày thì `--check-updates` cảnh báo, kể cả khi chỉ lệch patch.
@@ -550,16 +552,31 @@ def update_check(version, offline):
 
 # ── ráp lại ────────────────────────────────────────────────────────────────────────────
 
-RENDER_HINT = ("doctor không tự render — dựng bài mẫu để chứng minh cả chuỗi: `video-studio render "
-               "--project news --input samples/news-mini/spec.json --brand "
-               "samples/news-mini/brand.json --out out/news-mini --json`")
+def _sample_path_arg(path):
+    if os.name == "nt":  # GUIDE dùng PowerShell, dấu nháy đơn giữ nguyên cả ký tự $.
+        escaped = str(path)
+        for quote in "'\u2018\u2019\u201a\u201b":
+            escaped = escaped.replace(quote, quote * 2)
+        return "'" + escaped + "'"
+    return shlex.quote(str(path))
+
+
+def _render_hint():
+    source = Path(_env.package_repo()).resolve()
+    sample = source / "samples" / "news-mini"
+    spec, brand = sample / "spec.json", sample / "brand.json"
+    if (source / "pyproject.toml").is_file() and spec.is_file() and brand.is_file():
+        return ("doctor không tự render — dựng bài mẫu để chứng minh cả chuỗi: "
+                "`video-studio render --project news "
+                f"--input {_sample_path_arg(spec)} --brand {_sample_path_arg(brand)} "
+                "--out out/news-mini --json`")
+    return ("doctor không tự render — lấy bản clone theo hướng dẫn bài mẫu: "
+            f"https://github.com/OPC-VN/agent-video-studio/blob/v{__version__}/GUIDE.vi.md")
 
 
 def render_check():
-    """Chuỗi Node → Chromium → render chỉ được CHỨNG MINH bằng một lần render thật, và doctor
-    cố ý không làm việc đó (tốn phút, cần mạng, ghi file). Nói thẳng là chưa kiểm, thay vì để
-    một bảng toàn PASS khiến người đọc tưởng render đã chạy."""
-    return _not_checked("render", "chưa render thử trong lượt kiểm này", hint=RENDER_HINT)
+    """Bản kiểm máy luôn để render ở trạng thái chưa kiểm cho tới khi có bản dựng thật."""
+    return _not_checked("render", "chưa render thử trong lượt kiểm này", hint=_render_hint())
 
 
 def telemetry_check(version):

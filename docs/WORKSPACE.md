@@ -14,6 +14,8 @@ nội dung nào gọi nó thì gọi qua hợp đồng mã thoát + dòng JSON c
 khi máy chưa cài nó. Trạm **giọng** cũng là một năng lực riêng: thiếu nó thì render câm vẫn
 chạy. Không có "bộ" nào phải cài đủ.
 
+Cây nguồn của bản clone nằm ở `templates/workspaces/` (thư mục trạm) và `templates/_seed/` (demo); dữ liệu riêng chỉ nằm trong trạm được chọn. Xem lệnh chọn từng chế độ trên Windows và macOS trong [GUIDE.vi.md mục 6](../GUIDE.vi.md#6-chọn-chỗ-đặt-trạm).
+
 ## Hai chế độ đặt trạm
 
 | Chế độ | Trạm | Biến cấu hình | Dành cho |

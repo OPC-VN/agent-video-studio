@@ -5,6 +5,12 @@ chính nhưng chưa có tag; khi phát hành, mục đó đổi tên thành số
 `pyproject.toml`, `video_studio/__init__.py` cùng `plugin.json` gốc, hai manifest plugin và hai `marketplace.json` (`tests/test_version_sync.py`
 kiểm).
 
+## 0.14.0 — 2026-12-02
+
+- Khi khởi tạo trạm mới hoặc đích rỗng, dùng cây nguồn `templates/workspaces/`. Cả hai cách cài đều dựng cây mẫu và demo. Bản cài từ clone báo lỗi trước khi ghi nếu thiếu tài nguyên bắt buộc. Lượt khởi tạo giữ tệp do người dùng vừa tạo.
+- `doctor` chỉ đúng đường bài mẫu, kể cả khi được gọi từ ngoài repo. README Anh–Việt có hướng dẫn bắt đầu và infographic quy trình tạo video.
+- **Thông báo đổi đường bài mẫu:** bản này vẫn dùng `samples/news-mini/`. Sau bản thông báo, một bản phát hành kế tiếp mới có thể chuyển bài mẫu sang `skills/video-kit/assets/news/news-mini/`. Lệnh cũ có thể dùng cùng [bản nguồn ở tag v0.13.0](https://github.com/OPC-VN/agent-video-studio/tree/v0.13.0/samples/news-mini).
+
 ## 0.13.0 — 2026-12-01
 
 - Bố cục skill RQ-081, bước 6 và là bản phát hành cuối của chương trình (SPR-28): **bản đồ kích hoạt**, **metadata chuẩn** cho 10 skill tự viết, kit **`animated-film`** với 3 phim mẫu. Tổng kết cả chương trình RQ-081: từ 40 xuống **31 skill** quanh bốn skill chính (`video-routing`, `video-mimic`, `video-library`, `video-kit`).

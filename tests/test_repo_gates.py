@@ -42,7 +42,10 @@ def test_gitignore_keeps_required_line(line):
     ("studio.local.json", True),
     ("video_studio/out.mp4", True),
     ("templates/_seed/assets/grid.svg", False),
-    ("templates/workspace/README.md", False),
+    ("templates/workspaces/README.md", False),
+    (".worktrees/review/spec.md", True),
+    (".claude/worktrees/review/spec.md", True),
+    ("docs/evidence/report.md", True),
     # Template mang theo HTML/JSON mẫu: tường chặn rò KHÔNG được nuốt chúng, nếu không bản
     # cài wheel thiếu file và `render` hỏng đúng lúc chạy thật.
     ("video_studio/templates/news/news_v2_components.html", False),

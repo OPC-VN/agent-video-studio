@@ -2,7 +2,7 @@
 name: video-mimic
 description: "Mimic a sample video, not copy: learn a reference or viral video's structure, beats, rhythm, transitions, text layout and palette from evidence, then remake it with the user's own content. Quick method: whole transcript and frame grid into an evidence-backed beat map, no engine. Deep method: shot-by-shot decomposition with the pinned rea-video analyser (which shots are filmed, AI, 3D, code-rendered or screen recordings; cuts, camera, overlays, sound cues), comparing a remake against the original, or distilling a corpus of one genre into a coded pattern library. Hands the beat map to video-routing for the remix storyboard. Never reuses the sample's footage, people, voice, music or logo. Not for cutting a finished long video into shorts (use video-long-to-shorts), not for downloading videos or editing footage, and never with a vision-model (VLM) endpoint switched on."
 metadata:
-  version: "0.13.0"
+  version: "0.14.0"
   author: agent-video-studio
 ---
 

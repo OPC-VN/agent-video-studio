@@ -2,7 +2,7 @@
 name: video-kit
 description: "Make the next video of a series: pick a kit (vlog, real-estate, lyric, news, animated-film), reuse the shared assets and look of earlier episodes kept in the station, storyboard by the kit's template, build with the kit's engine skill, then log the new episode. Also retrieves an old episode's intro, logo or music for a new one, holds the real-estate map videos (project location, land plot, moving map), and provides the animated-film kit (20-60 s stylized films: paper-cut, chalkboard, low-poly, dataviz) once brief, storyboard and style are routed via video-routing and video-library (or as a series). Not for learning from someone else's video (video-mimic), finding one standalone effect (video-library), cutting footage (video-edit), or starting a one-off video without a brief/storyboard yet (video-routing)."
 metadata:
-  version: "0.13.0"
+  version: "0.14.0"
   author: agent-video-studio
 ---
 

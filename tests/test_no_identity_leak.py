@@ -21,8 +21,8 @@ SELF = "tests/test_no_identity_leak.py"
 SKIP_DIRS = {".git", ".venv", "venv", "__pycache__", ".pytest_cache", "build", "dist",
              "node_modules", ".tmp"}
 # Trạm chế độ `embedded` là dữ liệu người dùng — bỏ qua. Nhưng CHỈ ở gốc repo: bỏ theo tên ở mọi
-# cấp thì `templates/workspace/` (cây mẫu, là nội dung repo) lọt khỏi cổng mà không ai thấy.
-SKIP_TOP = {"workspace"}
+# cấp thì `templates/workspaces/` (cây mẫu, là nội dung repo) lọt khỏi cổng mà không ai thấy.
+SKIP_TOP = {"workspace", "workspaces"}
 # `.example` có trong danh sách vì `.env.example` là đúng loại file hay rò nhất: người ta
 # điền thử đường dẫn máy mình vào rồi quên gỡ.
 TEXT_EXT = {".py", ".md", ".json", ".toml", ".yml", ".yaml", ".txt", ".cfg", ".ini", ".sh",
@@ -166,7 +166,7 @@ def test_scanner_sees_the_repo():
     """Cổng phải thật sự quét được file — danh sách rỗng là xanh giả."""
     seen = {rel for rel, _ in repo_files()}
     for must in ("README.md", "video_studio/station.py", "pyproject.toml",
-                 "templates/workspace/README.md", "skills/hyperframes/SKILL.md"):
+                 "templates/workspaces/README.md", "skills/hyperframes/SKILL.md"):
         assert must in seen, f"cổng không nhìn thấy {must}"
 
 
@@ -183,15 +183,16 @@ def test_scanner_checks_mjs_identity_and_email(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("rel,keep", [
-    ("templates/workspace/README.md", True),      # cây mẫu = nội dung repo
-    ("workspace/projects/a/x.md", False),         # trạm embedded = dữ liệu người dùng
+    ("templates/workspaces/README.md", True),      # cây mẫu = nội dung repo
+    ("workspace/projects/a/x.md", False),
+    ("workspaces/projects/a/x.md", False),         # trạm embedded = dữ liệu người dùng
     ("video_studio/station.py", True),
     (".venv/Lib/x.py", False),
     ("video_studio/__pycache__/a.pyc", False),
     ("agent_video_studio.egg-info/PKG-INFO", False),
 ])
 def test_tree_scan_filter(rel, keep):
-    """Đột biến: bỏ theo TÊN ở mọi cấp sẽ giấu mất `templates/workspace/` khỏi cổng."""
+    """Đột biến: bỏ theo TÊN ở mọi cấp sẽ giấu mất `templates/workspaces/` khỏi cổng."""
     assert keep_in_tree_scan(rel) is keep
 
 

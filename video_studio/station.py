@@ -70,7 +70,7 @@ LOCK_FILE = "skills-lock.json"
 LOCK_SOURCE = "agent-video-studio"
 RUNS_DIR = ".video-studio/runs"
 BASE_DIRS = ("projects", "scratch", "cache")
-WORKSPACE_TEMPLATE = "workspace"
+WORKSPACE_TEMPLATE = "workspaces"
 # Nháp và cache không vào gói backup: dựng lại được, và chúng là phần nặng nhất của trạm.
 BACKUP_SKIP_TOP = {"scratch", "cache", ".video-studio"}
 BACKUP_SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "__pycache__"}
@@ -114,7 +114,7 @@ def _seed_dir():
 
 
 def _workspace_template():
-    """Cây mẫu của một trạm MỚI: `templates/workspace/` (None nếu repo chưa có)."""
+    """Cây mẫu của một trạm MỚI: `templates/workspaces/` (None nếu repo chưa có)."""
     d = os.path.join(_env.package_repo(), "templates", WORKSPACE_TEMPLATE)
     return d if os.path.isdir(d) else None
 
@@ -513,6 +513,7 @@ def build_plan(st, mode, migrate, version):
     if os.path.exists(st) and not os.path.isdir(st):
         raise ContractError(f"{st} không phải thư mục")
     exists = os.path.isdir(st)
+    marker_existed = os.path.exists(os.path.join(st, _env.STATION_FILE))
     if migrate and not exists:
         raise StationMissing(f"--migrate nhưng không có trạm: {st}. --migrate chỉ nhận một trạm ĐÃ CÓ: chạy lại "
                               "với --station <đường trạm đã có>, hoặc bỏ --migrate để dựng trạm mới.")
@@ -522,6 +523,21 @@ def build_plan(st, mode, migrate, version):
     projects_rel = str(info.get("projects_dir") or "projects").replace("\\", "/").strip("/")
     if os.path.isabs(projects_rel) or ".." in projects_rel.split("/"):
         raise ContractError(f"station.json projects_dir phải là đường tương đối trong trạm: {projects_rel}")
+    fresh = not exists or not os.listdir(st)
+    # Wheel chỉ có package render; clone/editable phải có đủ nguồn khởi tạo.
+    source = _env.package_repo()
+    if fresh and not migrate and os.path.isfile(os.path.join(source, "pyproject.toml")):
+        required = ("workspaces/README.md", "workspaces/projects/_example/README.md",
+                    "workspaces/templates/README.md", "_seed/index.html",
+                    "_seed/hyperframes.json", "_seed/meta.json", "_seed/package.json")
+        for rel in required:
+            path = os.path.join(source, "templates", *rel.split("/"))
+            try:
+                with open(path, "rb") as f:
+                    if not f.read(1):
+                        raise OSError("file rỗng")
+            except OSError as exc:
+                raise StationMissing(f"thiếu hoặc không đọc được nguồn khởi tạo {path}; khôi phục từ bản clone") from exc
     plan, notes, kept = [], [], []
 
     if not exists:
@@ -575,10 +591,10 @@ def build_plan(st, mode, migrate, version):
                 plan.append({"op": "copy", "src": src, "dst": fill_dst, "files": todo})
 
     # 3b. cây mẫu của một trạm MỚI (README từng thư mục, project ví dụ, brand mẫu).
-    # CHỈ khi trạm chưa tồn tại: trạm đang dùng là của người ta, đừng rải README vào đó.
+    # Chỉ khi trạm mới hoặc thực sự rỗng; kể cả file ẩn là nội dung của người dùng.
     ws_extra = set()
     ws = _workspace_template()
-    if not exists and ws:
+    if fresh and not migrate and ws:
         ws_files = [r for r in _files(ws) if not os.path.exists(_p(st, r))]
         if ws_files:
             plan.append({"op": "workspace", "src": ws, "dst": ".", "files": ws_files})
@@ -631,8 +647,9 @@ def build_plan(st, mode, migrate, version):
 
     # 6. station.json
     data, changed = _station_json(st, mode, version, projects_rel)
-    if changed:
-        plan.append({"op": "write", "path": _env.STATION_FILE, "content": _json_text(data)})
+    if changed or not marker_existed:
+        plan.append({"op": "write", "path": _env.STATION_FILE, "content": _json_text(data),
+                     "exclusive": not marker_existed})
 
     touched = {(p.get("path") or p.get("dst") or "").split("/")[0] for p in plan} | \
               {(p.get("src") or "").split("/")[0] for p in plan if p["op"] == "move"}
@@ -745,7 +762,30 @@ class _Run:
             f.write(content)
         self.record({"op": "write", "path": rel, "backup": backup, "sha256": _sha256(path)})
 
-    def copy_file(self, src_file, rel, transform=None):
+    def create_file(self, rel, data):
+        """Tạo độc quyền; chỉ ghi nhật ký sau khi ghi đủ, dọn file dở khi thất bại."""
+        path = _p(self.st, rel)
+        self.ensure_dirs(rel)
+        try:
+            f = open(path, "xb")
+        except FileExistsError as exc:
+            raise ContractError(f"xung đột: {path} đã xuất hiện sau khi lập kế hoạch") from exc
+        try:
+            with f:
+                f.write(data)
+        except BaseException:
+            os.remove(path)
+            raise
+        self.record({"op": "create", "path": rel, "sha256": hashlib.sha256(data).hexdigest()})
+
+    def copy_file(self, src_file, rel, transform=None, exclusive=False):
+        if exclusive:
+            with open(src_file, "rb") as f:
+                data = f.read()
+            if transform:
+                data = transform(data.decode("utf-8")).encode("utf-8")
+            self.create_file(rel, data)
+            return
         path = _p(self.st, rel)
         self.ensure_dirs(rel)
         if transform:
@@ -773,14 +813,17 @@ def _apply(run, p):
             text = f.read()
         run.write(p["path"], _pin_text(text, p["to"]))
     elif op == "write":
-        run.write(p["path"], p["content"])
+        if p.get("exclusive"):
+            run.create_file(p["path"], p["content"].encode("utf-8"))
+        else:
+            run.write(p["path"], p["content"])
     elif op in ("copy", "seed"):
         run.mkdir(p["dst"])
         for rel in p["files"]:
             tf = None
             if op == "seed" and rel == "package.json":
                 tf = lambda t, v=p["pin"]: _pin_text(t, v)      # noqa: E731
-            run.copy_file(os.path.join(p["src"], *rel.split("/")), f"{p['dst']}/{rel}", tf)
+            run.copy_file(os.path.join(p["src"], *rel.split("/")), f"{p['dst']}/{rel}", tf, exclusive=(op == "seed"))
         if op == "copy":                    # giữ cả thư mục rỗng của nguồn (vd fillers/data/)
             for dp, dn, _fn in os.walk(p["src"]):
                 for d in dn:
@@ -788,7 +831,7 @@ def _apply(run, p):
                     run.mkdir(f"{p['dst']}/{r}")
     elif op == "workspace":
         for rel in p["files"]:
-            run.copy_file(os.path.join(p["src"], *rel.split("/")), rel)
+            run.copy_file(os.path.join(p["src"], *rel.split("/")), rel, exclusive=True)
     elif op in ("prune-skill", "prune-file"):
         # Không xoá thẳng: dời vào prev/ của nhật ký, để `--undo` trả lại nguyên vẹn.
         rel = p.get("dst") or p["path"]
