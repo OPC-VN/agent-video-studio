@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 from news_campaign_config import campaign_config, editorial_guidance
-from news_edition import Invalid, JOBS, ordinary_directory, prepare, public_download, read_json, write_json
+from news_edition import Invalid, ordinary_directory, prepare, public_download, read_json, write_json
 from news_edition_release import LocalProvider, edition_lock, release
 from news_editorial import accept_assets, accept_editor, request_research
 from news_edition_render import render
@@ -20,7 +20,7 @@ def parser():
     cli = argparse.ArgumentParser(description=__doc__)
     stage = cli.add_subparsers(dest="stage", required=True)
     research = stage.add_parser("request-research", help="freeze inputs and create the research prompt")
-    research.add_argument("--job", choices=JOBS)
+    research.add_argument("--job")
     research.add_argument("--edition", required=True)
     research.add_argument("--brand", type=Path)
     research.add_argument("--campaign", type=Path)
@@ -33,7 +33,7 @@ def parser():
     assets.add_argument("--video-source", type=Path, help="local Video Studio source for HTTPS media adapter")
     assets.add_argument("--allow-public-media", action="store_true")
     prep = stage.add_parser("prepare", help="check and lock an edition, without PowerShell or a publisher")
-    prep.add_argument("--job", choices=JOBS, required=True)
+    prep.add_argument("--job", required=True)
     prep.add_argument("--video-source", type=Path, help="local Video Studio source for HTTPS media adapter")
     prep.add_argument("--brief", type=Path, required=True)
     prep.add_argument("--media-root", type=Path, required=True)
@@ -84,6 +84,7 @@ def main(argv=None):
                     result = request_research(
                         edition, campaign["job"], args.edition, campaign["brand"], read_json(args.seen),
                         campaign_guidance=editorial_guidance(args.campaign, campaign) or "",
+                        cover=campaign["cover"],
                         story_visuals=campaign.get("story_visuals") is True,
                         original_motion=campaign.get("original_motion") is True,
                     )
@@ -119,7 +120,7 @@ def main(argv=None):
                                  args.group_approval, args.group, publish_plan=args.publish_plan)
     except (Invalid, OSError, KeyError, TypeError, ValueError, sqlite3.Error, subprocess.SubprocessError) as exc:
         result = {"state": "HOLD", "error": str(exc)}
-    print(json.dumps(result, ensure_ascii=False))
+    print(json.dumps(result))
     return 2 if result["state"] == "HOLD" else 0
 
 

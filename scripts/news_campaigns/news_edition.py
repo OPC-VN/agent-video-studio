@@ -17,14 +17,6 @@ from urllib.parse import urlsplit, urlunsplit
 
 from PIL import Image, ImageOps
 
-JOBS = {
-    "daily-ai-news": ("ai", "daily", ("website",)),
-    "daily-data-news": ("data", "daily", ("website",)),
-    "weekly-ai-news": ("ai", "weekly", ("website", "newsletter")),
-    "weekly-data-news": ("data", "weekly", ("website", "newsletter")),
-    "weekly-repo": ("ai", "repo", ()),
-    "opc-news": ("opc", "weekly", ("website",)),
-}
 PATTERNS = {"IG-04": "flow", "IG-07": "bars", "IG-08": "stat",
             "flow": "flow", "bars": "bars", "stat": "stat", "compare": "compare", "demo": "demo"}
 FORMATS = {"JPEG", "PNG", "WEBP"}
@@ -174,7 +166,8 @@ def url_identity(url):
 
 def validate_brief(raw, job):
     doc = mapping(raw)
-    if type(doc.get("schema_version")) is not int or doc["schema_version"] != 1 or doc.get("job") != job or job not in JOBS:
+    ident(job)
+    if type(doc.get("schema_version")) is not int or doc["schema_version"] != 1 or doc.get("job") != job:
         raise Invalid("schema hoặc job sai")
     value = text(doc.get("edition"), 10)
     try:

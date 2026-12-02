@@ -5,7 +5,8 @@ import os
 import sqlite3
 from contextlib import contextmanager
 
-from news_edition import Invalid, JOBS, canonical, ident, local_file, mapping, ordinary_directory, read_json, sha, text, write_json
+from news_edition import Invalid, canonical, ident, local_file, mapping, ordinary_directory, public_url, read_json, sha, text, write_json
+from news_campaign_config import publication_policy
 from news_edition_render import checked_package
 
 
@@ -92,8 +93,14 @@ def verify_receipt(receipt, key, target, digest, payload):
 
 def release(root, approval_path, provider_factory, group_approval=None, group=None, *, publish_plan=None):
     package, digest = checked_package(root)
-    if package["job"] == "daily-ai-news" and not publish_plan:
-        raise Invalid("Daily AI News cần publish-plan.json và duyệt đủ dấu kiểm")
+    if package.get("schema_version") != 2:
+        raise Invalid("gói lưu trữ cũ chưa khóa đích theo hồ sơ; dùng runtime gốc hoặc dựng lại")
+    policy = publication_policy(package)
+    targets = policy["targets"]
+    if not targets:
+        raise Invalid("hồ sơ không có đích phát hành mô phỏng")
+    if policy["require_plan"] and not publish_plan:
+        raise Invalid("hồ sơ này cần publish-plan.json và duyệt đủ dấu kiểm")
     plan = None
     plan_digest = None
     if publish_plan:
@@ -108,10 +115,6 @@ def release(root, approval_path, provider_factory, group_approval=None, group=No
         validate_approval(group_approval, digest, group, plan_digest=plan_digest)
     elif group_approval is not None:
         raise Invalid("cần chỉ định Group cho duyệt riêng")
-    targets = ["youtube.full", "youtube.short", *JOBS[package["job"]][2], "facebook.page.reel",
-               "facebook.page.comment", "notification"]
-    if package["targets"] != targets:
-        raise Invalid("danh sách đích không khớp cấu hình của job")
     state_path = root / "publish-state.json"
     if state_path.exists() or state_path.is_symlink():
         state = mapping(read_json(local_file(root, state_path.name)))
@@ -133,14 +136,20 @@ def release(root, approval_path, provider_factory, group_approval=None, group=No
             if plan:
                 payload["copy"] = plan["youtube"][target.split(".")[1]]
         elif plan and target == "website":
-            payload["copy"] = {**plan["website"],"video_id":links["youtube.full"].rsplit("/",1)[-1],
-                               "short_id":links["youtube.short"].rsplit("/",1)[-1],
-                               "published_at":package["edition"]+"T00:00:00+07:00"}
+            ids = {key: links[item].rsplit("/", 1)[-1]
+                   for key, item in (("video_id", "youtube.full"), ("short_id", "youtube.short")) if item in links}
+            website = {key: value for key, value in plan["website"].items() if key not in {"video_id", "short_id"}}
+            payload["copy"] = {**website, **ids, "published_at": package["edition"] + "T00:00:00" + policy["utc_offset"]}
         elif plan and target == "facebook.page.reel":
             payload["copy"] = plan["facebook"]
         elif plan and target == "facebook.page.comment":
-            payload["copy"] = {"message": f'📖 Bài đầy đủ (có ảnh + nguồn): {plan["website"]["url"]}\n'
-                                          f'🎬 Bản video dài: {links["youtube.full"]}'}
+            lines = []
+            if "website" in links:
+                lines.append(f'Bài đầy đủ: {public_url(plan["website"]["url"])}')
+            lines.extend(f"{label}: {links[item]}" for item, label in (
+                ("youtube.full", "Video"), ("youtube.short", "Video ngắn")
+            ) if item in links)
+            payload["copy"] = {"message": "\n".join(lines)}
         key = sha(canonical([digest, target]))
         if not send(state_path, state, entry, provider, key, target, digest, payload):
             return {"state": "HOLD", "blocked_target": target, "verified": list(links)}

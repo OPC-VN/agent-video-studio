@@ -1,4 +1,6 @@
 import json
+import os
+import subprocess
 from copy import deepcopy
 from pathlib import Path
 import sys
@@ -7,7 +9,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "news_campaigns"))
 from news_edition import Invalid, storyboard
-from news_campaign_config import campaign_config, validate_campaign_brief
+from news_campaign_config import campaign_config, campaign_digest, publication_policy, validate_campaign_brief
 from news_edition_render import diagram
 from news_visuals import repo_cover, story_diagram
 from news_choreography import art_direction, render_layers, spatial_layout
@@ -31,9 +33,8 @@ def sample(job):
 
 
 @pytest.mark.parametrize("job,cover", [
-    ("daily-ai-news","daily-topstory"), ("daily-data-news","daily-topstory"),
-    ("weekly-ai-news","weekly-digest"), ("weekly-data-news","weekly-digest"),
-    ("weekly-repo","repo-hero"), ("opc-news","weekly-digest"),
+    ("science-bulletin", "daily-topstory"), ("city-digest", "weekly-digest"),
+    ("library-roundup", "repo-hero"), ("previously-unknown-campaign", "weekly-digest"),
 ])
 def test_campaign_identity_and_logo_stay_local(tmp_path, job, cover):
     brief = sample(job)
@@ -49,10 +50,10 @@ def test_campaign_identity_and_logo_stay_local(tmp_path, job, cover):
 
 
 def test_repo_cover_rejects_missing_evidence():
-    brief = sample("weekly-repo")
+    brief = sample("example-library")
     brief["scenes"][0]["visual_need"]["evidence_required"] = False
     with pytest.raises(Invalid, match="cover"):
-        validate_campaign_brief(brief, {"brand":brief["brand"], "job":"weekly-repo"})
+        validate_campaign_brief(brief, {"brand":brief["brand"], "job":brief["job"], "cover":"repo-hero"})
 
 
 def test_research_request_locks_campaign_editorial_guidance(tmp_path, capsys):
@@ -63,8 +64,8 @@ def test_research_request_locks_campaign_editorial_guidance(tmp_path, capsys):
     seen.write_text("[]", encoding="utf-8")
     config = tmp_path / "campaign.json"
     config.write_text(json.dumps({
-        "schema_version": 1, "job": "weekly-repo", "cover": "repo-hero",
-        "brand": sample("weekly-repo")["brand"], "logo": "logo.png",
+        "schema_version": 1, "job": "example-library", "cover": "repo-hero",
+        "brand": sample("example-library")["brand"], "logo": "logo.png",
         "editorial_guidance": note.name,
     }), encoding="utf-8")
     edition = tmp_path / "edition"
@@ -73,10 +74,26 @@ def test_research_request_locks_campaign_editorial_guidance(tmp_path, capsys):
     assert pipeline(args) == 0
     document = json.loads((edition / "research-request.json").read_text(encoding="utf-8"))
     assert document["payload"]["campaign_guidance"] == "Check the GitHub release date."
-    assert "repo.full_name" in document["payload"]["selection"]
+    assert "repo.full_name" in document["payload"]["cover_requirements"]
     note.write_text("Changed after handoff.", encoding="utf-8")
     assert pipeline(args) == 2
-    assert "đã khóa" in capsys.readouterr().out
+    result = json.loads(capsys.readouterr().out.splitlines()[-1])
+    assert "đã khóa" in result["error"]
+
+
+def test_pipe_on_legacy_encoding_can_still_return_vietnamese_json(tmp_path):
+    brand = tmp_path / "brand.json"
+    brand.write_text(json.dumps(sample("generic")["brand"]), encoding="utf-8")
+    seen = tmp_path / "seen.json"
+    seen.write_text("[]", encoding="utf-8")
+    script = Path(__file__).resolve().parents[1] / "scripts" / "news_campaigns" / "news_pipeline.py"
+    result = subprocess.run(
+        [sys.executable, str(script), "request-research", "--job", "generic", "--edition", "invalid",
+         "--brand", str(brand), "--seen", str(seen), "--edition-dir", str(tmp_path / "edition")],
+        env={**os.environ, "PYTHONIOENCODING": "cp1252"}, capture_output=True,
+    )
+    assert result.returncode == 2
+    assert "ngày" in json.loads(result.stdout)["error"]
 
 
 def test_flow_diagram_highlight_runs_only_between_nodes():
@@ -198,3 +215,28 @@ def test_storyboard_exposes_visual_direction_and_escapes_it():
     page = storyboard(brief, [])
     assert "Where does A &lt; B?" in page
     assert "Two regions" in page and "A moves to B" in page
+
+
+def test_targets_follow_local_configuration_and_reject_invalid_order():
+    policy = publication_policy({"targets": ["website", "newsletter"], "require_plan": True, "utc_offset": "-05:00"})
+    assert policy == {"targets": ["website", "newsletter"], "require_plan": True, "utc_offset": "-05:00"}
+    assert publication_policy({})["targets"] == []
+    with pytest.raises(Invalid, match="dependency order"):
+        publication_policy({"targets": ["website", "youtube.full"]})
+    with pytest.raises(Invalid, match="requires a page reel"):
+        publication_policy({"targets": ["facebook.page.comment"]})
+    with pytest.raises(Invalid, match="UTC offset"):
+        publication_policy({"utc_offset": "+25:00"})
+
+
+def test_campaign_digest_binds_local_logo(tmp_path):
+    brief = sample("another-campaign")
+    logo = tmp_path / "logo.png"
+    logo.write_bytes(b"first fixture")
+    path = tmp_path / "campaign.json"
+    config = {"schema_version": 1, "job": brief["job"], "cover": "weekly-digest",
+              "brand": brief["brand"], "logo": logo.name}
+    path.write_text(json.dumps(config), encoding="utf-8")
+    first = campaign_digest(path, campaign_config(path))
+    logo.write_bytes(b"another fixture")
+    assert campaign_digest(path, campaign_config(path)) != first

@@ -12,7 +12,8 @@ import tempfile
 from importlib import import_module
 from pathlib import Path
 
-from news_edition import Invalid, JOBS, PATTERNS, canonical, file_hash, local_file, locked_inputs
+from news_edition import Invalid, PATTERNS, canonical, file_hash, local_file, locked_inputs
+from news_campaign_config import campaign_config, campaign_digest, publication_policy, validate_campaign_brief
 from news_edition import mapping, output_file, read_json, sha, write_bytes, write_json
 from news_visuals import FIXED_STAGE, REPO_COVER, STORY_GEOMETRIES, repo_cover, story_diagram
 from news_choreography import ART_GEOMETRIES, STYLE as CHOREOGRAPHY_STYLE, render_layers, spatial_layout
@@ -233,26 +234,26 @@ def diagram(sid, pattern, data, now, duration):
     return f'<figure class="news-stage diagram-board {pattern}">{"".join(cells)}</figure>', animations
 
 
-def composition(brief, manifest, variant, segments, work, edition, image_right, kit=None, campaign=None):
+def composition(brief, manifest, variant, segments, work, edition, image_right, kit=None, profile=None):
     css = image_right.template.split.CSS
     icons = image_right.ICONS
 
     esc = html.escape
     width, height = FRAME[variant]
     neural, mark, fade, header, motion_script, theme_css = "", "", "", "", "", ""
-    campaign_config = read_json(campaign) if campaign else {}
-    fixed_stage = campaign_config.get("story_visuals") is True
-    intro_label = "BẢN TIN TUẦN" if campaign_config.get("cover") == "weekly-digest" else "TIN NÓNG NHẤT HÔM NAY"
-    if brief.get("sample_only") is True:
+    profile_root, settings = profile if profile else (None, {})
+    fixed_stage = settings.get("story_visuals") is True
+    cover = settings.get("cover")
+    cover_defaults = {"weekly-digest": "BẢN TIN TUẦN", "repo-hero": "KHO MÃ NỔI BẬT"}
+    intro_label = settings.get("intro_label") or cover_defaults.get(cover, "BẢN TIN TRONG NGÀY")
+    if brief.get("sample_only") is True and cover != "repo-hero":
         intro_label = "BẢN TIN MẪU"
     has_3d = kit and any(s.get("motion_plan", {}).get("visual_mode")=="motion_3d" for s, _, _ in segments)
     if kit:
         ratio = "16x9" if variant == "full" else "9x16"
         style = read_json(local_file(kit,"theme/news-style.json"))
         background = local_file(kit, style["background"][ratio])
-        logo = "data-news" if JOBS[brief["job"]][0] == "data" else "ai-news"
-        logo_path = (local_file(campaign.parent, campaign_config["logo"]) if campaign
-                     else local_file(kit, style["logos"][logo]))
+        logo_path = local_file(profile_root, settings["logo"])
         shutil.copyfile(background, work / "neural.mp4")
         from PIL import Image, ImageDraw, ImageOps
         with Image.open(logo_path) as image:
@@ -385,12 +386,12 @@ def composition(brief, manifest, variant, segments, work, edition, image_right, 
               f'<div class="split-kicker">{label}</div><h1 class="split-title">{esc(scene["story_point"])}</h1>'
               f'<ol class="split-steps">{"".join(cards)}</ol></div>{figure}</div></main>')
         repo = brief.get("repo")
-        if kit and brief["job"] == "weekly-repo" and role == "intro":
+        if kit and cover == "repo-hero" and role == "intro":
             if not isinstance(repo, dict) or not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+",str(repo.get("full_name",""))):
                 raise Invalid("cover Repo thiếu owner/repo có cấu trúc")
             if len(pictures) != 1:
                 raise Invalid("cover Repo cần một ảnh repo đã kiểm")
-            main, effects = repo_cover(brief, repo, pictures, sid, now)
+            main, effects = repo_cover(brief, repo, pictures, sid, now, label=intro_label)
             animations.append(effects)
         elif kit and role in {"intro","outro"} and not pictures and not motion:
             title=brief["headline"] if role=="intro" else scene["story_point"]
@@ -403,7 +404,7 @@ def composition(brief, manifest, variant, segments, work, edition, image_right, 
         else:
             animations.extend(card_animations)
         footer = brand["site"]
-        if brief["job"] == "weekly-repo" and isinstance(repo,dict):
+        if cover == "repo-hero" and isinstance(repo,dict):
             footer = "github.com/" + str(repo.get("full_name",""))
         parts.append(f'<div class="edition-scene" id="{sid}">{local_head}{main}'
                      f'<footer><div>{esc(footer)}</div></footer></div>')
@@ -446,10 +447,19 @@ def render(edition, video_python, station, narration=None, voice_python=None, vo
            ffmpeg="ffmpeg", ffprobe="ffprobe", *, video_source=None, kit=None, bed_approval=None,
            campaign=None):
     brief, manifest, lock = locked_inputs(edition)
+    profile = None
+    profile_sha256 = None
+    policy = publication_policy({})
+    if kit and campaign is None:
+        raise Invalid("a branded kit render needs a local campaign profile")
     if campaign:
-        settings=read_json(campaign)
-        if not kit or settings.get("job") != brief["job"] or settings.get("brand") != brief["brand"]:
-            raise Invalid("campaign không khớp job và nhận diện đã khóa")
+        if not kit:
+            raise Invalid("a campaign render needs a local kit")
+        settings = campaign_config(campaign)
+        validate_campaign_brief(brief, settings)
+        profile = (campaign.parent, settings)
+        profile_sha256 = campaign_digest(campaign, settings)
+        policy = publication_policy(settings.get("publish", {}))
     if (edition / "package.json").exists():
         raise Invalid("đã có gói bất biến, dùng thư mục độc lập cho lần dựng khác")
     if not narration and not (voice_python and voice_profile):
@@ -486,7 +496,7 @@ def render(edition, video_python, station, narration=None, voice_python=None, vo
         raise Invalid("thư mục review đã tồn tại, hãy dùng một lượt dựng độc lập")
     with tempfile.TemporaryDirectory(prefix="news-render-", dir=edition) as temporary:
         reports, artifact_names = build_all(edition, Path(temporary), brief, manifest, narration,
-                                            voice_python, voice_profile, video_python, env, ffmpeg, ffprobe, image_right, kit, music, campaign)
+                                            voice_python, voice_profile, video_python, env, ffmpeg, ffprobe, image_right, kit, music, profile)
         staged = Path(temporary)
         for name in artifact_names:
             os.replace(staged / name, output_file(edition, name))
@@ -494,17 +504,16 @@ def render(edition, video_python, station, narration=None, voice_python=None, vo
     write_json(edition / "qa.json", {"state": "READY", "variants": reports, "visual_review": "required_before_approval",
                                      "voice_mode": "fixture_wav" if narration else "voice_studio",
                                      "bgm": "rights-confirmed" if bed_approval else "review-only" if music else "none"})
-    package = {"schema_version": 1, "state": "READY", "job": brief["job"], "edition": brief["edition"],
+    package = {"schema_version": 2, "state": "READY", "job": brief["job"], "edition": brief["edition"],
                "input_lock": lock, "head": brief["headline"],
                "artifacts": {name: file_hash(edition / name) for name in (*artifact_names, "qa.json")},
-               "targets": ["youtube.full", "youtube.short", *JOBS[brief["job"]][2], "facebook.page.reel",
-                           "facebook.page.comment", "notification"]}
+               "campaign_sha256": profile_sha256, **policy}
     write_json(edition / "package.json", package)
     return {"state": "READY", "digest": sha(canonical(package)), "qa": reports}
 
 
 def build_all(edition, stage, brief, manifest, narration, voice_python, voice_profile, video_python, env,
-              ffmpeg, ffprobe, image_right, kit, music, campaign):
+              ffmpeg, ffprobe, image_right, kit, music, profile):
     reports, artifact_names = {}, []
     (stage / "review").mkdir()
     for variant in FRAME:
@@ -514,7 +523,7 @@ def build_all(edition, stage, brief, manifest, narration, voice_python, voice_pr
         audio_work.mkdir(exist_ok=True)
         segments, audio = make_audio(brief, variant, audio_work, narration, voice_python, voice_profile, ffmpeg, ffprobe,
                                     kit=bool(kit),env=env)
-        expected, srt = composition(brief, manifest, variant, segments, work, edition, image_right, kit, campaign)
+        expected, srt = composition(brief, manifest, variant, segments, work, edition, image_right, kit, profile)
         write_bytes(stage / f"{variant}.srt", srt.encode())
         raw = stage / "review" / "silent"
         raw.mkdir(exist_ok=True)

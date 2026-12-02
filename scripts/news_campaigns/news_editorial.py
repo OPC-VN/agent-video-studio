@@ -7,22 +7,15 @@ from pathlib import Path
 
 from news_campaign_config import validate_campaign_brief
 from news_edition import (
-    JOBS, Invalid, array, canonical, local_file, mapping, prepare, public_url, read_json,
+    Invalid, array, canonical, ident, local_file, mapping, prepare, public_url, read_json,
     locked_inputs, scene_check, sha, text, validate_brief, write_bytes, write_json,
 )
 
-SELECTION = {
-    "daily-ai-news": "Chọn một tin AI trong 36 giờ gần đây có thông tin mới và nguồn chính chủ.",
-    "daily-data-news": "Chọn một tin dữ liệu, BI hoặc hạ tầng trong 36 giờ gần đây có nguồn chính chủ.",
-    "weekly-ai-news": "Chọn các diễn biến AI đáng kể trong kỳ, ưu tiên 3–5 ý liên quan và tránh trùng số trước.",
-    "weekly-data-news": "Chọn các diễn biến dữ liệu đáng kể trong kỳ, ưu tiên 3–5 ý liên quan và tránh trùng số trước.",
-    "weekly-repo": "Chọn một repo có giá trị thực và dấu hiệu hoạt động gần đây. Ghi repo.full_name, "
-                   "repo.language, repo.stars_label và repo.metrics_as_of nếu xác minh được. Chỉ thêm "
-                   "repo.stars_delta_label và stars_delta_verified=true khi đã đối chiếu hai mốc có nguồn. "
-                   "Intro yêu cầu đúng một ảnh repo hoặc ảnh đại diện owner chính chủ, đặt count=1 "
-                   "và evidence_required=true.",
-    "opc-news": "Chọn cập nhật có thể kiểm chứng của dự án thuộc hệ sinh thái OpcOS; phân biệt bản phát hành với thử nghiệm.",
-}
+REPO_COVER_GUIDE = (
+    "Với cover kho mã, ghi repo.full_name, repo.language, repo.stars_label và repo.metrics_as_of "
+    "nếu xác minh được. Ghi repo.stars_delta_label và repo.stars_delta_verified=true khi đã đối chiếu "
+    "hai mốc có nguồn. Intro cần một ảnh repo hoặc ảnh owner chính chủ, count=1, evidence_required=true."
+)
 
 
 def digest(value):
@@ -113,7 +106,7 @@ STORY_GUIDE = """
 
 Khung hình và nội dung hai cột
 
-Với mọi cảnh nội dung, khung bên phải cố định theo mẫu Daily AI. Cột trái có ý chính
+Với mọi cảnh nội dung, dùng khung hình bên phải cố định. Cột trái có ý chính
 và chi tiết người xem cần đọc. Bên phải cho thấy quy trình, cấu trúc, thao tác hoặc
 bằng chứng thị giác. Chỉ giữ vài nhãn cần để nhận ra đối tượng, không chép lại bullet.
 """
@@ -161,10 +154,11 @@ Tả cú máy và vật chuyển động để phân biệt minh họa với tư
 """
 
 
-def request_research(root, job, edition, brand, seen, *, campaign_guidance=None, story_visuals=False,
+def request_research(root, job, edition, brand, seen, *, campaign_guidance=None, cover=None, story_visuals=False,
                      original_motion=False):
     try:
-        if job not in JOBS or date.fromisoformat(edition).isoformat() != edition:
+        ident(job)
+        if date.fromisoformat(edition).isoformat() != edition:
             raise ValueError
     except (TypeError, ValueError) as exc:
         raise Invalid("job hoặc ngày kỳ không hợp lệ") from exc
@@ -176,9 +170,12 @@ def request_research(root, job, edition, brand, seen, *, campaign_guidance=None,
         for item in (mapping(item) for item in array(seen, 0, 200))
     ]
     payload = {"schema_version": 1, "phase": "research", "job": job, "edition": edition,
-               "brand": brand, "seen": seen, "selection": SELECTION[job]}
+               "brand": brand, "seen": seen}
     if campaign_guidance is not None:
         payload["campaign_guidance"] = campaign_guidance
+        payload["cover"] = cover
+    if cover == "repo-hero":
+        payload["cover_requirements"] = REPO_COVER_GUIDE
     if story_visuals:
         payload["story_visuals"] = True
     if original_motion:
@@ -186,6 +183,8 @@ def request_research(root, job, edition, brand, seen, *, campaign_guidance=None,
     request = wrapped(payload)
     freeze(root, "research-request.json", request)
     directions = RESEARCH_GUIDE + (STORY_GUIDE if story_visuals else "")
+    if cover == "repo-hero":
+        directions += "\n\n" + REPO_COVER_GUIDE
     if original_motion:
         directions += ORIGINAL_MOTION_GUIDE
     elif story_visuals:
