@@ -2,6 +2,8 @@
 
 Tra khi storyboard chứa hành động, cú cắt và minh chứng cần nhìn thấy. Bắt đầu từ việc shot phải làm rồi chọn style hoặc công thức.
 
+Tra [danh mục phong cách kể chuyện](cinematic-storytelling/style-catalog.md) để so mười hai mẫu cùng cảnh, gồm Sit-com, Pixel art 2.5D, bóng giấy, 3D hình khối, sa bàn đẳng trục và 3D tô bóng. Khi brief để mở, so hai phong cách theo câu chuyện trước khi khóa khung hình.
+
 ## Kịch bóng giấy
 
 **Slug** `paper-shadow-theatre`. Nhân vật là bóng cắt có viền sáng, chi tiết chọn lọc, tay rời thân để diễn. Hậu cảnh nhiều lớp đặt cách nhau theo chiều sâu. Đèn hổ phách đẩy chủ thể ra khỏi nền mực xanh xám. Tấm giấy 2D dùng cùng mép, màu và dấu nhận dạng với bìa sách. Dùng vùng tối để dẫn mắt và chuyển động nhỏ ở tay/đạo cụ thay cho chuyển động liên tục. Dùng Three.js cho lớp và camera, GSAP cho nhịp chung, Canvas cho texture gốc và bảng. Phù hợp với cảnh nội thất, ngụ ngôn, lịch sử và khái niệm có một vật dẫn. [Mã cảnh và UAT tái tạo](../../video-kit/assets/video-story-telling/paper-shadow-theatre/README.md)

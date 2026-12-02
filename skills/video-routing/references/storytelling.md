@@ -5,6 +5,7 @@
 | Bước | Quyết định | Đầu ra |
 |---|---|---|
 | Nghiên cứu và viết | Chốt điều người xem phải hiểu, chi tiết có nguồn và tình tiết minh họa. Viết lời kể một mạch theo mục tiêu, trở ngại, lựa chọn và hệ quả. | Brief, sổ nguồn, transcript đã đọc thành tiếng. |
+| Thử phong cách nếu brief để mở hoặc cần so sánh | Đề xuất 2–3 hướng và thử trên một trích đoạn chung. Chốt hướng đã được chọn trước khi dựng phim dài. | [Bảng chọn style, ảnh và clip thử](../../video-kit/references/video-story-telling/style-pitch.md). |
 | Tiền kỳ | Khóa vai, ngoại hình, hành vi, giọng, chất liệu, vùng sáng và vật neo. Cảnh khó có thể thử khung tĩnh trước. | Hồ sơ cast/style, danh mục tài sản và khung chuẩn. |
 | Phân cảnh | 5–7 phần với tập dài. Tách câu vào các shot có hành động và đổi trạng thái. Quay cảnh cầm nắm, tương tác và thay góc bằng Three.js. Dùng GSAP với bảng, ký hiệu, chữ hoặc sơ đồ khi người xem cần đọc quan hệ. | Shot có `line_id`, thời gian, hành động, camera và cue. |
 | Dựng | Đặt điểm tiếp xúc tay–vật, dựng blocking, rồi mới thêm chi tiết. Giữ vật neo, hướng nhìn hoặc âm nối khi chuyển qua lớp đồ họa. | Composition, clip kiểm khó và cue thật. |

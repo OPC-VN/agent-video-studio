@@ -47,6 +47,8 @@ Mã thoát: 0 xong · 2 slug sai hoặc bị loại, thiếu `--yes`, SHA lệch
 
 Bảng chỉ là lối vào. Lọc `--category` rồi đọc cột `uses` của chỉ mục (`styles list --json`) để so từng phong cách với đề bài.
 
+Với kit kể chuyện, tra [27 hướng theo loại câu chuyện](cinematic-storytelling/style-shortlist.md) để vào vòng ảnh và clip thử. Style đã chọn sau vòng thử được dùng cho phim dài.
+
 ## Chọn và dùng một phong cách
 
 1. Chốt đề bài và đối tượng xem trước (đã làm ở `video-routing` bước 1–2), rồi lọc 3–5 ứng viên theo nhóm và `uses`.
