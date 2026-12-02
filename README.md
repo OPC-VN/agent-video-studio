@@ -1,43 +1,52 @@
-# agent-video-studio
+# Agent Video Studio
 
-*[Tiếng Việt](README.vi.md)* · [Website](https://ducnguyen.vn/agent-video-studio/)
+[**English**](README.md) · [Tiếng Việt](README.vi.md)
 
-A video-production engine an AI agent can drive: HTML/CSS/GSAP compositions rendered to MP4 by
-[HyperFrames](https://github.com/heygen-com/hyperframes), wrapped in an installable Python package
-with one CLI, `video-studio`.
+Give your AI agent a video brief, some footage, or a reference you like. Agent Video Studio
+helps you turn it into a storyboard, choose a visual style, and produce an MP4 you can review
+before sharing. Use it to make a news recap, edit an interview, or produce the next episode
+of a series from a reusable kit.
 
-> **Status: v0.14.0.** This build ships the station layout, the machine check,
-> the migration tool, the news template family, narration, preview, footage editing, and
-> local cleanup for existing clips, and `export` / `import` for moving station data between machines. Every command in the table
-> below is backed by real code.
+It runs on Windows and macOS through the `video-studio` command.
+[HyperFrames](https://github.com/heygen-com/hyperframes) renders motion graphics, and FFmpeg handles
+footage editing. You can use the studio on its own or bring it into an OpcOS workflow. Add Agent
+Voice Studio when you need narration.
 
-**This is an added capability, not one piece of a suite you must install whole.** The
-repository stands alone: install it when you need to build video, and only then. A content
-pipeline (for example `agent-marketing-team`) *can* call it through the shared contract —
-exit code plus a final JSON line on stdout — when it is present, but that pipeline runs fine
-without it and says plainly that the video capability is missing rather than failing mid-run.
-The **voice** station (`agent-voice-studio`) is the same: without it, silent renders still
-work, you just cannot add narration. There is no required install order and no bundle.
+[Website](https://ducnguyen.vn/agent-video-studio/) · [User guide](GUIDE.md) · [v0.14.0](https://github.com/OPC-VN/agent-video-studio/releases/tag/v0.14.0)
 
 ## Quick start
 
 1. [Ask an AI agent to install](GUIDE.md#1-let-an-ai-install-it), or [install by hand](GUIDE.md#3-install-by-hand) on Windows or macOS.
 2. Choose an [embedded or separate station](GUIDE.md#6-choose-where-the-station-lives), then run `video-studio doctor`.
-3. Follow the [first news sample](GUIDE.md#5-the-first-sample) and check the resulting MP4. Rendering with narration needs the optional voice studio.
+3. Follow the [first news sample](GUIDE.md#5-the-first-sample), then open the exported MP4.
 
 ## Workflow
 
-From brief to storyboard, choose a style and assets, build, check, and deliver. `video-mimic` supports the storyboard, `video-library` the visual choices, and `video-kit` the build; `video-long-to-shorts` can follow delivery. The [ecosystem guide](ECOSYSTEM.md) explains handoffs to other studios.
+Start with `video-routing` to turn the brief into a storyboard. Once the scenes are clear, choose
+the visuals and motion, build the video, then watch the export before handing it over.
+
+- Have a reference video? Use `video-mimic` to study its pacing and structure.
+- Need a look or an effect? Browse `video-library`. Making another episode? Start with `video-kit`.
+- Need vertical clips from a finished video? Use `video-long-to-shorts`.
 
 ![Six-step video workflow from brief to delivery, with mimic, library and kit supporting the process and an optional long-to-shorts branch](https://github.com/OPC-VN/agent-video-studio/releases/download/v0.14.0/infographic-en-16x9.png)
 
 ## Get started in the OpcOS ecosystem
 
-Follow INSTALL.md and review the workstation checks. Start with a silent title scene, preview its timing and render an MP4. Play the exported file to check the text and duration.
+The [ecosystem guide](ECOSYSTEM.md) shows where video production fits alongside writing,
+marketing, and voice. If you want to check your setup first, render a short title scene
+and play it back to check the text and timing.
 
 [User guide](GUIDE.md) · [Agent installation runbook](INSTALL.md) · [Explore OpcOS](https://opc-vn.github.io/opcos/)
 
 ## What is in this build
+
+- **Plan and render a video** with a storyboard, reusable layouts, and the pinned HyperFrames engine.
+- **Edit footage you already have** into a shorter cut, add subtitles, or clean up part of a frame.
+- **Run a series** with a kit for news, vlogs, real estate, lyrics, or animated films.
+
+<details>
+<summary>Command reference and effect library</summary>
 
 Reusable references: [lyric typography A/B/C, script ink safety and line icons](skills/video-library/references/lyric-video-effects.md),
 and [still-photo ambient overlays with corner sun rays](skills/video-library/references/photo-ambient-effects.md).
@@ -112,6 +121,8 @@ single JSON object and human logs go to stderr. Full calling contract:
 **The engine ships no default brand.** A spec must declare `brand.a`, `brand.b` and
 `brand.site`; leaving them out is exit code 2, never a silent fallback — a silent fallback here
 means your video carries somebody else's name.
+
+</details>
 
 ## Install
 

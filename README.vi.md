@@ -1,41 +1,52 @@
-# agent-video-studio
+# Agent Video Studio
 
-*[English](README.md)* · [Trang giới thiệu](https://ducnguyen.vn/agent-video-studio/)
+[English](README.md) · [**Tiếng Việt**](README.vi.md)
 
-Engine dựng video cho agent: composition HTML/CSS/GSAP được
-[HyperFrames](https://github.com/heygen-com/hyperframes) render ra MP4, bọc trong một package
-Python cài được với một lệnh duy nhất, `video-studio`.
+Từ một ý tưởng, vài đoạn quay hoặc một video tham khảo, bạn có thể cùng AI lên kịch bản
+từng cảnh, chọn phong cách và xuất MP4 để xem lại trước khi đăng.
+Bạn có thể dựng một bản tin ngắn, cắt gọn một cuộc phỏng vấn hoặc làm tập tiếp theo của một
+chuỗi bằng bộ mẫu có sẵn.
 
-> **Trạng thái: v0.14.0.** Bản này có bố cục trạm, lệnh kiểm máy, công cụ di trú,
-> họ template bản tin, lồng tiếng, xem trước, chỉnh footage, và `export` / `import` để mang dữ
-> liệu trạm sang máy khác, cùng tính năng cleanup video local. Mọi lệnh trong bảng dưới đều đã có mã thật.
+Studio chạy trên Windows và macOS qua lệnh `video-studio`.
+[HyperFrames](https://github.com/heygen-com/hyperframes) dựng đồ họa chuyển động, còn FFmpeg xử lý
+video đã quay. Bạn có thể dùng studio độc lập hoặc đưa vào quy trình OpcOS. Khi cần lời đọc, dùng
+thêm Agent Voice Studio.
 
-**Đây là một năng lực thêm, không phải một mảnh của bộ nào phải cài đủ.** Repo này đứng một
-mình: cài khi bạn cần dựng video, và chỉ khi đó. Một quy trình sản xuất nội dung (ví dụ
-`agent-marketing-team`) *gọi được* nó qua hợp đồng mã thoát + dòng JSON cuối stdout nếu nó có
-mặt — nhưng quy trình đó chạy bình thường khi bạn chưa cài, và nói rõ là đang thiếu năng lực
-video thay vì nổ giữa chừng. Trạm **giọng** (`agent-voice-studio`) cũng vậy: thiếu nó thì render
-câm vẫn chạy, chỉ là không lồng tiếng được. Không có thứ tự cài bắt buộc, không có "bộ ba".
+[Trang giới thiệu](https://ducnguyen.vn/agent-video-studio/) · [Hướng dẫn sử dụng](GUIDE.vi.md) · [v0.14.0](https://github.com/OPC-VN/agent-video-studio/releases/tag/v0.14.0)
 
 ## Bắt đầu nhanh
 
 1. [Nhờ agent cài](GUIDE.vi.md#1-nhờ-ai-cài-giúp) hoặc [tự cài](GUIDE.vi.md#3-cài-tay) trên Windows hay macOS.
 2. Chọn [trạm trong hoặc ngoài repo](GUIDE.vi.md#6-chọn-chỗ-đặt-trạm), rồi chạy `video-studio doctor`.
-3. Làm theo [bài mẫu bản tin đầu tiên](GUIDE.vi.md#5-bài-mẫu-đầu-tiên) và kiểm tra MP4. Bản có lời đọc cần studio giọng tùy chọn.
+3. Làm theo [bài mẫu bản tin đầu tiên](GUIDE.vi.md#5-bài-mẫu-đầu-tiên), rồi mở MP4 vừa xuất.
 
 ## Quy trình
 
-Từ yêu cầu đến kịch bản phân cảnh, chọn phong cách và tài sản, dựng, kiểm tra rồi bàn giao. `video-mimic` hỗ trợ kịch bản, `video-library` hỗ trợ lựa chọn hình ảnh, `video-kit` hỗ trợ dựng; có thể dùng `video-long-to-shorts` sau bàn giao. Xem [ranh giới và cách bàn giao giữa các studio](ECOSYSTEM.md).
+Bắt đầu bằng `video-routing` để chuyển yêu cầu thành kịch bản phân cảnh. Khi đã rõ từng cảnh,
+chọn hình ảnh và chuyển động, dựng video rồi xem lại bản xuất trước khi bàn giao.
+
+- Có video mẫu? Dùng `video-mimic` để học cách chia cảnh và giữ nhịp.
+- Cần tìm phong cách hoặc hiệu ứng? Tra `video-library`. Làm tiếp một tập trong chuỗi? Bắt đầu với `video-kit`.
+- Muốn cắt clip dọc từ video đã hoàn thành? Dùng `video-long-to-shorts`.
 
 ![Quy trình sáu bước từ yêu cầu đến bàn giao, có mimic, library, kit hỗ trợ và nhánh tùy chọn chuyển video dài thành short](https://github.com/OPC-VN/agent-video-studio/releases/download/v0.14.0/infographic-en-16x9.png)
 
 ## Bắt đầu trong hệ OpcOS
 
-Theo hướng dẫn cài cho Windows hoặc macOS và xem kết quả kiểm tra môi trường. Dựng một cảnh giới thiệu có tiêu đề và không có lời đọc. Xem trước, xuất MP4 rồi kiểm tra chữ và thời lượng.
+[Hướng dẫn phối hợp giữa các studio](ECOSYSTEM.md) chỉ cách ghép bước dựng video với viết nội dung,
+marketing và lồng tiếng. Nếu muốn thử máy trước, hãy dựng một cảnh tiêu đề ngắn rồi mở MP4
+để kiểm tra chữ và thời lượng.
 
 [Hướng dẫn sử dụng](GUIDE.vi.md) · [Hướng dẫn cài dành cho agent](INSTALL.md) · [Tìm hiểu hệ OpcOS](https://opc-vn.github.io/opcos/)
 
 ## Bản này có gì
+
+- **Lên kịch bản và dựng video** theo từng cảnh, với bố cục dùng lại và phiên bản HyperFrames đã ghim.
+- **Chỉnh video đã quay**, từ cắt gọn, thêm phụ đề đến xử lý một vùng trong khung hình.
+- **Làm video theo chuỗi** với bộ mẫu cho bản tin, vlog, bất động sản, video lời nhạc hoặc phim hoạt hình.
+
+<details>
+<summary>Bảng lệnh và thư viện hiệu ứng</summary>
 
 Reference tái dùng: [chữ lyrics A/B/C, chống cắt nét script và icon nét vẽ](skills/video-library/references/lyric-video-effects.md),
 và [lớp phủ cho ảnh tĩnh, có tia nắng từ góc](skills/video-library/references/photo-ambient-effects.md).
@@ -105,6 +116,8 @@ người đọc ra stderr. Hợp đồng đầy đủ cho bên gọi: [docs/CONT
 
 **Engine không có thương hiệu mặc định.** Spec phải khai `brand.a`, `brand.b`, `brand.site`;
 thiếu là mã 2. Một mặc định im lặng ở chỗ này nghĩa là video của bạn mang tên người khác.
+
+</details>
 
 ## Cài
 
