@@ -53,7 +53,7 @@ def main(argv=None):
         return pipeline(["render", *basic, *source, *sound, "--kit", str(args.kit),
                          "--campaign",str(args.campaign), "--station",str(args.station)])
     except (Invalid, OSError, TypeError, KeyError, ValueError) as exc:
-        print(json.dumps({"state":"HOLD", "error":str(exc)},ensure_ascii=False))
+        print(json.dumps({"state":"HOLD", "error":str(exc)}))
         return 2
 
 

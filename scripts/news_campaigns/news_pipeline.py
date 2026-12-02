@@ -120,7 +120,7 @@ def main(argv=None):
                                  args.group_approval, args.group, publish_plan=args.publish_plan)
     except (Invalid, OSError, KeyError, TypeError, ValueError, sqlite3.Error, subprocess.SubprocessError) as exc:
         result = {"state": "HOLD", "error": str(exc)}
-    print(json.dumps(result, ensure_ascii=False))
+    print(json.dumps(result))
     return 2 if result["state"] == "HOLD" else 0
 
 

@@ -1,4 +1,6 @@
 import json
+import os
+import subprocess
 from copy import deepcopy
 from pathlib import Path
 import sys
@@ -75,7 +77,23 @@ def test_research_request_locks_campaign_editorial_guidance(tmp_path, capsys):
     assert "repo.full_name" in document["payload"]["cover_requirements"]
     note.write_text("Changed after handoff.", encoding="utf-8")
     assert pipeline(args) == 2
-    assert "đã khóa" in capsys.readouterr().out
+    result = json.loads(capsys.readouterr().out.splitlines()[-1])
+    assert "đã khóa" in result["error"]
+
+
+def test_pipe_on_legacy_encoding_can_still_return_vietnamese_json(tmp_path):
+    brand = tmp_path / "brand.json"
+    brand.write_text(json.dumps(sample("generic")["brand"]), encoding="utf-8")
+    seen = tmp_path / "seen.json"
+    seen.write_text("[]", encoding="utf-8")
+    script = Path(__file__).resolve().parents[1] / "scripts" / "news_campaigns" / "news_pipeline.py"
+    result = subprocess.run(
+        [sys.executable, str(script), "request-research", "--job", "generic", "--edition", "invalid",
+         "--brand", str(brand), "--seen", str(seen), "--edition-dir", str(tmp_path / "edition")],
+        env={**os.environ, "PYTHONIOENCODING": "cp1252"}, capture_output=True,
+    )
+    assert result.returncode == 2
+    assert "ngày" in json.loads(result.stdout)["error"]
 
 
 def test_flow_diagram_highlight_runs_only_between_nodes():
