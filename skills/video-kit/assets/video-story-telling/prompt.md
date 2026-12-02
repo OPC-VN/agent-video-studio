@@ -6,7 +6,9 @@
 
 ## Storyboard và hình thử
 
-> Từ lời đã khóa, đặt mã câu và ước lượng thời gian. Mỗi shot một hành động chính và một thay đổi. Với tương tác không gian, đặt camera, độ sâu, điểm nhìn và tiếp xúc vật bằng Three.js. Với dữ liệu, chọn ít nhãn, 2D GSAP và thứ tự nhìn. Nối bằng cùng vật, hướng hoặc âm. Chọn style trong thư viện và đề xuất khung tĩnh cho phần mới hoặc khó. Ghi ảnh nào là tham chiếu, lớp nào dùng trực tiếp và rig nào cần dựng. Trả storyboard, hồ sơ cast/style và danh mục vật liệu.
+> Nếu đề bài để mở hướng hình hoặc cần so sánh, đọc [quy trình đề xuất và dựng mẫu](../../references/video-story-telling/style-pitch.md). Trình 2–3 phong cách hợp với câu chuyện. Chọn cùng một trích đoạn 15–20 giây. Làm ảnh cho các phương án và tối đa hai clip mới theo mặc định, dùng chung lời, cue và thời lượng. Giao các mẫu đã kiểm để chốt `style.id` trước phim dài.
+
+> Từ lời và style đã chốt, đặt mã câu và ước lượng thời gian. Mỗi shot một hành động chính và một thay đổi. Với tương tác không gian, đặt camera, độ sâu, điểm nhìn và tiếp xúc vật bằng Three.js. Với dữ liệu, chọn ít nhãn, 2D GSAP và thứ tự nhìn. Nối bằng cùng vật, hướng hoặc âm. Đề xuất khung tĩnh cho phần mới hoặc khó. Ghi ảnh nào là tham chiếu, lớp nào dùng trực tiếp và rig nào cần dựng. Trả storyboard, hồ sơ cast/style và danh mục vật liệu.
 
 ## Âm, dựng và nghiệm thu
 

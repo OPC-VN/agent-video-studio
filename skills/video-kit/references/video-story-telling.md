@@ -11,7 +11,7 @@ Dùng nội dung và tài sản được phép. Ví dụ đi kèm tự vẽ bằ
 
 Lời kể liền mạch. Mỗi shot có một hành động chính nhìn thấy được. Camera giữ hướng trước và sau điểm cắt. Vật quan trọng có một mã xuyên nhân vật, lớp diễn và lớp minh chứng. Tập kể chuyện toàn khung. Chữ chỉ xuất hiện khi thuộc cảnh hoặc giúp đọc nội dung tại thời điểm đó.
 
-Lấy style ở [Video Library](../../video-library/references/cinematic-storytelling.md). Chốt bóng dáng, độ sâu, màu và chất liệu trước khi animate. Đổi style có thể đổi hình thể, vật liệu, môi trường, camera, nhịp và hệ âm cùng lúc.
+Chọn `style.id` từ [mười hai mẫu 20 giây của kit](../../video-library/references/cinematic-storytelling/style-catalog.md), [27 hướng tham khảo theo loại câu chuyện](../../video-library/references/cinematic-storytelling/style-shortlist.md) hoặc theo brief. Nếu brief để mở hoặc người dùng muốn so nhiều hướng, dùng [quy trình đề xuất và dựng mẫu](video-story-telling/style-pitch.md) trước phim dài. Dùng [công thức chuyển động](../../video-library/references/cinematic-storytelling.md) để chốt bóng dáng, độ sâu, màu và chất liệu trước khi animate.
 
 ## 3. Hợp đồng câu chuyện và thay thế
 
@@ -21,6 +21,7 @@ Lấy style ở [Video Library](../../video-library/references/cinematic-storyte
 | Chuỗi câu và phân cảnh | [storyboard.md](../assets/video-story-telling/storyboard.md) | Lời kể trước, tách theo `line_id`; bản dài 5–7 phần, các đoạn ngắn được rút về số hành động cần minh họa. |
 | Bản đồ âm | [audio.md](../assets/video-story-telling/audio.md) | Đặt mục đích nghe, nguồn, cue, khoảng lặng, phương án tạo, stem và quyền. |
 | Lệnh giao agent | [prompt.md](../assets/video-story-telling/prompt.md) | Đọc theo bước. Dùng đầu ra đã khóa của bước trước. |
+| Bảng chọn phong cách và mẫu | [style-pitch.md](video-story-telling/style-pitch.md) | So các hướng trên một cảnh. Ghi ảnh, clip thực tế và mã đã chọn. |
 | Hồ sơ máy đọc | [production-profile.example.json](../assets/video-story-telling/production-profile.example.json) | Dùng mốc khung nguyên, ID cast, đạo cụ, câu, shot và cue. |
 
 ## 4. Thời gian và khung hình
