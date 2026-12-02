@@ -17,6 +17,7 @@ plugin; link chỉ trỏ file trong skill này.
 | layout, template | layout theo vai trò, tỷ lệ, tier | `THEME-LIBRARY.md` của trạm; thiếu thì `docs/THEME-LIBRARY.md` | đọc catalog; `--layout` của máy tìm |
 | thẻ motion (`reference`) | 240 thẻ Prompt Motion `PM-*`, có nguồn và trạng thái kiểm | [Prompt Motion](../assets/prompt-motion/INDEX.md) | `python scripts/motion_find.py --role … --ratio …` |
 | hiệu ứng, component, preset | 30 mục `VE-*` của catalog repo (`reference` 16, `preset` 9, `component` 5) | `assets/effect-library/entries.json`; nguồn: [effect-sources.md](effect-sources.md) | `python -m video_studio.effect_library --q … --kind …` |
+| phim kể chuyện | Kịch bóng giấy, cắt theo vật, đường nối nhấn đích khi tới, điểm tiếp xúc | [cinematic-storytelling.md](cinematic-storytelling.md) | tra slug `paper-shadow-theatre` tại reference này |
 | công thức GSAP | draw, morph, motion path, split text, flip, ease, scramble, seek-check | `assets/gsap-recipes/`; [gsap-recipes.md](gsap-recipes.md), [gsap-core-draw.md](gsap-core-draw.md) | máy tìm, `--q gsap` |
 | template nhiều file | contract, materialize vào project | [template-contract.md](template-contract.md) | `python -m video_studio.effect_library materialize-template --id … --into …` |
 | chữ lyric, icon nét vẽ, phổ âm thanh | preset A/B/C, `soft-rise`/`focus-in`, motion families, script ink, audio visualizer | [lyric-video-effects.md](lyric-video-effects.md), `assets/lyric-video-effects/` | máy tìm, `--q lyric` |

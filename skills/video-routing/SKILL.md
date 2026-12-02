@@ -26,6 +26,7 @@ Chi tiết từng bước, đầu ra và các nhánh rút gọn: [`video-workflo
 | Người dùng muốn | Skill vào | Đọc tiếp |
 |---|---|---|
 | làm video, chưa rõ loại | `video-routing` | `video-workflow.md`, `product-profiles.md` |
+| kể chuyện qua nhân vật và minh chứng 2D/3D | `video-routing`, `video-kit` | `storytelling.md`, `video-story-telling.md` |
 | storyboard một video mới | `video-routing` | `storyboard-general.md` |
 | chọn phong cách, theme | `video-routing` | `style-choosing.md` |
 | phim hoạt hình ngắn theo một phong cách phim (giấy cắt, đồ thị kể chuyện, đảo low-poly, bảng phấn…; làm một lần hoặc chuỗi) | `video-kit`, `video-library` | `animated-film.md`, `film-styles.md` |
@@ -58,6 +59,7 @@ Luật riêng từng việc (genvideo, avatar, cleanup, FFmpeg, bất động s�
 |---|---|
 | [`video-workflow.md`](references/video-workflow.md) | mọi yêu cầu làm video: đầu ra từng bước, ba draft, các nhánh rút gọn, URL mẫu → template |
 | [`product-profiles.md`](references/product-profiles.md) | yêu cầu bắt đầu từ mục tiêu người xem; chọn một nhóm sản phẩm chính |
+| [`storytelling.md`](references/storytelling.md) | khi kể chuyện bằng cast, 2D/3D và âm theo cảnh |
 | [`storyboard-general.md`](references/storyboard-general.md) | lập hay sửa storyboard một video mới |
 | [`storyboard-remix.md`](references/storyboard-remix.md) | đã có bản đồ video mẫu, cần brief, treatment, storyboard từ nội dung của người dùng |
 | [`style-choosing.md`](references/style-choosing.md) | brief chưa chốt video trông thế nào |
