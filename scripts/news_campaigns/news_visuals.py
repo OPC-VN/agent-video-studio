@@ -128,7 +128,7 @@ def story_diagram(spec, sid, now, duration, accent):
     return graphic, animation
 
 
-def repo_cover(brief, repo, pictures, sid, now):
+def repo_cover(brief, repo, pictures, sid, now, *, label="KHO MÃ NỔI BẬT"):
     stars = repo.get("stars_delta_label") if repo.get("stars_delta_verified") is True else None
     stars = stars or repo.get("stars_label")
     token = re.fullmatch(r"(\+?\d+(?:[.,]\d+)?\s*[kKmM]?)\s*(?:sao)?", str(stars or "").strip())
@@ -147,7 +147,7 @@ def repo_cover(brief, repo, pictures, sid, now):
     headline = brief["headline"]
     size = ' class="long"' if len(headline) > 44 else ""
     markup = (f'<main class="repo-cover"><div class="repo-orb">{pictures[0]}{badge}</div>'
-              f'<div class="repo-kicker">REPO ĐÁNG DÙNG TUẦN NÀY</div>'
+              f'<div class="repo-kicker">{escape(label)}</div>'
               f'<h1{size}>{escape(headline)}</h1><div class="repo-cover-meta">{escape(footer)}</div></main>')
     motion = (f'm.fromTo("#{sid} .repo-orb",{{scale:.88,opacity:0}},'
               f'{{scale:1,opacity:1,duration:.58,ease:"power2.out"}},{now+.12:.3f});')

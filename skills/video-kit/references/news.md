@@ -18,7 +18,7 @@ Mốc 1–2 ảnh ở đường dựng trên thuộc bố cục template mặc �
 
 Với News có nền neural động, lấy loop cục bộ theo tỷ lệ từ kit của trạm. Canvas hoặc MP4 loop dùng khi dựng HyperFrames và cần tua theo thời điểm. GIF dùng cho bản xem nhanh hoặc nơi chỉ nhận ảnh động. Giữ node, dây và xung sáng sát viền, giảm tương phản dưới logo/ngày/chân trang, giữ sạch trung tâm. Duy trì pha của loop qua các cảnh.
 
-Khi dùng chung engine cho nhiều campaign, lấy nhận diện, logo, giọng, cover và prompt từ hồ sơ riêng tại trạm. Xem [engine campaign News và cấu hình mẫu](../../../scripts/news_campaigns/README.md) để khóa brief, render và chuyển máy. Hot Repo dùng cover riêng có ảnh repo đã kiểm, owner/repo và thông tin có nguồn.
+Khi dùng chung engine cho nhiều campaign, lấy nhận diện, logo, giọng, cover và prompt từ hồ sơ riêng tại trạm. Xem [engine campaign News và cấu hình mẫu](../../../scripts/news_campaigns/README.md) để khóa brief, render và chuyển máy. Bản tin kho mã có thể dùng cover riêng có ảnh đã kiểm và thông tin owner/repo có nguồn.
 
 ## 1. Nguồn gốc và quyền
 

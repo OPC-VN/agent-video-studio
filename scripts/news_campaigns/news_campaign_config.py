@@ -1,24 +1,54 @@
 """Load campaign branding and check the storyboard contract."""
-from news_edition import JOBS, Invalid, array, local_file, mapping, read_json, text, validate_brief
+import re
+
+from news_edition import Invalid, array, canonical, file_hash, ident, local_file, mapping, read_json, sha, text, validate_brief
 from news_visuals import STORY_GEOMETRIES, validate_diagram
 from news_choreography import ART_GEOMETRIES, art_direction
 
 
+COVERS = {"daily-topstory", "weekly-digest", "repo-hero"}
+TARGET_ORDER = ("youtube.full", "youtube.short", "website", "newsletter",
+                "facebook.page.reel", "facebook.page.comment", "notification")
+
+
+def publication_policy(value):
+    value = mapping(value)
+    targets = array(value.get("targets", []), 0, len(TARGET_ORDER))
+    if any(not isinstance(target, str) or target not in TARGET_ORDER for target in targets):
+        raise Invalid("unknown publication target")
+    if targets != [target for target in TARGET_ORDER if target in targets]:
+        raise Invalid("publication targets must be unique and in dependency order")
+    if "facebook.page.comment" in targets and "facebook.page.reel" not in targets:
+        raise Invalid("a page comment requires a page reel")
+    require_plan = value.get("require_plan", False)
+    if type(require_plan) is not bool or (require_plan and not targets):
+        raise Invalid("require_plan must be boolean and needs at least one destination")
+    utc_offset = value.get("utc_offset", "+00:00")
+    if not isinstance(utc_offset, str) or not re.fullmatch(r"[+-](?:(?:0[0-9]|1[0-3]):[0-5][0-9]|14:00)", utc_offset):
+        raise Invalid("utc_offset must be a valid numeric UTC offset")
+    return {"targets": targets, "require_plan": require_plan, "utc_offset": utc_offset}
+
+
 def campaign_config(path):
     config = mapping(read_json(path))
-    if config.get("schema_version") != 1 or config.get("job") not in JOBS:
+    if config.get("schema_version") != 1:
         raise Invalid("campaign schema or job is invalid")
-    cover = config.get("cover")
-    if cover not in {"daily-topstory", "weekly-digest", "repo-hero"} or (
-        (config["job"] == "weekly-repo") != (cover == "repo-hero")
-    ):
-        raise Invalid("campaign cover is incompatible with the job")
+    ident(config.get("job"))
+    if config.get("cover") not in COVERS:
+        raise Invalid("unknown campaign cover")
+    if "intro_label" in config:
+        text(config["intro_label"], 60)
+    publication_policy(config.get("publish", {}))
     brand = mapping(config.get("brand"))
     for key in ("a", "b", "site", "accent"):
         if not isinstance(brand.get(key), str):
             raise Invalid(f"missing brand.{key}")
     local_file(path.parent, config["logo"])
     return config
+
+
+def campaign_digest(path, config):
+    return sha(canonical({"profile": config, "logo_sha256": file_hash(local_file(path.parent, config["logo"]))}))
 
 
 def editorial_guidance(path, config):
@@ -65,7 +95,7 @@ def validate_campaign_brief(brief, campaign):
                     raise Invalid("3D phải mô tả cơ chế hoặc quan hệ không gian có ý nghĩa")
                 for label in array(plan.get("objects"), 2, 3):
                     text(label, 24)
-    if campaign["job"] == "weekly-repo":
+    if campaign.get("cover") == "repo-hero":
         intro = scenes[0]["visual_need"]
         if intro["count"] != 1 or not intro["evidence_required"]:
             raise Invalid("repo cover needs a single verified repository image")

@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import sys
 
-from news_campaign_config import campaign_config, validate_campaign_brief
+from news_campaign_config import campaign_config, campaign_digest, validate_campaign_brief
 from news_edition import Invalid, read_json
 from news_pipeline import main as pipeline
 
@@ -41,7 +41,9 @@ def main(argv=None):
             raise Invalid("brief differs from the frozen edition")
         if (args.edition_dir / "package.json").is_file():
             from news_edition_render import checked_package
-            _, digest = checked_package(args.edition_dir)
+            package, digest = checked_package(args.edition_dir)
+            if package.get("campaign_sha256") != campaign_digest(args.campaign, config):
+                raise Invalid("campaign profile or logo changed; render into a fresh edition directory")
             print(json.dumps({"state":"READY", "digest":digest, "reused":True}))
             return 0
         sound = ["--narration", str(args.narration)] if args.narration else [

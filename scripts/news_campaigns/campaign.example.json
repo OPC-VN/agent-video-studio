@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "campaign_id": "example-weekly",
-  "job": "weekly-ai-news",
+  "job": "example-digest",
   "enabled": false,
   "brand": {
     "a": "Example",
@@ -14,6 +14,8 @@
   "voice_profile_hint": null,
   "publish": {
     "mode": "review-only",
-    "candidate_destinations": []
+    "targets": [],
+    "require_plan": false,
+    "utc_offset": "+00:00"
   }
 }
