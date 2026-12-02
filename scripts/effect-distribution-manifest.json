@@ -420,7 +420,7 @@
     "video_studio/runtime_libs.py": "c1f9c8f984167ef55628bf36b4d5185dceaea2359786c8a921bf0964cf85c7b6",
     "video_studio/sound_design.py": "eb22b219f200407aac16b84f69d9579a5ab818a5ca5e1f30279b4232f3d1fa31",
     "video_studio/spec.py": "855b7842c833d5e6f966afc04f9c40c5a92aba473851b632c81b7325ab89831a",
-    "video_studio/station.py": "4711da9aa4dbd1530b62aca8ef17f7e21a9e3f2cd3ba33669cd01d0d98becd85",
+    "video_studio/station.py": "4adcc6e6e4aef8ce5a852a4419aacca22000d25f00a6343f8b99467d5cceebf1",
     "video_studio/templates/__init__.py": "f45983fab3070cec4b51242383dff6d604a4c22e8ad3e2692337709ea84fca66",
     "video_studio/templates/effect_preview.py": "661874d84fad24b7f20b1b1dea376e7057ce096f2ba5089a116f8a773b7080a2",
     "video_studio/templates/news/__init__.py": "623ac8e5c426e6d26b3f6e961285113c9552d3a1c20b14b321075ed0bc1184ba",
