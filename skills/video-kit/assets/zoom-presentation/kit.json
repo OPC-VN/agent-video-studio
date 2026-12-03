@@ -1,0 +1,25 @@
+{
+  "kit": "zoom-presentation",
+  "series": "spatial-presentation-storytelling",
+  "ratio": [
+    "16:9"
+  ],
+  "duration_s": {
+    "min": 15,
+    "max": 1200
+  },
+  "engine_skill": "hyperframes",
+  "storyboard": "video-kit/assets/zoom-presentation/storyboard.md",
+  "brief": "video-kit/assets/zoom-presentation/brief.md",
+  "library_entries": [
+    "hyperframes-keyframes/SKILL.md",
+    "video-routing/references/storytelling.md"
+  ],
+  "style": "brand-theme",
+  "voice": "provided-recording",
+  "rights": [
+    "per-asset-provenance",
+    "no-copy-of-reference-footage",
+    "voice-consent-when-needed"
+  ]
+}
