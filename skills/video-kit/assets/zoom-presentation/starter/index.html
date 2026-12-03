@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Một yêu cầu đi đâu?</title>
+<script src="gsap.min.js"></script>
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+  #zoom-root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+  #board { display: block; width: 100%; height: 100%; background: #111322; }
+  #board text { font-family: system-ui, sans-serif; }
+  .eyebrow { fill: #78e2c0; font-size: 25px; font-weight: 700; letter-spacing: 3px; }
+  .headline { fill: #faf0de; font-size: 95px; font-weight: 760; letter-spacing: -3px; }
+  .lede { fill: #c6c5d9; font-size: 36px; }
+  .panel { fill: #1f2236; stroke: #424965; stroke-width: 3; }
+  .zone-title { fill: #faf0de; font-size: 53px; font-weight: 720; }
+  .node-label { fill: #e8e5ef; font-size: 28px; font-weight: 650; text-anchor: middle; }
+  .note { fill: #c6c5d9; font-size: 29px; }
+  .node-shell { fill: #292e47; stroke: #555e80; stroke-width: 3; }
+  .route { fill: none; stroke: #596583; stroke-width: 7; stroke-linecap: round; }
+  .inter-zone { stroke-width: 9; }
+  .signal { fill: none; stroke: #78e2c0; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .icon { fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .mint { color: #78e2c0; }
+  .amber { color: #ffc878; }
+  .violet { color: #b7afff; }
+  .screen-label {
+    position: absolute; left: 5.2%; bottom: 4.8%; margin: 0;
+    padding: 12px 24px; border: 1px solid #424965; border-radius: 10px;
+    background: #181b2d; color: #f6ead9; font: 600 31px system-ui, sans-serif;
+    opacity: 0;
+  }
+</style>
+</head>
+<body>
+<div id="zoom-root" data-composition-id="zoom-presentation" data-width="1920" data-height="1080" data-start="0" data-duration="19">
+  <svg id="board" data-layout-allow-overflow viewBox="0 0 3200 1800" role="img" aria-label="Sơ đồ tiếp nhận, kiểm tra và bàn giao yêu cầu">
+    <defs>
+      <pattern id="board-grid" width="64" height="64" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="2" fill="#3b415d"/>
+      </pattern>
+      <symbol id="request" viewBox="0 0 72 72">
+        <path d="M20 10h24l11 12v40H20z M44 10v14h11 M28 34h19 M28 43h19 M28 52h11" class="icon"/>
+      </symbol>
+      <symbol id="tray" viewBox="0 0 72 72">
+        <path d="M14 19h44l7 22v15H7V41z M7 41h18l5 7h12l5-7h18" class="icon"/>
+      </symbol>
+      <symbol id="filter" viewBox="0 0 72 72">
+        <path d="M11 15h50L43 36v16l-14 7V36z M22 23h28" class="icon"/>
+      </symbol>
+      <symbol id="approval" viewBox="0 0 72 72">
+        <path d="M36 9l21 9v16c0 13-8 22-21 29-13-7-21-16-21-29V18z M25 35l8 8 15-16" class="icon"/>
+      </symbol>
+      <symbol id="team" viewBox="0 0 72 72">
+        <circle cx="36" cy="25" r="9" class="icon"/>
+        <path d="M18 57v-6c0-9 7-15 18-15s18 6 18 15v6z M13 30a6 6 0 1 0 0-12 M59 30a6 6 0 1 1 0-12 M8 48c0-7 4-11 10-12 M64 48c0-7-4-11-10-12" class="icon"/>
+      </symbol>
+      <symbol id="receipt" viewBox="0 0 72 72">
+        <path d="M16 13h40v46l-7-5-7 5-7-5-7 5-6-5-6 5z M25 26h22 M25 35h22 M25 44h13" class="icon"/>
+      </symbol>
+      <clipPath id="atlas-cell"><rect width="24" height="24"/></clipPath>
+      <g id="queue-indicator-strip">
+        <circle cx="12" cy="12" r="4" fill="#596583"/>
+        <circle cx="36" cy="12" r="7" fill="#ffc878"/>
+        <circle cx="60" cy="12" r="9" fill="#78e2c0"/>
+      </g>
+      <marker id="route-end" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+        <path fill="#818daf" d="M0 0l12 6-12 6z"/>
+      </marker>
+    </defs>
+
+    <rect x="-800" y="-800" width="4800" height="3400" fill="#111322"/>
+    <rect x="-800" y="-800" width="4800" height="3400" fill="url(#board-grid)" opacity=".38"/>
+    <g id="overview-title">
+      <text class="eyebrow" x="175" y="360">QUY TRÌNH XỬ LÝ YÊU CẦU</text>
+      <text class="headline" x="170" y="481">Một yêu cầu đi đâu?</text>
+      <text class="lede" x="177" y="545">Ba chặng từ lúc nhận thông tin đến khi có biên nhận.</text>
+    </g>
+
+    <path class="route inter-zone" d="M1025 872h134 M2025 872h134" marker-end="url(#route-end)"/>
+
+    <g transform="translate(175 620)">
+      <rect class="panel" width="850" height="550" rx="36"/>
+      <text class="eyebrow" x="61" y="79">01 · TIẾP NHẬN</text>
+      <text class="zone-title" x="60" y="156">Gom về một đầu mối</text>
+      <path class="route" d="M270 294h299" marker-end="url(#route-end)"/>
+      <path id="receive-signal" class="signal" pathLength="1" d="M270 294h299"/>
+      <g>
+        <rect class="node-shell" x="117" y="221" width="150" height="150" rx="24"/>
+        <use class="violet" href="#request" x="152" y="256" width="80" height="80"/>
+        <text class="node-label" x="192" y="420">Yêu cầu mới</text>
+      </g>
+      <g>
+        <rect class="node-shell" x="575" y="221" width="150" height="150" rx="24"/>
+        <use class="mint" href="#tray" x="610" y="256" width="80" height="80"/>
+        <g transform="translate(686 232)" clip-path="url(#atlas-cell)">
+          <use id="queue-indicator" href="#queue-indicator-strip" x="0"/>
+        </g>
+        <text class="node-label" x="650" y="420">Hàng đợi</text>
+      </g>
+      <circle id="receive-dot" cx="278" cy="294" r="12" fill="#78e2c0" opacity="0"/>
+      <text class="note" x="60" y="495">Giữ một bản ghi xuyên suốt ba chặng.</text>
+    </g>
+
+    <g transform="translate(1175 620)">
+      <rect class="panel" width="850" height="550" rx="36"/>
+      <text class="eyebrow" x="61" y="79">02 · KIỂM TRA</text>
+      <text class="zone-title" x="60" y="156">Kiểm dữ liệu trước khi gửi</text>
+      <path class="route" d="M267 294h282q36 0 36-32v-30 M480 294q36 0 36 36v45h68"/>
+      <path id="check-signal" class="signal" pathLength="1" d="M267 294h282q36 0 36-32v-30"/>
+      <rect class="node-shell" x="117" y="221" width="150" height="150" rx="24"/>
+      <use class="amber" href="#filter" x="152" y="256" width="80" height="80"/>
+      <text class="node-label" x="192" y="420">Điều kiện</text>
+      <g id="pass-node">
+        <rect class="node-shell" x="550" y="181" width="275" height="96" rx="20"/>
+        <use class="mint" href="#approval" x="576" y="202" width="52" height="52"/>
+        <text class="node-label" x="717" y="239">Đủ dữ liệu</text>
+      </g>
+      <g id="hold-node" opacity="0.52">
+        <rect class="node-shell" x="550" y="344" width="275" height="96" rx="20"/>
+        <use class="amber" href="#request" x="576" y="362" width="52" height="52"/>
+        <text class="node-label" x="717" y="402">Cần bổ sung</text>
+      </g>
+      <text class="note" x="60" y="495">Yêu cầu thiếu dữ kiện có đường trả về.</text>
+    </g>
+
+    <g transform="translate(2175 620)">
+      <rect class="panel" width="850" height="550" rx="36"/>
+      <text class="eyebrow" x="61" y="79">03 · BÀN GIAO</text>
+      <text class="zone-title" x="60" y="156">Xác nhận người đã nhận</text>
+      <path class="route" d="M270 294h299" marker-end="url(#route-end)"/>
+      <path id="deliver-signal" class="signal" pathLength="1" d="M270 294h299"/>
+      <rect class="node-shell" x="117" y="221" width="150" height="150" rx="24"/>
+      <use class="violet" href="#team" x="152" y="256" width="80" height="80"/>
+      <text class="node-label" x="192" y="420">Nhóm phụ trách</text>
+      <g id="receipt-node" opacity="0.5">
+        <rect class="node-shell" x="575" y="221" width="150" height="150" rx="24"/>
+        <use class="mint" href="#receipt" x="610" y="256" width="80" height="80"/>
+        <text class="node-label" x="650" y="420">Biên nhận</text>
+      </g>
+      <text class="note" x="60" y="495">Đóng yêu cầu sau khi có xác nhận.</text>
+    </g>
+    <path id="final-route" class="signal" pathLength="1" d="M1027 872h129 M2027 872h129"/>
+  </svg>
+  <p class="screen-label" id="caption-overview">Toàn cảnh</p>
+  <p class="screen-label" id="caption-receive">Tiếp nhận</p>
+  <p class="screen-label" id="caption-check">Kiểm tra điều kiện</p>
+  <p class="screen-label" id="caption-deliver">Bàn giao</p>
+  <p class="screen-label" id="caption-wrap">Từ yêu cầu đến biên nhận</p>
+</div>
+<script src="atlas.js"></script>
+<script src="camera.js"></script>
+<script>
+  window.__timelines = window.__timelines || {};
+  window.__timelines["zoom-presentation"] = makeZoomTimeline();
+</script>
+</body>
+</html>

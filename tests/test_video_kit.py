@@ -29,7 +29,7 @@ SKILLS = ROOT / "skills"
 KIT = SKILLS / "video-kit"
 LIBRARY = SKILLS / "video-library"
 
-KITS = ("vlog", "real-estate", "lyric", "news", "animated-film")
+KITS = ("vlog", "real-estate", "lyric", "news", "animated-film", "zoom-presentation")
 # 6 mục hợp đồng của khuôn template hiệu ứng (`CONTRACT_HEADINGS`) cộng mục dành riêng cho kit.
 EXTRA_HEADING = "Tập cũ và tài sản kế thừa"
 KIT_HEADINGS = (

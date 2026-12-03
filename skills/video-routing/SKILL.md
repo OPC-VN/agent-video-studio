@@ -1,6 +1,6 @@
 ---
 name: video-routing
-description: "Make any video - start here: the entry point and routing table for any new video or short animated film before writing code or HyperFrames HTML (animated story, paper-cut, chalkboard, low-poly, explainer, lesson, data news, lyric, vlog, real-estate, remake). For a one-off animated film in a film style, start here to route brief/storyboard → video-library (film-styles) → video-kit (animated-film). Runs brief → storyboard → style → build → check → handoff, and owns storyboards, style choice, and the video-studio station and CLI (doctor, init, render, narrate). Not for the next episode of an existing series or real-estate maps (video-kit), writing a HyperFrames composition once the storyboard is set (hyperframes), or cutting footage (video-edit)."
+description: "Make any video - start here: the entry point and routing table for any new video or short animated film before writing code or HyperFrames HTML (animated story, paper-cut, chalkboard, low-poly, explainer, lesson, data news, zoom presentation, lyric, vlog, real-estate, remake). For a one-off animated film in a film style, start here to route brief/storyboard → video-library (film-styles) → video-kit (animated-film). Runs brief → storyboard → style → build → check → handoff, and owns storyboards, style choice, and the video-studio station and CLI (doctor, init, render, narrate). Not for the next episode of an existing series or real-estate maps (video-kit), writing a HyperFrames composition once the storyboard is set (hyperframes), or cutting footage (video-edit)."
 metadata:
   version: "0.14.0"
   author: agent-video-studio
@@ -15,7 +15,7 @@ Skill này là **cửa vào** của mọi việc làm video: nó giữ quy trìn
 Chi tiết từng bước, đầu ra và các nhánh rút gọn: [`video-workflow.md`](references/video-workflow.md). Chỉ giao phân tích hay thiết kế thì dừng đúng ở đầu ra được giao.
 
 1. **Brief:** mục tiêu người xem, nhóm sản phẩm ([`product-profiles.md`](references/product-profiles.md)), thương hiệu, thời lượng, khung hình, video mẫu nếu có. Thiếu thương hiệu thì hỏi, không bịa.
-2. **Storyboard:** từng cảnh có lời, hình, chuyển động, nguồn — [`storyboard-general.md`](references/storyboard-general.md); làm theo video mẫu đã phân tích thì [`storyboard-remix.md`](references/storyboard-remix.md).
+2. **Storyboard:** lời, nguồn hình, 2D/3D và motion — [`storyboard-general.md`](references/storyboard-general.md); chuyển thể video mẫu — [`storyboard-remix.md`](references/storyboard-remix.md).
 3. **Phong cách:** theme thương hiệu hay phong cách phim — [`style-choosing.md`](references/style-choosing.md); tra thư viện trước khi sáng tác.
 4. **Dựng:** skill của dòng tương ứng trong bảng dưới; composition HyperFrames thì sang `hyperframes` và render qua `video-studio render`.
 5. **Kiểm:** xem và nghe bản encode thật, đối chiếu storyboard; lỗi chất lượng tra [`production-techniques.md`](references/production-techniques.md). `NOT_CHECKED` không phải PASS.
@@ -27,6 +27,7 @@ Chi tiết từng bước, đầu ra và các nhánh rút gọn: [`video-workflo
 |---|---|---|
 | làm video, chưa rõ loại | `video-routing` | `video-workflow.md`, `product-profiles.md` |
 | kể chuyện qua nhân vật và minh chứng 2D/3D | `video-routing`, `video-kit` | `storytelling.md`, `video-story-telling.md` |
+| zoom trên canvas 2D | `video-kit` | `zoom-presentation.md` |
 | storyboard một video mới | `video-routing` | `storyboard-general.md` |
 | chọn phong cách, theme | `video-routing` | `style-choosing.md` |
 | phim hoạt hình ngắn theo một phong cách phim (giấy cắt, đồ thị kể chuyện, đảo low-poly, bảng phấn…; làm một lần hoặc chuỗi) | `video-kit`, `video-library` | `animated-film.md`, `film-styles.md` |

@@ -16,6 +16,18 @@ Khi mở rộng storyboard sẵn có, lấy bản đó làm baseline: giữ các
 2. Xây 2–3 hướng kể khi có lựa chọn thực chất; so sánh phù hợp người xem, nội dung, tài nguyên và công sức, chọn một hướng có lý do. Chia nhịp theo ý, tránh cùng bố cục lặp lại. Người dùng đã chốt thì giữ hướng đó.
 3. Xác định hệ hình: tỷ lệ, màu, font có glyph phù hợp, thứ bậc chữ, vùng phụ đề, cách dùng hình, ảnh, icon, biểu đồ, footage, demo và âm. Chỉ chọn thứ giúp hiểu hoặc cảm nhận; không dùng motion là lựa chọn hợp lệ, thời gian giữ đủ đọc.
 
+## Chọn nguồn hình và độ sâu
+
+Chọn theo việc hình phải làm cho từng cảnh. Tư liệu đã xác minh vẫn dùng được khi lệch bảng màu. Áp theme ở nền, khung và nhãn để giữ nguyên chi tiết có giá trị bằng chứng. Với minh họa tái dùng, kiểm cả quyền, chủ đề và theme.
+
+| Cảnh cần gì | Nguồn hình ưu tiên |
+|---|---|
+| Xác nhận một người, sự kiện, địa điểm, giao diện hoặc vật thể có thật | Ảnh, footage hoặc ảnh chụp màn hình có nguồn kiểm được và quyền dùng. Thiếu bằng chứng thì điều chỉnh hoặc giữ lại phần cần xác nhận theo quy trình của thể loại. |
+| Tạo nhân vật, đạo cụ hoặc môi trường minh họa có silhouette và bản sắc riêng theo chủ đề | Tạo ảnh bằng Codex ImageGen hoặc công cụ tạo hình tương đương nếu thư viện thiếu hình đạt. Khóa bộ nhận diện hình, màu, ánh sáng, góc nhìn và tỷ lệ nhân vật. Khi hình có thể bị nhầm là tư liệu thật, ghi rõ là minh họa. |
+| Đọc dữ kiện, chữ, nút, đường nối hoặc quan hệ có thể chỉnh chính xác | Dựng bằng SVG/HTML hoặc đồ họa có tham số. Có thể ghép hình AI cho phần vỏ hoặc nhân vật và giữ số, chữ, mỏ neo và cơ cấu tương tác trên các lớp chỉnh được. |
+
+Quyết định 2D/3D riêng với nguồn hình. **2D** cho quan hệ, quy trình, so sánh, biểu đồ, hoặc vật thể chỉ cần silhouette và hành động dễ đọc trên một mặt phẳng. **3D** khi thể tích, chiều sâu, nhiều góc nhìn, lắp ghép, che khuất hoặc tiếp xúc giúp giải thích. Ảnh minh họa AI có thể dùng trong cả hai hướng. Ghi vào thẻ cảnh chủ thể và lý do, nguồn hoặc prompt/theme master, mức nhận diện cần kiểm, 2D/3D và điều gì sẽ chuyển động. Ảnh AI tĩnh hoặc các pose xuất GIF đi theo tuyến chuẩn bị tài sản. Với Zoom Presentation, đọc phần tài sản và motion trong kit.
+
 ## Tra thư viện và thiết kế từng cảnh
 
 4. Dùng `video-library` tra catalog và chỉ mục motion theo vai trò, tỷ lệ, vùng hiển thị; ghi từ khóa, ID/link, phương án cân nhắc, lý do chọn, quyền và bằng chứng. Phân biệt mẫu chạy được, cần tự dựng, và reference chưa kiểm; link không cấp quyền chép/tải. Nếu không tìm thấy, thiết kế mới, nêu giới hạn và cách kiểm, không bịa mã. Không tự tải hoặc cài nguồn chưa được phép.
@@ -26,7 +38,7 @@ Trước khi duyệt storyboard explainer/vlog có avatar, đọc [chuẩn chuy�
 
 Khi yêu cầu ba draft nâng cấp hoặc phản biện sáng tạo, đọc [review sáng tạo](storyboard-general/creative-review.md): tổ chức các góc nhìn chuyên môn, review toàn bài theo bằng chứng và lập kế hoạch sửa cụ thể từng cảnh trước mỗi lượt; không tự nhận đã có chuyên gia độc lập.
 
-Cảnh cần hình sinh bằng AI (b-roll, cảnh minh hoạ, ảnh tĩnh → chuyển động) thì ghi thẻ cảnh "Nguồn hình: genvideo" kèm **khối genvideo** đủ trường (định nghĩa chuẩn ở skill `video-scene-generation`, không chép lại); clip 4–8 s, thiếu thì chia cảnh. Mặt người thật không đi đường này (`avatar-create`).
+Cảnh cần **clip sinh bằng AI** (b-roll hoặc ảnh tĩnh được sinh thành clip) thì ghi thẻ cảnh “Nguồn hình: genvideo” kèm **khối genvideo** đủ trường (định nghĩa chuẩn ở skill `video-scene-generation`, không chép lại); clip 4–8 s, thiếu thì chia cảnh. Mặt người thật không đi đường này (`avatar-create`).
 
 ## Motion infographic cho Daily/Weekly News và Weekly Repo
 
