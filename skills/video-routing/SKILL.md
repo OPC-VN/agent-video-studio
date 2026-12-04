@@ -8,7 +8,7 @@ metadata:
 
 # Làm video: bắt đầu ở đây
 
-Skill này là **cửa vào** của mọi việc làm video: nó giữ quy trình đầu-cuối và bảng tình huống chỉ việc nào đi skill nào. Mọi lệnh `video-studio` theo một hợp đồng: mã thoát `0` ok · `1` lỗi render (chạy lại được) · `2` gọi hay cấu hình sai (sửa rồi mới chạy) · `3` thiếu trạm hay công cụ (cài tiếp); có `--json` thì dòng cuối stdout là một object JSON.
+Dùng skill này để chọn quy trình và bộ dựng. `video-studio` trả mã thoát `0` ok · `1` lỗi render (chạy lại được) · `2` gọi hay cấu hình sai (sửa rồi mới chạy) · `3` thiếu trạm hay công cụ (cài tiếp); có `--json` thì dòng cuối stdout là một object JSON.
 
 ## Quy trình 6 bước
 
@@ -28,6 +28,7 @@ Chi tiết từng bước, đầu ra và các nhánh rút gọn: [`video-workflo
 | làm video, chưa rõ loại | `video-routing` | `video-workflow.md`, `product-profiles.md` |
 | kể chuyện qua nhân vật và minh chứng 2D/3D | `video-routing`, `video-kit` | `storytelling.md`, `video-story-telling.md` |
 | zoom trên canvas 2D | `video-kit` | `zoom-presentation.md` |
+| doodle tay đi viền, tô ảnh ImageGen và làm từng vật chuyển động trong khung tĩnh | `video-doodle`, `video-kit` | `doodle.md` |
 | storyboard một video mới | `video-routing` | `storyboard-general.md` |
 | chọn phong cách, theme | `video-routing` | `style-choosing.md` |
 | phim hoạt hình ngắn theo một phong cách phim (giấy cắt, đồ thị kể chuyện, đảo low-poly, bảng phấn…; làm một lần hoặc chuỗi) | `video-kit`, `video-library` | `animated-film.md`, `film-styles.md` |

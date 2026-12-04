@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tín hiệu trong sương</title>
+  <link rel="stylesheet" href="paper.css">
+  <script src="gsap.min.js"></script>
+</head>
+<body>
+  <main data-composition-id="doodle-signal" data-start="0" data-duration="23"
+        data-width="1920" data-height="1080">
+    <svg class="view" viewBox="0 0 960 540" aria-label="Tín hiệu trong sương">
+      <rect width="960" height="540" fill="#fff"/>
+      <g id="paper-world" data-layout-allow-overflow>
+        <path class="mist" d="M73 453q40-14 87-6m155 0q32-10 74-4m28 19q73-10 123-4m53-18q47-11 111-6m51 27q64-9 124-4m-301 15q72-8 136-3m203-4q69-7 106-2"/>
+        <g id="art"></g>
+        <g id="live"></g>
+        <g id="hand">
+          <g id="hand-angle">
+            <g transform="scale(.30) translate(-312 -127)">
+              <image href="assets/marker-hand.png" width="1024" height="1536"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g id="closing" opacity="0">
+        <text x="480" y="116" class="title">Tín hiệu trong sương</text>
+        <text x="480" y="413" class="title-note">Một đốm lửa nhỏ chỉ lối về trạm trú.</text>
+      </g>
+    </svg>
+    <audio id="doodle-sound" class="clip" data-start="0" data-duration="23"
+           data-track-index="1" src="assets/foley.wav"></audio>
+  </main>
+  <script src="art.js"></script>
+  <script src="timing.js"></script>
+  <script src="film.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines["doodle-signal"] = createDoodleTimeline();
+  </script>
+</body>
+</html>

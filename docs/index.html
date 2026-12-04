@@ -350,6 +350,48 @@
     #netbg,.quicknav,header.site{display:none!important}
     .code-card{box-shadow:none}
   }
+  .sample-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface-2);
+  }
+  .sample-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: 0;
+    margin: 24px 0 16px;
+    align-items: center;
+  }
+  .sample-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .sample-card video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #15201c;
+  }
+  .sample-copy { padding: 18px; }
+  .sample-copy h3 { margin: 4px 0 8px; }
+  .sample-copy p { color: var(--muted); margin: 0 0 10px; }
+  .sample-copy .sample-meta {
+    color: var(--accent-ink);
+    font-family: var(--mono);
+    font-size: .8rem;
+  }
+  .sample-links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .sample-note { color: var(--muted); margin-top: 14px; font-size: .9rem; }
+  @media (max-width: 900px) {
+    .sample-feature { grid-template-columns: minmax(0, 1fr); }
+    .sample-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 580px) {
+    .sample-grid { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>
 </head>
 <body>
@@ -370,6 +412,7 @@
     <nav class="nav-links" aria-label="Điều hướng chính">
       <a href="#nang-luc">Năng lực</a>
       <a href="#template">Template</a>
+      <a href="#video-mau">Video mẫu</a>
       <a href="#cai-dat">Cài đặt</a>
       <a href="#lenh">Lệnh</a>
       <a href="#quy-tac">Quy tắc</a>
@@ -385,6 +428,7 @@
   <a href="#nang-luc"><span class="qdot"></span><span class="qlabel">Năng lực</span></a>
   <a href="#quy-trinh"><span class="qdot"></span><span class="qlabel">Quy trình</span></a>
   <a href="#template"><span class="qdot"></span><span class="qlabel">Template</span></a>
+  <a href="#video-mau"><span class="qdot"></span><span class="qlabel">Video mẫu</span></a>
   <a href="#cai-dat"><span class="qdot"></span><span class="qlabel">Cài đặt</span></a>
   <a href="#lenh"><span class="qdot"></span><span class="qlabel">Lệnh</span></a>
   <a href="#quy-tac"><span class="qdot"></span><span class="qlabel">Quy tắc</span></a>
@@ -414,7 +458,7 @@
       </div>
       <ul class="facts reveal" style="--d:240ms">
         <li><b class="num" data-to="13">13</b> lệnh</li>
-        <li class="m"><b class="num" data-to="31">31</b> skill cho agent</li>
+        <li class="m"><b class="num" data-to="32">32</b> skill cho agent</li>
         <li><b class="num" data-to="4">4</b> template bản tin</li>
         <li>test chạy trên máy trần</li>
         <li>phiên bản <b>v0.14.0</b></li>
@@ -611,13 +655,14 @@
           <tr><td class="lbl">real-estate</td><td>bất động sản 9:16 trên bản đồ thật (dự án, lô đất, bản đồ chuyển động) bằng <code>hyperframes</code></td></tr>
           <tr><td class="lbl">lyric</td><td>lyric video từ một bản nhạc bằng <code>music-to-video</code></td></tr>
           <tr><td class="lbl">news</td><td>bản tin dữ liệu 16:9 và short 9:16 từ spec bằng <code>video-studio render</code></td></tr>
+          <tr><td class="lbl m">doodle</td><td>Tay đi viền rồi tô ảnh gốc, từng vật có chuyển động cục bộ trên khung giấy tĩnh. <a href="#video-mau">Xem tập ChatGPT</a>.</td></tr>
           <tr><td class="lbl m">animated-film</td><td>phim hoạt hình 20–60 s tỉ lệ 16:9 theo một phong cách phim (<code>style: &lt;slug&gt;</code> từ <code>video-studio styles</code>) bằng <code>hyperframes</code> (cảnh 3D thêm <code>three</code>). Ba phim mẫu dùng nội dung <code>samples/news-mini</code> nằm ở <code class="inline">skills/video-kit/assets/animated-film/examples/</code>: <code>papercut-red</code> (Traditional Crafts, giấy cắt 2D SVG có lỗ <code>mask</code> + <code>gsap</code>), <code>dataviz</code> (Data &amp; Maps, đồ họa dữ liệu SVG + chữ HTML + <code>gsap</code>) và <code>lowpoly-island</code> (3D &amp; Miniature, đảo isometric <code>three</code> + <code>gsap</code>).</td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="note warn reveal">
-      <p><strong>31 skill = 10 skill của chính repo này + 21 skill chưng cất từ upstream.</strong>
+      <p><strong>32 skill = 11 skill của chính repo này + 21 skill chưng cất từ upstream.</strong>
         Các skill riêng gồm <code class="inline">video-routing</code>, <code class="inline">video-edit</code>,
         <code class="inline">video-library</code>, <code class="inline">video-cleanup</code>, <code class="inline">avatar-create</code>, <code class="inline">video-long-to-shorts</code>, <code class="inline">video-scene-generation</code>,
         <code class="inline">video-kit</code>, <code class="inline">video-mimic</code> và <code class="inline">infographic-production</code>.
@@ -632,13 +677,109 @@
 
     <p class="prose reveal">Skill <b>không</b> được chép vào trạm. Mỗi skill nằm phẳng ở
       <code class="inline">skills/&lt;tên&gt;/</code>, host đọc qua manifest plugin — cài plugin trong
-      Claude Code là thấy đủ 31 skill dưới tên <code class="inline">agent-video-studio:&lt;tên&gt;</code>
+      Claude Code là thấy đủ 32 skill dưới tên <code class="inline">agent-video-studio:&lt;tên&gt;</code>
       (Codex, Antigravity chưa kiểm); repo không giữ bản chép skill thứ hai. Trạm dựng bằng bản cũ còn bản chép thì <code class="inline">init --migrate</code>
       gỡ chúng — bản cũ được lưu vào nhật ký, nên <code class="inline">init --undo</code> trả lại được.</p>
   </div>
 </section>
 
 <!-- ======================= CÀI ĐẶT ======================= -->
+<!-- ======================= VIDEO SAMPLES ======================= -->
+<section id="video-mau" aria-labelledby="sample-heading">
+  <div class="wrap">
+    <h2 id="sample-heading">Video mẫu</h2>
+    <p class="lead">Xem kết quả dựng, rồi mở bộ mẫu để thử với câu chuyện của bạn.</p>
+    <article class="sample-card sample-feature">
+      <video controls playsinline preload="none" poster="https://github.com/OPC-VN/agent-video-studio/releases/download/video-samples-2026-12/chatgpt-doodle.jpg" aria-label="ChatGPT ra đời thế nào?">
+        <source src="https://github.com/OPC-VN/agent-video-studio/releases/download/video-samples-2026-12/chatgpt-doodle.mp4" type="video/mp4">
+        <a href="https://github.com/OPC-VN/agent-video-studio/releases/download/video-samples-2026-12/chatgpt-doodle.mp4">Tải MP4</a>
+      </video>
+      <div class="sample-copy">
+        <p class="sample-meta">Doodle · 3 phút 03 giây</p>
+        <h3>ChatGPT ra đời thế nào?</h3>
+        <p>Từ câu hỏi về chiếc đèn pin, phim kể vì sao GPT có thể đoán tiếp một câu và cách OpenAI dạy GPT-3.5 đối đáp. Bàn tay đi nét, tô ảnh gốc và kích hoạt chuyển động trên khung giấy cố định.</p>
+        <p class="sample-links"><a href="https://github.com/OPC-VN/agent-video-studio/blob/main/skills/video-kit/references/doodle.md">Mở bộ Doodle</a> <a href="https://github.com/OPC-VN/agent-video-studio/releases/download/video-samples-2026-12/doodle-starter.zip">Tải bộ dựng thử</a> <a href="https://github.com/OPC-VN/agent-video-studio/releases/download/video-samples-2026-12/chatgpt-doodle.srt">Tải phụ đề</a> <a href="https://github.com/OPC-VN/agent-video-studio/releases/download/video-samples-2026-12/chatgpt-doodle.mp4">Tải MP4</a></p>
+      </div>
+    </article>
+    <div class="sample-grid">
+        <article class="sample-card">
+          <video controls playsinline preload="none" poster="https://github.com/OPC-VN/agent-video-studio/releases/download/video-samples-2026-12/doodle-imagegen.jpg" aria-label="Từ viên pin đến ánh sáng">
+            <source src="https://github.com/OPC-VN/agent-video-studio/releases/download/video-samples-2026-12/doodle-imagegen.mp4" type="video/mp4">
+            <a href="https://github.com/OPC-VN/agent-video-studio/releases/download/video-samples-2026-12/doodle-imagegen.mp4">Tải MP4</a>
+          </video>
+          <div class="sample-copy">
+            <p class="sample-meta">Doodle · 16 giây</p>
+            <h3>Từ viên pin đến ánh sáng</h3>
+            <p>Tay phác viền, tô ảnh gốc rồi bật sáng chóa đèn khi ngòi bút đã rời hình.</p>
+            <a href="https://github.com/OPC-VN/agent-video-studio/blob/main/skills/video-kit/assets/doodle/imagegen/README.md">Xem cách dựng</a>
+          </div>
+        </article>
+        <article class="sample-card">
+          <video controls playsinline preload="none" poster="https://github.com/OPC-VN/agent-video-studio/releases/download/video-samples-2026-12/zoom-process.jpg" aria-label="Một quy trình trên canvas">
+            <source src="https://github.com/OPC-VN/agent-video-studio/releases/download/video-samples-2026-12/zoom-process.mp4" type="video/mp4">
+            <a href="https://github.com/OPC-VN/agent-video-studio/releases/download/video-samples-2026-12/zoom-process.mp4">Tải MP4</a>
+          </video>
+          <div class="sample-copy">
+            <p class="sample-meta">Zoom Presentation · 19 giây</p>
+            <h3>Một quy trình trên canvas</h3>
+            <p>Camera giữ toàn cảnh, ghé gần ba cụm nhận, kiểm và bàn giao.</p>
+            <a href="https://github.com/OPC-VN/agent-video-studio/blob/main/skills/video-kit/references/zoom-presentation.md">Xem cách dựng</a>
+          </div>
+        </article>
+        <article class="sample-card">
+          <video controls playsinline preload="none" poster="https://github.com/OPC-VN/agent-video-studio/releases/download/video-samples-2026-12/paper-shadow-theatre.jpg" aria-label="Kịch bóng giấy">
+            <source src="https://github.com/OPC-VN/agent-video-studio/releases/download/video-samples-2026-12/paper-shadow-theatre.mp4" type="video/mp4">
+            <a href="https://github.com/OPC-VN/agent-video-studio/releases/download/video-samples-2026-12/paper-shadow-theatre.mp4">Tải MP4</a>
+          </video>
+          <div class="sample-copy">
+            <p class="sample-meta">Storytelling · 18 giây</p>
+            <h3>Kịch bóng giấy</h3>
+            <p>Ánh sáng, đường hạt và việc trao cuốn sách nối ba nhịp kể.</p>
+            <a href="https://github.com/OPC-VN/agent-video-studio/blob/main/skills/video-kit/assets/video-story-telling/paper-shadow-theatre/README.md">Xem cách dựng</a>
+          </div>
+        </article>
+        <article class="sample-card">
+          <video controls playsinline preload="none" poster="https://github.com/OPC-VN/agent-video-studio/releases/download/video-samples-2026-12/papercut-red.jpg" aria-label="Bản tin bằng giấy cắt">
+            <source src="https://github.com/OPC-VN/agent-video-studio/releases/download/video-samples-2026-12/papercut-red.mp4" type="video/mp4">
+            <a href="https://github.com/OPC-VN/agent-video-studio/releases/download/video-samples-2026-12/papercut-red.mp4">Tải MP4</a>
+          </video>
+          <div class="sample-copy">
+            <p class="sample-meta">Animated Film · 24 giây</p>
+            <h3>Bản tin bằng giấy cắt</h3>
+            <p>Mảng giấy, khoảng trống và bước chân kể hành trình chuẩn bị trạm video.</p>
+            <a href="https://github.com/OPC-VN/agent-video-studio/tree/main/skills/video-kit/assets/animated-film/examples/papercut-red">Xem cách dựng</a>
+          </div>
+        </article>
+        <article class="sample-card">
+          <video controls playsinline preload="none" poster="https://github.com/OPC-VN/agent-video-studio/releases/download/video-samples-2026-12/dataviz.jpg" aria-label="Bản tin bằng đồ thị">
+            <source src="https://github.com/OPC-VN/agent-video-studio/releases/download/video-samples-2026-12/dataviz.mp4" type="video/mp4">
+            <a href="https://github.com/OPC-VN/agent-video-studio/releases/download/video-samples-2026-12/dataviz.mp4">Tải MP4</a>
+          </video>
+          <div class="sample-copy">
+            <p class="sample-meta">Animated Film · 24 giây</p>
+            <h3>Bản tin bằng đồ thị</h3>
+            <p>Cột dữ liệu tách thành ô để người xem thấy phần đóng góp của từng tin.</p>
+            <a href="https://github.com/OPC-VN/agent-video-studio/tree/main/skills/video-kit/assets/animated-film/examples/dataviz">Xem cách dựng</a>
+          </div>
+        </article>
+        <article class="sample-card">
+          <video controls playsinline preload="none" poster="https://github.com/OPC-VN/agent-video-studio/releases/download/video-samples-2026-12/lowpoly-island.jpg" aria-label="Một hòn đảo low-poly">
+            <source src="https://github.com/OPC-VN/agent-video-studio/releases/download/video-samples-2026-12/lowpoly-island.mp4" type="video/mp4">
+            <a href="https://github.com/OPC-VN/agent-video-studio/releases/download/video-samples-2026-12/lowpoly-island.mp4">Tải MP4</a>
+          </video>
+          <div class="sample-copy">
+            <p class="sample-meta">Animated Film · 24 giây</p>
+            <h3>Một hòn đảo low-poly</h3>
+            <p>Đảo hải đăng minh họa đường đi từ đặc tả đến video bằng vật thể 3D.</p>
+            <a href="https://github.com/OPC-VN/agent-video-studio/tree/main/skills/video-kit/assets/animated-film/examples/lowpoly-island">Xem cách dựng</a>
+          </div>
+        </article>
+    </div>
+    <p class="sample-note">Ba phim Giấy cắt, Đồ thị và Đảo low-poly chuyển thể phong cách từ <a href="https://github.com/lemomo-ai/lemo-opuscar">Lemo-Opuscar by Lemomo</a> (CC BY-NC 4.0).</p>
+    <p class="sample-note"><a href="https://github.com/OPC-VN/agent-video-studio/blob/main/samples/README.md">Bản tin, bản đồ, lyric, vlog và các mẫu dựng khác trong repo</a></p>
+  </div>
+</section>
+
 <section id="cai-dat">
   <div class="wrap">
     <div class="sec-head reveal">

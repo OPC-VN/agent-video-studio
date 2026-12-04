@@ -7,6 +7,8 @@ kiểm).
 
 ## Chưa phát hành
 
+- Thêm skill và kit Doodle với ảnh ImageGen, lịch viền, tô màu, chuyển động cục bộ và bìa cố định. [Danh mục video mẫu](samples/README.md) có bản phát và nguồn dựng để thử theo từng kit.
+
 - Video Routing có nhánh kể chuyện từ brief và lời kể liền đến hồ sơ nhân vật, khung hình tham chiếu và dựng. Kit `video-story-telling` có mẫu storyboard, thiết kế âm theo câu chuyện, style `paper-shadow-theatre` và ví dụ HyperFrames có âm tổng hợp tại chỗ. Xem [kế hoạch tích hợp](docs/storytelling-roadmap.md).
 
 - Kit `video-story-telling` có danh mục 12 phong cách, gồm Sit-com và Pixel art 2.5D, cùng 27 hướng tham khảo theo loại câu chuyện. Khi đề bài để mở, dùng [quy trình thử phong cách](skills/video-kit/references/video-story-telling/style-pitch.md) để so ảnh và clip ngắn trước khi chốt hình cho phim dài.
