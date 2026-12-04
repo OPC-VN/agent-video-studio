@@ -38,6 +38,8 @@ marketing và lồng tiếng. Nếu muốn thử máy trước, hãy dựng mộ
 để kiểm tra chữ và thời lượng.
 
 [Hướng dẫn sử dụng](GUIDE.vi.md) · [Hướng dẫn cài dành cho agent](INSTALL.md) · [Tìm hiểu hệ OpcOS](https://opc-vn.github.io/opcos/)
+[Xem video mẫu](https://opc-vn.github.io/agent-video-studio/#video-mau) · [Mã và cách dựng các mẫu](samples/README.md)
+
 
 ## Bản này có gì
 
@@ -176,9 +178,9 @@ chỉ nơi đặt reference, mã dùng lại và template mới, cùng cách ghi
 [Recipe GSAP core draw](skills/video-library/references/gsap-core-draw.md) hiện là một
 preset candidate, chưa phải thư viện template GSAP hoàn chỉnh.
 
-`skills/` có **31 skill**: mười skill của chính repo này (`video-routing`, `video-edit`, `avatar-create`,
+`skills/` có **32 skill**: mười một skill của chính repo này (`video-routing`, `video-edit`, `avatar-create`,
 `video-cleanup`, `video-library`,
-`video-kit`, `video-mimic`, `video-long-to-shorts`, `video-scene-generation`, [`infographic-production`](skills/infographic-production/SKILL.md)) và **21 skill chưng cất từ bộ skill hiện hành của HyperFrames**
+`video-kit`, `video-mimic`, `video-long-to-shorts`, `video-scene-generation`, `video-doodle`, [`infographic-production`](skills/infographic-production/SKILL.md)) và **21 skill chưng cất từ bộ skill hiện hành của HyperFrames**
 (phẳng ở `skills/<tên>/`, nguồn ghi ở `upstream.json`). Bộ 21 này là bản **đã dịch sang tiếng Việt, rút gọn và biên tập lại** từ
 `skills/<tên>/SKILL.md` của upstream tại một tag cụ thể — frontmatter giữ tiếng Anh vì đó là thứ
 harness đọc để định tuyến. Không file nhị phân nào của upstream (font, nhạc, ảnh) được chép vào
@@ -187,7 +189,7 @@ harness đọc để định tuyến. Không file nhị phân nào của upstrea
 
 Skill **không** được chép vào trạm. Mỗi skill nằm phẳng một cấp ở `skills/<tên>/SKILL.md`, và host
 đọc qua manifest plugin (`.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` khai
-`"skills": "./skills/"`). Cài plugin trong Claude Code là thấy đủ 31 skill dưới tên
+`"skills": "./skills/"`). Cài plugin trong Claude Code là thấy đủ 32 skill dưới tên
 `agent-video-studio:<tên>` (Codex, Antigravity: chưa kiểm); chưa cài thì bảo agent đọc `skills/video-routing/SKILL.md`. Repo không giữ bản chép skill thứ hai —
 không `.claude/skills/`, không `.agents/skills/`. Trạm dựng bằng bản cũ còn bản chép cùng
 `skills-lock.json`: `init --station DIR --migrate` **gỡ** chúng — bản cũ được lưu vào nhật ký của

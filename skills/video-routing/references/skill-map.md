@@ -22,6 +22,7 @@
 | `avatar-create` | hành động | Use when someone wants a talking | `references/avatar-profile.md` lần đầu dựng avatar; `references/avatar-quality.md` chấm một bản dựng; `references/avatar-voice.md` cần WAV bằng giọng clone | — | — | `video-studio avatar` |
 | `infographic-production` | hành động | Use when creating a reusable sta | `references/asset-and-compositing.md` trước bước 1 và khi ghép lớp | — | `video-routing` | — |
 | `video-cleanup` | hành động | Use when an agent must inspect, | — (không có reference; luật nằm ở `SKILL.md`) | — | `video-routing` | `video-studio cleanup` |
+| `video-doodle` | hành động | Build colored doodle stories fro | `references/production-runbook.md` làm trọn tập và kiểm; `references/drawing-and-motion.md` dựng tay, nét và hình động; `references/materials.md` chọn nguồn hình, tay, bút và âm | — | `video-kit` | `hyperframes` |
 | `video-edit` | hành động | Use when cutting real recorded f | `references/ffmpeg-tool-index.md` chọn công cụ FFmpeg | — | `video-library`, `video-routing` | `video-studio edit` |
 | `video-long-to-shorts` | hành động | Turn a finished long video into | `references/workflow.md` trước bước 0; `references/selection-rubric.md` chọn ý cho short; `references/vertical-layout.md` bố cục dọc; `references/qa-checklist.md` kiểm trước giao | `video-long-to-shorts/assets/templates` | `video-library` | `hyperframes` |
 | `video-scene-generation` | hành động | Use when a video needs a generat | `references/prompting.md` viết prompt cảnh; `references/example-storyboard.md` lập storyboard cảnh sinh | — | — | `video-studio genvideo` |
@@ -55,6 +56,7 @@ Mỗi kit là một reference cấp một của `video-kit`; chi tiết, quy t�
 |---|---|---|---|
 | `video-story-telling` | `video-kit/assets/video-story-telling/brief.md`, `video-kit/assets/video-story-telling/storyboard.md`, `video-kit/assets/video-story-telling/audio.md` | `video-library/references/cinematic-storytelling.md` | `hyperframes` |
 | `animated-film` | `video-routing/assets/storyboard.md`, `video-routing/assets/brief.md` | `video-library/references/film-styles.md`, `video-library/assets/film-styles/style-index.json`, `video-library/references/hyperframes-port.md` | `hyperframes` |
+| `doodle` | `video-kit/assets/doodle/brief.md`, `video-kit/assets/doodle/storyboard.md` | `video-kit/assets/doodle/imagegen/README.md` | `hyperframes` |
 | `lyric` | `music-to-video/assets/storyboard-still.md`, `music-to-video/references/lyric-workflow.md` | `video-library/references/lyric-video-effects.md`, `video-library/references/photo-ambient-effects.md` | `music-to-video` |
 | `news` | `video-routing/assets/storyboard.md`, `video-routing/assets/brief.md` | `video-routing/references/news-image-search.md`, `video-library/references/topstory-image-right.md` | `video-studio render` |
 | `real-estate` | `video-kit/references/real-estate/location/storyboard-template.md`, `video-kit/references/real-estate/location/research-brief.md` | `video-kit/references/real-estate/short-map/effect-library.md`, `video-library/references/library-map.md` | `hyperframes` |

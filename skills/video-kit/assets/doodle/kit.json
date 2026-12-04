@@ -1,0 +1,18 @@
+{
+  "kit": "doodle",
+  "series": "animated-hand-drawn-story",
+  "ratio": ["16:9", "9:16"],
+  "duration_s": {"min": 15, "max": 180},
+  "engine_skill": "hyperframes",
+  "storyboard": "video-kit/assets/doodle/storyboard.md",
+  "brief": "video-kit/assets/doodle/brief.md",
+  "library_entries": [
+    "video-doodle/references/drawing-and-motion.md",
+    "video-doodle/references/materials.md",
+    "video-kit/assets/doodle/imagegen/README.md",
+    "video-library/references/line-art-motion.md"
+  ],
+  "style": "kit-fixed",
+  "voice": "provided-recording",
+  "rights": ["licensed-hand-and-foley", "local-render-assets", "own-generated-image-original"]
+}

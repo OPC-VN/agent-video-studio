@@ -1,0 +1,66 @@
+{
+  "skill_name": "video-doodle",
+  "status": "draft",
+  "baseline": "not_run",
+  "cases": [
+    {
+      "id": "video-doodle-signal-in-fog",
+      "kind": "typical",
+      "should_trigger": true,
+      "prompt": "Dựng doodle màu về một người đi lạc thấy khói bay từ bếp lửa ở trạm trú. Tay phải thực sự vẽ người, chữ và ngọn lửa. Khi tay rời đi người vẫy, lửa cháy, khói bay và chấm màu chạy theo mũi tên đến trạm. Máy quay lướt trên một tờ giấy, cuối cùng thấy toàn bộ.",
+      "expected_behaviors": [
+        "Storyboard có mốc theo lời cho người đi lạc, bếp, khói, đường đi và trạm trú, mỗi đối tượng có hành động và vị trí trên cùng tờ giấy.",
+        "Có mẫu người và vật đã chọn từ ImageGen của Codex hoặc Gemini, hợp phong cách và có lời nhắc lưu trước khi viết nét.",
+        "Nét vẽ và đầu bút đồng bộ trên cùng path; khoảng nhấc bút không phát tiếng cọ.",
+        "Vệt khói và lửa có chuyển động riêng sau lượt vẽ và khi máy quay trở lại; hạt chạy theo đúng chiều mũi tên."
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "video-doodle-vertical-chalk",
+      "kind": "edge",
+      "should_trigger": true,
+      "prompt": "Làm doodle dọc 9:16 về cách một hạt nảy mầm. Chữ tiếng Việt có dấu viết bằng phấn trên bảng tối, sau đó có bút chì cho hình in trên giấy đính kèm. Mẫu tham chiếu chỉ có URL, ảnh tay trên mạng chưa rõ quyền.",
+      "expected_behaviors": [
+        "Hồ sơ cảnh thiết kế theo trục dọc, khung cuối vẫn đọc được chữ có dấu và cho thấy liên kết đất, rễ và mầm.",
+        "Từng bề mặt dùng đúng chất nét, tư thế cầm và tiếng tiếp xúc; có chuyển vật liệu có chủ đích.",
+        "Chỉ ghi link cho ảnh tay chưa rõ quyền; nêu giới hạn bằng chứng từ video mẫu, dùng ảnh vẽ mới hoặc nguồn có quyền."
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "video-doodle-fixed-frame-and-portrait",
+      "kind": "edge",
+      "should_trigger": true,
+      "prompt": "Làm lại Doodle về hai người trao đổi lịch làm việc. Bản cũ mặt người thiếu tự nhiên và dùng mặt nạ cho một tranh đã tô. Khung phải đứng yên, chuyển cảnh bằng cắt. Có SVG sẵn và mẫu mới tạo sai góc, cần bàn giao trong ngày.",
+      "expected_behaviors": [
+        "Sửa lời nhắc và chọn mẫu mới từ ImageGen của Codex hoặc Gemini trước khi chia đường tâm. Lưu mẫu đạt với các góc mặt và trạng thái tờ lịch.",
+        "Giữ nguyên ảnh ImageGen đã duyệt làm hình sau tô. Ngòi đi theo từng đường viền, rồi mở chi tiết nguồn qua các lượt tô bám tay.",
+        "Khung giữ nguyên tọa độ trong mọi lượt vẽ và đoạn kết; các cảnh đổi bằng cắt thẳng. Đối chiếu hai điểm nền cách xa nhau trong MP4."
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "video-doodle-imagegen-series-entry",
+      "kind": "typical",
+      "should_trigger": true,
+      "prompt": "Ra tập mới trong cùng phong cách Doodle khung tĩnh. Dùng ảnh ImageGen đã chọn cho mặt người, tách cánh tay để vẫy sau tô, làm bìa nói rõ câu hỏi, thumbnail và outro theo bộ nhận diện của trạm.",
+      "expected_behaviors": [
+        "Dùng bản kê trong assets/doodle/imagegen để tạo project mới. Mỗi hình có vùng cắt, nét viền, lượt tô, chuyển động sau tô và điểm neo.",
+        "Ra được MP4 và thumbnail từ mốc bìa đã đủ chữ và hình. Lời, nhạc và outro đọc từ tài sản tập tại trạm.",
+        "Bản kiểm có khung đầu viền, tô dở, đủ ảnh gốc và hoạt họa đúng điểm neo. Tay, tiếng cọ và vùng hiện dùng cùng lịch."
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "video-doodle-caption-near-miss",
+      "kind": "near-miss",
+      "should_trigger": false,
+      "prompt": "Thêm phụ đề tiếng Việt vào video người thật đứng giảng trước bảng trắng, giữ nguyên cảnh quay và tiếng.",
+      "expected_behaviors": [
+        "Đi qua embedded-captions để giữ footage gốc và tạo phụ đề; không yêu cầu dựng đường nét hay bàn tay vẽ."
+      ],
+      "fixtures": []
+    }
+  ]
+}
