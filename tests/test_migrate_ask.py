@@ -1,6 +1,6 @@
 """`video-studio migrate --to separate` phải HỎI nơi dời, không tự dời vào một thư mục ẩn ở thư mục cá nhân.
 
-Luật: không có `--station` ⇒ hỏi (gợi ý `<OPCOS_WORKSPACES>/video` nếu biến có), hiện đường
+Luật: không có `--station` ⇒ hỏi (gợi ý đích đã phân giải khi có cấu hình OpcOS), hiện đường
 tuyệt đối + số file/dung lượng rồi xin xác nhận y/N; không có người ⇒ dừng mã 2. Biến chỉ đọc
 từ môi trường thật. Không còn đường mặc định ngầm vào thư mục ẩn ở home.
 """
@@ -50,26 +50,25 @@ def test_no_station_asks_and_takes_the_typed_destination(repo, tmp_path):
     assert not (repo / "workspaces").exists()
 
 
-def test_the_question_suggests_workspaces_video_and_shows_absolute_path_and_size(
-        repo, tmp_path, monkeypatch):
-    base = tmp_path / "ws"
-    monkeypatch.setenv("OPCOS_WORKSPACES", str(base))
+def test_the_question_suggests_opcos_target_and_shows_absolute_path_and_size(
+        repo, tmp_path, opcos_workspace):
+    expect = str(opcos_workspace(tmp_path / "ws"))
     ask = _script("", "y")                      # Enter = nhận gợi ý
     res = station.migrate_to_separate(ask=ask)
-    expect = os.path.abspath(str(base / "video"))
     assert res["station"] == expect
     assert expect in ask.seen[0] and "gợi ý" in ask.seen[0].lower()
     # lượt xác nhận nêu đích tuyệt đối + số file + dung lượng sẽ dời
     assert expect in ask.seen[1] and "file" in ask.seen[1] and "y/N" in ask.seen[1]
 
 
-def test_a_relative_opcos_workspaces_is_shown_and_used_as_absolute(repo, tmp_path, monkeypatch):
+def test_a_relative_opcos_workspaces_is_shown_and_used_as_absolute(repo, tmp_path, monkeypatch,
+                                                                 opcos_workspace):
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setenv("OPCOS_WORKSPACES", "rel-ws")
+    expect = str(opcos_workspace(tmp_path / "rel-ws", "rel-ws"))
     ask = _script("", "y")
     res = station.migrate_to_separate(ask=ask)
     assert os.path.isabs(res["station"])
-    assert res["station"] == os.path.abspath(os.path.join("rel-ws", "video"))
+    assert res["station"] == expect
 
 
 def test_no_suggestion_and_empty_answer_stops_without_moving(repo, tmp_path):
@@ -87,9 +86,9 @@ def test_anything_but_yes_cancels_and_moves_nothing(repo, tmp_path, no):
     assert not target.exists()
 
 
-def test_never_defaults_to_the_hidden_home_station(repo, tmp_path, monkeypatch):
+def test_never_defaults_to_the_hidden_home_station(repo, tmp_path, opcos_workspace):
     """Gợi ý nơi dời không bao giờ là một thư mục ẩn ở thư mục cá nhân."""
-    monkeypatch.setenv("OPCOS_WORKSPACES", str(tmp_path / "ws"))
+    opcos_workspace(tmp_path / "ws")
     ask = _script("", "n")
     with pytest.raises(ContractError):
         station.migrate_to_separate(ask=ask)

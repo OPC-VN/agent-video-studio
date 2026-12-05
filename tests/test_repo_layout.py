@@ -53,6 +53,7 @@ ROOT_ENTRIES = {
     "tests",
     "upstream.json",
     "video_studio",
+    "workspace.station.json",
 }
 
 

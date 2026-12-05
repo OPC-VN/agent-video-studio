@@ -11,20 +11,19 @@ TRẠM là nơi chứa những gì của riêng người dùng (project đang d�
 chứa mã và skill. Skill KHÔNG được chép vào trạm: host đọc chúng từ `skills/` của repo qua
 manifest plugin. Hai chế độ cài (F17):
 
-    embedded   trạm = <repo>/workspaces/ (gitignore) — "mở một folder là thấy hết"; thư mục gốc
-               cùng tên `workspaces` với khi cài cùng OpcOS (`<OPCOS_WORKSPACES>/video`), chỉ khác
-               nó nằm trong repo nên chính nó là trạm. Mặc định và là khuyến nghị cho người dùng mới. (Bố cục cũ `<repo>/workspace/`
+    embedded   trạm = <repo>/workspaces/ (gitignore) — "mở một folder là thấy hết".
+               Mặc định và là khuyến nghị cho người dùng mới. (Bố cục cũ `<repo>/workspace/`
                mang dấu trạm thì vẫn được nhận kèm một dòng khuyến nghị đổi chỗ; `init` mới không
                bao giờ tạo nó.)
     separate   trạm ngoài repo (thư mục do người dùng chọn; không có tên mặc định) — cho người dùng nhiều máy, repo public của
                chính mình, nhiều repo chia sẻ trạm.
 
-`--station DIR` = separate, không hỏi. `--mode separate` thiếu `--station` thì: có
-`OPCOS_WORKSPACES` ⇒ `<biến>/video` (đã mang dấu trạm thì dùng thẳng; chưa thì có người hỏi xác
-nhận/đổi, không có người dùng luôn và in một dòng); không có biến ⇒ có người thì hỏi đường, không có
-người thì mã 2. `--yes` KHÔNG BAO GIỜ hỏi: máy đặt `OPCOS_WORKSPACES` thì ra `<biến>/video`, không đặt
-thì ra trạm nhúng `<repo>/workspaces` (muốn trạm trong repo khi máy có biến: `--mode embedded --yes`).
-Chạy không người (pipe, `--non-interactive`) mà máy đặt biến cũng ra `<biến>/video`; không đặt biến mà
+`--station DIR` = separate, không hỏi. `--mode separate` thiếu `--station` thì dùng gợi ý của
+bộ phân giải OpcOS khi máy đặt `OPCOS_ROOT` hoặc `OPCOS_WORKSPACES` (đã mang dấu trạm thì dùng
+thẳng; chưa thì có người hỏi xác nhận/đổi, không có người dùng luôn và in một dòng). Cài riêng
+thì có người hỏi đường, không có người trả mã 2. `--yes` KHÔNG BAO GIỜ hỏi: dùng đích OpcOS
+hoặc trạm nhúng `<repo>/workspaces` khi cài riêng (muốn trạm trong repo: `--mode embedded --yes`).
+Chạy không người (pipe, `--non-interactive`) cũng dùng đích OpcOS khi có cấu hình; cài riêng mà
 thiếu `--yes`/`--mode`/`--station` thì mã 2. Có biến mà trạm nhúng (`workspaces`, hoặc `workspace` cũ)
 ĐÃ mang dấu và chưa ghi lựa chọn ⇒ dữ liệu có sẵn thắng biến: giữ trạm đó (có người hỏi một câu
 "giữ hay chuyển"; gõ `chuyen` thì dời qua `migrate`). Máy đã CHỌN trạm ngoài (VIDEO_STATION /
@@ -90,7 +89,7 @@ Chọn chỗ đặt TRẠM VIDEO (nơi chứa project đang dựng, seed, nháp,
               `video-studio update`; và nhớ `video-studio backup`.
       Chọn khi: một máy, muốn dùng được ngay, không rành kỹ thuật.
 
-  [2] separate — trạm ngoài repo (thư mục bạn tự chọn, vd <OPCOS_WORKSPACES>/video)
+  [2] separate — trạm ngoài repo (thư mục bạn tự chọn)
       Là gì : trạm ở thư mục riêng; bí mật ở kho secret của máy ({kho}).
       Lợi   : repo luôn sạch (an toàn khi repo là bản public của chính bạn); nhiều máy /
               nhiều repo dùng chung một trạm; cập nhật repo không đụng dữ liệu.
@@ -202,14 +201,14 @@ def _ask_console_text(prompt):
     return input()
 
 
-STATION_CONFIRM = ("Trạm sẽ đặt ở {path} (OPCOS_WORKSPACES/video). "
+STATION_CONFIRM = ("Trạm sẽ đặt ở {path} (đích do OpcOS trả về). "
                    "Enter để nhận, hoặc gõ đường khác: ")
 # Câu nhận ĐƯỜNG không nhận số thứ tự của bảng chọn: gõ `1` ở đây mà thành thư mục `<cwd>/1` là lỗi im lặng.
 STATION_CONFIRM_REJECT = ("1", "2", "embedded", "separate")
 OLD_STATION_PROMPT = ("Trạm cũ có dữ liệu ở {path}. Enter = giữ và dùng như cũ; "
                       "gõ `chuyen` = dời vào {oc}: ")
 MOVE_WORDS = ("chuyen", "chuyển", "c")
-KEEP_LINE = ("[init] giữ trạm trong repo {path}; máy có OPCOS_WORKSPACES — dời sau bằng: "
+KEEP_LINE = ("[init] giữ trạm trong repo {path}; máy có cấu hình OpcOS — dời sau bằng: "
              "video-studio migrate --to separate --station {oc}")
 KEEP_TWO_LINE = ("[init] giữ trạm trong repo {path}; {oc} cũng đã là một trạm — có hai trạm mang "
                  "dấu: gộp bằng tay, hoặc chọn một bằng --station {oc}")
@@ -240,38 +239,33 @@ def _unquote(text):
 
 
 def _opcos_target():
-    """`<OPCOS_WORKSPACES>/video` tuyệt đối, hoặc None khi biến vắng. Biến (hay một thư mục cha của nó) hoặc
-    `<biến>/video` là một FILE ⇒ ContractError nêu TÊN BIẾN, trước mọi câu hỏi và mọi `makedirs` (lỗi hợp
-    đồng của người gọi, không phải lỗi máy)."""
+    """Kiểm cấu hình và đích OpcOS trước mọi câu hỏi hoặc `makedirs`."""
     base = _env.opcos_base()
-    if not base:
-        return None
-    # Dấu nháy dính vào giá trị, hoặc `<>|?*` trong tên (Windows): từ chối ngay, một dòng, trước mọi câu hỏi.
-    # Phần ổ đĩa (cả tiền tố extended-length và UNC) được splitdrive tách riêng, nên dấu hỏi của tiền tố là hợp lệ.
-    bad = '"' if '"' in base else (
-        next((c for c in '<>|?*' if c in os.path.splitdrive(base)[1]), None) if os.name == "nt" else None)
-    if bad:
+    if base:
+        # splitdrive tách tiền tố extended-length và UNC để không loại nhầm dấu hỏi của tiền tố.
+        bad = '"' if '"' in base else (
+            next((c for c in '<>|?*' if c in os.path.splitdrive(base)[1]), None) if os.name == "nt" else None)
+        if bad:
+            raise ContractError(
+                f"WS_BAD_CONFIG: OPCOS_WORKSPACES có ký tự không hợp lệ ({bad!r}): {base}. "
+                "Đặt đường thư mục thuần hoặc chạy lại với --station DIR. Chưa ghi gì.")
+        base = os.path.abspath(base)
+        probe = base
+        while not os.path.exists(probe) and os.path.dirname(probe) != probe:
+            probe = os.path.dirname(probe)
+        if os.path.exists(probe) and not os.path.isdir(probe):
+            raise ContractError(
+                f"WS_BAD_CONFIG: OPCOS_WORKSPACES trỏ vào một FILE, không phải thư mục: {probe}. "
+                "Đặt lại biến hoặc chạy lại với --station DIR. Chưa ghi gì.")
+        if _env.has_marker(base):
+            raise ContractError(
+                f"WS_BAD_CONFIG: OPCOS_WORKSPACES ({base}) đã là một trạm video. Đặt biến trỏ vào "
+                "thư mục cha chứa các trạm, hoặc chạy lại với --station DIR. Chưa ghi gì.")
+    oc = _env.opcos_station_target()
+    if oc and os.path.exists(oc) and not os.path.isdir(oc):
         raise ContractError(
-            f"OPCOS_WORKSPACES có ký tự không hợp lệ trong đường dẫn ({bad!r}): {base}. Đặt lại biến là một đường "
-            "thư mục thuần, không kèm dấu nháy, hoặc chạy lại với --station DIR. Chưa ghi gì.")
-    base = os.path.abspath(base)
-    probe = base
-    while not os.path.exists(probe) and os.path.dirname(probe) != probe:
-        probe = os.path.dirname(probe)
-    if os.path.exists(probe) and not os.path.isdir(probe):
-        raise ContractError(
-            f"OPCOS_WORKSPACES trỏ vào một FILE, không phải thư mục: {probe}. Đặt lại biến trỏ vào một "
-            "thư mục (hoặc bỏ biến), hoặc chạy lại với --station DIR. Chưa ghi gì.")
-    if _env.has_marker(base):
-        raise ContractError(
-            f"OPCOS_WORKSPACES ({base}) đã là một trạm video, không phải thư mục CHA chứa các trạm: dựng "
-            f"{os.path.join(base, 'video')} sẽ lồng một trạm trong trạm. Đặt biến trỏ vào thư mục cha, "
-            "hoặc chạy lại với --station DIR. Chưa ghi gì.")
-    oc = os.path.join(base, "video")
-    if os.path.exists(oc) and not os.path.isdir(oc):
-        raise ContractError(
-            f"OPCOS_WORKSPACES/video là một FILE, không phải thư mục: {oc}. Đổi tên/xoá file đó (hoặc "
-            "đặt lại OPCOS_WORKSPACES), hoặc chạy lại với --station DIR. Chưa ghi gì.")
+            f"Đích trạm OpcOS là một FILE, không phải thư mục: {oc}. Kiểm cấu hình "
+            "OPCOS_ROOT/OPCOS_WORKSPACES hoặc chạy lại với --station DIR. Chưa ghi gì.")
     return oc
 
 
@@ -285,16 +279,15 @@ def choose_mode(station=None, mode=None, yes=False, ask=None, non_interactive=Fa
 
         --station ─► biến trạm riêng ─► lựa chọn đã ghi ─► --mode ─┬─ embedded ─► trạm nhúng
                                                                    └─ separate ─► đã dấu ? dùng : có người ? 1 câu : dựng + 1 dòng
-           có OPCOS_WORKSPACES? ── không ─► có người ? bảng [1]/[2] : (--yes ? nhúng : mã 2)
+           có đích OpcOS? ── không ─► có người ? bảng [1]/[2] : (--yes ? nhúng : mã 2)
                   │ có
                   ├─ trạm nhúng mang dấu (cả hai tên), chưa ghi lựa chọn ─► GIỮ (--yes/không người/EOF/Enter);
-                  │      gõ `chuyen` ⇒ Choice(embedded, then_migrate=<biến>/video); `both` mới chưa dấu ⇒ giữ, 0 câu
+                  │      gõ `chuyen` ⇒ dời sang đích OpcOS; `both` mới chưa dấu ⇒ giữ, 0 câu
                   ├─ --yes / không người ─► đã dấu ? dùng : dựng + 1 dòng
-                  └─ có người ─► 1 câu nhận đường (Enter = <biến>/video; `1`/`2`/embedded/separate ⇒ mã 2; EOF = không người)
+                  └─ có người ─► 1 câu nhận đường (Enter nhận đích OpcOS; `1`/`2`/embedded/separate ⇒ mã 2; EOF = không người)
 
-    `non_interactive` = người gọi TỰ KHAI "không có ai ngồi đây". Không có `OPCOS_WORKSPACES` thì nó
-    KHÔNG có nghĩa là "cứ đoán hộ tôi": thiếu `--yes`/`--mode`/`--station` vẫn là mã 2. Có
-    `OPCOS_WORKSPACES` thì "không người" đã có một đường rõ ràng (`<biến>/video`) nên dùng nó.
+    `non_interactive` = người gọi TỰ KHAI "không có ai ngồi đây". Khi cài riêng, thiếu
+    `--yes`/`--mode`/`--station` vẫn là mã 2. Khi có cấu hình OpcOS, dùng đích đã phân giải.
     Trạm ngoài ĐÃ CHỌN (biến VIDEO_STATION/VIDEO_ROOT, hoặc studio.local.json ghi `separate`) thì
     dùng luôn, không hỏi — máy chạy lịch không đổi hành vi.
     """
@@ -318,8 +311,8 @@ def choose_mode(station=None, mode=None, yes=False, ask=None, non_interactive=Fa
     if not mode:
         if prev in MODES:
             mode, why = prev, "studio.local.json (lần chọn trước)"
-        elif _opcos_target():
-            return _choose_with_opcos(repo, yes, user_ask, non_interactive, migrate)
+        elif (oc := _opcos_target()) is not None:
+            return _choose_with_opcos(repo, oc, yes, user_ask, non_interactive, migrate)
         elif yes:
             mode, why = "embedded", "--yes (nhận khuyến nghị)"
         else:
@@ -330,7 +323,7 @@ def choose_mode(station=None, mode=None, yes=False, ask=None, non_interactive=Fa
                     raise ContractError(
                         "cần người dùng chọn chế độ cài. Agent: trình bảng trên cho người dùng, "
                         "rồi chạy lại với --mode embedded|separate, --station <đường> (= separate), "
-                        "hoặc --yes (trạm nhúng khi máy không đặt OPCOS_WORKSPACES).")
+                        "hoặc --yes (trạm nhúng khi cài riêng, không có cấu hình OpcOS).")
                 ask = _ask_console
             try:
                 ans = (ask(CHOICE_TABLE) or "").strip().lower()
@@ -339,7 +332,7 @@ def choose_mode(station=None, mode=None, yes=False, ask=None, non_interactive=Fa
                 raise ContractError(
                     "không đọc được lựa chọn (stdin không có người). Agent: trình bảng lựa chọn cho "
                     "người dùng, rồi chạy lại với --mode embedded|separate, --station <đường> (= separate), "
-                    "hoặc --yes (trạm nhúng khi máy không đặt OPCOS_WORKSPACES).")
+                    "hoặc --yes (trạm nhúng khi cài riêng, không có cấu hình OpcOS).")
             if ans in ("", "1", "embedded"):
                 mode = "embedded"
             elif ans in ("2", "separate"):
@@ -354,7 +347,7 @@ def choose_mode(station=None, mode=None, yes=False, ask=None, non_interactive=Fa
         # `VIDEO_STUDIO_REPO` trỏ vào chỗ không tồn tại cũng không có: tạo workspaces/ ở một
         # đường không có thật là cách làm mất dữ liệu người dùng mà không ai thấy.
         return Choice("embedded", _embedded_station(repo), why)
-    return _pick_separate_path(why, user_ask, non_interactive, yes, quiet=migrate)
+    return _pick_separate_path(why, _opcos_target(), user_ask, non_interactive, yes, quiet=migrate)
 
 
 def _kept_embedded_station(repo):
@@ -373,15 +366,14 @@ def _kept_embedded_station(repo):
     return _embedded_station(repo), quiet
 
 
-def _choose_with_opcos(repo, yes, ask, non_interactive, migrate=False):
-    """Máy đặt `OPCOS_WORKSPACES`, chưa có `--station`/`--mode`/biến trạm riêng/lựa chọn đã ghi."""
-    oc = _opcos_target()                 # biến hỏng ⇒ mã 2 ngay, trước mọi câu hỏi
+def _choose_with_opcos(repo, oc, yes, ask, non_interactive, migrate=False):
+    """Đã có đích OpcOS, chưa có `--station`/`--mode`/biến trạm riêng/lựa chọn đã ghi."""
     interactive = not yes and not non_interactive and (ask is not None or _stdin_is_tty())
     kept = _kept_embedded_station(repo)
     if kept:
         # Dữ liệu có sẵn thắng biến: không bao giờ dựng một trạm OpcOS rỗng cạnh trạm cũ có dữ liệu.
         st, quiet = kept
-        why = "trạm nhúng đã có dữ liệu — giữ (OPCOS_WORKSPACES đã đặt)"
+        why = "trạm nhúng đã có dữ liệu — giữ (máy có cấu hình OpcOS)"
         if quiet:
             return Choice("embedded", st, why)
         typed = ""
@@ -391,37 +383,35 @@ def _choose_with_opcos(repo, yes, ask, non_interactive, migrate=False):
             except EOFError:
                 typed = ""                     # hết dữ liệu = không có người = giữ
         if typed.lower() in MOVE_WORDS:
-            return Choice("embedded", st, "người dùng chọn dời trạm cũ vào OPCOS_WORKSPACES",
+            return Choice("embedded", st, "người dùng chọn dời trạm cũ sang đích OpcOS",
                           then_migrate=oc)
         contract.log((KEEP_TWO_LINE if _env.has_marker(oc) else KEEP_LINE).format(path=st, oc=oc))
         return Choice("embedded", st, why)
-    return _pick_separate_path("--yes + OPCOS_WORKSPACES" if yes else "OPCOS_WORKSPACES đã đặt",
-                               ask, non_interactive, yes, confirm=True, quiet=migrate)
+    return _pick_separate_path("--yes + OpcOS" if yes else "máy có cấu hình OpcOS",
+                               oc, ask, non_interactive, yes, confirm=True, quiet=migrate)
 
 
 def _use_opcos_station(why, suggest, quiet=False):
-    """Dùng `<biến>/video` mà không hỏi: đã mang dấu ⇒ dùng thẳng (không dòng nào); chưa ⇒ dựng + MỘT dòng."""
+    """Dùng đích OpcOS mà không hỏi. Báo một dòng nếu sắp dựng trạm mới."""
     if not quiet and not _env.has_marker(suggest):
-        contract.log(f"[init] separate: dùng {suggest} (OPCOS_WORKSPACES/video). "
+        contract.log(f"[init] separate: dùng {suggest} (đích do OpcOS trả về). "
                      "Muốn nơi khác: --station <đường>.")
-    return Choice("separate", suggest, f"{why} — theo OPCOS_WORKSPACES")
+    return Choice("separate", suggest, f"{why} — theo OpcOS")
 
 
-def _pick_separate_path(why, ask, non_interactive, yes=False, confirm=False, quiet=False):
-    """`separate` mà chưa có `--station`: KHÔNG có đường mặc định ngầm. Gợi ý (nếu biến có) là
-    `<OPCOS_WORKSPACES>/video` tuyệt đối.
+def _pick_separate_path(why, suggest, ask, non_interactive, yes=False, confirm=False, quiet=False):
+    """`separate` mà chưa có `--station`: dùng đích đã phân giải làm gợi ý nếu có.
 
-    * `<biến>/video` đã mang dấu và `confirm` tắt (đường `--mode separate`) ⇒ dùng thẳng, 0 câu.
+    * Đích OpcOS đã mang dấu và `confirm` tắt (đường `--mode separate`) ⇒ dùng thẳng, 0 câu.
     * Không có người (`--yes`, pipe, `--non-interactive`) ⇒ có gợi ý thì dùng luôn (dựng mới thì nói
       ra một dòng); không có thì mã 2 đòi `--station`. `--yes` KHÔNG BAO GIỜ hỏi (kể cả có terminal).
     * Có người ⇒ hỏi một câu (Enter nhận gợi ý; không gợi ý thì Enter rỗng = dừng). `confirm` bật (luồng
       tương tác không `--mode`) ⇒ vẫn hỏi đúng một câu kể cả khi đã mang dấu, và từ chối `1`/`2`/
       `embedded`/`separate`. Hết dữ liệu (EOF) khi có gợi ý = không có người.
     Cờ `confirm` là boolean tường minh — không rẽ theo chuỗi `why` hiển thị."""
-    suggest = _opcos_target()            # biến hỏng ⇒ mã 2 ngay, trước mọi câu hỏi
     interactive = not yes and not non_interactive and (ask is not None or _stdin_is_tty())
     if suggest and not confirm and _env.has_marker(suggest):
-        return Choice("separate", suggest, f"{why} — {suggest} đã là một trạm (OPCOS_WORKSPACES)")
+        return Choice("separate", suggest, f"{why} — {suggest} đã là một trạm OpcOS")
     if not interactive:
         if suggest:
             return _use_opcos_station(why, suggest, quiet)
@@ -433,9 +423,9 @@ def _pick_separate_path(why, ask, non_interactive, yes=False, confirm=False, qui
     else:
         q = "Đặt trạm video (separate) ở đâu?\n"
         if suggest:
-            q += f"  Gợi ý: {suggest}  (OPCOS_WORKSPACES đã đặt) — Enter để nhận, hoặc gõ đường khác.\n"
+            q += f"  Gợi ý: {suggest} (đích do OpcOS trả về) — Enter để nhận, hoặc gõ đường khác.\n"
         else:
-            q += "  Chưa có gợi ý (OPCOS_WORKSPACES chưa đặt) — gõ đường thư mục, Enter rỗng để dừng.\n"
+            q += "  Chưa có gợi ý từ OpcOS — gõ đường thư mục, Enter rỗng để dừng.\n"
     try:
         ans = _unquote((ask or _ask_console_text)(q))
     except EOFError:
@@ -446,13 +436,13 @@ def _pick_separate_path(why, ask, non_interactive, yes=False, confirm=False, qui
     if suggest and ans.lower() in STATION_CONFIRM_REJECT:
         raise ContractError(
             f"câu này nhận ĐƯỜNG DẪN, không nhận lựa chọn {ans!r}. Enter = {suggest} "
-            "(OPCOS_WORKSPACES/video); gõ đường khác để dùng nơi khác; muốn trạm trong repo: chạy lại "
+            "(đích do OpcOS trả về); gõ đường khác để dùng nơi khác; muốn trạm trong repo: chạy lại "
             "với --mode embedded. Chưa ghi gì.")
     if not ans:
         if not suggest:
             raise ContractError("chưa chọn nơi đặt trạm — chạy lại và gõ đường, hoặc truyền "
                                 "--station DIR.")
-        return Choice("separate", suggest, f"{why} — nhận gợi ý theo OPCOS_WORKSPACES")
+        return Choice("separate", suggest, f"{why} — nhận gợi ý theo OpcOS")
     return Choice("separate", _env._expand(ans), f"{why} — người dùng gõ đường")
 
 
@@ -1342,8 +1332,7 @@ def _human_size(n):
 
 
 def _ask_migrate_target(ws, ask, non_interactive):
-    """Hỏi nơi dời trạm. Gợi ý (KHÔNG tự nhận): `<OPCOS_WORKSPACES>/video` nếu biến có; không có
-    biến thì không gợi ý và người dùng phải gõ đường. Trả đường tuyệt đối."""
+    """Hỏi nơi dời trạm, kèm đích OpcOS nếu có. Trả đường tuyệt đối."""
     if ask is None:
         if non_interactive or not _stdin_is_tty():
             raise ContractError(
@@ -1351,13 +1340,12 @@ def _ask_migrate_target(ws, ask, non_interactive):
                 "tương tác (vd `video-studio migrate --to separate --station <thư-mục-đích>`). "
                 "Agent: hỏi người dùng muốn dời trạm đi đâu rồi chạy lại với --station.")
         ask = _ask_console_text
-    base = _env.opcos_base()
-    suggest = os.path.abspath(os.path.join(base, "video")) if base else None
+    suggest = _env.opcos_station_target()
     q = f"Dời trạm video ({ws}) đi đâu?\n"
     if suggest:
-        q += f"  Gợi ý: {suggest}  (OPCOS_WORKSPACES đã đặt) — Enter để nhận, hoặc gõ đường khác.\n"
+        q += f"  Gợi ý: {suggest} (đích do OpcOS trả về) — Enter để nhận, hoặc gõ đường khác.\n"
     else:
-        q += "  Chưa có gợi ý (OPCOS_WORKSPACES chưa đặt) — gõ đường thư mục đích.\n"
+        q += "  Chưa có gợi ý từ OpcOS — gõ đường thư mục đích.\n"
     try:
         ans = (ask(q) or "").strip()
     except EOFError:
@@ -1814,8 +1802,8 @@ def migrate_main(argv=None):
     ap = argparse.ArgumentParser(prog="video-studio migrate",
                                  description="Chuyển trạm embedded (workspaces/) ra ngoài repo.")
     ap.add_argument("--to", required=True, choices=["separate"])
-    ap.add_argument("--station", help="thư mục đích. Thiếu thì HỎI (gợi ý <OPCOS_WORKSPACES>/video "
-                                      "nếu biến đã đặt); chạy không tương tác thì bắt buộc")
+    ap.add_argument("--station", help="thư mục đích. Thiếu thì HỎI (gợi ý đích OpcOS nếu có cấu hình); "
+                                      "chạy không tương tác thì bắt buộc")
     ap.add_argument("--non-interactive", action="store_true",
                     help="không có ai trả lời: KHÔNG hỏi — thiếu --station thì dừng với mã 2")
     ap.add_argument("--json", action="store_true")
@@ -1854,11 +1842,11 @@ def init_main(argv=None):
     ap.add_argument("--station", help="trạm ngoài repo (chọn separate, không hỏi)")
     ap.add_argument("--mode", choices=MODES, help="chọn chế độ không cần hỏi")
     ap.add_argument("--yes", action="store_true",
-                    help="không hỏi: máy đặt OPCOS_WORKSPACES thì ra <biến>/video, không thì trạm "
-                         "trong repo (muốn trạm trong repo khi máy có biến: --mode embedded --yes)")
+                    help="không hỏi: dùng đích OpcOS nếu đặt OPCOS_ROOT hoặc OPCOS_WORKSPACES. "
+                         "Cài riêng thì dùng trạm trong repo (có thể chọn bằng --mode embedded --yes)")
     ap.add_argument("--non-interactive", action="store_true",
-                    help="không có ai trả lời: KHÔNG hỏi — máy đặt OPCOS_WORKSPACES thì ra "
-                         "<biến>/video; không đặt mà thiếu --yes/--mode/--station thì dừng với mã 2")
+                    help="không hỏi: dùng đích OpcOS nếu đặt OPCOS_ROOT hoặc OPCOS_WORKSPACES. "
+                         "Cài riêng mà thiếu --yes/--mode/--station thì dừng với mã 2")
     ap.add_argument("--migrate", action="store_true",
                     help="di trú bố cục cũ: news/, topstory/ → projects/, ghim HyperFrames, "
                          "chép filler, GỠ skill đời cũ đã chép vào trạm cùng skills-lock.json "

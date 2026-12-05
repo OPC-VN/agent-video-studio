@@ -290,21 +290,21 @@ def test_offline_check_updates_reports_no_age(machine, good_station, capsys):
     assert not any(a[0].endswith("npm") for a, _ in machine.calls)
 
 
-def _opcos_var(tmp_path, monkeypatch, marked=True):
-    ws = tmp_path / "opcos-ws"
-    (ws / "video").mkdir(parents=True)
+def _opcos_var(tmp_path, opcos_workspace, marked=True):
+    target = opcos_workspace(tmp_path / "opcos-ws")
+    target.mkdir(parents=True)
     if marked:
-        (ws / "video" / "station.json").write_text("{}", encoding="utf-8")
-    monkeypatch.setenv("OPCOS_WORKSPACES", str(ws))
-    return ws / "video"
+        (target / "station.json").write_text("{}", encoding="utf-8")
+    return target
 
 
-def test_doctor_hints_init_when_opcos_station_unused(machine, tmp_path, monkeypatch, capsys):
+def test_doctor_hints_init_when_opcos_station_unused(machine, tmp_path, monkeypatch, capsys,
+                                                    opcos_workspace):
     repo = tmp_path / "repo"
     (repo / "video_studio").mkdir(parents=True)
     (repo / "pyproject.toml").write_text("", encoding="utf-8")
     monkeypatch.setenv("VIDEO_STUDIO_REPO", str(repo))
-    st = _opcos_var(tmp_path, monkeypatch)
+    st = _opcos_var(tmp_path, opcos_workspace)
     rc, out, _ = run(["--json"], capsys)
     c = _check(last_json(out), "opcos-station")
     assert c["level"] == "warn" or c["ok"] is False
@@ -312,7 +312,7 @@ def test_doctor_hints_init_when_opcos_station_unused(machine, tmp_path, monkeypa
 
 
 def test_doctor_does_not_nag_about_the_opcos_station_when_embedded_was_chosen(
-        machine, tmp_path, monkeypatch, capsys):
+        machine, tmp_path, monkeypatch, capsys, opcos_workspace):
     """Người dùng ĐÃ chọn embedded (studio.local.json) thì một trạm OpcOS tình cờ có mặt không phải
     là việc cần cảnh báo "chưa được chọn"; chưa chọn gì thì vẫn nhắc (test liền trên)."""
     repo = tmp_path / "repo"
@@ -322,14 +322,14 @@ def test_doctor_does_not_nag_about_the_opcos_station_when_embedded_was_chosen(
                                             encoding="utf-8")
     (repo / "workspaces").mkdir()
     monkeypatch.setenv("VIDEO_STUDIO_REPO", str(repo))
-    _opcos_var(tmp_path, monkeypatch)
+    _opcos_var(tmp_path, opcos_workspace)
     rc, out, _ = run(["--json"], capsys)
     assert not any(c["name"] == "opcos-station" for c in last_json(out)["checks"])
     assert doctor.opcos_station_check("workspaces") == []
 
 
-def test_doctor_silent_when_station_env_set(machine, good_station, tmp_path, monkeypatch, capsys):
-    _opcos_var(tmp_path, monkeypatch)
+def test_doctor_silent_when_station_env_set(machine, good_station, tmp_path, capsys, opcos_workspace):
+    _opcos_var(tmp_path, opcos_workspace)
     rc, out, _ = run(["--json"], capsys)
     assert not any(c["name"] == "opcos-station" for c in last_json(out)["checks"])
 
@@ -345,12 +345,22 @@ def test_doctor_silent_without_opcos_var(machine, good_station, capsys):
     assert not any(c["name"] == "opcos-station" for c in last_json(out)["checks"])
 
 
-def test_doctor_notes_opcos_dir_without_marker(machine, tmp_path, monkeypatch, capsys):
+def test_doctor_resolver_failure_does_not_change_exit_code(
+        machine, good_station, tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("OPCOS_ROOT", str(tmp_path / "missing-resolver"))
+    rc, out, err = run(["--offline", "--json"], capsys)
+    warning = _check(last_json(out), "opcos-station")
+    assert rc == 0 and warning["level"] == "warn"
+    assert sum("WS_BAD_CONFIG" in line for line in err.splitlines()) == 1
+
+
+def test_doctor_notes_opcos_dir_without_marker(machine, tmp_path, monkeypatch, capsys,
+                                             opcos_workspace):
     repo = tmp_path / "repo"
     (repo / "video_studio").mkdir(parents=True)
     (repo / "pyproject.toml").write_text("", encoding="utf-8")
     monkeypatch.setenv("VIDEO_STUDIO_REPO", str(repo))
-    _opcos_var(tmp_path, monkeypatch, marked=False)
+    _opcos_var(tmp_path, opcos_workspace, marked=False)
     rc, out, _ = run(["--json"], capsys)
     c = _check(last_json(out), "opcos-station")
     assert "chưa là trạm" in c["detail"] + c["hint"]

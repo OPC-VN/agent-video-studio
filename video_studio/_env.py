@@ -30,9 +30,8 @@ Hai chế độ cài (F17) dùng chung MỘT thứ tự phân giải trạm — 
     → <repo>/studio.local.json ("station_path") → <repo>/workspaces/
 
 Tầng cuối là `<repo>/workspaces/` DÙ CHƯA CÓ (`video-studio init` tạo nó, Git bỏ qua cả thư
-mục): người dùng không đặt gì thì trạm nằm trong chính folder họ đã clone. Thư mục gốc cùng tên
-`workspaces` với khi cài cùng OpcOS (`<OPCOS_WORKSPACES>/video`); trong repo thì chính
-`workspaces` là trạm, không cần thêm tên. Tương thích: `<repo>/workspace/` (bố cục cũ, số ít)
+mục): người dùng không đặt gì thì trạm nằm trong chính folder họ đã clone. Đích trạm ngoài
+OpcOS do bộ phân giải OpcOS trả về. Tương thích: `<repo>/workspace/` (bố cục cũ, số ít)
 mang dấu trạm mà `workspaces` chưa có thì vẫn được nhận; cả hai cùng có thì `workspaces` thắng.
 Máy dùng trạm ngoài thì CHỌN nó tường minh — biến `VIDEO_STATION` hoặc `init --station DIR`
 (ghi vào `studio.local.json`). Không có tầng đoán thư mục ẩn nào ở thư mục cá nhân.
@@ -225,8 +224,7 @@ def read_env_file(repo=None):
 
 
 def embedded_new(repo):
-    """Trạm nhúng chuẩn: chính `<repo>/workspaces` (trong repo thì không cần thêm tên trạm;
-    cài cùng OpcOS thì trạm là `<OPCOS_WORKSPACES>/video`)."""
+    """Trạm nhúng chuẩn: chính `<repo>/workspaces`, không cần thêm tên trạm."""
     return os.path.join(repo, WORKSPACE)
 
 
@@ -278,16 +276,41 @@ def opcos_base():
     return os.path.expanduser(base) if base else None
 
 
-def opcos_station(station="video"):
-    """`<OPCOS_WORKSPACES>/<station>` nếu biến đã đặt và thư mục đó mang dấu trạm; ngược lại None.
+def opcos_station_target():
+    """Đích do OpcOS trả về, hoặc None khi cài riêng. Lỗi cấu hình dừng trước khi ghi."""
+    root = (os.environ.get("OPCOS_ROOT") or "").strip()
+    if root:
+        root = os.path.expanduser(root)
+    else:
+        base = opcos_base()
+        if not base:
+            return None
+        root = os.path.dirname(os.path.abspath(base))
+    resolver = os.path.join(root, "system", "operations", "lib", "ws_resolve.py")
+    if not os.path.isfile(resolver):
+        raise ContractError(f"WS_BAD_CONFIG: không tìm thấy bộ phân giải trạm OpcOS: {resolver}")
+    manifest = os.path.join(package_repo(), "workspace.station.json")
+    try:
+        result = subprocess.run(
+            [sys.executable, resolver, "station", RUNTIME_REPO_KEY, "--manifest", manifest],
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
+            env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+            stdin=subprocess.DEVNULL, timeout=60,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise ContractError(f"WS_BAD_CONFIG: không chạy được bộ phân giải trạm OpcOS: {exc}") from exc
+    if result.returncode:
+        raise ContractError(result.stderr or f"WS_BAD_CONFIG: bộ phân giải thoát mã {result.returncode}")
+    lines = result.stdout.splitlines()
+    if len(lines) != 1 or not os.path.isabs(lines[0]):
+        raise ContractError("WS_BAD_CONFIG: bộ phân giải trạm OpcOS phải trả một đường dẫn tuyệt đối")
+    return lines[0]
 
-    CHỈ `init` và `doctor` gọi (đề xuất / nhắc). `resolve_station()` không đọc nó: biến này
-    không bao giờ tự chọn trạm hộ ai. Không tạo, không ghi, không cảnh báo."""
-    base = opcos_base()
-    if not base:
-        return None
-    path = os.path.normpath(os.path.join(base, station))
-    return path if has_marker(path) else None
+
+def opcos_station():
+    """Trả đích OpcOS nếu đã mang dấu trạm. `resolve_station()` giữ thứ tự chọn riêng."""
+    path = opcos_station_target()
+    return path if path and has_marker(path) else None
 
 
 # ── tài nguyên chạy (runtime) của OpcOS ────────────────────────────────────────────────

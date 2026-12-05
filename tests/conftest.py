@@ -8,6 +8,7 @@ Hai việc làm chung cho mọi test:
    test có thể đang đặt `VIDEO_STATION`, `OMNIVOICE_DIR`… và có trạm thật ở thư mục cá nhân; test
    không bao giờ được đọc hay ghi nhầm vào đó.
 """
+import json
 import os
 import sys
 
@@ -44,6 +45,63 @@ def _clean_contract_env(monkeypatch, tmp_path):
     # dev). `_env.voice_station()` hỏi nó khi không có biến — nên trỏ nó vào chỗ rỗng luôn.
     monkeypatch.setenv("VOICE_STUDIO_REPO", str(tmp_path / "no-voice-repo"))
     yield
+
+
+@pytest.fixture
+def fake_opcos_resolver():
+    """Dựng bộ phân giải và bản đồ giả trong cây tạm của test."""
+    def install(root, target):
+        resolver = root / "system" / "operations" / "lib" / "ws_resolve.py"
+        resolver.parent.mkdir(parents=True, exist_ok=True)
+        resolver.write_text(
+            """import argparse
+import json
+from pathlib import Path
+import sys
+
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
+parser = argparse.ArgumentParser()
+parser.add_argument("command", choices=["station"])
+parser.add_argument("repo_key", choices=["agent-video-studio"])
+parser.add_argument("--manifest", required=True, type=Path)
+args = parser.parse_args()
+expected = {
+    "version": 1,
+    "repo_key": args.repo_key,
+    "station_env": "WS_AGENT_VIDEO_STUDIO",
+    "area_id": "video",
+}
+try:
+    manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+    if manifest != expected or type(manifest["version"]) is not int:
+        raise ValueError("fields do not match")
+except (OSError, ValueError):
+    print("WS_BAD_MANIFEST: khai trạm không hợp lệ", file=sys.stderr)
+    print(f"  {args.manifest.name}", file=sys.stderr)
+    sys.exit(2)
+mapping = json.loads(Path(__file__).with_name("station-map.json").read_text(encoding="utf-8"))
+print(mapping[args.repo_key])
+""",
+            encoding="utf-8",
+        )
+        mapping = resolver.with_name("station-map.json")
+        mapping.write_text(json.dumps({"agent-video-studio": str(target)}), encoding="utf-8")
+        return mapping
+
+    return install
+
+
+@pytest.fixture
+def opcos_workspace(monkeypatch, fake_opcos_resolver):
+    """Đặt biến workspaces và ánh xạ đến trạm video giả dưới gốc đó."""
+    def set_workspace(base, env_value=None):
+        target = base / "_STUDIOS" / "agent-video-studio"
+        fake_opcos_resolver(base.parent, target)
+        monkeypatch.setenv("OPCOS_WORKSPACES", str(base) if env_value is None else env_value)
+        return target
+
+    return set_workspace
 
 
 @pytest.fixture

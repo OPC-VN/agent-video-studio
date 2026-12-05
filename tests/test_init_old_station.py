@@ -19,8 +19,8 @@ MIGRATE_HINT = "migrate --to separate"
 
 
 @pytest.fixture
-def scene(tmp_path, monkeypatch):
-    """Repo có trạm nhúng `workspaces/` mang dấu + dữ liệu; máy đặt OPCOS_WORKSPACES (`<biến>/video` chưa có)."""
+def scene(tmp_path, monkeypatch, opcos_workspace):
+    """Repo có trạm nhúng `workspaces/` mang dấu + dữ liệu; máy đặt OPCOS_WORKSPACES (`đích OpcOS` chưa có)."""
     r = tmp_path / "repo"
     (r / "video_studio").mkdir(parents=True)
     (r / "pyproject.toml").write_text("[project]\nname='x'\n", encoding="utf-8")
@@ -33,9 +33,9 @@ def scene(tmp_path, monkeypatch):
                                      encoding="utf-8")
     ws = tmp_path / "opcos-ws"
     monkeypatch.setenv("VIDEO_STUDIO_REPO", str(r))
-    monkeypatch.setenv("OPCOS_WORKSPACES", str(ws))
+    target = opcos_workspace(ws)
     monkeypatch.setattr(station, "_stdin_is_tty", lambda: False)
-    return {"repo": r, "st": st, "ws": ws, "oc": os.path.abspath(str(ws / "video"))}
+    return {"repo": r, "st": st, "ws": ws, "oc": str(target)}
 
 
 def _hashes(root):
@@ -223,7 +223,7 @@ def test_a_plain_embedded_init_still_offers_its_undo(scene, capsys):
 
 
 def test_moving_into_a_variable_that_leads_back_into_the_station_is_code_2_before_the_yes_no_question(
-        scene, tmp_path, monkeypatch):
+        scene, tmp_path, opcos_workspace):
     import subprocess
     link = tmp_path / "lnk"
     inner = scene["st"] / "sub"                              # thư mục con KHÔNG mang dấu trạm
@@ -234,7 +234,7 @@ def test_moving_into_a_variable_that_leads_back_into_the_station_is_code_2_befor
         if os.name != "nt" or subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(inner)],
                                              capture_output=True).returncode:
             pytest.skip(f"máy này không tạo được liên kết mềm lẫn điểm nối: {e}")
-    monkeypatch.setenv("OPCOS_WORKSPACES", str(link))
+    opcos_workspace(link)
     before = _data(scene["st"])
     ask = _script("chuyen")                                  # câu y/N mà bị hỏi ⇒ đỏ
     with pytest.raises(ContractError, match="nằm trong trạm"):

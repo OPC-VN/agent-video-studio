@@ -308,18 +308,18 @@ def station_checks(st, src):
 
 
 def opcos_station_check(src):
-    """Nhắc (không bao giờ đỏ) về `OPCOS_WORKSPACES`: biến chỉ được ĐỌC ở đây và ở `init`,
-    resolver không dùng nó. Vắng biến ⇒ không in gì. Người dùng ĐÃ chọn embedded (studio.local.json)
-    thì cũng không in gì: chọn rồi mà vẫn bị nhắc "chưa được chọn" là cảnh báo sai."""
-    base = _env.opcos_base()
-    if not base:
-        return []
+    """Nhắc về đích OpcOS. Cài riêng hoặc đã chọn trạm nhúng thì không cần nhắc."""
     repo = _env.repo_root()
     if repo and _env.local_config(repo).get("mode") == "embedded":
         return []
-    path = os.path.normpath(os.path.join(base, "video"))
+    try:
+        path = _env.opcos_station_target()
+    except contract.ContractError as exc:
+        return [_check("opcos-station", False, " ".join(str(exc).splitlines()), level="warn")]
+    if not path:
+        return []
     if not _env.has_marker(path):
-        return [_check("opcos-station", False, f"OPCOS_WORKSPACES={base}: {path} chưa là trạm",
+        return [_check("opcos-station", False, f"{path} chưa là trạm OpcOS",
                        level="warn", hint="muốn dùng trạm OpcOS: tạo trạm đó trước (`video-studio init "
                                           f"--station \"{path}\"`)")]
     if src in ("workspaces", "workspace", "default", "unset"):

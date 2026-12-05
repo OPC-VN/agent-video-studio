@@ -1,7 +1,7 @@
 """`init --mode separate` không có đường mặc định ngầm.
 
-Luật: chọn `separate` mà không có `--station` ⇒ có `OPCOS_WORKSPACES` thì gợi ý
-`<biến>/video` (đường tuyệt đối): có người thì HỎI xác nhận/đổi, không có người thì dùng luôn
+Luật: chọn `separate` mà không có `--station` ⇒ có cấu hình OpcOS thì gợi ý
+đích đã phân giải (đường tuyệt đối): có người thì HỎI xác nhận/đổi, không có người thì dùng luôn
 đường đó và nói ra một dòng; không có biến thì có người ⇒ HỎI đường (Enter rỗng = dừng),
 không có người ⇒ mã 2 đòi `--station`. Biến chỉ đọc từ môi trường thật (một điểm đọc:
 `_env.opcos_base`). Đường dán có ngoặc kép bao quanh được bóc ngoặc.
@@ -49,18 +49,16 @@ def test_interactive_empty_answer_without_variable_stops(repo):
         station.choose_mode(mode="separate", ask=_script(""))
 
 
-def test_interactive_with_variable_suggests_and_enter_accepts(repo, tmp_path, monkeypatch):
-    base = tmp_path / "ws"
-    monkeypatch.setenv("OPCOS_WORKSPACES", str(base))
+def test_interactive_with_variable_suggests_and_enter_accepts(repo, tmp_path, opcos_workspace):
+    expect = str(opcos_workspace(tmp_path / "ws"))
     ask = _script("")
     mode, path, _why = station.choose_mode(mode="separate", ask=ask)
-    expect = os.path.abspath(str(base / "video"))
     assert (mode, path) == ("separate", expect)
-    assert expect in ask.seen[0] and "OPCOS_WORKSPACES" in ask.seen[0]
+    assert expect in ask.seen[0] and "OpcOS" in ask.seen[0]
 
 
-def test_interactive_with_variable_lets_the_user_change_the_path(repo, tmp_path, monkeypatch):
-    monkeypatch.setenv("OPCOS_WORKSPACES", str(tmp_path / "ws"))
+def test_interactive_with_variable_lets_the_user_change_the_path(repo, tmp_path, opcos_workspace):
+    opcos_workspace(tmp_path / "ws")
     other = tmp_path / "khac"
     _mode, path, _why = station.choose_mode(mode="separate", ask=_script(str(other)))
     assert path == str(other)
@@ -75,20 +73,18 @@ def test_table_choice_two_then_asks_for_the_path(repo, tmp_path):
 
 
 def test_non_interactive_with_variable_uses_the_suggestion_and_says_so(
-        repo, tmp_path, monkeypatch, capsys):
-    base = tmp_path / "ws"
-    monkeypatch.setenv("OPCOS_WORKSPACES", str(base))
+        repo, tmp_path, capsys, opcos_workspace):
+    expect = str(opcos_workspace(tmp_path / "ws"))
     mode, path, _why = station.choose_mode(mode="separate", non_interactive=True)
-    expect = os.path.abspath(str(base / "video"))
     assert (mode, path) == ("separate", expect)
     assert expect in capsys.readouterr().err
 
 
-def test_a_relative_variable_becomes_an_absolute_path(repo, tmp_path, monkeypatch):
+def test_a_relative_variable_becomes_an_absolute_path(repo, tmp_path, monkeypatch, opcos_workspace):
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setenv("OPCOS_WORKSPACES", "rel-ws")
+    expect = str(opcos_workspace(tmp_path / "rel-ws", "rel-ws"))
     _mode, path, _why = station.choose_mode(mode="separate", non_interactive=True)
-    assert os.path.isabs(path) and path == os.path.abspath(os.path.join("rel-ws", "video"))
+    assert os.path.isabs(path) and path == expect
 
 
 def test_non_interactive_without_variable_exits_2_asking_for_station(repo, capsys):

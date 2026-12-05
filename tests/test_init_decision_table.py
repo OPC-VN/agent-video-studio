@@ -7,21 +7,21 @@ cũ có dữ liệu → `--yes`/không người → có người):
 * KHÔNG có `OPCOS_WORKSPACES`: `--yes` ⇒ embedded `<repo>/workspaces`, không hỏi; không người mà
   thiếu cờ ⇒ mã 2 (không đoán chế độ); có người ⇒ bảng chọn [1]/[2].
 * CÓ `OPCOS_WORKSPACES`: `--yes` và không người (pipe, `--non-interactive`) ⇒ trạm OpcOS
-  `<biến>/video`, không hỏi (đã mang dấu: dùng thẳng; chưa: dựng + một dòng); có người ⇒ ĐÚNG MỘT
-  câu nhận đường (Enter = `<biến>/video`; gõ `1`/`2`/`embedded`/`separate` ⇒ mã 2); hết dữ liệu
-  (EOF) ở câu đó ⇒ coi như không có người. `--mode separate`: `<biến>/video` đã mang dấu ⇒ dùng thẳng
+  `đích OpcOS`, không hỏi (đã mang dấu: dùng thẳng; chưa: dựng + một dòng); có người ⇒ ĐÚNG MỘT
+  câu nhận đường (Enter = `đích OpcOS`; gõ `1`/`2`/`embedded`/`separate` ⇒ mã 2); hết dữ liệu
+  (EOF) ở câu đó ⇒ coi như không có người. `--mode separate`: `đích OpcOS` đã mang dấu ⇒ dùng thẳng
   0 câu; chưa ⇒ có người hỏi một câu, không người dùng luôn + một dòng.
 * Trạm nhúng (`workspaces` hoặc `workspace` cũ) ĐÃ MANG DẤU, chưa ghi lựa chọn, có biến: dữ liệu có
   sẵn thắng biến — `--yes`/không người/EOF/Enter ⇒ GIỮ trạm nhúng (không dời hộ); chỉ khi người
-  dùng gõ `chuyen` thì dời vào `<biến>/video` (qua `migrate`, có `y/N`).
+  dùng gõ `chuyen` thì dời vào `đích OpcOS` (qua `migrate`, có `y/N`).
 * Trạm nhúng cũ `<repo>/workspace` (mang dấu trạm) chỉ được NHẬN khi `workspaces` chưa có, kèm một
   dòng nhắc đổi tên; `init` mới không bao giờ tạo thư mục số ít.
 
 Hình của bộ test (ba repo cùng một hình):
 * mỗi dòng bảng là một `pytest.param` với id CỐ ĐỊNH đặt theo tên tình huống (`enter-var`, `yes-tty-var`…),
   không sinh từ chỉ số hay giá trị — chèn dòng không đổi id dòng khác;
-* trục biến có ba giá trị: `unset` (không có `OPCOS_WORKSPACES`) · `unmarked` (đặt, `<biến>/video`
-  chưa có) · `marked` (đặt, `<biến>/video` đã có `station.json`);
+* trục biến có ba giá trị: `unset` (không có `OPCOS_WORKSPACES`) · `unmarked` (đặt, `đích OpcOS`
+  chưa có) · `marked` (đặt, `đích OpcOS` đã có `station.json`);
 * mỗi dòng khai SỐ CÂU HỎI kỳ vọng và test assert BẰNG đúng số đó (hỏi ít hơn cũng đỏ).
 """
 import hashlib
@@ -35,13 +35,16 @@ from video_studio.contract import ContractError
 
 
 @pytest.fixture
-def world(tmp_path, monkeypatch):
+def world(tmp_path, monkeypatch, fake_opcos_resolver):
     r = tmp_path / "repo"
     (r / "video_studio").mkdir(parents=True)
     (r / "pyproject.toml").write_text("[project]\nname='x'\n", encoding="utf-8")
     (r / ".env.example").write_text("# khuon\n", encoding="utf-8")
     monkeypatch.setenv("VIDEO_STUDIO_REPO", str(r))
-    return {"repo": r, "ws": tmp_path / "ws", "typed": tmp_path / "typed"}
+    ws = tmp_path / "ws"
+    target = ws / "_STUDIOS" / "agent-video-studio"
+    fake_opcos_resolver(tmp_path, target)
+    return {"repo": r, "ws": ws, "target": target, "typed": tmp_path / "typed"}
 
 
 EOF = object()        # câu trả lời giả: stdin hết dữ liệu (Windows `< NUL`; pipe cạn)
@@ -65,13 +68,13 @@ def _layout(world, layout):
 
 
 def _set_var(world, monkeypatch, var):
-    """Trục biến: unset · unmarked (đặt, `<biến>/video` chưa có) · marked (đặt và đã mang dấu)."""
+    """Trục biến: unset · unmarked (đặt, `đích OpcOS` chưa có) · marked (đặt và đã mang dấu)."""
     if var == "unset":
         return
     monkeypatch.setenv("OPCOS_WORKSPACES", str(world["ws"]))
     if var == "marked":
-        (world["ws"] / "video").mkdir(parents=True)
-        (world["ws"] / "video" / "station.json").write_text("{}", encoding="utf-8")
+        world["target"].mkdir(parents=True)
+        (world["target"] / "station.json").write_text("{}", encoding="utf-8")
 
 
 def _run(world, monkeypatch, layout, var, answers=None, tty=False, never_ask=False, seen=None,
@@ -106,7 +109,7 @@ def _embedded(world, layout):
 
 
 def _oc(world):
-    return os.path.abspath(str(world["ws"] / "video"))
+    return str(world["target"])
 
 
 def _expect(world, layout, kind):
@@ -141,7 +144,7 @@ ROWS = _rows(
     ("two-then-empty", U, ["2", ""], False, {}, "exit2", 2),       # đường rỗng, không gợi ý
     ("bad-answer", U, ["x"], False, {}, "exit2", 1),
     ("eof-novar", U, [EOF], False, {}, "exit2", 1),                # Windows `< NUL`: không biến ⇒ mã 2
-    # có biến, có người: ĐÚNG MỘT câu nhận đường (Enter = <biến>/video)
+    # có biến, có người: ĐÚNG MỘT câu nhận đường (Enter = đích OpcOS)
     ("enter-var", V, [""], False, {}, "var", 1, True),
     ("typed-var", V, ["TYPED"], False, {}, "typed", 1, True),
     ("one-var", V, ["1"], False, {}, "exit2", 1, True),            # câu này nhận ĐƯỜNG, không nhận số thứ tự
@@ -218,13 +221,13 @@ def test_the_choice_table_without_a_variable_shows_the_real_embedded_path(world,
     seen = []
     _run(world, monkeypatch, "none", "unset", [""], False, seen=seen)
     assert "<repo>/workspaces/" in seen[0] and "bấm Enter" in seen[0]
-    assert "OPCOS_WORKSPACES đã đặt" not in seen[0]       # bảng [1]/[2] không còn lời gợi ý của biến
+    assert "OpcOS" not in seen[0]       # bảng [1]/[2] không còn lời gợi ý của biến
 
 
 def test_with_a_variable_the_only_question_names_the_path_and_has_no_table(world, monkeypatch):
     seen = []
     _run(world, monkeypatch, "none", "unmarked", [""], False, seen=seen)
-    assert len(seen) == 1 and _oc(world) in seen[0] and "OPCOS_WORKSPACES" in seen[0]
+    assert len(seen) == 1 and _oc(world) in seen[0] and "OpcOS" in seen[0]
     assert "[1]" not in seen[0] and "[2]" not in seen[0] and "KHUYẾN NGHỊ" not in seen[0]
 
 
@@ -332,7 +335,7 @@ def _keep_lines(err):
 
 def _assert_kept(world, layout, var, choice, err):
     """Đã GIỮ trạm nhúng: đúng đường, không cờ dời, ĐÚNG MỘT dòng nêu cách dời sau (hoặc, khi
-    `<biến>/video` cũng đã là trạm, dòng "hai trạm" không gợi ý `migrate`)."""
+    `đích OpcOS` cũng đã là trạm, dòng "hai trạm" không gợi ý `migrate`)."""
     assert (choice.mode, choice.path) == _embedded(world, layout)
     assert choice.then_migrate is None
     lines = _keep_lines(err)
@@ -399,7 +402,7 @@ def test_typing_the_move_word_only_sets_the_flag_and_moves_nothing(world, monkey
     assert choice.then_migrate == _oc(world)
     assert _hash_tree(str(world["repo"])) == before and not (world["repo"] / "studio.local.json").exists()
     assert (_hash_tree(str(world["ws"])) if world["ws"].exists() else {}) == before_ws
-    assert not (world["ws"] / "video" / "projects" / "x.txt").exists()
+    assert not (world["target"] / "projects" / "x.txt").exists()
 
 
 @pytest.mark.parametrize("var", V)
@@ -477,10 +480,10 @@ def test_a_blank_variable_counts_as_absent(world, monkeypatch, capsys):
     assert rc == 0 and _json_of(out)["station"] == str(world["repo"] / "workspaces")
 
 
-def test_a_relative_variable_gives_an_absolute_station(world, monkeypatch, capsys, tmp_path):
+def test_a_relative_variable_gives_an_absolute_station(world, monkeypatch, capsys, tmp_path,
+                                                     opcos_workspace):
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setenv("OPCOS_WORKSPACES", "relws")
-    want = os.path.abspath(os.path.join("relws", "video"))
+    want = str(opcos_workspace(tmp_path / "relws", "relws"))
     rc, out, _err = _init(monkeypatch, capsys, "--yes")
     assert rc == 0 and _json_of(out)["station"] == want and os.path.isabs(want)
     local = json.loads((world["repo"] / "studio.local.json").read_text(encoding="utf-8"))
@@ -507,33 +510,33 @@ def test_a_variable_that_is_a_file_is_code_2_and_names_the_variable(
 
 def test_a_station_slot_that_is_a_file_is_code_2_and_names_the_variable(
         world, monkeypatch, capsys):
-    world["ws"].mkdir()
-    (world["ws"] / "video").write_text("la mot file", encoding="utf-8")
+    world["target"].parent.mkdir(parents=True)
+    world["target"].write_text("la mot file", encoding="utf-8")
     monkeypatch.setenv("OPCOS_WORKSPACES", str(world["ws"]))
     rc, out, err = _init(monkeypatch, capsys, "--yes")
     assert rc == 2 and "OPCOS_WORKSPACES" in err and "Traceback" not in err
-    # chính dòng lỗi của chốt `<biến>/video`, không phải dòng thông tin "dùng …" đứng trước nó
-    assert "OPCOS_WORKSPACES/video là một FILE" in _json_of(out)["error"]
+    # chính dòng lỗi của chốt `đích OpcOS`, không phải dòng thông tin "dùng …" đứng trước nó
+    assert "Đích trạm OpcOS là một FILE" in _json_of(out)["error"]
     assert "separate: dùng" not in err
-    assert (world["ws"] / "video").read_text(encoding="utf-8") == "la mot file"
+    assert world["target"].read_text(encoding="utf-8") == "la mot file"
     assert not (world["repo"] / "studio.local.json").exists()
 
 
 # Ba test sau CHỈ ghi lại hành vi hiện tại (dựng, không chặn, không xoá gì). Pinned as current
 # behaviour, not a contract: nếu sau này chặn các trường hợp này thì đổi kỳ vọng ba test, không phải việc mới.
-def test_a_variable_inside_the_repo_builds_there_current_behaviour(world, monkeypatch, capsys):
+def test_a_variable_inside_the_repo_builds_there_current_behaviour(world, capsys, monkeypatch,
+                                                                  opcos_workspace):
     """Pinned as current behaviour, not a contract."""
-    inside = world["repo"] / "ws"
-    monkeypatch.setenv("OPCOS_WORKSPACES", str(inside))
+    target = opcos_workspace(world["repo"] / "ws")
     rc, out, _err = _init(monkeypatch, capsys, "--yes")
-    assert rc == 0 and _json_of(out)["station"] == os.path.abspath(str(inside / "video"))
-    assert (inside / "video" / "station.json").is_file()
+    assert rc == 0 and _json_of(out)["station"] == str(target)
+    assert (target / "station.json").is_file()
 
 
 def test_a_variable_that_is_itself_a_station_is_code_2_and_builds_no_nested_station(
         world, monkeypatch, capsys):
     """`OPCOS_WORKSPACES` phải là thư mục CHA của các trạm; trỏ thẳng vào một trạm thì dựng
-    `<biến>/video` là lồng trạm trong trạm."""
+    `đích OpcOS` là lồng trạm trong trạm."""
     world["ws"].mkdir()
     (world["ws"] / "station.json").write_text("{}", encoding="utf-8")
     monkeypatch.setenv("OPCOS_WORKSPACES", str(world["ws"]))
@@ -542,7 +545,7 @@ def test_a_variable_that_is_itself_a_station_is_code_2_and_builds_no_nested_stat
         assert rc == 2 and "Traceback" not in err
         assert "OPCOS_WORKSPACES" in _json_of(out)["error"] and "trạm video" in _json_of(out)["error"]
         assert "Chưa ghi gì" in _json_of(out)["error"]
-    assert not (world["ws"] / "video").exists()
+    assert not world["target"].exists()
     assert (world["ws"] / "station.json").read_text(encoding="utf-8") == "{}"
     assert not (world["repo"] / "studio.local.json").exists()
 
@@ -568,13 +571,13 @@ def test_an_unreachable_variable_is_code_2_naming_the_variable_and_rolls_back(wo
 def test_a_non_empty_unmarked_slot_is_used_and_kept_current_behaviour(world, monkeypatch,
                                                                           capsys):
     """Pinned as current behaviour, not a contract."""
-    (world["ws"] / "video").mkdir(parents=True)
-    (world["ws"] / "video" / "cua-toi.txt").write_text("giu nguyen", encoding="utf-8")
+    world["target"].mkdir(parents=True)
+    (world["target"] / "cua-toi.txt").write_text("giu nguyen", encoding="utf-8")
     monkeypatch.setenv("OPCOS_WORKSPACES", str(world["ws"]))
     rc, out, _err = _init(monkeypatch, capsys, "--yes")
     assert rc == 0 and _json_of(out)["station"] == _oc(world)
-    assert (world["ws"] / "video" / "cua-toi.txt").read_text(encoding="utf-8") == "giu nguyen"
-    assert (world["ws"] / "video" / "station.json").is_file()
+    assert (world["target"] / "cua-toi.txt").read_text(encoding="utf-8") == "giu nguyen"
+    assert (world["target"] / "station.json").is_file()
 
 
 def test_a_wheel_install_without_a_repo_has_no_embedded_station_to_keep(world, monkeypatch,
@@ -690,9 +693,9 @@ def _broken_variable(world, monkeypatch, tmp_path, kind):
         value = f
     elif kind == "under-a-file":
         value = f / "con"
-    else:                                   # "slot": <biến>/video là một file
-        world["ws"].mkdir()
-        (world["ws"] / "video").write_text("la mot file", encoding="utf-8")
+    else:                                   # "slot": đích OpcOS là một file
+        world["target"].parent.mkdir(parents=True)
+        world["target"].write_text("la mot file", encoding="utf-8")
         value = world["ws"]
     monkeypatch.setenv("OPCOS_WORKSPACES", str(value))
     return f
@@ -740,7 +743,7 @@ def test_with_no_variable_and_nobody_to_ask_the_error_names_station_and_yes(worl
 
 def test_migrate_with_a_variable_but_no_station_stops_with_code_3_and_says_what_to_do(
         world, monkeypatch, capsys):
-    """`--migrate` chỉ nhận một trạm ĐÃ CÓ: không in dòng "dùng <biến>/video" (nghe như sắp dựng), và
+    """`--migrate` chỉ nhận một trạm ĐÃ CÓ: không in dòng "dùng đích OpcOS" (nghe như sắp dựng), và
     thông báo nêu cách đi tiếp."""
     monkeypatch.setenv("OPCOS_WORKSPACES", str(world["ws"]))
     rc, out, err = _init(monkeypatch, capsys, "--migrate", "--yes")

@@ -340,13 +340,12 @@ def test_sibling_repo_is_not_a_voice_station(tmp_path, monkeypatch):
 
 # ── OPCOS_WORKSPACES: chỉ `init`/`doctor` đọc, resolver thì không ───────────────────────
 
-def _opcos_ws(tmp_path, monkeypatch, marked=True):
-    ws = tmp_path / "ws"
-    (ws / "video").mkdir(parents=True)
+def _opcos_ws(tmp_path, opcos_workspace, marked=True):
+    target = opcos_workspace(tmp_path / "ws")
+    target.mkdir(parents=True)
     if marked:
-        (ws / "video" / "station.json").write_text("{}", encoding="utf-8")
-    monkeypatch.setenv("OPCOS_WORKSPACES", str(ws))
-    return ws / "video"
+        (target / "station.json").write_text("{}", encoding="utf-8")
+    return target
 
 
 def test_sandbox_home_hides_real_home(sandbox_home, tmp_path):
@@ -355,13 +354,13 @@ def test_sandbox_home_hides_real_home(sandbox_home, tmp_path):
     assert "OPCOS_WORKSPACES" not in os.environ and "OPCOS_ROOT" not in os.environ
 
 
-def test_opcos_station_found_when_marked(tmp_path, monkeypatch):
-    st = _opcos_ws(tmp_path, monkeypatch)
+def test_opcos_station_found_when_marked(tmp_path, opcos_workspace):
+    st = _opcos_ws(tmp_path, opcos_workspace)
     assert _env.opcos_station() == str(st)
 
 
-def test_opcos_station_none_without_marker(tmp_path, monkeypatch):
-    _opcos_ws(tmp_path, monkeypatch, marked=False)
+def test_opcos_station_none_without_marker(tmp_path, opcos_workspace):
+    _opcos_ws(tmp_path, opcos_workspace, marked=False)
     assert _env.opcos_station() is None
 
 
@@ -369,18 +368,19 @@ def test_opcos_station_none_when_variable_absent(sandbox_home):
     assert _env.opcos_station() is None
 
 
-def test_opcos_station_blank_file_or_tilde(sandbox_home, tmp_path, monkeypatch):
+def test_opcos_station_blank_file_or_tilde(sandbox_home, tmp_path, monkeypatch, opcos_workspace):
     for blank in ("", "   "):
         monkeypatch.setenv("OPCOS_WORKSPACES", blank)
         assert _env.opcos_station() is None
     a_file = tmp_path / "la-file"
     a_file.write_text("x", encoding="utf-8")
     monkeypatch.setenv("OPCOS_WORKSPACES", str(a_file))
-    assert _env.opcos_station() is None
-    (sandbox_home / "ws" / "video").mkdir(parents=True)
-    (sandbox_home / "ws" / "video" / "station.json").write_text("{}", encoding="utf-8")
-    monkeypatch.setenv("OPCOS_WORKSPACES", "~/ws")
-    assert _env.opcos_station() == os.path.join(str(sandbox_home), "ws", "video")
+    with pytest.raises(ContractError, match="WS_BAD_CONFIG"):
+        _env.opcos_station()
+    target = opcos_workspace(sandbox_home / "ws", "~/ws")
+    target.mkdir(parents=True)
+    (target / "station.json").write_text("{}", encoding="utf-8")
+    assert _env.opcos_station() == str(target)
 
 
 def test_opcos_station_ignores_dotenv(tmp_path, monkeypatch):
@@ -397,9 +397,9 @@ def test_opcos_station_ignores_dotenv(tmp_path, monkeypatch):
     assert _env.opcos_station() is None
 
 
-def test_resolve_station_ignores_opcos_workspaces(tmp_path, monkeypatch):
+def test_resolve_station_ignores_opcos_workspaces(tmp_path, monkeypatch, opcos_workspace):
     repo = _repo(tmp_path, monkeypatch)
-    _opcos_ws(tmp_path, monkeypatch)
+    _opcos_ws(tmp_path, opcos_workspace)
     assert _env.resolve_station() == (str(repo / "workspaces"), "workspaces")
 
 

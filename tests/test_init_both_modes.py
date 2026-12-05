@@ -138,18 +138,17 @@ def test_previous_choice_is_remembered(repo):
 
 # ── trạm OpcOS (OPCOS_WORKSPACES): chỉ ĐỀ XUẤT, không bao giờ tự nhận ─────────────────────
 
-def _opcos(tmp_path, monkeypatch, marked=True):
-    ws = tmp_path / "opcos-ws"
-    (ws / "video").mkdir(parents=True)
+def _opcos(tmp_path, opcos_workspace, marked=True):
+    target = opcos_workspace(tmp_path / "opcos-ws")
+    target.mkdir(parents=True)
     if marked:
-        (ws / "video" / "station.json").write_text("{}", encoding="utf-8")
-    monkeypatch.setenv("OPCOS_WORKSPACES", str(ws))
-    return ws / "video"
+        (target / "station.json").write_text("{}", encoding="utf-8")
+    return target
 
 
 def test_init_mode_separate_defaults_to_opcos_station_and_writes_absolute_path(
-        repo, tmp_path, monkeypatch, capsys):
-    st = _opcos(tmp_path, monkeypatch)
+        repo, tmp_path, monkeypatch, capsys, opcos_workspace):
+    st = _opcos(tmp_path, opcos_workspace)
     monkeypatch.setattr(station, "_stdin_is_tty", lambda: False)
     assert station.init_main(["--mode", "separate", "--non-interactive", "--json"]) == 0
     local = json.loads((repo / "studio.local.json").read_text(encoding="utf-8"))
@@ -157,44 +156,44 @@ def test_init_mode_separate_defaults_to_opcos_station_and_writes_absolute_path(
     assert os.path.isabs(local["station_path"])
     assert not (repo / "workspaces").exists()
     assert (st / "station.json").is_file()
-    assert sorted(p.name for p in (tmp_path / "opcos-ws").iterdir()) == ["video"]
+    assert sorted(p.name for p in (tmp_path / "opcos-ws").iterdir()) == ["_STUDIOS"]
 
 
-def test_init_interactive_asks_one_question_naming_the_opcos_station(repo, tmp_path, monkeypatch):
-    st = _opcos(tmp_path, monkeypatch)
+def test_init_interactive_asks_one_question_naming_the_opcos_station(repo, tmp_path, opcos_workspace):
+    st = _opcos(tmp_path, opcos_workspace)
     asked = []
     mode, path, why = station.choose_mode(ask=lambda p: asked.append(p) or "")
     assert (mode, path) == ("separate", os.path.abspath(str(st)))
-    assert len(asked) == 1 and str(st) in asked[0] and "OPCOS_WORKSPACES" in asked[0]
-    assert "OPCOS_WORKSPACES" in why
+    assert len(asked) == 1 and str(st) in asked[0] and "OpcOS" in asked[0]
+    assert "OpcOS" in why
     with pytest.raises(ContractError) as e:              # câu này nhận ĐƯỜNG, không nhận `1`
         station.choose_mode(ask=lambda p: "1")
     assert "--mode embedded" in str(e.value)
 
 
-def test_init_yes_with_opcos_var_uses_the_opcos_station(repo, tmp_path, monkeypatch):
-    st = _opcos(tmp_path, monkeypatch)
+def test_init_yes_with_opcos_var_uses_the_opcos_station(repo, tmp_path, opcos_workspace):
+    st = _opcos(tmp_path, opcos_workspace)
     mode, path, why = station.choose_mode(yes=True)
     assert (mode, path) == ("separate", os.path.abspath(str(st)))
-    assert "--yes" in why and "OPCOS_WORKSPACES" in why
+    assert "--yes" in why and "OpcOS" in why
 
 
-def test_init_mode_embedded_allowed_with_opcos_var(repo, tmp_path, monkeypatch):
-    _opcos(tmp_path, monkeypatch)
+def test_init_mode_embedded_allowed_with_opcos_var(repo, tmp_path, opcos_workspace):
+    _opcos(tmp_path, opcos_workspace)
     mode, path, _ = station.choose_mode(mode="embedded")
     assert mode == "embedded" and path == str(repo / "workspaces")
 
 
-def test_init_again_on_embedded_clone_is_not_flipped(repo, tmp_path, monkeypatch):
-    _opcos(tmp_path, monkeypatch)
+def test_init_again_on_embedded_clone_is_not_flipped(repo, tmp_path, opcos_workspace):
+    _opcos(tmp_path, opcos_workspace)
     (repo / "studio.local.json").write_text(json.dumps({"mode": "embedded"}), encoding="utf-8")
     mode, _st, why = station.choose_mode(ask=lambda p: pytest.fail("đã chọn rồi thì đừng hỏi"))
     assert mode == "embedded" and "studio.local.json" in why
 
 
-def test_init_yes_builds_the_opcos_station_even_without_marker(repo, tmp_path, monkeypatch,
-                                                                 capsys):
-    st = _opcos(tmp_path, monkeypatch, marked=False)
+def test_init_yes_builds_the_opcos_station_even_without_marker(repo, tmp_path, capsys,
+                                                              opcos_workspace):
+    st = _opcos(tmp_path, opcos_workspace, marked=False)
     mode, path, _ = station.choose_mode(yes=True)
     assert (mode, path) == ("separate", os.path.abspath(str(st)))
     assert os.path.abspath(str(st)) in capsys.readouterr().err       # dựng mới ⇒ nói ra một dòng
@@ -203,10 +202,10 @@ def test_init_yes_builds_the_opcos_station_even_without_marker(repo, tmp_path, m
     assert len(asked) == 1 and "Enter = [2]" not in asked[0]          # một câu, không còn bảng
 
 
-def test_init_prev_separate_without_path_is_code_2_and_never_asks(repo, tmp_path, monkeypatch):
+def test_init_prev_separate_without_path_is_code_2_and_never_asks(repo, tmp_path, opcos_workspace):
     """`studio.local.json` đã ghi `separate` mà thiếu `station_path`: bản ghi hỏng ⇒ mã 2 nêu
     `--station`; không đoán sang trạm OpcOS, không hỏi lại đường."""
-    _opcos(tmp_path, monkeypatch)
+    _opcos(tmp_path, opcos_workspace)
     (repo / "studio.local.json").write_text(json.dumps({"mode": "separate"}), encoding="utf-8")
     asked = []
     with pytest.raises(ContractError) as e:
@@ -214,15 +213,15 @@ def test_init_prev_separate_without_path_is_code_2_and_never_asks(repo, tmp_path
     assert "--station" in str(e.value) and asked == []
 
 
-def test_mode_separate_takes_the_opcos_station(repo, tmp_path, monkeypatch):
-    st = _opcos(tmp_path, monkeypatch)
+def test_mode_separate_takes_the_opcos_station(repo, tmp_path, opcos_workspace):
+    st = _opcos(tmp_path, opcos_workspace)
     mode, path, _why = station.choose_mode(mode="separate")
     assert (mode, path) == ("separate", os.path.abspath(str(st)))
 
 
 def test_init_yes_with_opcos_builds_the_opcos_station_through_the_cli(repo, tmp_path, monkeypatch,
-                                                                       capsys):
-    st = _opcos(tmp_path, monkeypatch)
+                                                                       capsys, opcos_workspace):
+    st = _opcos(tmp_path, opcos_workspace)
     monkeypatch.setattr(station, "_stdin_is_tty", lambda: False)
     assert station.init_main(["--non-interactive", "--yes", "--json"]) == 0
     cap = capsys.readouterr()
