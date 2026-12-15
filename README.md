@@ -38,6 +38,8 @@ the visuals and motion, build the video, then watch the export before handing it
 
 [User guide](GUIDE.md) · [Ecosystem role](ECOSYSTEM.md) · [Explore OpcOS](https://opc-os.one/)
 
+[Watch the sample videos](https://opc-vn.github.io/agent-video-studio/#video-mau) · [Browse the sample projects](samples/README.md)
+
 
 ## What is in this build
 

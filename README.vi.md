@@ -38,6 +38,8 @@ chọn hình ảnh và chuyển động, dựng video rồi xem lại bản xu�
 
 [Hướng dẫn chi tiết](GUIDE.vi.md) · [Vai trò hệ sinh thái](ECOSYSTEM.md) · [Tìm hiểu OpcOS](https://opc-os.one/)
 
+[Xem video mẫu](https://opc-vn.github.io/agent-video-studio/#video-mau) · [Mã và cách dựng các mẫu](samples/README.md)
+
 
 ## Bản này có gì
 
