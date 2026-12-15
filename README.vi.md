@@ -33,12 +33,10 @@ chọn hình ảnh và chuyển động, dựng video rồi xem lại bản xu�
 
 ## Bắt đầu trong hệ OpcOS
 
-[Hướng dẫn phối hợp giữa các studio](ECOSYSTEM.md) chỉ cách ghép bước dựng video với viết nội dung,
-marketing và lồng tiếng. Nếu muốn thử máy trước, hãy dựng một cảnh tiêu đề ngắn rồi mở MP4
-để kiểm tra chữ và thời lượng.
+- **Khi cài tích hợp trong OpcOS:** Đọc và tuân thủ quy tắc OpcOS; thư mục trạm phân giải tự động qua `OPCOS_WORKSPACES` và `workspace.station.json` (`ws-resolve`), tách hẳn dữ liệu khỏi mã nguồn.
+- **Khi cài riêng lẻ (không có OpcOS):** Bỏ qua phần OpcOS, chỉ đọc và làm theo [GUIDE.vi.md](GUIDE.vi.md) cùng cấu trúc trạm độc lập của chính repo này.
 
-[Hướng dẫn sử dụng](GUIDE.vi.md) · [Hướng dẫn cài dành cho agent](INSTALL.md) · [Tìm hiểu hệ OpcOS](https://opc-vn.github.io/opcos/)
-[Xem video mẫu](https://opc-vn.github.io/agent-video-studio/#video-mau) · [Mã và cách dựng các mẫu](samples/README.md)
+[Hướng dẫn chi tiết](GUIDE.vi.md) · [Vai trò hệ sinh thái](ECOSYSTEM.md) · [Tìm hiểu OpcOS](https://opc-os.one/)
 
 
 ## Bản này có gì

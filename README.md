@@ -33,12 +33,10 @@ the visuals and motion, build the video, then watch the export before handing it
 
 ## Get started in the OpcOS ecosystem
 
-The [ecosystem guide](ECOSYSTEM.md) shows where video production fits alongside writing,
-marketing, and voice. If you want to check your setup first, render a short title scene
-and play it back to check the text and timing.
+- **Integrated in OpcOS:** Follow OpcOS workspace rules; the working station resolves automatically via `OPCOS_WORKSPACES` and `workspace.station.json` (`ws-resolve`), keeping all working data outside the repository.
+- **Standalone (without OpcOS):** Ignore OpcOS integration and follow [GUIDE.md](GUIDE.md); runtime dependencies and station outputs stay self-contained under your own local station folder.
 
-[User guide](GUIDE.md) · [Agent installation runbook](INSTALL.md) · [Explore OpcOS](https://opc-vn.github.io/opcos/)
-[Watch the sample videos](https://opc-vn.github.io/agent-video-studio/#video-mau) · [Browse the sample projects](samples/README.md)
+[User guide](GUIDE.md) · [Ecosystem role](ECOSYSTEM.md) · [Explore OpcOS](https://opc-os.one/)
 
 
 ## What is in this build
