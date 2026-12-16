@@ -6,9 +6,13 @@
 
 ## 0. Ranh giới mã nguồn và dữ liệu
 
-**Engine, template, skill và script chạy từ repo này. Dữ liệu riêng nằm ở trạm:** `workspaces/`
-ngay trong repo (mặc định; Git bỏ qua cả thư mục), hoặc thư mục ngoài repo được chọn tường minh
-bằng biến `VIDEO_STATION` hay `video-studio init --station DIR`. Không có trạm nào được đoán.
+**Engine, template, skill và script chạy từ repo này. Dữ liệu riêng nằm ở trạm.** Mọi lệnh tìm trạm
+theo cùng một thứ tự (chi tiết `docs/WORKSPACE.md`, mục «Thứ tự tìm trạm»): `--station` → biến
+`WS_AGENT_VIDEO_STUDIO` → pháp nhân được chọn → tên cũ `VIDEO_STATION`, `VIDEO_ROOT` (đang bỏ dần;
+trỏ tới thư mục đã mất thì dừng `WS_STALE_LEGACY_ENV`) → `studio.local.json` do `video-studio init`
+ghi → trạm OpcOS (bộ phân giải dùng chung) → `workspaces/` ngay trong checkout Git (Git bỏ qua cả
+thư mục). Không có trạm nào được đoán. Chưa biết trạm ở đâu thì chạy `video-studio doctor` hoặc
+`python scripts/station_resolve.py root`.
 
 `workspaces/` là dữ liệu riêng dù nằm trong checkout: không commit, không đóng gói, không chia sẻ.
 `.gitignore` không ngăn được `git add -f`; chế độ trạm trong repo còn có hook `pre-commit` chặn lần
