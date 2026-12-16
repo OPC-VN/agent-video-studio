@@ -63,7 +63,7 @@
           "upstream_path": "skills/faceless-explainer",
           "upstream_hash": "39e1e4d42e9a5ebe",
           "upstream_files": 24,
-          "local_skill_sha256": "104874f122d5796e965ec91882f14b370d2a23f15626379672e7be3aefe3be66"
+          "local_skill_sha256": "ecd3fe69fa0ab9f8a97de59905308a19c106d745d8e00d9689f573887300e1da"
         },
         "figma": {
           "path": "skills/figma",

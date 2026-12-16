@@ -436,8 +436,9 @@ def has_marker(path):
 
 
 def _upgrade_local_station(path, config, selected, report):
-    """Bổ sung đường tuyệt đối để script và runtime đọc được cùng đích."""
+    """Đồng bộ khóa station tuyệt đối để script và runtime đọc cùng đích."""
     updated = {**config, "station": selected}
+    refreshing = "station" in config
     try:
         if _in_install_cache(path) or path.is_symlink():
             raise PermissionError("tệp ở trong bộ nhớ đệm cài đặt hoặc là liên kết")
@@ -463,14 +464,17 @@ def _upgrade_local_station(path, config, selected, report):
                 temporary.unlink(missing_ok=True)
     except (OSError, ContractError) as exc:
         reason = " ".join(str(exc).splitlines())
-        detail = f"không nâng được {LOCAL_CONFIG}: {reason}. Lượt này vẫn dùng station_path."
+        action = "cập nhật" if refreshing else "nâng"
+        detail = f"không {action} được {LOCAL_CONFIG}: {reason}. Lượt này vẫn dùng đường trạm đã phân giải."
         if report is None:
             print(f"Cảnh báo: {detail}", file=sys.stderr)
         else:
             report(False, detail)
     else:
         if report is not None:
-            report(True, "đã thêm khóa station, giữ station_path và các khóa cũ")
+            detail = ("đã cập nhật khóa station theo đường trạm nhúng" if refreshing else
+                      "đã thêm khóa station, giữ station_path và các khóa cũ")
+            report(True, detail)
 
 
 def resolve_station(station=None, *, entity=None, report_upgrade=None):
@@ -509,9 +513,10 @@ def resolve_station(station=None, *, entity=None, report_upgrade=None):
         value = os.path.expanduser(value.strip())
         flat = value.replace("\\", "/").rstrip("/")
         # Lựa chọn embedded nhận cả bố cục cũ đã có dữ liệu, kể cả khi checkout được dời.
-        if (config.get("mode") == "embedded" and (Path(repo) / ".git").exists()
-                and (config.get("station_path") in (WORKSPACE, OLD_WORKSPACE)
-                     or flat in (WORKSPACE, OLD_WORKSPACE))):
+        embedded = (config.get("mode") == "embedded" and (Path(repo) / ".git").exists()
+                    and (config.get("station_path") in (WORKSPACE, OLD_WORKSPACE)
+                         or flat in (WORKSPACE, OLD_WORKSPACE)))
+        if embedded:
             note_old_layout(repo)
             selected = checked_station(embedded_station(repo))
         elif "station" in config or config.get("mode") == "separate" or flat not in (WORKSPACE, OLD_WORKSPACE):
@@ -519,7 +524,7 @@ def resolve_station(station=None, *, entity=None, report_upgrade=None):
         else:
             selected = None
         if selected:
-            if "station" not in config:
+            if "station" not in config or (embedded and config["station"] != selected):
                 _upgrade_local_station(config_path, config, selected, report_upgrade)
             return selected, LOCAL_CONFIG
     integrated = opcos_station_target()

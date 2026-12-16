@@ -93,7 +93,7 @@ def test_cached_install_needs_station(tmp_path, monkeypatch, kind):
 
 @pytest.mark.parametrize("repo_key", ["video", "voice"])
 @pytest.mark.parametrize("kind", ["relative", "multiline"])
-def test_opcos_checks_output(tmp_path, monkeypatch, repo_key, kind):
+def test_opcos_checks_output(tmp_path, monkeypatch, capsys, repo_key, kind):
     resolver = tmp_path / "system/operations/lib/ws_resolve.py"
     resolver.parent.mkdir(parents=True)
     stdout = "relative/path" if kind == "relative" else f"{tmp_path}\n{tmp_path}"
@@ -102,6 +102,10 @@ def test_opcos_checks_output(tmp_path, monkeypatch, repo_key, kind):
     _fake_voice_repo(monkeypatch, lambda: (None, "unset"))
     if repo_key == "voice":
         assert _env.voice_station() is None
+        assert capsys.readouterr().err.splitlines() == [
+            "Cảnh báo trạm giọng OpcOS: WS_BAD_CONFIG: "
+            "bộ phân giải trạm OpcOS phải trả đúng một đường tuyệt đối",
+        ]
         return
     with pytest.raises(ContractError, match="đúng một đường tuyệt đối"):
         _env.resolve_station()
@@ -241,6 +245,38 @@ def test_legacy_local_config_in_cache_is_not_written(tmp_path, monkeypatch, caps
     assert _env.resolve_station() == (str(station), "studio.local.json")
     assert "không nâng được" in capsys.readouterr().err
     assert json.loads(config.read_text(encoding="utf-8")) == {"station_path": str(station)}
+
+
+def test_embedded_config_follows_relocated_checkout(resolver_tree, tmp_path, monkeypatch,
+                                                    capsys, offline_doctor):
+    script, manifest, _ = resolver_tree
+    original = manifest.parent
+    (original / ".git").mkdir()
+    (original / "workspaces").mkdir()
+    config = original / "studio.local.json"
+    legacy = {"mode": "embedded", "station_path": "workspaces"}
+    _write_json(config, legacy)
+    monkeypatch.setenv("VIDEO_STUDIO_REPO", str(original))
+    assert cli.main(["doctor", "--offline", "--json"]) == 0
+    assert last_json(capsys.readouterr().out)["station"] == str(original / "workspaces")
+    upgraded = {**legacy, "station": str(original / "workspaces")}
+    assert json.loads(config.read_text(encoding="utf-8")) == upgraded
+
+    relocated = tmp_path / "relocated"
+    shutil.copytree(original, relocated)
+    monkeypatch.setenv("VIDEO_STUDIO_REPO", str(relocated))
+    assert cli.main(["doctor", "--offline", "--json"]) == 0
+    printed = capsys.readouterr()
+    expected = str(relocated / "workspaces")
+    assert last_json(printed.out)["station"] == expected
+    assert "đã cập nhật khóa station theo đường trạm nhúng" in printed.err
+    result = _resolver(relocated / script.relative_to(original), "root")
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.splitlines() == [expected]
+    assert json.loads((relocated / config.name).read_text(encoding="utf-8")) == {
+        **legacy, "station": expected,
+    }
+    assert json.loads(config.read_text(encoding="utf-8")) == upgraded
 
 
 def _resolver(script, *args):
