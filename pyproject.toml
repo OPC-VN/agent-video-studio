@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-video-studio"
-version = "0.14.0"
+version = "0.15.0"
 description = "Engine dựng video cho agent quanh HyperFrames: dựng trạm, kiểm máy, render theo template, chỉnh footage — cài được, gọi được từ pipeline khác."
 readme = "README.md"
 license = { text = "MIT" }
@@ -33,7 +33,7 @@ include = ["video_studio*"]
 # Template mang theo HTML/JSON mẫu; không khai ở đây thì bản cài wheel thiếu file và
 # `render` hỏng đúng lúc chạy thật.
 [tool.setuptools.package-data]
-video_studio = ["templates/**/*.html", "templates/**/*.json", "reference/templates/*.md", "locks/*.json", "musetalk/_vendor/LICENSE", "musetalk/_vendor/NOTICE"]
+video_studio = ["workspace.station.json", "templates/**/*.html", "templates/**/*.json", "reference/templates/*.md", "locks/*.json", "musetalk/_vendor/LICENSE", "musetalk/_vendor/NOTICE"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
