@@ -1,24 +1,29 @@
 # Chỉ đạo hình cho video giải thích
 
-> Nguồn [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video/tree/94d8889b0caa869d4d901c31a4327c115c728095) · SHA `94d8889b0caa869d4d901c31a4327c115c728095` · MIT · © 2026 Crazy Mei · diễn đạt lại, không chép mã.
+> Nguồn [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video/tree/94d8889b0caa869d4d901c31a4327c115c728095) · SHA `94d8889b0caa869d4d901c31a4327c115c728095` · MIT · © 2026 Crazy Mei.
+> Từ nguồn, tài liệu diễn đạt lại các ý về câu tả hình, phép thử hai giây không chữ, hạng mục
+> ngân sách chữ, dựng hình tăng dần và giữ bố cục cuối 0,8–1,2 giây, vùng an toàn và bốn
+> tiêu chí tự xem ảnh khung. Các con số, ví dụ và cách mở màn ghi tên OpcOS là phần OpcOS bổ sung.
 
 ## Từ lời đọc đến hình
 
 - **Viết một dòng tả hình cho mỗi cảnh.** Ghi người xem nhìn thấy gì, thứ gì đổi và
-  kết quả hiện ra ở đâu. Ví dụ, «Ba phiếu cùng chạy vào một hàng đợi, rồi từng phiếu
-  đi qua cửa xử lý». Câu này đủ cụ thể để người dựng phác bố cục và chọn chuyển động.
+  kết quả hiện ra ở đâu. OpcOS minh họa bằng cảnh «Ba phiếu cùng chạy vào một hàng đợi,
+  rồi từng phiếu đi qua cửa xử lý». Câu này đủ cụ thể để người dựng phác bố cục và chọn chuyển động.
 - **Thử hai giây không chữ.** Ẩn chữ trên màn hình và tắt tiếng, rồi xem hai giây
   đầu của cảnh. Người xem cần nhận ra vật chính đang làm gì hoặc quan hệ nào đang
   được minh họa. Nếu phải đoán, đổi bố cục, hướng chuyển động hoặc thứ tự xuất hiện.
-- **Chốt ngân sách chữ trước khi dựng.** Mỗi cảnh có một cụm chữ chính và tối đa
-  ba nhãn ngắn nếu hình cần chú giải. Bắt đầu với 3–7 từ cho cụm chính và 1–4 từ
-  cho mỗi nhãn. Ưu tiên thuật ngữ, số liệu có trong nguồn và đơn vị đo. Đọc thử
+- **Chốt ngân sách chữ trước khi dựng.** Theo gợi ý khởi điểm do OpcOS tự đặt, mỗi cảnh có
+  một cụm chữ chính (3–7 từ) và tối đa ba nhãn nếu hình cần chú giải (1–4 từ mỗi nhãn).
+  Ưu tiên thuật ngữ, số liệu có trong nguồn và đơn vị đo. Đọc thử
   ở kích thước phát thực tế, rồi rút chữ nếu thời gian hiển thị quá ngắn.
 - **Dựng hình tăng dần.** Cho thấy vật chính trước, thêm từng thành phần đúng nhịp
   lời đọc, rồi nối, so sánh hoặc làm nổi kết quả. Khi ý đã hiện rõ, giữ bố cục cuối
   **0,8–1,2 giây** để người xem kịp đọc hình trước khi chuyển cảnh.
 
 ## Năm cách mở màn trong ba giây
+
+Nguồn nêu hạng mục «5 công thức mở màn 3 giây». Nội dung từng cách dưới đây là diễn giải của OpcOS.
 
 | Cách mở | Hình trong ba giây đầu |
 |---|---|
