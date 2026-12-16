@@ -20,6 +20,7 @@ kiểm).
 - Khi liên kết với Voice Studio, nhận `WS_AGENT_VOICE_STUDIO` và trạm do OpcOS phân giải.
 - Khi đọc cấu hình trạm đời cũ, Video Studio bổ sung khóa `station` và `doctor` báo kết quả. Pháp nhân phải khai đường tuyệt đối. Thiếu trạm giọng OpcOS chỉ sinh cảnh báo, còn đường trạm giọng trong bộ nhớ đệm cài đặt bị từ chối.
 - Làm rõ cách xử lý biến trạm cũ trỏ tới đường đã mất và kiểm hồi quy trên Windows với đầu ra Unicode.
+- Bổ sung hướng dẫn chỉ đạo hình cho video giải thích, gồm năm cách mở màn trong ba giây, vùng an toàn cho hai tỷ lệ và tiêu chí tự xem ảnh khung.
 
 ## 0.14.0 — 2026-12-02
 

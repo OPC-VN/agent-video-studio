@@ -13,6 +13,7 @@ description: Turn arbitrary text - an article, notes, a topic, a brief - into a 
 chụp, không có footage. Hình được lựa chọn hoặc thiết kế theo từng cảnh — chữ, đồ hoạ, sơ đồ, biểu đồ và media có quyền.
 
 Trước khi dựng, dùng `video-routing` (`storyboard-general.md`): mỗi cảnh chọn hình minh họa, sơ đồ, icon hoặc demo vì giúp hiểu ý; ghi rõ demo được dựng giả lập hay là thao tác thật có bằng chứng. Không gọi minh họa là bản ghi thao tác thật. Quy trình ba draft và review xem/nghe trực tiếp theo workflow chung.
+Khi chốt hình từng cảnh, dùng [chỉ đạo hình video giải thích](references/explainer-direction.md) để chọn mở màn, căn vùng an toàn và tự xem ảnh khung.
 
 ## Bảy bước
 
