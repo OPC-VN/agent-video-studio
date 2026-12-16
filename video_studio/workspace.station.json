@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "repo_key": "agent-video-studio",
+  "station_env": "WS_AGENT_VIDEO_STUDIO",
+  "area_id": "video",
+  "station_kind": "studio",
+  "legacy_envs": [
+    "VIDEO_STATION",
+    "VIDEO_ROOT"
+  ],
+  "slots": {
+    "projects": "projects",
+    "assets": "assets",
+    "avatars": "avatars",
+    "channels": "channels",
+    "library": "library",
+    "raw": "raw",
+    "reference": "reference",
+    "out": "out",
+    "cache": "cache",
+    "scratch": "scratch",
+    "state": ".station"
+  },
+  "standalone_scaffold": [
+    "projects",
+    "assets",
+    "avatars",
+    "channels",
+    "library",
+    "raw",
+    "reference",
+    "out",
+    "cache",
+    "scratch",
+    ".station"
+  ]
+}
