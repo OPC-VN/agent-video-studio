@@ -2,11 +2,13 @@
 name: video-mimic
 description: "Mimic a sample video, not copy: learn a reference or viral video's structure, beats, rhythm, transitions, text layout and palette from evidence, then remake it with the user's own content. Quick method: whole transcript and frame grid into an evidence-backed beat map, no engine. Deep method: shot-by-shot decomposition with the pinned rea-video analyser (which shots are filmed, AI, 3D, code-rendered or screen recordings; cuts, camera, overlays, sound cues), comparing a remake against the original, or distilling a corpus of one genre into a coded pattern library. Hands the beat map to video-routing for the remix storyboard. Never reuses the sample's footage, people, voice, music or logo. Not for cutting a finished long video into shorts (use video-long-to-shorts), not for downloading videos or editing footage, and never with a vision-model (VLM) endpoint switched on."
 metadata:
-  version: "0.14.0"
+  version: "0.15.0"
   author: agent-video-studio
 ---
 
 # Học theo video mẫu (mimic, không sao chép)
+
+Lấy đường `<ô library>` bằng `python "<gốc plugin>/scripts/station_resolve.py" slot library`, `<ô reference>` bằng `python "<gốc plugin>/scripts/station_resolve.py" slot reference`.
 
 > **Kết luận:** học cấu trúc, nhịp, chuyển cảnh, bố cục chữ, bảng màu của video mẫu bằng bằng chứng đo được,
 > rồi dựng lại bằng nội dung và tư liệu **của người dùng**. Không dùng lại hình, người, giọng, nhạc, logo của mẫu.
@@ -49,8 +51,8 @@ Thiếu rea-video thì `decompose` thoát mã 3: lùi về nhanh, nói rõ giớ
 
 | Kết quả | Lưu ở |
 |---|---|
-| hồ sơ quyền, transcript, lưới, khung, `VIDEO.md`, `reference-map.md` | project tham chiếu trong trạm (`<trạm>/reference/<tên>/`, mặc định của `reference init`), không vào repo |
-| bằng chứng mức hiệu ứng, gói mẫu khi học để làm loạt | catalog của trạm `<trạm>/library/<tên>/`, theo [`references/library-merge.md`](references/library-merge.md); người dùng duyệt trước khi gộp |
+| hồ sơ quyền, transcript, lưới, khung, `VIDEO.md`, `reference-map.md` | project tham chiếu trong trạm (`<ô reference>/<tên>/`, mặc định của `reference init`), không vào repo |
+| bằng chứng mức hiệu ứng, gói mẫu khi học để làm loạt | catalog của trạm `<ô library>/<tên>/`, theo [`references/library-merge.md`](references/library-merge.md); người dùng duyệt trước khi gộp |
 | cả bộ video cùng thể loại | theo [`references/corpus-study.md`](references/corpus-study.md), rồi gộp như dòng trên |
 
 Không ghi vào thư viện hay `pattern-index.md` trong repo khi chưa qua cổng quyền, kiểm danh tính và người dùng

@@ -13,6 +13,7 @@ def _repo(tmp_path, monkeypatch):
     repo = tmp_path / "repo"
     (repo / "video_studio").mkdir(parents=True)
     (repo / "pyproject.toml").write_text("[project]\n", encoding="utf-8")
+    (repo / ".git").mkdir()
     monkeypatch.setenv("VIDEO_STUDIO_REPO", str(repo))
     return repo
 
@@ -45,7 +46,7 @@ def test_without_a_repo_there_is_no_default_station(tmp_path):
     with pytest.raises(StationMissing) as e:
         _env.station_dir()
     assert e.value.code == STATION_MISSING
-    assert "VIDEO_STATION" in str(e.value) and "--station" in str(e.value)
+    assert "WS_AGENT_VIDEO_STUDIO" in str(e.value) and "--station" in str(e.value)
     assert _env.station_info() == {}              # đọc cấu hình trạm không được sập theo
     assert _env.hyperframes_version() == _env.DEFAULT_HYPERFRAMES_VERSION
 
@@ -59,12 +60,14 @@ def test_init_command_matches_the_station_kind(tmp_path, monkeypatch):
 
 
 def test_video_station_wins(tmp_path, monkeypatch):
+    (tmp_path / "a").mkdir()
     monkeypatch.setenv("VIDEO_STATION", str(tmp_path / "a"))
     monkeypatch.setenv("VIDEO_ROOT", str(tmp_path / "b"))
     assert _env.resolve_station() == (str(tmp_path / "a"), "VIDEO_STATION")
 
 
 def test_video_root_is_legacy_alias_with_warning(tmp_path, monkeypatch):
+    (tmp_path / "old").mkdir()
     monkeypatch.setenv("VIDEO_ROOT", str(tmp_path / "old"))
     with warnings.catch_warnings(record=True) as w:
         warnings.simplefilter("always")
@@ -98,11 +101,14 @@ def test_local_config_relative_path_is_relative_to_repo(tmp_path, monkeypatch):
 def test_env_beats_local_config(tmp_path, monkeypatch):
     repo = _repo(tmp_path, monkeypatch)
     (repo / "studio.local.json").write_text(json.dumps({"station_path": "x"}), encoding="utf-8")
+    (tmp_path / "env").mkdir()
     monkeypatch.setenv("VIDEO_STATION", str(tmp_path / "env"))
     assert _env.resolve_station()[1] == "VIDEO_STATION"
 
 
 def test_env_read_live_not_frozen_at_import(tmp_path, monkeypatch):
+    (tmp_path / "one").mkdir()
+    (tmp_path / "two").mkdir()
     monkeypatch.setenv("VIDEO_STATION", str(tmp_path / "one"))
     first = _env.station_dir()
     monkeypatch.setenv("VIDEO_STATION", str(tmp_path / "two"))
@@ -397,10 +403,10 @@ def test_opcos_station_ignores_dotenv(tmp_path, monkeypatch):
     assert _env.opcos_station() is None
 
 
-def test_resolve_station_ignores_opcos_workspaces(tmp_path, monkeypatch, opcos_workspace):
-    repo = _repo(tmp_path, monkeypatch)
-    _opcos_ws(tmp_path, opcos_workspace)
-    assert _env.resolve_station() == (str(repo / "workspaces"), "workspaces")
+def test_resolve_station_prefers_opcos_over_standalone(tmp_path, monkeypatch, opcos_workspace):
+    _repo(tmp_path, monkeypatch)
+    station = _opcos_ws(tmp_path, opcos_workspace)
+    assert _env.resolve_station() == (str(station), "opcos")
 
 
 def test_a_hidden_home_folder_with_a_marker_is_still_not_chosen_in_sandbox(

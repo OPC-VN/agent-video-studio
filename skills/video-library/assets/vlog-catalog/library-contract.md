@@ -1,5 +1,7 @@
 # Hợp đồng thư viện mẫu
 
+Lấy đường `<ô library>` bằng `python "<gốc plugin>/scripts/station_resolve.py" slot library`.
+
 > **Kết luận:** mọi mẫu trong thư viện vlog (`video-library/assets/vlog-catalog/`) (và mọi gói mẫu do `video-mimic` sinh ra) theo **một** khuôn: tiêu đề `### XX-NN · Tên`, 9 trường cố định, một nhãn độ tin. Nhờ vậy học thêm một hay nhiều video chỉ là **gộp** vào thư viện, không viết lại.
 
 ## Contents
@@ -67,7 +69,7 @@ Danh sách mọi mã hiện có, độ tin và trạng thái: [`pattern-index.md
 
 ## Mã video và chế độ
 
-- Mã video trong thư viện: `V01`, `V02`… theo thứ tự nhận vào, không tái dùng. Sổ mã ↔ file nằm ở trạm (`<trạm>/library/<tên>/README.md`), không ghi vào repo. Bộ học đầu tiên dùng bí danh A–E = V01–V05.
+- Mã video trong thư viện: `V01`, `V02`… theo thứ tự nhận vào, không tái dùng. Sổ mã ↔ file nằm ở trạm (`<ô library>/<tên>/README.md`), không ghi vào repo. Bộ học đầu tiên dùng bí danh A–E = V01–V05.
 - Chế độ hình: **P** người toàn khung (kể cả có chữ / lớp nổi) · **PA** người + slide/hoạt họa (kể cả người ở cột bên slide) · **A** chỉ hoạt họa/slide · **S** giao diện phần mềm/web thật được quay · **PS** người + giao diện thật · **AS** hoạt họa phủ trên giao diện thật.
 
 ## Luật mã mới, biến thể, bỏ

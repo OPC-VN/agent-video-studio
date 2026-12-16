@@ -1,17 +1,19 @@
 # Mẫu dựng Doodle từ ảnh ImageGen
 
+Lấy đường `<ô projects>` bằng `python "<gốc plugin>/scripts/station_resolve.py" slot projects`.
+
 Mẫu này dùng chính ảnh đã chọn làm hình hoàn chỉnh. Các đường vẽ điều khiển đầu bút và phần ảnh được lộ. Cảnh giữ cùng tờ giấy và chuyển bằng cắt thẳng.
 
 ## Chạy thử từ một thư mục mới
 
-Từ gốc repo, chọn thư mục tập mới trong trạm Video Studio. Thay `<trạm>` bằng thư mục đã được đặt trong cấu hình Video Studio. Cần Node.js, FFmpeg có FFprobe và GSAP đã cấp cho Video Studio. Tập mẫu dài 16 giây, có bìa, đèn pin và viên pin, âm bút và chuyển động sau lượt tô.
+Từ gốc repo, chọn thư mục tập mới trong trạm Video Studio. Thay `<ô projects>` bằng đường đã phân giải cho ô đó. Cần Node.js, FFmpeg có FFprobe và GSAP đã cấp cho Video Studio. Tập mẫu dài 16 giây, có bìa, đèn pin và viên pin, âm bút và chuyển động sau lượt tô.
 
 Tải [gói dựng thử](https://github.com/OPC-VN/agent-video-studio/releases/download/video-samples-2026-12/doodle-starter.zip) và giải nén trong thư mục project của trạm. Gói có ảnh tay, ảnh đèn pin và bộ dựng. Chạy từ thư mục chứa `doodle/` đã giải nén.
 
 ```powershell
-node doodle/imagegen/build.cjs doodle/imagegen/episode.example.json "<trạm>/projects/doodle-demo/compose"
-video-studio render --project-dir "<trạm>/projects/doodle-demo/compose" --lib gsap --out "<trạm>/projects/doodle-demo/out" --json
-ffmpeg -ss 6.1 -i "<trạm>/projects/doodle-demo/out/compose.mp4" -vf scale=1280:720 -frames:v 1 -q:v 2 -update 1 "<trạm>/projects/doodle-demo/out/thumbnail.jpg"
+node doodle/imagegen/build.cjs doodle/imagegen/episode.example.json "<ô projects>/doodle-demo/compose"
+video-studio render --project-dir "<ô projects>/doodle-demo/compose" --lib gsap --out "<ô projects>/doodle-demo/out" --json
+ffmpeg -ss 6.1 -i "<ô projects>/doodle-demo/out/compose.mp4" -vf scale=1280:720 -frames:v 1 -q:v 2 -update 1 "<ô projects>/doodle-demo/out/thumbnail.jpg"
 ```
 
 Nếu lệnh Video Studio chưa có trên PATH, dùng `python -m video_studio render` từ checkout. Lệnh dựng cấp `gsap.min.js` theo trạm. Nếu xem bằng máy chủ tĩnh ở project đã sinh, lấy đúng GSAP đã cấp của trạm vào cạnh `index.html`.

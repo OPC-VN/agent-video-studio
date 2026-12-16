@@ -1,5 +1,7 @@
 # Doodle từ ảnh ImageGen trong khung tĩnh
 
+Lấy đường `<ô library>` bằng `python "<gốc plugin>/scripts/station_resolve.py" slot library`.
+
 **Khi nào dùng** Một tập hoặc chuỗi kể chuyện, giải thích, dạy học bằng tay đi viền và tô ảnh gốc. Khung đứng yên, tay vẽ và từng hình có thể cử động tại chỗ.
 
 **Engine** `video-doodle` chuẩn bị ảnh, nét, tay, tiếng và cảnh. [Mẫu dựng ImageGen](../assets/doodle/imagegen/README.md) sinh composition từ bản kê. `video-studio render` xuất MP4.
@@ -43,6 +45,6 @@ Dựng [composition thử](../assets/doodle/imagegen/README.md) từ một thư 
 
 ## 7. Tập cũ và tài sản kế thừa
 
-- Sổ tập tại `<trạm>/library/kits/doodle/episodes.jsonl` theo [khuôn sổ tập](../assets/episodes-template.jsonl).
-- Màu, giọng và tài sản chung của chuỗi ở `<trạm>/library/kits/doodle/`. Chỉ lấy lại tài sản đã có quyền dùng cho tập mới.
+- Sổ tập tại `<ô library>/kits/doodle/episodes.jsonl` theo [khuôn sổ tập](../assets/episodes-template.jsonl).
+- Màu, giọng và tài sản chung của chuỗi ở `<ô library>/kits/doodle/`. Chỉ lấy lại tài sản đã có quyền dùng cho tập mới.
 - Giữ mã đối tượng, loại bút, chất ảnh, khung tĩnh và hồ sơ nguồn ổn định. Thay chủ đề, lời kể, vật và lịch chuyển động bằng bản kê. [Demo vector](../assets/doodle/README.md) phục vụ brief chọn minh họa vector hoặc camera lướt.

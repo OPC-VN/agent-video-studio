@@ -176,7 +176,7 @@ def test_project_dir_follows_the_station(news, tmp_path, monkeypatch):
 
 
 def test_missing_station_is_station_missing(news, tmp_path, monkeypatch):
-    monkeypatch.setenv("VIDEO_STATION", str(tmp_path / "chua-co"))
+    monkeypatch.setenv("WS_AGENT_VIDEO_STUDIO", str(tmp_path / "chua-co"))
     with pytest.raises(StationMissing) as e:
         news._proj()
     assert e.value.code == contract.STATION_MISSING
@@ -186,7 +186,7 @@ def test_missing_station_is_station_missing(news, tmp_path, monkeypatch):
 
 
 def test_filler_dir_moved_into_the_project(news, tmp_path, monkeypatch):
-    monkeypatch.setenv("VIDEO_STATION", str(tmp_path / "tram"))
+    monkeypatch.setenv("WS_AGENT_VIDEO_STUDIO", str(tmp_path / "tram"))
     assert news._filler_dir().endswith(os.path.join("projects", "news", "assets", "fillers"))
 
 

@@ -1,5 +1,7 @@
 # Kit `lyric` — lyric video từ một bản nhạc
 
+Lấy đường `<ô library>` bằng `python "<gốc plugin>/scripts/station_resolve.py" slot library`.
+
 **Khi nào dùng:** chuỗi lyric video, mỗi tập một bài hát: chữ chạy theo lời hát trên nền hình, ảnh tĩnh hoặc clip, giữ chung phong cách chữ và bố cục giữa các tập. **Engine:** `music-to-video` (dựng theo nhịp nhạc, nhánh lyric). Kit này chỉ trỏ: quy trình dựng nằm ở skill HyperFrames và ở `video-library`, không chép lại ở đây.
 
 Đường đi một tập:
@@ -37,6 +39,6 @@ Bản nhạc (hoặc audio trích), lời (tách trạng thái chữ và thời 
 
 ## 7. Tập cũ và tài sản kế thừa
 
-- Sổ tập: `<trạm>/library/kits/lyric/episodes.jsonl`; mỗi tập ghi bài hát, kiểu chữ và preset, ảnh nền, trạng thái lời, quyền.
-- Tham số riêng: `<trạm>/library/kits/lyric/kit.local.json` (họ chữ, bảng màu, cover mặc định). Dùng chung: `<trạm>/library/kits/lyric/shared/` (font có quyền, nền, logo).
+- Sổ tập: `<ô library>/kits/lyric/episodes.jsonl`; mỗi tập ghi bài hát, kiểu chữ và preset, ảnh nền, trạng thái lời, quyền.
+- Tham số riêng: `<ô library>/kits/lyric/kit.local.json` (họ chữ, bảng màu, cover mặc định). Dùng chung: `<ô library>/kits/lyric/shared/` (font có quyền, nền, logo).
 - Tập mới đọc `storyboard.md` và preset của tập trước để giữ phong cách; đổi lời, cue, ảnh. Tái tạo y hệt chỉ áp cho chuỗi của chính người dùng.

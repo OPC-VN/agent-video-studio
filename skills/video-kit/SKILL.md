@@ -2,11 +2,13 @@
 name: video-kit
 description: "Make the next video of a series: pick a kit (vlog, real-estate, lyric, news, animated-film, zoom-presentation, doodle), reuse the shared assets and look of earlier episodes kept in the station, storyboard by the kit's template, build with the kit's engine skill, then log the new episode. Also retrieves an old episode's intro, logo or music for a new one, holds the real-estate map videos (project location, land plot, moving map), and provides the animated-film kit (20-60 s stylized films: paper-cut, chalkboard, low-poly, dataviz) once brief, storyboard and style are routed via video-routing and video-library (or as a series). Not for learning from someone else's video (video-mimic), finding one standalone effect (video-library), cutting footage (video-edit), or starting a one-off video without a brief/storyboard yet (video-routing)."
 metadata:
-  version: "0.14.0"
+  version: "0.15.0"
   author: agent-video-studio
 ---
 
 # Làm tập mới của một chuỗi theo bộ mẫu (kit)
+
+Lấy đường `<ô library>` bằng `python "<gốc plugin>/scripts/station_resolve.py" slot library`.
 
 Dùng kit để làm tiếp một chuỗi video: giữ khung, nhịp, phần mở và tài sản dùng chung, đổi nội dung theo tập. Bắt đầu một video mới bằng `video-routing`.
 
@@ -28,8 +30,8 @@ Chưa có kit hợp việc, hoặc video tự do làm một lần không theo ki
 ## Làm tập mới
 
 1. **Đọc kit** ở bảng trên: bảy mục (nguồn gốc và quyền, bất biến sáng tạo, hợp đồng câu chuyện, thời gian và khung hình, vật liệu, kiểm duyệt, tập cũ). Đọc `assets/<kit>/kit.json` để lấy tỷ lệ, thời lượng, engine, khuôn.
-2. **Đọc sổ tập** `<trạm>/library/kits/<kit>/episodes.jsonl`. Chưa có thì đây là tập 1: tạo thư mục kit ở trạm (mục «Thư mục trạm») và chép khuôn [episodes-template.jsonl](assets/episodes-template.jsonl).
-3. **Lấy tài sản dùng chung** ở `<trạm>/library/kits/<kit>/shared/` (intro, logo, nhạc, ảnh) và tham số riêng `kit.local.json`; ghi nguồn và quyền từng file vào manifest tập này.
+2. **Đọc sổ tập** `<ô library>/kits/<kit>/episodes.jsonl`. Chưa có thì đây là tập 1: tạo thư mục kit ở trạm (mục «Thư mục trạm») và chép khuôn [episodes-template.jsonl](assets/episodes-template.jsonl).
+3. **Lấy tài sản dùng chung** ở `<ô library>/kits/<kit>/shared/` (intro, logo, nhạc, ảnh) và tham số riêng `kit.local.json`; ghi nguồn và quyền từng file vào manifest tập này.
 4. **Storyboard theo khuôn của kit** (trường `storyboard`, `brief` trong `kit.json`); giữ phần bất biến của chuỗi, chỉ đổi chỗ kit cho phép thay. Qua cổng duyệt của kit trước khi dựng.
 5. **Dựng bằng engine kit chỉ định** (trường `engine_skill`); thành phần hiệu ứng tra ở `video-library` trước khi tự viết. Render qua `video-studio render` hay script của kit; đọc mã thoát, không đọc chữ.
 6. **Ghi một dòng vào `episodes.jsonl`** (số tập, ngày, project, phong cách, file dùng chung, quyền, ghi chú cho tập sau). Không ghi dòng khi tập chưa qua kiểm duyệt.
@@ -48,7 +50,7 @@ Cần intro, logo động, nhạc, bố cục của tập trước: đọc `epis
 
 ## Thư mục trạm
 
-`<trạm>/library/kits/<kit>/` gồm `kit.local.json` (tên chuỗi, thương hiệu, giọng; không có mặc định trong repo), `episodes.jsonl` (mỗi tập một dòng), `shared/` (tài sản dùng chung giữa các tập). Trạm là `VIDEO_STATION` hoặc `workspaces/` (`video-studio doctor` in đường đang dùng).
+`<ô library>/kits/<kit>/` gồm `kit.local.json` (tên chuỗi, thương hiệu, giọng; không có mặc định trong repo), `episodes.jsonl` (mỗi tập một dòng), `shared/` (tài sản dùng chung giữa các tập). Lệnh `python "<gốc plugin>/scripts/station_resolve.py" root` in đường trạm đang dùng.
 
 **Sao lưu và chuyển máy:** `video-studio backup` gom cả trạm trừ nháp và cache, nên đã có `library/`. `video-studio export --personal` chỉ mang tài sản project: chuyển máy bằng gói cá nhân phải thêm `--include library` mới đem theo sổ tập và tài sản dùng chung.
 

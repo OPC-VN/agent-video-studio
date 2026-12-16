@@ -307,9 +307,9 @@ def test_a_station_flag_and_a_chosen_variable_never_ask(world, monkeypatch):
     mode, path, _ = station.choose_mode(station=str(world["typed"]),
                                         ask=lambda p: pytest.fail("không được hỏi"))
     assert (mode, path) == ("separate", str(world["typed"]))
-    monkeypatch.setenv("VIDEO_STATION", str(world["typed"]))
+    monkeypatch.setenv("WS_AGENT_VIDEO_STUDIO", str(world["typed"]))
     mode, path, why = station.choose_mode(yes=True, ask=lambda p: pytest.fail("không được hỏi"))
-    assert (mode, path) == ("separate", str(world["typed"])) and "VIDEO_STATION" in why
+    assert (mode, path) == ("separate", str(world["typed"])) and "WS_AGENT_VIDEO_STUDIO" in why
     with pytest.raises(ContractError):
         station.choose_mode(mode="embedded")             # hai nguồn sự thật
 
@@ -456,7 +456,7 @@ def test_an_explicit_mode_separate_still_builds_the_opcos_station(world, monkeyp
 
 @pytest.mark.parametrize("layout", KEEP_LAYOUTS)
 def test_a_chosen_outside_station_beats_the_old_station(world, monkeypatch, layout):
-    monkeypatch.setenv("VIDEO_STATION", str(world["typed"]))
+    monkeypatch.setenv("WS_AGENT_VIDEO_STUDIO", str(world["typed"]))
     choice = _run(world, monkeypatch, layout, "unmarked", None, False, never_ask=True, yes=True)
     assert (choice.mode, choice.path) == ("separate", str(world["typed"]))
 
@@ -628,7 +628,7 @@ def test_the_station_flag_beats_the_variable_and_asks_nothing(world, monkeypatch
 ])
 def test_a_chosen_outside_station_beats_the_variable_and_asks_nothing(
         world, monkeypatch, layout, var, kw, tty):
-    monkeypatch.setenv("VIDEO_STATION", str(world["typed"]))
+    monkeypatch.setenv("WS_AGENT_VIDEO_STUDIO", str(world["typed"]))
     seen = []
     choice = _run(world, monkeypatch, layout, var, None, tty, seen=seen, **dict(kw))
     assert (choice.mode, choice.path) == ("separate", str(world["typed"]))
@@ -638,7 +638,7 @@ def test_a_chosen_outside_station_beats_the_variable_and_asks_nothing(
 @pytest.mark.parametrize("var", V)
 def test_mode_embedded_next_to_a_chosen_outside_station_is_still_code_2(world, monkeypatch,
                                                                             var):
-    monkeypatch.setenv("VIDEO_STATION", str(world["typed"]))
+    monkeypatch.setenv("WS_AGENT_VIDEO_STUDIO", str(world["typed"]))
     with pytest.raises(ContractError) as e:
         _run(world, monkeypatch, "none", var, None, False, mode="embedded")
     assert "hai nguồn sự thật" in str(e.value)

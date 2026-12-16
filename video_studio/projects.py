@@ -37,9 +37,7 @@ def _check_name(name):
 def project_dir(name, station=None):
     """Đường dẫn project (KHÔNG tạo gì)."""
     name = _check_name(name)
-    if station:
-        return os.path.join(_env._rel_to_station(_env._expand(station), "projects"), name)
-    return os.path.join(_env.projects_dir(), name)
+    return os.path.join(_env.projects_dir(station), name)
 
 
 def seed_dir(station=None):
@@ -91,7 +89,6 @@ def filler_dir(name="news", station=None):
 
 def scratch_file(*parts, station=None):
     """File nháp trong `<trạm>/scratch/…` (tạo thư mục cha)."""
-    st = _env._expand(station) if station else _env.station_dir()
-    p = os.path.join(st, "scratch", *parts)
+    p = os.path.join(_env.station_slot("scratch", station), *parts)
     os.makedirs(os.path.dirname(p) or ".", exist_ok=True)
     return p

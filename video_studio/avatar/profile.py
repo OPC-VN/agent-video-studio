@@ -9,6 +9,7 @@ import json
 import os
 import re
 
+from video_studio import _env
 from video_studio.contract import ContractError
 from . import common
 from .optimize import parse_crop
@@ -27,7 +28,7 @@ def _now():
 
 
 def _root(station: Path) -> Path:
-    return station / FOLDER
+    return Path(_env.station_slot(FOLDER, station, overrides=False))
 
 
 def _check_id(profile_id):

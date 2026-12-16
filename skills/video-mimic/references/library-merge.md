@@ -1,6 +1,8 @@
 # Gộp mẫu từ một hoặc nhiều video vào catalog thư viện ở trạm
 
-> **Kết luận:** mỗi video học xong ra **một gói mẫu** (`../assets/reference-patterns.md`); gói được gộp dần vào **catalog của trạm** `<trạm>/library/<tên>/` theo hợp đồng `skills/video-library/assets/vlog-catalog/library-contract.md` (DN10, RQ-081). Thư viện trong repo (`pattern-index.md` và các file mẫu của `video-library/assets/vlog-catalog/`) chỉ được **đọc** để đối chiếu mã; không ai ghi thẳng vào thư viện; danh sách mã mới phải được người dùng duyệt.
+Lấy đường `<ô library>` bằng `python "<gốc plugin>/scripts/station_resolve.py" slot library`.
+
+> **Kết luận:** mỗi video học xong ra **một gói mẫu** (`../assets/reference-patterns.md`); gói được gộp dần vào **catalog của trạm** `<ô library>/<tên>/` theo hợp đồng `skills/video-library/assets/vlog-catalog/library-contract.md` (DN10, RQ-081). Thư viện trong repo (`pattern-index.md` và các file mẫu của `video-library/assets/vlog-catalog/`) chỉ được **đọc** để đối chiếu mã; không ai ghi thẳng vào thư viện; danh sách mã mới phải được người dùng duyệt.
 
 ## Contents
 - Hai đường vào
@@ -22,7 +24,7 @@ Cả hai đường đều kết thúc ở bước 1 dưới đây: một gói m�
 
 ## Bước 1 — Lập gói mẫu cho mỗi video
 
-- Chép mẫu `../assets/reference-patterns.md` vào catalog của trạm: `<trạm>/library/<tên>/evidence/<video>/reference-patterns.md`; cấp mã video `Vnn` tiếp theo trong sổ mã ở `<trạm>/library/<tên>/README.md`. Gói mẫu và bằng chứng ở lại trạm, không chép vào repo.
+- Chép mẫu `../assets/reference-patterns.md` vào catalog của trạm: `<ô library>/<tên>/evidence/<video>/reference-patterns.md`; cấp mã video `Vnn` tiếp theo trong sổ mã ở `<ô library>/<tên>/README.md`. Gói mẫu và bằng chứng ở lại trạm, không chép vào repo.
 - Điền mục 1 (số từ `stats`), mục 2 (mỗi mẫu xuất hiện có ý nghĩa một dòng), mục 6 (âm thanh từ `sound.md` hoặc nghe trực tiếp).
 - Mốc từ `VIDEO.md` dạng `@N` là mốc chính xác (bậc «đo»); mốc từ lưới 2 s là «ước».
 - Xong khi: mọi dòng có nhóm, mã khớp hoặc `XX-NEW-n`, loại mốc, nguồn.
@@ -43,7 +45,7 @@ Cả hai đường đều kết thúc ở bước 1 dưới đây: một gói m�
 
 ## Bước 4 — Gộp
 
-| Trường hợp | Làm trong file thư viện của catalog trạm | Làm trong sổ mã của catalog trạm (`<trạm>/library/<tên>/README.md`) |
+| Trường hợp | Làm trong file thư viện của catalog trạm | Làm trong sổ mã của catalog trạm (`<ô library>/<tên>/README.md`) |
 |---|---|---|
 | Trùng mẫu cũ | thêm bằng chứng; số đo mới viết thành khoảng | tăng số nguồn; nâng độ tin nếu đủ điều kiện |
 | Biến thể | thêm `### XX-NNa · …` ngay dưới mẫu gốc, đủ 9 trường | thêm dòng |
@@ -58,7 +60,7 @@ Cả hai đường đều kết thúc ở bước 1 dưới đây: một gói m�
 
 - Tính lại tỉ lệ chế độ bằng `corpus_extract.py stats` cho mọi video trong sổ; ghi vào catalog của trạm. Bảng `layout-library.md` §4 và cột «Căn cứ» của bảng ngưỡng ở `workflow.md` bước 3 trong repo chỉ đổi khi có việc đưa vào repo ở bước 4 (ngưỡng chỉ đổi khi người dùng duyệt).
 - Khi có sửa repo: chạy `python skills/video-library/assets/vlog-catalog/build_index.py --check` (index khớp tiêu đề thư viện) và `python -m pytest -q tests/test_vlog_design_library.py`.
-- Xong khi: kiểm máy xanh; ghi một dòng vào `<trạm>/library/<tên>/README.md`: ngày, video đã gộp, số mã mới, số mẫu nâng bậc.
+- Xong khi: kiểm máy xanh; ghi một dòng vào `<ô library>/<tên>/README.md`: ngày, video đã gộp, số mã mới, số mẫu nâng bậc.
 
 ## Ai làm gì
 

@@ -1,5 +1,7 @@
 # Kit `animated-film` — phim hoạt hình theo một phong cách phim
 
+Lấy đường `<ô library>` bằng `python "<gốc plugin>/scripts/station_resolve.py" slot library`.
+
 **Khi nào dùng:** phim hoạt hình hay motion dài 20–60 s theo **một phong cách phim** chọn từ thư viện 99 phong cách (giấy cắt, đồ thị kể chuyện, đảo low-poly, bảng phấn, sách tranh…), làm một lần hoặc làm chuỗi mà mỗi tập đổi phong cách hay đổi nội dung. **Engine:** `hyperframes` (composition HTML tua được; viết bằng `hyperframes-animation`, cảnh 3D qua `three`). Tham số của kit là `style: <slug>`, lấy từ [style-index.json](../../video-library/assets/film-styles/style-index.json); nội dung `STYLE.md` của phong cách tải về runtime, không nằm trong repo.
 
 Đường đi một tập:
@@ -59,8 +61,8 @@ Nội dung bằng chữ (kịch bản ngắn hay dữ liệu có nguồn), slug 
 
 ## 7. Tập cũ và tài sản kế thừa
 
-- **Sổ tập:** `<trạm>/library/kits/animated-film/episodes.jsonl`, mỗi tập một dòng (mẫu `assets/episodes-template.jsonl`; trường `style` = slug phong cách, `note` ghi nhóm, số giây và băm khung của lần render duyệt).
-- **Tham số riêng:** `<trạm>/library/kits/animated-film/kit.local.json` (phong cách mặc định của chuỗi, bảng màu, họ chữ, tên chuỗi); không có mặc định trong repo.
-- **Dùng chung giữa các tập:** `<trạm>/library/kits/animated-film/shared/` (khối chữ, hoa văn sinh từ mã, logo, nhạc); ghi nguồn và quyền từng file.
+- **Sổ tập:** `<ô library>/kits/animated-film/episodes.jsonl`, mỗi tập một dòng (mẫu `assets/episodes-template.jsonl`; trường `style` = slug phong cách, `note` ghi nhóm, số giây và băm khung của lần render duyệt).
+- **Tham số riêng:** `<ô library>/kits/animated-film/kit.local.json` (phong cách mặc định của chuỗi, bảng màu, họ chữ, tên chuỗi); không có mặc định trong repo.
+- **Dùng chung giữa các tập:** `<ô library>/kits/animated-film/shared/` (khối chữ, hoa văn sinh từ mã, logo, nhạc); ghi nguồn và quyền từng file.
 - **Lấy lại:** đọc sổ tìm tập, chép composition và `shared/` của tập đó sang project mới rồi đổi nội dung; nhớ cấp lại thư viện (`--lib`).
 - **Tái tạo y hệt chỉ áp cho chuỗi của chính người dùng.** Phim dựng theo video của người khác chỉ giữ cấu trúc và nhịp qua `video-mimic`.

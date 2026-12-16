@@ -88,9 +88,9 @@ thì cài thêm phần test: `pip install -e ".[test]"`.
 `init --yes` tạo **trạm** — nơi chứa project đang dựng, nháp và cache. Máy bình thường (không đặt
 biến `OPCOS_WORKSPACES`) thì trạm ở `workspaces/` ngay trong repo; Git bỏ qua cả thư mục này, nên
 dữ liệu của bạn không bao giờ đi vào mã nguồn. Máy cài cùng OpcOS (có `OPCOS_WORKSPACES`) thì trạm ở
-`<biến>/video`; muốn giữ trạm trong repo trên máy đó, chạy `video-studio init --mode embedded --yes`.
+đích do bộ phân giải OpcOS trả về; muốn giữ trạm trong repo trên máy đó, chạy `video-studio init --mode embedded --yes`.
 Muốn đặt trạm ở chỗ khác (dùng chung giữa nhiều máy, hoặc repo là bản public của chính bạn): đặt
-biến `VIDEO_STATION` trỏ thư mục đó, hoặc `video-studio init --station <thư mục>`. Hai chế độ và
+biến `WS_AGENT_VIDEO_STUDIO` trỏ thư mục đó, hoặc `video-studio init --station <thư mục>`. Hai chế độ và
 cách chọn: mục 6; cây thư mục của trạm: [docs/WORKSPACE.md](docs/WORKSPACE.md).
 
 ### Cài vào venv nào
@@ -107,7 +107,7 @@ một lần cho cả bài. Hai venv khác nhau thì không có đường nào đ
 lượt render chứ không phải lúc cài. Lệnh đầy đủ cho từng hệ điều hành — torch đúng phần cứng,
 `voice-studio init --yes`, tạo giọng mặc định — ở
 [INSTALL.md mục 5b](INSTALL.md#5b-lồng-tiếng-tuỳ-chọn-nặng--hỏi-trước). Cần **`-e`**: repo giọng
-tìm trạm của nó (`../agent-voice-studio/workspaces/`) qua bản clone.
+tìm trạm của nó (`<trạm giọng>`) qua bản clone.
 
 > **Ngoại lệ có chủ đích:** luật đẻ repo của hệ này nói "không dùng `pip install -e`". Ở đây
 > dùng, vì trạm giọng và trạm video là **hai bản clone sống động** phải cùng venv và còn được sửa
@@ -130,7 +130,7 @@ hộ bạn.
 
 ```
 video-studio init                            # trình bảng hai lựa chọn rồi chờ bạn chọn
-video-studio init --yes                      # không hỏi: có OPCOS_WORKSPACES thì <biến>/video, không thì trạm trong repo
+video-studio init --yes                      # không hỏi: có OPCOS_WORKSPACES thì đích do OpcOS trả về, không thì trạm trong repo
 video-studio init --mode separate            # chọn thẳng chế độ; thiếu đường trạm thì hỏi đường
 video-studio init --mode embedded --yes      # trạm trong repo, kể cả khi máy đặt OPCOS_WORKSPACES
 video-studio init --station <thư mục trạm>   # chỉ thẳng một trạm (= separate, không hỏi)
@@ -269,14 +269,16 @@ Chưa có repo giọng thì lệnh dừng mã 3 kèm lệnh cài — đó là k�
 
 ## 6. Chọn chỗ đặt trạm
 
+Chạy `python "<gốc plugin>/scripts/station_resolve.py" root` để in đường trạm đang dùng. Dùng lệnh `slot projects` của cùng script để in thư mục project.
+
 `video-studio init` hỏi bạn chọn một trong hai:
 
 - **embedded** (khuyến nghị cho người mới) — trạm nằm ở `workspaces/` trong repo, git bỏ qua. Mở
   một folder là thấy hết. Đừng xoá folder repo để cài lại: project của bạn nằm trong đó.
-- **separate** — trạm ở thư mục riêng do bạn chọn (vd `<OPCOS_WORKSPACES>/video`). Hợp khi dùng nhiều máy hoặc repo là
-  public của chính bạn. Đặt biến `VIDEO_STATION` trỏ vào trạm để mọi công cụ khác thấy.
+- **separate** — trạm ở thư mục riêng do bạn chọn (vd `<thư mục trạm>`). Hợp khi dùng nhiều máy hoặc repo là
+  public của chính bạn. Đặt biến `WS_AGENT_VIDEO_STUDIO` trỏ vào trạm để mọi công cụ khác thấy.
 
-Trạm **đã được chọn** từ trước — biến `VIDEO_STATION`, hoặc lựa chọn `separate` đã ghi trong
+Trạm **đã được chọn** từ trước — biến `WS_AGENT_VIDEO_STUDIO`, hoặc lựa chọn `separate` đã ghi trong
 `studio.local.json` — thì `init` dùng tiếp như cũ, không hỏi; `--yes` không bao giờ hỏi. Luật đủ
 cho mọi trường hợp khác (máy đặt `OPCOS_WORKSPACES`, chạy không người, trạm nhúng đã có dữ liệu,
 trạm `workspace` số ít của bản cũ) và cây thư mục của trạm:
@@ -286,7 +288,7 @@ trạm `workspace` số ít của bản cũ) và cây thư mục của trạm:
 
 | Hệ điều hành | Trạm trong repo | Trạm ở thư mục riêng |
 |---|---|---|
-| Windows PowerShell | `.\.venv\Scripts\video-studio init --mode embedded --yes` → `<repo>/workspaces/` | `.\.venv\Scripts\video-studio init --station "C:\Video Station"` → `C:\Video Station` |
+| Windows PowerShell | `.\.venv\Scripts\video-studio init --mode embedded --yes` → `<repo>/workspaces/` | `.\.venv\Scripts\video-studio init --station "<thư mục trạm>"` → `<thư mục trạm>` |
 | macOS Terminal | `.venv/bin/video-studio init --mode embedded --yes` → `<repo>/workspaces/` | `.venv/bin/video-studio init --station "$HOME/Video Station"` → `$HOME/Video Station` |
 
 Bản clone dùng `templates/workspaces/` làm nguồn cây trạm và `templates/_seed/` làm nguồn project demo. Đây là mẫu nguồn; trạm được chọn chứa dữ liệu riêng của bạn. Gói wheel thông thường không kèm hai cây khởi tạo ở gốc: dùng bản clone/cài editable như trên để dựng trạm mới.

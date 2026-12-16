@@ -71,7 +71,7 @@ def work_dir_for(footage, work=None):
     if _writable(cand):
         return cand
     name = os.path.basename(base.rstrip(os.sep)) or "footage"
-    alt = os.path.join(_env.station_dir(), "scratch", WORK_NAME, name)
+    alt = os.path.join(_env.station_slot("scratch"), WORK_NAME, name)
     log(f"[edit] {base} không ghi được — dùng nơi làm việc {alt}")
     os.makedirs(alt, exist_ok=True)
     return alt

@@ -2,7 +2,7 @@
 name: video-library
 description: "Find a video style, effect or asset: look up, choose, advise on, reuse or save small video building blocks - layouts and templates, motion references (Prompt Motion), effect components and presets, GSAP recipes, lyric typography A/B/C and line icons, seekable ink line-art characters, still-photo ambient overlays (sun rays, lens flare, dust, fireflies), online library links. Station catalog first, otherwise the repo catalog; check provenance, rights and evidence; save reusable patterns only where writing is allowed. Not for running the whole video process (video-routing), learning a sample video (video-mimic), rendering, narration or footage editing."
 metadata:
-  version: "0.14.0"
+  version: "0.15.0"
   author: agent-video-studio
 ---
 
@@ -13,8 +13,7 @@ phong cách; `video-mimic` học video mẫu rồi gửi pattern về đây. Ski
 
 ## Catalog nào là nguồn sự thật — tìm theo thứ tự
 
-1. **Catalog của trạm:** `THEME-LIBRARY.md` ở gốc trạm video (trạm = `VIDEO_STATION`, hoặc
-   `studio.local.json`; `video-studio doctor` in đường trạm đang dùng). Có file này thì **đó là nguồn duy nhất** —
+1. **Catalog của trạm:** `THEME-LIBRARY.md` ở gốc trạm video (`python "<gốc plugin>/scripts/station_resolve.py" root` in đường trạm đang dùng). Có file này thì **đó là nguồn duy nhất** —
    trạm là nơi thư viện sống và lớn lên theo từng đợt dựng.
 2. **Không có catalog ở trạm** → lùi về `docs/THEME-LIBRARY.md` trong repo (bản gốc dùng chung).
 

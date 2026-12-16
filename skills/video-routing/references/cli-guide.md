@@ -1,5 +1,7 @@
 # Hướng dẫn cho agent — dựng video bằng `video-studio`
 
+Lấy đường `<ô scratch>` bằng `python "<gốc plugin>/scripts/station_resolve.py" slot scratch`.
+
 Hai mảnh ghép:
 
 - **HyperFrames** (gọi qua `npx hyperframes@<bản ghim>`) — viết HTML/CSS/GSAP → render **MP4 câm**.
@@ -75,7 +77,7 @@ video-studio narrate --project demo --text "Xin chào…" --out final.mp4       
 - `--profile` ghim một giọng cho cả video. Đừng dùng `--instruct` cho bản giao: nó thiết kế lại
   giọng theo từ khoá và cho ra **một giọng khác cho mỗi câu**.
 - `--bgm <style|none>` trộn nhạc nền dưới giọng; thư viện nhạc nằm ở trạm giọng.
-- Với `--project`, bản render câm trung gian nằm trong `<trạm>/scratch/` và bị dọn sau khi xong
+- Với `--project`, bản render câm trung gian nằm trong `<ô scratch>/` và bị dọn sau khi xong
   (giữ lại bằng `--keep-silent`) — không bao giờ rơi vào thư mục bạn giao cho người khác.
 
 ## E. Xem trước: `preview`
@@ -133,7 +135,7 @@ video-studio reference audit --spec FILE                        # spec/EDL chỉ
 
 ## H. Biến môi trường
 
-Bảng đủ (`VIDEO_STATION`, `HYPERFRAMES_VERSION`, `HYPERFRAMES_WORKDIR`, `NODE_DIR`, `FFMPEG_DIR`,
+Bảng đủ (`WS_AGENT_VIDEO_STUDIO`, `HYPERFRAMES_VERSION`, `HYPERFRAMES_WORKDIR`, `NODE_DIR`, `FFMPEG_DIR`,
 `VIDEO_FONT`, `CHROME_BIN`, `VOICE_STATION`) ở
 `docs/CONTRACT.md` mục 3 «Biến môi trường». Thêm một biến chỉ
 dùng khi không cài `-e`: `VIDEO_STUDIO_REPO` chỉ thẳng bản clone repo.

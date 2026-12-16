@@ -159,12 +159,11 @@ def _pin_text(text, version):
 # ── chọn chế độ ────────────────────────────────────────────────────────────────────────
 
 def detect_external():
-    """Trạm video ngoài đã được CHỌN tường minh (biến VIDEO_STATION / VIDEO_ROOT — máy chạy lịch
-    đặt biến là đã chọn)? -> (đường trạm, lý do) hoặc None. Không ghi gì."""
-    if _env.env("VIDEO_STATION"):
-        return _env._expand(_env.env("VIDEO_STATION")), "biến VIDEO_STATION đã đặt"
-    if _env.env("VIDEO_ROOT"):
-        return _env._expand(_env.env("VIDEO_ROOT")), "biến VIDEO_ROOT (tên cũ) đã đặt"
+    """Trạm video ngoài đã chọn qua biến môi trường. Không ghi gì."""
+    names = (_env.STATION_ENV, "VIDEO_STATION", "VIDEO_ROOT")
+    if any(_env.env(name) for name in names):
+        selected, source = _env.resolve_station()
+        return selected, f"biến {source} đã đặt"
     return None
 
 
@@ -177,7 +176,7 @@ def _embedded_station(repo, announce=True):
                             "bản cài wheel chỉ dùng được separate (--station DIR).")
     if announce:
         _env.note_old_layout(repo)
-    return _env.embedded_station(repo)
+    return _env.checked_station(_env.embedded_station(repo))
 
 
 def _stdin_is_tty():
@@ -294,7 +293,7 @@ def choose_mode(station=None, mode=None, yes=False, ask=None, non_interactive=Fa
     repo = _env.repo_root()
     user_ask = ask
     if station:
-        return Choice("separate", _env._expand(station), "--station")
+        return Choice("separate", _env.resolve_station(station)[0], "--station")
     ext = detect_external()
     if ext:
         if mode == "embedded":
@@ -304,8 +303,8 @@ def choose_mode(station=None, mode=None, yes=False, ask=None, non_interactive=Fa
         return Choice("separate", ext[0], f"nhận diện trạm có sẵn — {ext[1]}")
     local = _env.local_config(repo) if repo else {}
     prev = local.get("mode")
-    if not mode and prev == "separate":
-        if local.get("station_path"):
+    if not mode and (prev == "separate" or (prev != "embedded" and local.get("station"))):
+        if local.get("station") or local.get("station_path"):
             return Choice("separate", _env.resolve_station()[0], "studio.local.json (lần chọn trước)")
         raise ContractError(RECORDED_SEPARATE_NO_PATH)
     if not mode:
@@ -443,7 +442,7 @@ def _pick_separate_path(why, suggest, ask, non_interactive, yes=False, confirm=F
             raise ContractError("chưa chọn nơi đặt trạm — chạy lại và gõ đường, hoặc truyền "
                                 "--station DIR.")
         return Choice("separate", suggest, f"{why} — nhận gợi ý theo OpcOS")
-    return Choice("separate", _env._expand(ans), f"{why} — người dùng gõ đường")
+    return Choice("separate", _env.checked_station(ans), f"{why} — người dùng gõ đường")
 
 
 # ── lập kế hoạch ───────────────────────────────────────────────────────────────────────
@@ -496,6 +495,7 @@ def _station_json(st, mode, version, projects_rel):
         if k in cur:
             data[k] = cur[k]
     data.update(cur)                       # giá trị người dùng đã sửa luôn thắng
+    data["slots"] = {"projects": projects_rel, **cur.get("slots", {})}
     return data, (data != cur)
 
 
@@ -511,9 +511,11 @@ def build_plan(st, mode, migrate, version):
     info, err = _env.read_json(os.path.join(st, _env.STATION_FILE))
     if err:
         raise ContractError(f"station.json hỏng, sửa tay hoặc xoá rồi chạy lại: {err}")
-    projects_rel = str(info.get("projects_dir") or "projects").replace("\\", "/").strip("/")
-    if os.path.isabs(projects_rel) or ".." in projects_rel.split("/"):
-        raise ContractError(f"station.json projects_dir phải là đường tương đối trong trạm: {projects_rel}")
+    relative_slots = {
+        key: _env.rel_path(_env.station_slot(key, st, overrides=False), st)
+        for key in BASE_DIRS
+    }
+    projects_rel = relative_slots["projects"]
     fresh = not exists or not os.listdir(st)
     # Wheel chỉ có package render; clone/editable phải có đủ nguồn khởi tạo.
     source = _env.package_repo()
@@ -533,7 +535,7 @@ def build_plan(st, mode, migrate, version):
 
     if not exists:
         plan.append({"op": "mkdir", "path": "."})
-    for d in (projects_rel,) + BASE_DIRS[1:]:
+    for d in relative_slots.values():
         if not os.path.isdir(_p(st, d)):
             plan.append({"op": "mkdir", "path": d})
 
@@ -646,7 +648,7 @@ def build_plan(st, mode, migrate, version):
               {(p.get("src") or "").split("/")[0] for p in plan if p["op"] == "move"}
     untouched = sorted(n for n in (os.listdir(st) if exists else [])
                        if n not in touched and n not in ALLOWED_TOP)
-    _guard(plan, extra={projects_rel.split("/")[0]} | ws_extra)
+    _guard(plan, extra={path.split("/")[0] for path in relative_slots.values()} | ws_extra)
     return {"plan": plan, "notes": notes, "kept": kept, "legacy_skills": legacy,
             "pruned_skills": sorted(pruned), "untouched": untouched,
             "station_json": data}
@@ -1015,6 +1017,7 @@ def do_init(station=None, mode=None, yes=False, migrate=False, dry_run=False, as
         local = _env.read_json(local_path)[0]
         local.update({
             "mode": mode,
+            "station": st,
             "station_path": _env.WORKSPACE if mode == "embedded" else st,
             "secrets": _env.ENV_FILE if mode == "embedded" else SECRET_STORE,
         })
@@ -1064,7 +1067,7 @@ def _runs(st):
 
 
 def do_undo(station=None, dry_run=False):
-    st = _env._expand(station) if station else _env.station_dir()
+    st = _env.checked_station(station) if station else _env.station_dir()
     todo = [(rid, j) for rid, j in _runs(st) if j.get("status") == "done"]
     if not todo:
         raise ContractError(f"không có lần init nào để hoàn tác ở {st}")
@@ -1137,7 +1140,7 @@ def _print_init(res):
         log(f"[init] xong — hoàn tác: video-studio init --station \"{res['station']}\" --undo")
     if not res["dry_run"]:
         if res["mode"] == "separate":
-            log(f"\nNên đặt biến cho lịch chạy thấy trạm: VIDEO_STATION={res['station']}")
+            log(f"\nNên đặt biến cho lịch chạy thấy trạm: WS_AGENT_VIDEO_STUDIO={res['station']}")
             log(f"Bí mật để ở kho secret của máy ({SECRET_STORE}); biến chỉ giữ ĐƯỜNG DẪN.")
         else:
             log("\nĐiền biến của bạn vào <repo>/.env (chỉ đường dẫn + cấu hình, KHÔNG token).")
@@ -1147,11 +1150,14 @@ def _print_init(res):
 
 def backup_files(st):
     """File sẽ vào gói backup: cả trạm TRỪ nháp, cache, nhật ký init, venv và cây git."""
+    skip = BACKUP_SKIP_TOP | {
+        _env.rel_path(_env.station_slot(key, st, overrides=False), st)
+        for key in ("scratch", "cache", "state")
+    }
     out = []
     for dp, dn, fn in os.walk(st):
-        rel_dir = os.path.relpath(dp, st).replace(os.sep, "/")
         dn[:] = [d for d in sorted(dn) if d not in BACKUP_SKIP_DIRS
-                 and not (rel_dir == "." and d in BACKUP_SKIP_TOP)]
+                 and _env.rel_path(os.path.join(dp, d), st) not in skip]
         for n in sorted(fn):
             full = os.path.join(dp, n)
             rel = os.path.relpath(full, st).replace(os.sep, "/")
@@ -1161,7 +1167,7 @@ def backup_files(st):
 
 def backup(out_path, station=None):
     """Zip cả trạm (trừ nháp/cache/venv). -> dict."""
-    st = _env._expand(station) if station else _env.station_dir()
+    st = _env.checked_station(station) if station else _env.station_dir()
     if not os.path.isdir(st):
         raise StationMissing(f"không có trạm video: {st}. {_env.OLD_DATA_HINT}")
     files = backup_files(st)
@@ -1185,10 +1191,8 @@ def personal_files(st, include=()):
     kể ra bằng `--include`. Đoán hộ ở đây nghĩa là hoặc bỏ sót thứ họ cần, hoặc gói kèm thư mục
     của khách hàng vào một file zip rồi gửi đi máy khác.
     """
-    out, missing = [], []
-    projects_rel = str((_env.read_json(os.path.join(st, _env.STATION_FILE))[0] or {})
-                       .get("projects_dir") or "projects").replace("\\", "/").strip("/")
-    roots = []
+    out, missing, roots = [], [], []
+    projects_rel = _env.rel_path(_env.station_slot("projects", st, overrides=False), st)
     pdir = _p(st, projects_rel)
     for name in sorted(os.listdir(pdir) if os.path.isdir(pdir) else []):
         assets = f"{projects_rel}/{name}/assets"
@@ -1216,7 +1220,7 @@ def personal_files(st, include=()):
 
 def export(out_path, station=None, personal=False, include=()):
     """Đóng gói trạm (hoặc chỉ phần cá nhân) thành một zip mang theo manifest. -> dict."""
-    st = _env._expand(station) if station else _env.station_dir()
+    st = _env.checked_station(station) if station else _env.station_dir()
     if not os.path.isdir(st):
         raise StationMissing(f"không có trạm video: {st}. {_env.OLD_DATA_HINT}")
     files = personal_files(st, include) if personal else backup_files(st)
@@ -1255,7 +1259,7 @@ def import_pack(in_path, station=None, overwrite=False, dry_run=False):
     in_path = _env._expand(in_path)
     if not os.path.isfile(in_path):
         raise ContractError(f"không thấy gói: {in_path}")
-    st = _env._expand(station) if station else _env.station_dir()
+    st = _env.checked_station(station) if station else _env.station_dir()
     with zipfile.ZipFile(in_path) as z:
         names = z.namelist()
         if "manifest.json" not in names:
@@ -1402,7 +1406,7 @@ def migrate_to_separate(target=None, ask=None, non_interactive=False, confirm=Fa
     if not os.path.isdir(ws):
         raise ContractError(f"không có {_env.embedded_new(repo)} — máy này không ở chế độ embedded")
     asked = not target or confirm
-    target = _env._expand(target) if target else _ask_migrate_target(ws, ask, non_interactive)
+    target = _env.checked_station(target or _ask_migrate_target(ws, ask, non_interactive))
     if _is_inside(target, ws):
         raise ContractError(f"đích {target} nằm trong trạm đang dời ({ws}) — chọn chỗ ngoài repo")
     if os.path.lexists(target):
@@ -1623,7 +1627,8 @@ def migrate_to_separate(target=None, ask=None, non_interactive=False, confirm=Fa
             if os.path.lexists(env_file) or read_bytes(moved_env) != env_before["bytes"]:
                 raise OSError("moved .env does not match its captured source")
         local = _env.read_json(local_path)[0]
-        local.update({"mode": "separate", "station_path": target, "secrets": SECRET_STORE})
+        local.update({"mode": "separate", "station": target,
+                      "station_path": target, "secrets": SECRET_STORE})
         config_payload = _json_text(local).encode("utf-8")
         write_metadata(local_path, config_before, config_payload, config_write)
         sj = os.path.join(target, _env.STATION_FILE)
@@ -1813,7 +1818,7 @@ def migrate_main(argv=None):
 
     def fn(a):
         res = migrate_to_separate(a.station, non_interactive=a.non_interactive)
-        contract.log(f"[migrate] trạm giờ ở {res['station']} — đặt VIDEO_STATION trỏ vào đó "
+        contract.log(f"[migrate] trạm giờ ở {res['station']} — đặt WS_AGENT_VIDEO_STUDIO trỏ vào đó "
                      "để mọi công cụ khác thấy")
         return res
     return contract.run(fn, args, args.json)

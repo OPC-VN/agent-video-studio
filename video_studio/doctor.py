@@ -276,11 +276,11 @@ def station_checks(st, src):
         # Bản cài wheel, không biến: không có tầng mặc định nào để đoán.
         return [_check("station", False, f"(chưa chọn — {src})", hint=_env.UNSET_HINT)]
     hint = ("chưa có trạm video — `video-studio init` (mặc định tạo workspaces/ trong repo; "
-            "trạm ngoài: đặt VIDEO_STATION hoặc `init --station DIR`). " + _env.OLD_DATA_HINT)
+            "trạm ngoài: đặt WS_AGENT_VIDEO_STUDIO hoặc `init --station DIR`). " + _env.OLD_DATA_HINT)
     out = [_check("station", os.path.isdir(st), f"{st} ({src})", hint=hint)]
-    if _env.env("VIDEO_ROOT") and not _env.env("VIDEO_STATION"):
-        out.append(_check("env-name", False, "VIDEO_ROOT", level="warn",
-                          hint="tên biến cũ — đặt VIDEO_STATION=<gốc trạm> (VIDEO_ROOT vẫn đọc được)"))
+    if src in ("VIDEO_STATION", "VIDEO_ROOT"):
+        out.append(_check("env-name", False, src, level="warn",
+                          hint="tên biến cũ — đặt WS_AGENT_VIDEO_STUDIO=<gốc trạm>"))
     if os.path.isdir(st):
         sj = os.path.join(st, _env.STATION_FILE)
         info, err = _env.read_json(sj)
@@ -314,7 +314,7 @@ def opcos_station_check(src):
         return []
     try:
         path = _env.opcos_station_target()
-    except contract.ContractError as exc:
+    except (contract.ContractError, contract.StationMissing) as exc:
         return [_check("opcos-station", False, " ".join(str(exc).splitlines()), level="warn")]
     if not path:
         return []
@@ -333,7 +333,7 @@ def two_sources_check():
     ws = _env.embedded_station(repo) if repo else None
     if not ws or not os.path.isdir(ws):
         return []
-    others = [n for n in ("VIDEO_STATION", "VIDEO_ROOT") if _env.env(n)]
+    others = [n for n in (_env.STATION_ENV, "VIDEO_STATION", "VIDEO_ROOT") if _env.env(n)]
     if _env.local_config(repo).get("mode") == "separate":
         others.append("studio.local.json=separate")
     out = [_check("two-sources", not others, f"{ws} + {', '.join(others)}" if others else ws,
@@ -590,10 +590,14 @@ def telemetry_check(version):
 
 
 def run_checks(hf=None, offline=False, check_updates=False):
-    st, src = _env.resolve_station()
-    version = _env.check_version(hf, "--hf") if hf else _env.hyperframes_version()
     checks = [_check("python", sys.version_info >= (3, 10), sys.version.split()[0],
                      hint="cần Python ≥ 3.10")]
+
+    def report_config_upgrade(ok, detail):
+        checks.append(_check(_env.LOCAL_CONFIG, ok, detail, level="warn"))
+
+    st, src = _env.resolve_station(report_upgrade=report_config_upgrade)
+    version = _env.check_version(hf, "--hf") if hf else _env.hyperframes_version(st)
     checks += node_checks(version, offline)
     checks.append(telemetry_check(version))
     checks.append(chromium_check(version))

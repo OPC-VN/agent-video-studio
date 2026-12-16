@@ -13,6 +13,15 @@ kiểm).
 
 - Kit `video-story-telling` có danh mục 12 phong cách, gồm Sit-com và Pixel art 2.5D, cùng 27 hướng tham khảo theo loại câu chuyện. Khi đề bài để mở, dùng [quy trình thử phong cách](skills/video-kit/references/video-story-telling/style-pitch.md) để so ảnh và clip ngắn trước khi chốt hình cho phim dài.
 
+## 0.15.0 — 2026-12-16
+
+- Video Studio ưu tiên `WS_AGENT_VIDEO_STUDIO`, lấy đích từ OpcOS trong chế độ tích hợp và chỉ tự chọn trạm nhúng khi có checkout Git. Lệnh cần trạm dừng nếu chưa chọn được đích khi chạy từ bản cài hoặc bộ nhớ đệm plugin.
+- Các thư mục dữ liệu có thể cấu hình qua `station.json#slots`. Lệnh `scripts/station_resolve.py` in đường trạm và đường từng ô. `VIDEO_STATION` và `VIDEO_ROOT` vẫn đọc được kèm cảnh báo.
+- Khi liên kết với Voice Studio, nhận `WS_AGENT_VOICE_STUDIO` và trạm do OpcOS phân giải.
+- Khi đọc cấu hình trạm đời cũ, Video Studio bổ sung khóa `station` và `doctor` báo kết quả. Pháp nhân phải khai đường tuyệt đối. Thiếu trạm giọng OpcOS chỉ sinh cảnh báo, còn đường trạm giọng trong bộ nhớ đệm cài đặt bị từ chối.
+- Làm rõ cách xử lý biến trạm cũ trỏ tới đường đã mất và kiểm hồi quy trên Windows với đầu ra Unicode.
+- Bổ sung hướng dẫn chỉ đạo hình cho video giải thích, gồm năm cách mở màn trong ba giây, vùng an toàn cho hai tỷ lệ và tiêu chí tự xem ảnh khung.
+
 ## 0.14.0 — 2026-12-02
 
 - Khi khởi tạo trạm mới hoặc đích rỗng, dùng cây nguồn `templates/workspaces/`. Cả hai cách cài đều dựng cây mẫu và demo. Bản cài từ clone báo lỗi trước khi ghi nếu thiếu tài nguyên bắt buộc. Lượt khởi tạo giữ tệp do người dùng vừa tạo.
@@ -390,7 +399,7 @@ Tự chữa render kẹt + chụp chứng cứ (P1-25, Mac mini 02–03/10). Mã
   trần, văn bản cắt về 5 MB TRƯỚC khi che; test đo 8 chuỗi xấu nhất 1 MB (đo trên Windows ≤ 0,54 s
   mỗi chuỗi). (b) Tra SID bằng ctypes `OpenProcessToken`/`GetTokenInformation` (đo: ~200 tiến trình
   trong ~1 s cả liệt kê; bản PowerShell `GetOwnerSid` tốn ~0,5 s mỗi tiến trình ⇒ quá trần từ ~35
-  pid); đọc lại danh sách SAU khi hỏi chủ. (c) Hết lọt: mật khẩu trong URL `scheme://user:pass@`,
+  pid); đọc lại danh sách SAU khi hỏi chủ. (c) Hết lọt: mật khẩu trong URL `scheme://<user>:<mật khẩu>@`,
   giá trị trong nháy có dấu cách, header `Cookie:`/`Authorization:` che tới hết dòng, `passphrase`,
   `auth`, `%3D`, khoá Google `AIza…`, GitLab `glpat-`, `npm_`, khối PEM. (d) Không che quá tay: bỏ
   `PWD`/`OLDPWD` khỏi danh sách biến secret, số đếm ngắn (`token_count: 123`, `cookie: 42`) giữ nguyên.

@@ -1,5 +1,7 @@
 # Quy trình: video dài đã xong → ý tưởng → ảnh tĩnh → short 9:16
 
+Lấy đường `<ô projects>` bằng `python "<gốc plugin>/scripts/station_resolve.py" slot projects`.
+
 > **Kết luận:** tám bước, hai cổng người. Việc đắt nhất là sửa sau render, nên mọi quyết định về nội dung chốt ở Cổng 1 và mọi quyết định về hình chốt bằng ảnh tĩnh ở Cổng 2.
 
 ## Contents
@@ -26,7 +28,7 @@
 | Chỉ có mp4 | — | ngoài phạm vi: chuyển `video-edit` (cắt khung + phụ đề) |
 
 ```text
-<trạm>/projects/<mã-tập>-shorts/
+<ô projects>/<mã-tập>-shorts/
   source-map.json            ← bước 1
   SHORTS-PLAN.md             ← bước 2, 4 (kế hoạch + lời chọn Cổng 1)
   <SH-A>/

@@ -1,5 +1,7 @@
 # video-story-telling — kit kể chuyện có diễn xuất và đồ họa
 
+Lấy đường `<ô library>` bằng `python "<gốc plugin>/scripts/station_resolve.py" slot library`.
+
 **Khi nào dùng:** một tin, câu chuyện hoặc khái niệm cần diễn giải thành phim có nhân vật, sự việc và hệ quả.
 **Engine:** `hyperframes`, GSAP cho giải thích trực quan, Three.js cho diễn xuất có chiều sâu và tương tác.
 
@@ -38,4 +40,4 @@ Chạy `video-studio doctor --json`, dùng bản cụ thể của HyperFrames, r
 
 ## 7. Tập cũ và tài sản kế thừa
 
-Sổ ở `<trạm>/library/kits/video-story-telling/episodes.jsonl`, thông số riêng trong `kit.local.json`, hồ sơ cast/style/âm dùng lại trong `shared/`. Mỗi tập ghi tập nguồn, ID tài sản, style, phiên bản, giới hạn quyền và ghi chú cho lần sau. Dùng lại giọng, nhân vật và âm đã duyệt với quyền tương ứng. Học từ mẫu bên ngoài qua `video-mimic`.
+Sổ ở `<ô library>/kits/video-story-telling/episodes.jsonl`, thông số riêng trong `kit.local.json`, hồ sơ cast/style/âm dùng lại trong `shared/`. Mỗi tập ghi tập nguồn, ID tài sản, style, phiên bản, giới hạn quyền và ghi chú cho lần sau. Dùng lại giọng, nhân vật và âm đã duyệt với quyền tương ứng. Học từ mẫu bên ngoài qua `video-mimic`.

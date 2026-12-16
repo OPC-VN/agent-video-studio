@@ -1,13 +1,15 @@
 # Trạm và bảng lệnh
 
+In đường trạm đang dùng bằng `python "<gốc plugin>/scripts/station_resolve.py" root`.
+
 ## Trạm: `video-studio init`
 
 Trạm là nơi chứa project, seed, skill cho agent, nháp, cache — **không** nằm trong git.
 
-1. **Máy đã chọn trạm ngoài** (biến `VIDEO_STATION`/`VIDEO_ROOT` đã đặt, hoặc
+1. **Máy đã chọn trạm ngoài** (biến `WS_AGENT_VIDEO_STUDIO` hoặc một biến cũ đã đặt, hoặc
    `studio.local.json` ghi `separate`): `init` dùng trạm đó, không hỏi. Vẫn nên truyền
    `--station <đường>` **tường minh** để không bao giờ dựng nhầm `workspaces/`.
-   `--yes` không bao giờ hỏi: máy đặt `OPCOS_WORKSPACES` thì ra `<biến>/video` (chạy không người cũng
+   `--yes` không bao giờ hỏi: máy đặt `OPCOS_WORKSPACES` thì ra `<đích do bộ phân giải OpcOS trả về>` (chạy không người cũng
    vậy), không đặt thì ra trạm trong repo (`<repo>/workspaces`); muốn trạm trong repo trên máy có biến:
    `--mode embedded --yes`. Không có biến mà `--non-interactive` thiếu `--yes`/`--mode` ⇒ mã 2. Trạm
    trong repo đã có dữ liệu thì được giữ (có người hỏi "giữ hay chuyển").
@@ -75,6 +77,6 @@ Mọi video có giọng đọc cần lời viết cho **tai**, không chép văn
 
 ## Biến môi trường
 
-`VIDEO_STATION` (gốc trạm; tên cũ `VIDEO_ROOT`) · `HYPERFRAMES_VERSION` (bản cụ thể x.y.z) ·
+`WS_AGENT_VIDEO_STUDIO` (gốc trạm; tên cũ `VIDEO_STATION`, `VIDEO_ROOT`) · `HYPERFRAMES_VERSION` (bản cụ thể x.y.z) ·
 `HYPERFRAMES_WORKDIR` · `NODE_DIR` · `FFMPEG_DIR` · `VIDEO_FONT` · `CHROME_BIN` ·
-`VOICE_STATION` (trạm giọng cho lồng tiếng).
+`WS_AGENT_VOICE_STUDIO` (trạm giọng cho lồng tiếng; tên cũ `VOICE_STATION`).

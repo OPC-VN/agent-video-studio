@@ -91,9 +91,9 @@ cloud sync breaks `.venv` and uploads your render scratch too.
 `init --yes` creates the **station** — where in-progress projects, scratch and cache live. On an
 ordinary machine (no `OPCOS_WORKSPACES` variable) the station is `workspaces/` inside the repo; Git
 ignores that whole folder, so your data never enters the source code. On a machine installed with
-OpcOS (`OPCOS_WORKSPACES` set) the station is `<variable>/video`; to keep the station inside the
+OpcOS (`OPCOS_WORKSPACES` set) the station is the destination returned by the OpcOS resolver; to keep the station inside the
 repo there, run `video-studio init --mode embedded --yes`. To put the station somewhere else (shared
-between machines, or the repo is your own public one): set `VIDEO_STATION` to that folder, or run
+between machines, or the repo is your own public one): set `WS_AGENT_VIDEO_STUDIO` to that folder, or run
 `video-studio init --station <folder>`. The two modes and how to choose: section 6; the station's
 folder tree: [docs/WORKSPACE.md](docs/WORKSPACE.md).
 
@@ -111,7 +111,7 @@ gigabytes and loads once per video. With two different venvs there is no way to 
 error shows up halfway through a render, not at install time. The full commands for each operating
 system — torch for the right hardware, `voice-studio init --yes`, creating a default voice — are in
 [INSTALL.md section 5b](INSTALL.md#5b-lồng-tiếng-tuỳ-chọn-nặng--hỏi-trước). The **`-e`** is
-needed: the voice repo finds its station (`../agent-voice-studio/workspaces/`) through the clone.
+needed: the voice repo finds its station (`<voice-station>`) through the clone.
 
 > **A deliberate exception:** this ecosystem's repo rules say "do not use `pip install -e`". Here
 > it is used, because the voice station and the video station are **two live clones** that must
@@ -134,7 +134,7 @@ above); the extra then only checks it for you.
 
 ```
 video-studio init                            # shows the two-option table and waits for your choice
-video-studio init --yes                      # never asks: <variable>/video when OPCOS_WORKSPACES is set, else the in-repo station
+video-studio init --yes                      # never asks: the destination returned by OpcOS when OPCOS_WORKSPACES is set, else the in-repo station
 video-studio init --mode separate            # pick the mode directly; asks for the station path if missing
 video-studio init --mode embedded --yes      # in-repo station, even on a machine that sets OPCOS_WORKSPACES
 video-studio init --station <station folder> # name a station directly (= separate, no question)
@@ -286,15 +286,17 @@ correct result.
 
 ## 6. Choose where the station lives
 
+Run `python "<plugin root>/scripts/station_resolve.py" root` to print the current station, or use `slot projects` with that script to print the project folder.
+
 `video-studio init` asks you to pick one:
 
 - **embedded** (recommended for new users) — the station is `workspaces/` inside the repo, ignored
   by git. One folder holds everything. Do not delete the repo folder to reinstall: your projects
   live there.
-- **separate** — the station has its own folder, which you choose (for example `<OPCOS_WORKSPACES>/video`). Suits several machines or a
-  repo that is your own public one. Set `VIDEO_STATION` so every other tool finds it.
+- **separate** — the station has its own folder, which you choose (for example `<station-dir>`). Suits several machines or a
+  repo that is your own public one. Set `WS_AGENT_VIDEO_STUDIO` so every other tool finds it.
 
-A station that was already chosen — the `VIDEO_STATION` variable, or an earlier `separate` choice
+A station that was already chosen — the `WS_AGENT_VIDEO_STUDIO` variable, or an earlier `separate` choice
 saved in `studio.local.json` — is used as before, without asking; `--yes` never asks. The full
 rules for every other case (a machine that sets `OPCOS_WORKSPACES`, unattended runs, an embedded
 station that already holds data, an older singular `workspace` station) and the station's folder
@@ -304,7 +306,7 @@ To select a location explicitly on a new setup, run one of these from the repo a
 
 | System | Embedded in the repo | Separate folder |
 |---|---|---|
-| Windows PowerShell | `.\.venv\Scripts\video-studio init --mode embedded --yes` → `<repo>/workspaces/` | `.\.venv\Scripts\video-studio init --station "C:\Video Station"` → `C:\Video Station` |
+| Windows PowerShell | `.\.venv\Scripts\video-studio init --mode embedded --yes` → `<repo>/workspaces/` | `.\.venv\Scripts\video-studio init --station "<station-dir>"` → `<station-dir>` |
 | macOS Terminal | `.venv/bin/video-studio init --mode embedded --yes` → `<repo>/workspaces/` | `.venv/bin/video-studio init --station "$HOME/Video Station"` → `$HOME/Video Station` |
 
 The clone's `templates/workspaces/` supplies the station folders; `templates/_seed/` supplies the demo project. These are source templates, while the chosen station holds your private work. The standard wheel does not include these root initialization templates: use the clone/editable setup above to initialize a new station.

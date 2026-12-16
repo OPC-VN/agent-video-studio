@@ -1,5 +1,7 @@
 # Kit Zoom Presentation
 
+Lấy đường `<ô library>` bằng `python "<gốc plugin>/scripts/station_resolve.py" slot library`.
+
 Dùng cho bài giảng, giải thích quy trình, bản đồ ý tưởng hoặc phân tích một hệ thống trên **một canvas 2D**. Camera đi từ toàn cảnh đến cụm nội dung, giữ khung cho một hành động, rồi pan sang cụm liền kề hoặc lùi ra để định vị chương mới. Dựng với `hyperframes` và GSAP.
 
 ## 1. Nguồn gốc và quyền
@@ -32,10 +34,11 @@ Khung 16:9. Đặt `viewBox` theo `x y width height` trong tọa độ canvas v�
 - Chọn tư liệu thật cho cảnh xác nhận sự thật. Vẽ trực tiếp hình khối, sơ đồ và dữ kiện cần chỉnh được. Với vai minh họa, tái dùng hình có quyền và khớp chủ đề hoặc tạo bằng Codex ImageGen khi thiếu. Khóa theme và ID nhân vật trước khi tạo pose. Xuất GIF alpha để duyệt, dùng các frame từ cùng bộ ảnh để render theo timeline. [Quy tắc chọn nguồn hình và 2D/3D](../../video-routing/references/storyboard-general.md#chọn-nguồn-hình-và-độ-sâu).
 - Remotion phù hợp khi đã có composition React hoặc hiệu ứng con được tính theo frame. Nếu có mã nguồn phù hợp, dùng [Remotion to HyperFrames](../../remotion-to-hyperframes/SKILL.md) để chuyển, hoặc làm clip cục bộ đặt vào timeline chính. Dùng một engine làm chủ camera. Xác nhận tên công cụ và định dạng xuất nếu chọn một trình animation 2D khác. [Remotion frame API](https://www.remotion.dev/docs/use-current-frame) · [GSAP Timeline](https://gsap.com/docs/v3/GSAP/Timeline/)
 
-Từ checkout repo, ví dụ này chọn thư mục thử riêng dưới `workspaces/`. Đổi giá trị `$zoomOutput` nếu trạm ở vị trí khác.
+Từ checkout repo, ví dụ này chọn thư mục thử riêng trong ô xuất bản `out` của trạm.
 
 ```powershell
-$zoomOutput = Join-Path (Get-Location) "workspaces/zoom-starter/out"
+$stationOut = python "./scripts/station_resolve.py" slot out --ensure
+$zoomOutput = Join-Path $stationOut "zoom-starter"
 python -m video_studio render --project-dir skills/video-kit/assets/zoom-presentation/starter --lib gsap --out $zoomOutput --json
 ```
 
@@ -45,4 +48,4 @@ python -m video_studio render --project-dir skills/video-kit/assets/zoom-present
 
 ## 7. Tập cũ và tài sản kế thừa
 
-Giữ bản đồ chuyên mục, bộ icon và nhân vật, palette, font và quy ước camera trong `<trạm>/library/kits/zoom-presentation/`. Lưu sổ tập theo Video Kit. Mỗi kỳ giữ brief, storyboard, asset kèm quyền và tệp xuất trong project riêng.
+Giữ bản đồ chuyên mục, bộ icon và nhân vật, palette, font và quy ước camera trong `<ô library>/kits/zoom-presentation/`. Lưu sổ tập theo Video Kit. Mỗi kỳ giữ brief, storyboard, asset kèm quyền và tệp xuất trong project riêng.

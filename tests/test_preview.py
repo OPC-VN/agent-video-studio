@@ -92,7 +92,7 @@ def test_ctrl_c_is_not_an_error(station, monkeypatch):
 
 
 def test_missing_default_project_is_code_3(tmp_path, monkeypatch):
-    monkeypatch.setenv("VIDEO_STATION", str(tmp_path / "trong"))
+    monkeypatch.setenv("WS_AGENT_VIDEO_STUDIO", str(tmp_path / "trong"))
     with pytest.raises(StationMissing) as e:
         preview.resolve_project()
     assert "video-studio init" in str(e.value)

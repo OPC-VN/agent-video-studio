@@ -1,7 +1,9 @@
 # Brief: nhật ký cảnh cho MỘT video mẫu (chỉ đọc, phân tích)
 
+Lấy đường `<ô library>` bằng `python "<gốc plugin>/scripts/station_resolve.py" slot library`.
+
 Điền trước khi giao: VIDEO = <mã>, LOẠI = <chế độ người dùng muốn học>, DÀI ≈ <giây>, SỐ TRANG = <n>,
-EVID = <trạm>/library/<thư-viện>/evidence/<video>/, TRỌNG TÂM = <điều cần soi kỹ ở video này>.
+EVID = <ô library>/<thư-viện>/evidence/<video>/, TRỌNG TÂM = <điều cần soi kỹ ở video này>.
 
 Mục tiêu: nhật ký cảnh có bằng chứng để sau này học được (1) bố cục khối thông tin, (2) icon/người/vật thể
 và cách ghép, cách chuyển động, (3) hiệu ứng chữ và cách dựng infographic/sơ đồ/câu chuyện, (4) chuyển giữa
