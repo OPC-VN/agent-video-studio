@@ -166,7 +166,8 @@ def test_voice_env_rejects_install_cache(tmp_path, monkeypatch, name):
 
 @pytest.fixture
 def offline_doctor(monkeypatch):
-    for check in ("node_checks", "tool_checks", "reference_checks", "runtime_libs_checks"):
+    for check in ("node_checks", "tool_checks", "reference_checks", "runtime_libs_checks",
+                  "embedded_guard_checks"):
         monkeypatch.setattr(doctor, check, lambda *args: [])
     for check in ("chromium_check", "font_check", "telemetry_check", "voice_check", "skills_check",
                   "render_check"):
