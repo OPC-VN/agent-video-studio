@@ -13,6 +13,10 @@ kiểm).
 
 - Kit `video-story-telling` có danh mục 12 phong cách, gồm Sit-com và Pixel art 2.5D, cùng 27 hướng tham khảo theo loại câu chuyện. Khi đề bài để mở, dùng [quy trình thử phong cách](skills/video-kit/references/video-story-telling/style-pitch.md) để so ảnh và clip ngắn trước khi chốt hình cho phim dài.
 
+## 0.15.1 — 2026-12-16
+
+- `AGENTS.md` mục 0 nêu đúng thứ tự tìm trạm v2 như `docs/WORKSPACE.md`: `--station`, `WS_AGENT_VIDEO_STUDIO`, pháp nhân, tên cũ `VIDEO_STATION`/`VIDEO_ROOT`, `studio.local.json`, trạm OpcOS, rồi `workspaces/` trong checkout. Mã không đổi (RQ-851).
+
 ## 0.15.0 — 2026-12-16
 
 - Video Studio ưu tiên `WS_AGENT_VIDEO_STUDIO`, lấy đích từ OpcOS trong chế độ tích hợp và chỉ tự chọn trạm nhúng khi có checkout Git. Lệnh cần trạm dừng nếu chưa chọn được đích khi chạy từ bản cài hoặc bộ nhớ đệm plugin.
