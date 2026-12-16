@@ -107,6 +107,11 @@ tạo thư mục ô. Khi giữ một đích cũ trong `VIDEO_STATION` hoặc `VI
 `WS_AGENT_VIDEO_STUDIO`. Mã chạy của Video Studio trả `WS_STALE_LEGACY_ENV` (mã 2)
 nếu biến cũ chỉ vào đường đã mất.
 
+Script `scripts/station_resolve.py` chỉ trả `WS_STALE_LEGACY_ENV` khi OpcOS có thư
+mục trạm thay thế. Nếu chưa có đích thay thế, script vẫn cảnh báo và `root` có thể
+in đường cũ. Để CLI và script chọn cùng đích, đặt `WS_AGENT_VIDEO_STUDIO` tới
+trạm đang dùng hoặc gỡ biến cũ để cả hai phân giải qua các bậc sau.
+
 Tương thích: `<repo>/workspace/` (số ít, bố cục cũ) mang dấu trạm mà `workspaces` chưa có thì
 vẫn được nhận kèm một dòng khuyến nghị đổi tên thành `workspaces`; có cả hai thì `workspaces` thắng;
 `init` mới không bao giờ tạo thư mục số ít. `migrate --to separate` không đoán nơi dời: thiếu
