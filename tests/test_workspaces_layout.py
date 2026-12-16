@@ -1,7 +1,7 @@
 """Bố cục `workspaces`: thư mục gốc luôn tên `workspaces`.
 
 * Cài riêng lẻ ⇒ trạm nhúng là chính `<repo>/workspaces` (thay cho `<repo>/workspace`); cài cùng
-  OpcOS ⇒ `<OPCOS_WORKSPACES>/video`. Cùng thư mục gốc `workspaces`, chỉ khác nơi nằm.
+  OpcOS ⇒ đích do bộ phân giải dùng chung trả về.
 * KHÔNG phá trạm nhúng cũ: `<repo>/workspace` mang dấu trạm mà `workspaces` chưa có ⇒ nhận
   nó và in MỘT dòng khuyến nghị đổi tên; cả hai cùng có ⇒ `workspaces` thắng + dòng nhắc.
   `init` mới không bao giờ tạo `workspace` số ít.
@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 def repo(tmp_path, monkeypatch):
     r = tmp_path / "repo"
     (r / "video_studio").mkdir(parents=True)
+    (r / ".git").mkdir()
     (r / "pyproject.toml").write_text("[project]\nname='x'\n", encoding="utf-8")
     (r / ".env.example").write_text("# khuon\n", encoding="utf-8")
     monkeypatch.setenv("VIDEO_STUDIO_REPO", str(r))
@@ -46,7 +47,8 @@ def test_init_embedded_builds_workspaces_and_never_the_singular_dir(repo):
     local = json.loads((repo / "studio.local.json").read_text(encoding="utf-8"))
     assert local["station_path"] == "workspaces"
     assert not (repo / "workspaces" / "video").exists()
-    assert _env.resolve_station() == (str(st), "workspaces")             # config embedded không được tin như chuỗi
+    assert local["station"] == str(st)
+    assert _env.resolve_station() == (str(st), "studio.local.json")
 
 
 def test_resolution_prefers_the_new_layout_and_still_finds_the_old_one(repo):
@@ -274,16 +276,14 @@ def test_a_relative_workspace_station_path_goes_through_the_shared_resolution(
 
 
 def test_an_absolute_path_named_workspace_is_not_mistaken_for_the_embedded_name(repo, tmp_path):
-    """Trên POSIX `/workspace` là đường tuyệt đối thật; chỉ tên TƯƠNG ĐỐI không có dấu phân cách
-    mới là tên trạm nhúng."""
+    """Một đường tuyệt đối có tên cuối workspace vẫn là lựa chọn tường minh."""
+    external = tmp_path / "workspace"
     (repo / "studio.local.json").write_text(
-        json.dumps({"mode": "embedded", "station_path": "/workspace"}), encoding="utf-8")
-    sp = "/workspace"
-    expect = sp if os.path.isabs(sp) else os.path.abspath(os.path.join(str(repo), sp))
-    assert _env.resolve_station() == (expect, "studio.local.json")
+        json.dumps({"mode": "embedded", "station_path": str(external)}), encoding="utf-8")
+    assert _env.resolve_station() == (str(external), "studio.local.json")
     (repo / "studio.local.json").write_text(
         json.dumps({"mode": "embedded", "station_path": "workspace/"}), encoding="utf-8")
-    assert _env.resolve_station()[1] == "workspaces"          # có dấu / cuối vẫn là tên tương đối
+    assert _env.resolve_station() == (str(repo / "workspaces"), "studio.local.json")
 
 
 def test_a_separate_config_or_an_other_path_is_still_trusted(repo, tmp_path):
@@ -306,6 +306,7 @@ def test_init_rewrites_an_old_station_path_to_the_new_name(repo):
     station.do_init(mode="embedded")
     local = json.loads((repo / "studio.local.json").read_text(encoding="utf-8"))
     assert local["station_path"] == "workspaces"
+    assert local["station"] == str(repo / "workspace")
     assert _env.resolve_station()[0] == str(repo / "workspace")        # vẫn nhận trạm cũ
 
 

@@ -350,9 +350,9 @@ def test_separate_mode_never_loads_a_dotenv_sitting_in_the_repo(repo, tmp_path, 
     assert _env.env_file() is None and _env.env("VIDEO_FONT") is None
 
 
-@pytest.mark.parametrize("var", ["VIDEO_STUDIO_REPO", "VIDEO_STATION", "VIDEO_ROOT"])
+@pytest.mark.parametrize("var", ["VIDEO_STUDIO_REPO", "WS_AGENT_VIDEO_STUDIO", "VIDEO_STATION", "VIDEO_ROOT"])
 def test_a_dotenv_can_never_move_the_repo_or_the_station(var, repo):
-    """Ba biến này quay ngược lại chính cái đã quyết định có đọc `.env` hay không: `.env` chỉ
+    """Các biến này quay ngược lại chính cái đã quyết định có đọc `.env` hay không: `.env` chỉ
     được nạp khi mode = embedded, tức trạm đã chốt ở <repo>/workspace/. Để một dòng trong đó
     trỏ trạm đi nơi khác là tự tạo ra "hai nguồn sự thật"."""
     station.do_init(mode="embedded")
@@ -360,7 +360,7 @@ def test_a_dotenv_can_never_move_the_repo_or_the_station(var, repo):
     assert _env.read_env_file()[var] == "/khong/ton/tai"     # đọc được nếu ai hỏi thẳng file
     assert _env.env(var) != "/khong/ton/tai"                 # nhưng env() không lấy từ đó
     assert _env.repo_root() == str(repo)
-    assert _env.resolve_station() == (str(repo / "workspaces"), "workspaces")
+    assert _env.resolve_station() == (str(repo / "workspaces"), "studio.local.json")
 
 
 def test_the_voice_station_pointer_does_come_from_the_dotenv(repo, tmp_path, monkeypatch):

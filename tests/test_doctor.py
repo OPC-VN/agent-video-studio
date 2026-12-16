@@ -139,7 +139,7 @@ def test_missing_ffmpeg_is_code_3(machine, good_station, capsys):
 
 
 def test_missing_station_is_code_3(machine, tmp_path, monkeypatch, capsys):
-    monkeypatch.setenv("VIDEO_STATION", str(tmp_path / "nope"))
+    monkeypatch.setenv("WS_AGENT_VIDEO_STUDIO", str(tmp_path / "nope"))
     rc, out, err = run(["--json"], capsys)
     assert rc == 3 and "station" in last_json(out)["errors"]
     assert "video-studio init" in err
@@ -298,7 +298,7 @@ def _opcos_var(tmp_path, opcos_workspace, marked=True):
     return target
 
 
-def test_doctor_hints_init_when_opcos_station_unused(machine, tmp_path, monkeypatch, capsys,
+def test_doctor_selects_opcos_station(machine, tmp_path, monkeypatch, capsys,
                                                     opcos_workspace):
     repo = tmp_path / "repo"
     (repo / "video_studio").mkdir(parents=True)
@@ -306,9 +306,9 @@ def test_doctor_hints_init_when_opcos_station_unused(machine, tmp_path, monkeypa
     monkeypatch.setenv("VIDEO_STUDIO_REPO", str(repo))
     st = _opcos_var(tmp_path, opcos_workspace)
     rc, out, _ = run(["--json"], capsys)
-    c = _check(last_json(out), "opcos-station")
-    assert c["level"] == "warn" or c["ok"] is False
-    assert "init --mode separate --station" in c["hint"] and str(st) in c["hint"]
+    payload = last_json(out)
+    assert payload["station"] == str(st)
+    assert f"{st} (opcos)" in _check(payload, "station")["detail"]
 
 
 def test_doctor_does_not_nag_about_the_opcos_station_when_embedded_was_chosen(
@@ -316,6 +316,7 @@ def test_doctor_does_not_nag_about_the_opcos_station_when_embedded_was_chosen(
     """Người dùng ĐÃ chọn embedded (studio.local.json) thì một trạm OpcOS tình cờ có mặt không phải
     là việc cần cảnh báo "chưa được chọn"; chưa chọn gì thì vẫn nhắc (test liền trên)."""
     repo = tmp_path / "repo"
+    (repo / ".git").mkdir(parents=True)
     (repo / "video_studio").mkdir(parents=True)
     (repo / "pyproject.toml").write_text("", encoding="utf-8")
     (repo / "studio.local.json").write_text('{"mode": "embedded", "station_path": "workspaces"}',
@@ -526,7 +527,7 @@ def test_no_repo_no_variable_is_code_3_and_asks_to_choose(machine, capsys):
     res = last_json(out)
     assert rc == 3 and res["station"] is None
     st = _check(res, "station")
-    assert not st["ok"] and "VIDEO_STATION" in st["hint"] and "--station" in st["hint"]
+    assert not st["ok"] and "WS_AGENT_VIDEO_STUDIO" in st["hint"] and "--station" in st["hint"]
     assert _check(res, "node")["ok"], "thiếu trạm không được làm mất các check còn lại"
 
 
@@ -534,6 +535,7 @@ def test_repo_without_workspace_points_to_plain_init(machine, tmp_path, monkeypa
     """Clone xong chưa init: trạm là `<repo>/workspaces/`, lời khuyên là `video-studio init` —
     không phải `--station <repo>/workspaces` (thành trạm "ngoài repo" nằm trong repo)."""
     repo = tmp_path / "repo"
+    (repo / ".git").mkdir(parents=True)
     (repo / "video_studio").mkdir(parents=True)
     (repo / "pyproject.toml").write_text("[project]\n", encoding="utf-8")
     monkeypatch.setenv("VIDEO_STUDIO_REPO", str(repo))

@@ -9,19 +9,14 @@ from video_studio import _env, doctor, station
 from video_studio.contract import ContractError
 
 
-MANIFEST = {
-    "version": 1,
-    "repo_key": "agent-video-studio",
-    "station_env": "WS_AGENT_VIDEO_STUDIO",
-    "area_id": "video",
-}
+MANIFEST = json.loads((Path(__file__).resolve().parents[1] / "workspace.station.json").read_bytes())
 MANIFEST_ERROR = "WS_BAD_MANIFEST: khai trạm không hợp lệ\n  workspace.station.json\n"
 
 
 @pytest.fixture
 def repo(tmp_path, monkeypatch):
     path = tmp_path / "clone"
-    path.mkdir()
+    (path / ".git").mkdir(parents=True)
     monkeypatch.setenv("VIDEO_STUDIO_REPO", str(path))
     return path
 
@@ -40,8 +35,9 @@ def opcos(tmp_path, monkeypatch, fake_opcos_resolver):
 def manifest(tmp_path, monkeypatch):
     source = tmp_path / "source"
     source.mkdir()
-    monkeypatch.setattr(_env, "package_repo", lambda: str(source))
-    return source / "workspace.station.json"
+    path = source / "workspace.station.json"
+    monkeypatch.setattr(_env, "station_manifest_path", lambda: path)
+    return path
 
 
 def test_repository_manifest_is_utf8_with_lf():
@@ -52,7 +48,7 @@ def test_repository_manifest_is_utf8_with_lf():
 
 @pytest.mark.parametrize("change", [
     None,
-    {"version": "1"},
+    {"version": "2"},
     {"repo_key": "agent-wrong-studio"},
     {"station_env": "WS_WRONG"},
     {"area_id": "voice"},
@@ -101,6 +97,8 @@ def test_explicit_choices_win_before_invalid_opcos_config(repo, tmp_path, monkey
     env_station = tmp_path / "env-station"
     old_env_station = tmp_path / "old-env-station"
     local = tmp_path / "local-station"
+    env_station.mkdir()
+    old_env_station.mkdir()
     (repo / _env.LOCAL_CONFIG).write_text(
         json.dumps({"mode": "separate", "station_path": str(local)}), encoding="utf-8")
     monkeypatch.setenv("VIDEO_STATION", str(env_station))
@@ -113,14 +111,15 @@ def test_explicit_choices_win_before_invalid_opcos_config(repo, tmp_path, monkey
     assert station.choose_mode(yes=True).path == str(local)
 
 
-def test_standalone_install_keeps_embedded_default(repo, manifest):
+def test_standalone_install_keeps_embedded_default(repo):
     assert station.choose_mode(yes=True).path == str(repo / "workspaces")
     assert _env.resolve_station() == (str(repo / "workspaces"), "workspaces")
     assert _env.opcos_station() is None
 
 
-def test_regular_station_lookup_does_not_use_opcos_destination(opcos, repo, manifest):
-    assert _env.resolve_station() == (str(repo / "workspaces"), "workspaces")
+def test_regular_station_lookup_uses_opcos_destination(opcos, repo):
+    _, target, _ = opcos
+    assert _env.resolve_station() == (str(target), "opcos")
 
 
 @pytest.mark.parametrize("code", ["WS_BAD_MANIFEST", "WS_BAD_CONFIG"])

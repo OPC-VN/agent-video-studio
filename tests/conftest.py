@@ -19,6 +19,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 CONTRACT_VARS = (
+    "WS_AGENT_VIDEO_STUDIO", "WS_AGENT_VOICE_STUDIO",
     "VIDEO_STATION", "VIDEO_ROOT", "VOICE_STATION", "OMNIVOICE_DIR",
     "HYPERFRAMES_VERSION", "HYPERFRAMES_WORKDIR", "NODE_DIR", "FFMPEG_DIR", "YTDLP_DIR",
     "VIDEO_FONT", "CHROME_BIN", "VIDEO_STUDIO_REPO",
@@ -30,6 +31,9 @@ CONTRACT_VARS = (
 def _clean_contract_env(monkeypatch, tmp_path):
     for name in CONTRACT_VARS:
         monkeypatch.delenv(name, raising=False)
+    for name in tuple(os.environ):
+        if name.startswith("WS_AGENT_VIDEO_STUDIO__SLOT_"):
+            monkeypatch.delenv(name)
     home = tmp_path / "home"
     home.mkdir()
     monkeypatch.setenv("HOME", str(home))
@@ -63,19 +67,22 @@ sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
 parser = argparse.ArgumentParser()
 parser.add_argument("command", choices=["station"])
-parser.add_argument("repo_key", choices=["agent-video-studio"])
-parser.add_argument("--manifest", required=True, type=Path)
+parser.add_argument("repo_key", choices=["agent-video-studio", "agent-voice-studio"])
+parser.add_argument("--manifest", type=Path)
 args = parser.parse_args()
 expected = {
-    "version": 1,
+    "version": 2,
     "repo_key": args.repo_key,
     "station_env": "WS_AGENT_VIDEO_STUDIO",
     "area_id": "video",
 }
 try:
-    manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
-    if manifest != expected or type(manifest["version"]) is not int:
-        raise ValueError("fields do not match")
+    if args.repo_key == "agent-video-studio":
+        manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+        if any(manifest.get(key) != value for key, value in expected.items()):
+            raise ValueError("fields do not match")
+        if manifest.get("slots", {}).get("projects") != "projects":
+            raise ValueError("missing projects slot")
 except (OSError, ValueError):
     print("WS_BAD_MANIFEST: khai trạm không hợp lệ", file=sys.stderr)
     print(f"  {args.manifest.name}", file=sys.stderr)
@@ -86,7 +93,9 @@ print(mapping[args.repo_key])
             encoding="utf-8",
         )
         mapping = resolver.with_name("station-map.json")
-        mapping.write_text(json.dumps({"agent-video-studio": str(target)}), encoding="utf-8")
+        mapping.write_text(json.dumps({"agent-video-studio": str(target),
+                                       "agent-voice-studio": str(target.with_name("agent-voice-studio"))}),
+                           encoding="utf-8")
         return mapping
 
     return install
@@ -111,6 +120,9 @@ def sandbox_home(tmp_path, monkeypatch):
     `_clean_contract_env` (autouse) đã trỏ HOME/USERPROFILE và xoá biến trạm; fixture này làm
     kín thêm HOMEDRIVE/HOMEPATH (tiến trình con PowerShell tính lại từ đó) và dựng trạm mồi để
     test chứng minh: có thư mục ẩn mang dấu ở home mà resolver vẫn không chọn nó."""
+    for name in tuple(os.environ):
+        if name.startswith("WS_AGENT_VIDEO_STUDIO__SLOT_"):
+            monkeypatch.delenv(name)
     home = tmp_path / "home"
     home.mkdir(exist_ok=True)
     for name in CONTRACT_VARS + ("MARKETING_STUDIO_DATA", "MARKETING_STUDIO_HOME"):
