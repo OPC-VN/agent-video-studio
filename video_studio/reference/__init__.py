@@ -144,7 +144,7 @@ def _render(template, project, today):
 
 
 def _init(args):
-    root = os.path.abspath(args.dir) if args.dir else os.path.join(_env.station_dir(), "reference")
+    root = os.path.abspath(args.dir) if args.dir else _env.station_slot("reference")
     name = _paths.plain_name(args.name, "--name")
     project = os.path.join(root, name)
     if os.path.lexists(project):

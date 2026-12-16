@@ -54,7 +54,7 @@ def child_env(src, home):
 def home_dir():
     """Thư mục dữ liệu + model của rea-video: REA_VIDEO_HOME của người dùng, không thì <trạm>/cache/rea-video."""
     h = _env.env("REA_VIDEO_HOME")
-    path = os.path.abspath(os.path.expanduser(h)) if h else os.path.join(_env.station_dir(), "cache", "rea-video")
+    path = os.path.abspath(os.path.expanduser(h)) if h else os.path.join(_env.station_slot("cache"), "rea-video")
     os.makedirs(os.path.join(path, "models"), exist_ok=True)
     return path
 
