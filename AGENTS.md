@@ -9,7 +9,7 @@
 **Engine, template, skill và script chạy từ repo này. Dữ liệu riêng nằm ở trạm.** Mọi lệnh tìm trạm
 theo cùng một thứ tự (chi tiết `docs/WORKSPACE.md`, mục «Thứ tự tìm trạm»): `--station` → biến
 `WS_AGENT_VIDEO_STUDIO` → pháp nhân được chọn → tên cũ `VIDEO_STATION`, `VIDEO_ROOT` (đang bỏ dần;
-trỏ tới thư mục đã mất thì dừng `WS_STALE_LEGACY_ENV`) → `studio.local.json` do `video-studio init`
+trỏ tới thư mục đã mất thì `video-studio` dừng `WS_STALE_LEGACY_ENV`) → `studio.local.json` do `video-studio init`
 ghi → trạm OpcOS (bộ phân giải dùng chung) → `workspaces/` ngay trong checkout Git (Git bỏ qua cả
 thư mục). Không có trạm nào được đoán. Chưa biết trạm ở đâu thì chạy `video-studio doctor` hoặc
 `python scripts/station_resolve.py root`.
