@@ -12,8 +12,10 @@ import json
 import os
 import re
 import shutil
+import stat
 import subprocess
 import sys
+import tempfile
 import warnings
 from pathlib import Path
 
@@ -433,7 +435,45 @@ def has_marker(path):
             or os.path.isfile(os.path.join(path, "demo", "hyperframes.json")))
 
 
-def resolve_station(station=None, *, entity=None):
+def _upgrade_local_station(path, config, selected, report):
+    """Bổ sung đường tuyệt đối để script và runtime đọc được cùng đích."""
+    updated = {**config, "station": selected}
+    try:
+        if _in_install_cache(path) or path.is_symlink():
+            raise PermissionError("tệp ở trong bộ nhớ đệm cài đặt hoặc là liên kết")
+        mode = stat.S_IMODE(path.stat().st_mode)
+        if not mode & (stat.S_IWUSR | stat.S_IWGRP | stat.S_IWOTH) or not os.access(path, os.W_OK):
+            raise PermissionError("tệp chỉ đọc")
+        temporary = None
+        try:
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n", dir=path.parent,
+                                             prefix=".studio-local-", delete=False) as stream:
+                temporary = Path(stream.name)
+                json.dump(updated, stream, ensure_ascii=False, indent=2)
+                stream.write("\n")
+            temporary.chmod(mode)
+            current = _station_object(path, "WS_BAD_CONFIG")
+            if current == updated:
+                return  # một tiến trình khác đã nâng cùng cấu hình
+            if current != config:
+                raise OSError("tệp vừa thay đổi")
+            temporary.replace(path)
+        finally:
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
+    except (OSError, ContractError) as exc:
+        reason = " ".join(str(exc).splitlines())
+        detail = f"không nâng được {LOCAL_CONFIG}: {reason}. Lượt này vẫn dùng station_path."
+        if report is None:
+            print(f"Cảnh báo: {detail}", file=sys.stderr)
+        else:
+            report(False, detail)
+    else:
+        if report is not None:
+            report(True, "đã thêm khóa station, giữ station_path và các khóa cũ")
+
+
+def resolve_station(station=None, *, entity=None, report_upgrade=None):
     """Trả (gốc trạm, nguồn) theo hợp đồng v2, hoặc (None, "unset")."""
     manifest = _station_manifest()
     explicit = station or env(STATION_ENV)
@@ -447,6 +487,9 @@ def resolve_station(station=None, *, entity=None):
         value = entities.get(entity) if isinstance(entities, dict) else None
         if not isinstance(value, str) or not value.strip():
             raise ContractError(f"WS_ENTITY_UNKNOWN: không có pháp nhân {entity!r}")
+        value = value.strip()
+        if not Path(value).is_absolute() or any(char in value for char in "\x00\r\n"):
+            raise ContractError(f"WS_BAD_CONFIG: entities[{entity!r}] phải là đường tuyệt đối")
         return checked_station(value), LOCAL_CONFIG
     for name in manifest["legacy_envs"]:
         value = env(name)
@@ -470,9 +513,15 @@ def resolve_station(station=None, *, entity=None):
                 and (config.get("station_path") in (WORKSPACE, OLD_WORKSPACE)
                      or flat in (WORKSPACE, OLD_WORKSPACE))):
             note_old_layout(repo)
-            return checked_station(embedded_station(repo)), LOCAL_CONFIG
-        if "station" in config or config.get("mode") == "separate" or flat not in (WORKSPACE, OLD_WORKSPACE):
-            return checked_station(os.path.join(repo, value)), LOCAL_CONFIG
+            selected = checked_station(embedded_station(repo))
+        elif "station" in config or config.get("mode") == "separate" or flat not in (WORKSPACE, OLD_WORKSPACE):
+            selected = checked_station(os.path.join(repo, value))
+        else:
+            selected = None
+        if selected:
+            if "station" not in config:
+                _upgrade_local_station(config_path, config, selected, report_upgrade)
+            return selected, LOCAL_CONFIG
     integrated = opcos_station_target()
     if integrated:
         return integrated, "opcos"
@@ -766,18 +815,26 @@ def voice_station():
     """Trạm giọng: biến chuẩn → biến cũ → repo giọng → OpcOS → None."""
     configured = env(VOICE_STATION_ENV) or env("VOICE_STATION")
     if configured:
-        return _expand(configured)
+        return checked_station(configured)
     engine = env("OMNIVOICE_DIR")
     if engine:
-        return os.path.dirname(_expand(engine))
-    return _voice_repo_station() or _opcos_station_target("agent-voice-studio")
+        return checked_station(os.path.dirname(checked_station(engine)))
+    selected = _voice_repo_station()
+    if selected:
+        return selected
+    try:
+        return _opcos_station_target("agent-voice-studio")
+    except (ContractError, StationMissing) as exc:
+        reason = " ".join(str(exc).splitlines())
+        print(f"Cảnh báo trạm giọng OpcOS: {reason}", file=sys.stderr)
+        return None
 
 
 def voice_engine_dir():
     """Giữ đường engine cũ nếu chính OMNIVOICE_DIR đang chọn trạm giọng."""
     legacy = env("OMNIVOICE_DIR")
     if legacy and not (env(VOICE_STATION_ENV) or env("VOICE_STATION")):
-        return _expand(legacy)
+        return checked_station(legacy)
     station = voice_station()
     return os.path.join(station, "omnivoice") if station else None
 

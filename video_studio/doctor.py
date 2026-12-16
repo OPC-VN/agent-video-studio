@@ -590,10 +590,14 @@ def telemetry_check(version):
 
 
 def run_checks(hf=None, offline=False, check_updates=False):
-    st, src = _env.resolve_station()
-    version = _env.check_version(hf, "--hf") if hf else _env.hyperframes_version()
     checks = [_check("python", sys.version_info >= (3, 10), sys.version.split()[0],
                      hint="cần Python ≥ 3.10")]
+
+    def report_config_upgrade(ok, detail):
+        checks.append(_check(_env.LOCAL_CONFIG, ok, detail, level="warn"))
+
+    st, src = _env.resolve_station(report_upgrade=report_config_upgrade)
+    version = _env.check_version(hf, "--hf") if hf else _env.hyperframes_version(st)
     checks += node_checks(version, offline)
     checks.append(telemetry_check(version))
     checks.append(chromium_check(version))
