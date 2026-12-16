@@ -1,6 +1,8 @@
 # Hồ sơ avatar: đồng ý, clip nền, chuẩn hoá, tái dùng
 
-Một hồ sơ = một người + một clip nền đã duyệt + tham số đã chốt. Tất cả nằm trong trạm, ở `<trạm>/avatars/<id>/`:
+Lấy đường `<ô avatars>` bằng `python "<gốc plugin>/scripts/station_resolve.py" slot avatars`.
+
+Một hồ sơ = một người + một clip nền đã duyệt + tham số đã chốt. Tất cả nằm trong trạm, ở `<ô avatars>/<id>/`:
 
 ```
 avatars/<id>/

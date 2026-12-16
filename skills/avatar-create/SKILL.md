@@ -2,11 +2,13 @@
 name: avatar-create
 description: "Use when someone wants a talking-head avatar of themselves or of a person who agreed in writing: recording or preparing the idle clip, setting up the local lip-sync engine (LatentSync, or MuseTalk for drafts), making footage speak a new WAV, fixing a dark or blurry mouth, scoring lip-sync, or saving and reusing an avatar profile for a new lesson video. Also when asked to skip the checks, use someone else's photo, store face material in the repo, or upload a face to an online video generator."
 metadata:
-  version: "0.14.0"
+  version: "0.15.0"
   author: agent-video-studio
 ---
 
 # Tạo avatar nói — một cửa vào
+
+Lấy đường `<ô avatars>` bằng `python "<gốc plugin>/scripts/station_resolve.py" slot avatars`.
 
 Nhánh con của `video-routing`. Đầu ra là một MP4: người trong clip nói theo một file WAV mới, miệng khép khi im lặng, khẩu hình khớp tiếng. Mọi lệnh là `video-studio avatar …` và tuân hợp đồng mã thoát chung: `0` ok · `1` engine hỏng · `2` gọi sai · `3` thiếu trạm/engine.
 
@@ -30,7 +32,7 @@ Xác định đang ở bước nào, nạp **đúng một** reference cho bướ
 - Chưa có lời đồng ý thì không tạo hồ sơ. `avatar profile new` bắt buộc `--relation`, `--consent-quote`, `--scope`. `avatar render --profile` từ chối hồ sơ đã thu hồi hoặc clip đã bị đổi.
 
 **2. Mặt người là dữ liệu riêng: chỉ nằm trong trạm.**
-- Ảnh, clip, hồ sơ, đặc trưng khuôn mặt và bản dựng chỉ ở `<trạm>/avatars/<id>/` hoặc project trong trạm.
+- Ảnh, clip, hồ sơ, đặc trưng khuôn mặt và bản dựng chỉ ở `<ô avatars>/<id>/` hoặc project trong trạm.
 - **Không bao giờ** đặt trong `skills/`, thư mục khác của repo, hay commit lên Git, kể cả khi người dùng bảo "cho tiện commit". Nói rõ lý do, rồi lưu vào trạm.
 - Gửi ảnh mặt lên dịch vụ ngoài máy (công cụ tạo video AI, cloud): agent **không tự tải lên**. Đưa prompt cho người dùng tự làm. Chỉ tải hộ khi người dùng xác nhận đích danh **dịch vụ nào, ảnh nào** ngay trong chat.
 
@@ -54,7 +56,7 @@ clip nền ─► optimize normalize ─► profile new ─► WAV (avatar-voice
            └─► đạt: ghi vào hồ sơ, giao  ·  trượt: avatar-quality → sửa đúng một thứ → dựng lại
 ```
 
-1. **Kiểm máy:** trạm là thư mục `VIDEO_STATION`, hoặc dựng bằng `video-studio init` (skill `video-routing`). Rồi `video-studio avatar doctor --json`. Mã 3: đọc `engines.<tên>.reason`. Đã được giao cài thì làm theo tài liệu cài, chưa thì báo người dùng.
+1. **Kiểm máy:** xem trạm bằng `python "<gốc plugin>/scripts/station_resolve.py" root`, hoặc dựng bằng `video-studio init` (skill `video-routing`). Rồi `video-studio avatar doctor --json`. Mã 3: đọc `engines.<tên>.reason`. Đã được giao cài thì làm theo tài liệu cài, chưa thì báo người dùng.
 2. **Clip nền:** người mới **luôn bắt đầu bằng tự quay** 10–20 giây bằng điện thoại, theo checklist ở [avatar-profile](references/avatar-profile.md). Cách này có ngay avatar mà không gửi mặt đi đâu. Công cụ tạo video AI chỉ là phương án thêm khi cần bối cảnh, trang phục hay cử chỉ khác.
 3. **Chuẩn hoá** (bỏ tiếng, 25 fps, cắt gần đầu tới ngực, trong giới hạn 1280×720):
    ```

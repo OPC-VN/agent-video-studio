@@ -1,8 +1,10 @@
 # Gói mẫu của một video — <mã video Vnn> (mẫu điền)
 
+Lấy đường `<ô library>` bằng `python "<gốc plugin>/scripts/station_resolve.py" slot library`.
+
 Not agent instructions. Đây là **đầu ra chuẩn** khi học từ MỘT video (nhánh `decompose`/phương pháp nhanh `video-reference-analysis.md` của skill `video-mimic`, hoặc một video trong corpus-study), để gộp vào thư viện vlog của `video-library` theo `skills/video-library/assets/vlog-catalog/library-contract.md`.
 
-Đặt ở trạm: `<trạm>/library/<tên-thư-viện>/evidence/<video>/reference-patterns.md`. Không ghi vào repo.
+Đặt ở trạm: `<ô library>/<tên-thư-viện>/evidence/<video>/reference-patterns.md`. Không ghi vào repo.
 
 ## 1. Thông tin video
 

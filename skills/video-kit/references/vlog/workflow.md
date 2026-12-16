@@ -1,5 +1,7 @@
 # Quy trình: lời thoại + clip thô + ý tưởng → storyboard → bộ tài nguyên → sẵn sàng dựng
 
+Lấy đường `<ô projects>` bằng `python "<gốc plugin>/scripts/station_resolve.py" slot projects`.
+
 > **Kết luận:** đi đúng 8 bước (kèm 4b bảng giọng + take avatar và 5b gói xuất bản), mỗi bước ra một file trong project của trạm; bước 6 (khung hình chính) là cổng người duyệt trước khi tốn công dựng cả video.
 
 ## Contents
@@ -28,7 +30,7 @@
 Project nằm trong trạm (`video-studio` chọn trạm; không ghi vào repo):
 
 ```text
-<trạm>/projects/<mã-tập>/
+<ô projects>/<mã-tập>/
   brief.md          ← bước 0
   clips.md          ← bước 1
   beats.md          ← bước 2

@@ -2,7 +2,7 @@
 name: video-doodle
 description: "Build colored doodle stories from original ImageGen or Gemini illustrations. Use when a hand must trace outlines and paint details on locked paper, with synchronized pen sounds, post-paint object motion, a cover, or a thumbnail. Also covers pencil, marker and chalk variants. For learning from a reference, start with video-mimic."
 metadata:
-  version: "0.14.0"
+  version: "0.15.0"
   author: agent-video-studio
 ---
 

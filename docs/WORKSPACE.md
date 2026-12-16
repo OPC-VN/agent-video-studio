@@ -21,37 +21,37 @@ Cây nguồn của bản clone nằm ở `templates/workspaces/` (thư mục tr�
 | Chế độ | Trạm | Biến cấu hình | Dành cho |
 |---|---|---|---|
 | **`embedded`** — gọn trong repo (**mặc định, khuyến nghị cho người mới**) | `<repo>/workspaces/` | `<repo>/.env` | một máy, "mở một folder là thấy hết" |
-| **`separate`** — trạm ngoài repo | nơi bạn chọn (vd `<OPCOS_WORKSPACES>/video`) | cấp user; bí mật ở `~/.secret/video-studio/` | nhiều máy, repo public của chính bạn, nhiều repo dùng chung một trạm |
+| **`separate`** — trạm ngoài repo | nơi bạn chọn (vd `<thư mục trạm>`) | cấp user; bí mật ở `~/.secret/video-studio/` | nhiều máy, repo public của chính bạn, nhiều repo dùng chung một trạm |
 
 `video-studio init` hỏi bạn chọn (Enter = `embedded`; riêng khi đã đặt `OPCOS_WORKSPACES` thì chỉ có
-MỘT câu nhận đường — Enter = `<biến>/video`, hoặc gõ đường khác) và ghi lựa chọn vào
+MỘT câu nhận đường — Enter = đích do bộ phân giải OpcOS trả về, hoặc gõ đường khác) và ghi lựa chọn vào
 `<repo>/studio.local.json`. **Không hỏi** trong ba trường hợp:
 
 - `--station DIR` — bạn chỉ thẳng trạm ⇒ `separate`.
-- Máy **đã chọn trạm ngoài**: biến `VIDEO_STATION` (hoặc tên cũ `VIDEO_ROOT`) đã đặt, hoặc
+- Máy **đã chọn trạm ngoài**: biến `WS_AGENT_VIDEO_STUDIO` (hoặc tên cũ `VIDEO_STATION`, `VIDEO_ROOT`) đã đặt, hoặc
   `studio.local.json` đã ghi `separate` ⇒ dùng trạm đó, và **không bao giờ** tạo `workspaces/`.
   Hai trạm cho một repo là hai nguồn sự thật, và cái sai chỉ lộ ra khi bạn "mất" một project.
 - `--mode embedded|separate`, hoặc `--yes` (**không bao giờ hỏi**: có `OPCOS_WORKSPACES` thì ra
-  `<biến>/video`, không có biến thì ra trạm `embedded` trong repo; muốn trạm trong repo khi máy có biến:
+  đích do bộ phân giải OpcOS trả về, không có biến thì ra trạm `embedded` trong repo; muốn trạm trong repo khi máy có biến:
   `--mode embedded --yes`). `separate` mà thiếu `--station` thì không hỏi chế độ nữa mà hỏi **đường
-  trạm**: `<OPCOS_WORKSPACES>/video` nếu biến đã đặt (đã mang dấu trạm thì dùng thẳng, không hỏi), không
+  trạm**: `<thư mục trạm>` nếu biến đã đặt (đã mang dấu trạm thì dùng thẳng, không hỏi), không
   thì gõ tay (Enter rỗng = dừng); không có người thì dùng đường đó hoặc dừng mã 2 đòi `--station`. Chạy
-  không người (pipe, `--non-interactive`) mà máy có `OPCOS_WORKSPACES` thì cũng ra `<biến>/video`.
+  không người (pipe, `--non-interactive`) mà máy có `OPCOS_WORKSPACES` thì cũng ra đích do bộ phân giải OpcOS trả về.
 
-Xin `embedded` (`--mode embedded`) khi máy **đã chọn trạm ngoài** (`VIDEO_STATION`/`VIDEO_ROOT`, hoặc
+Xin `embedded` (`--mode embedded`) khi máy **đã chọn trạm ngoài** (`WS_AGENT_VIDEO_STUDIO` hoặc biến cũ, hoặc
 `studio.local.json` ghi `separate`) là **lỗi mã 2** ("hai nguồn sự thật"), không phải cảnh báo — muốn
 dựng trạm trong repo thì gỡ biến hoặc lựa chọn đó trước.
 
 Trạm trong repo (`workspaces/`, hoặc `workspace/` cũ) **đã có dữ liệu** mà chưa ghi lựa chọn, trên máy
 đặt `OPCOS_WORKSPACES`: dữ liệu có sẵn thắng biến — `init` giữ trạm đó và ghi `embedded` (không người,
-`--yes` hay Enter; có người thì hỏi một câu "giữ hay chuyển", gõ `chuyen` để dời vào `<biến>/video`
-qua `migrate`, có hỏi `y/N`). Nếu `<biến>/video` cũng đã là một trạm thì có **hai trạm** mang dấu:
+`--yes` hay Enter; có người thì hỏi một câu "giữ hay chuyển", gõ `chuyen` để dời vào đích do bộ phân giải OpcOS trả về
+qua `migrate`, có hỏi `y/N`). Nếu đích do bộ phân giải OpcOS trả về cũng đã là một trạm thì có **hai trạm** mang dấu:
 `init` vẫn giữ trạm trong repo và nhắc gộp bằng tay hoặc chọn một bằng `--station`.
 
 Chạy không có người trả lời (agent, script, lịch) mà chưa chọn ⇒ `init` in bảng lựa chọn rồi
 thoát **mã 2**, chưa ghi byte nào. **Agent cài phải trình bảng đó cho người dùng và chờ họ
 chọn** — không tự chọn im lặng (máy đặt `OPCOS_WORKSPACES` thì không người đã có đường rõ ràng
-`<biến>/video`, không mã 2). Tự khai `--non-interactive` cũng vậy: nó nói "không có ai ngồi đây",
+đích do bộ phân giải OpcOS trả về, không mã 2). Tự khai `--non-interactive` cũng vậy: nó nói "không có ai ngồi đây",
 KHÔNG nói "đoán hộ tôi", nên không có biến mà thiếu `--yes`/`--mode`/`--station` thì vẫn là mã 2.
 
 Agent cài nên **phân tích rồi khuyến nghị**, không hỏi trống: người không rành kỹ thuật, một
@@ -76,45 +76,54 @@ thành một file còn đó mà không ai đọc.
 Hai nhóm biến **không** tới được qua `.env`, và được đánh dấu `[MÔI TRƯỜNG THẬT]` ngay trong
 khuôn:
 
-- `VIDEO_STATION`, `VIDEO_ROOT`, `VIDEO_STUDIO_REPO` — chúng trỏ chính repo và trạm này, tức
+- `WS_AGENT_VIDEO_STUDIO`, `VIDEO_STATION`, `VIDEO_ROOT`, `VIDEO_STUDIO_REPO` — chúng trỏ chính repo và trạm này, tức
   quay ngược lại cái đã quyết định có đọc `.env` hay không. `.env` chỉ được nạp khi chế độ là
   `embedded`, nghĩa là trạm đã chốt ở `<repo>/workspaces/`; để một dòng trong đó trỏ trạm đi nơi
   khác là tự tạo ra đúng cái "hai nguồn sự thật" mà cả bộ cài sinh ra để chặn.
 - Biến mã đọc thẳng từ `os.environ` (`VIDEO_WHISPER_MODEL`, `VIDEO_BROLL_QUERY`,
   `TOPSTORY_ACCENTS`, `REPO_TODAY_INPUT`).
 
-`VOICE_STATION` thì **đọc được** từ `.env`: nó trỏ sang trạm của một repo khác, và đó chính là
+`WS_AGENT_VOICE_STUDIO` và biến cũ `VOICE_STATION` thì **đọc được** từ `.env`: nó trỏ sang trạm của một repo khác, và đó chính là
 cách người dùng `embedded` nối hai năng lực lại mà không phải đặt biến môi trường nào.
 
 ### Thứ tự tìm trạm (mọi lệnh dùng chung một hàm)
 
 ```
---station  →  VIDEO_STATION  →  VIDEO_ROOT (tên cũ)  →
-<repo>/studio.local.json  →  <repo>/workspaces/
+--station → WS_AGENT_VIDEO_STUDIO → pháp nhân (CLI bộ phân giải) →
+VIDEO_STATION → VIDEO_ROOT → studio.local.json → OpcOS → checkout Git
 ```
 
-Không đặt gì thì trạm là `<repo>/workspaces/` — **kể cả trước khi `init` tạo nó** (lệnh cần
-trạm sẽ báo mã 3 và chỉ `video-studio init`). Thư mục gốc luôn tên `workspaces`, giống khi cài
-cùng OpcOS (`<OPCOS_WORKSPACES>/video`); trong repo thì chính nó là trạm, không cần thêm tên.
-Không có tầng đoán thư mục ở thư mục cá nhân: máy dùng trạm ngoài thì chọn nó tường minh bằng
-`VIDEO_STATION` hoặc `video-studio init --station DIR` (ghi vào `studio.local.json`).
+Khi cài cùng OpcOS, đích lấy từ bộ phân giải dùng chung. Khi cài riêng từ checkout Git,
+đích mặc định là `workspaces/` của checkout, kể cả trước khi `init` tạo nó.
+
+```sh
+python "<gốc plugin>/scripts/station_resolve.py" root
+python "<gốc plugin>/scripts/station_resolve.py" slot projects
+```
+
+Lệnh `slot` dùng cấu hình của ô theo thứ tự biến môi trường (nếu có),
+`station.json#slots` rồi `workspace.station.json#slots`. Dùng `--ensure` khi cần
+tạo thư mục ô. Khi giữ một đích cũ trong `VIDEO_STATION` hoặc `VIDEO_ROOT`, chuyển sang
+`WS_AGENT_VIDEO_STUDIO`. Mã chạy của Video Studio trả `WS_STALE_LEGACY_ENV` (mã 2)
+nếu biến cũ chỉ vào đường đã mất.
+
 Tương thích: `<repo>/workspace/` (số ít, bố cục cũ) mang dấu trạm mà `workspaces` chưa có thì
 vẫn được nhận kèm một dòng khuyến nghị đổi tên thành `workspaces`; có cả hai thì `workspaces` thắng;
 `init` mới không bao giờ tạo thư mục số ít. `migrate --to separate` không đoán nơi dời: thiếu
 `--station` thì hỏi.
 
 `<repo>` là bản clone đã `pip install -e` (hoặc đặt `VIDEO_STUDIO_REPO`). Bản cài wheel không có
-repo — chỉ dùng được `separate`, và không đặt `VIDEO_STATION` thì mọi lệnh cần trạm dừng mã 3.
+repo. Khi chưa phân giải được trạm, lệnh cần trạm trả `WS_STATION_UNSET` (mã 3).
 
-Trạm **giọng** theo cùng tinh thần: `VOICE_STATION` → `OMNIVOICE_DIR` (tên cũ) → trạm mà repo giọng
-cài cùng venv **đã được chọn** (`studio.local.json` hoặc `workspaces/` của nó). Không có gì thì là
+Trạm **giọng** chọn theo thứ tự `WS_AGENT_VOICE_STUDIO` → `VOICE_STATION` → `OMNIVOICE_DIR` (tên cũ) → trạm mà repo giọng
+cài cùng venv **đã được chọn**. Sau đó hỏi bộ phân giải OpcOS. Không có gì thì là
 "chưa có trạm giọng" — không đoán một thư mục ở home.
 
 ## Cây trạm
 
 ```
 <trạm>/
-├── station.json            QUẢN LÝ  cấu hình trạm: bản engine đã ghim, projects_dir, video-use, trạm giọng
+├── station.json            QUẢN LÝ  cấu hình trạm: bản engine đã ghim, slots, video-use, trạm giọng
 ├── demo/                   MẪU      project seed để thử và để chép cấu hình cho project mới
 ├── projects/               CONTENT  mỗi thư mục con là một project render
 │   └── <tên>/assets/       CONTENT  ảnh, clip, filler của project đó
@@ -192,7 +201,7 @@ video-studio update                           # git pull --ff-only trên bản c
 video-studio doctor --json                    # trong đó có kiểm hai nguồn sự thật + hai lớp rào
 ```
 
-`migrate --to separate` **hỏi nơi dời** khi thiếu `--station` (gợi ý `<OPCOS_WORKSPACES>/video`
+`migrate --to separate` **hỏi nơi dời** khi thiếu `--station` (gợi ý `<thư mục trạm>`
 nếu biến đã đặt; hiện đường tuyệt đối đích + số file/dung lượng rồi xin xác nhận y/N). Chạy
 không tương tác (`--non-interactive`, hoặc không có terminal) thì `--station DIR` là bắt buộc,
 thiếu thì thoát mã 2. Nó kiểm **mọi** điều kiện trước khi dời byte nào (đích phải trống, repo phải

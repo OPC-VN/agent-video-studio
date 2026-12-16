@@ -141,7 +141,7 @@
           "upstream_path": "skills/media-use",
           "upstream_hash": "8f21655cd07a62ea",
           "upstream_files": 158,
-          "local_skill_sha256": "8c450aeaade678984a982b7024de701f01d07165208f0688e0fdcf74dee55ac7"
+          "local_skill_sha256": "85ca1717b49248f6dfaa133c9cc12debf3fd27f30c480ddd6bd5093ba6baa517"
         },
         "motion-graphics": {
           "path": "skills/motion-graphics",

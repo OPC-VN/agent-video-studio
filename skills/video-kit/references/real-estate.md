@@ -1,5 +1,7 @@
 # Kit `real-estate` — video bất động sản 9:16 trên bản đồ thật
 
+Lấy đường `<ô library>` bằng `python "<gốc plugin>/scripts/station_resolve.py" slot library`.
+
 **Khi nào dùng:** chuỗi video giới thiệu dự án, lô đất, hạ tầng hay khu vực bằng ảnh vệ tinh và bản đồ thật, dựng dọc 9:16. **Engine:** `hyperframes` (dựng composition), `video-edit` (nối đoạn), `voice-routing` (giọng), cộng script bản đồ của kit (`scripts/real-estate/short-map/`, `assets/real-estate/`). Kit gộp ba skill bất động sản cũ thành ba **cách dựng**; chi tiết mỗi cách nằm ở file riêng, file này chỉ chọn cách dựng, dặn cách phối và giữ luật chung.
 
 ## Chọn cách dựng
@@ -63,7 +65,7 @@ Toạ độ dự án hoặc KML lô đất; ranh hành chính hiện hành (đã
 
 ## 7. Tập cũ và tài sản kế thừa
 
-- Sổ tập: `<trạm>/library/kits/real-estate/episodes.jsonl`; mỗi tập ghi cách dựng đã dùng (`location`, `land-plot`, `short-map` hoặc phối), toạ độ và ranh dùng, giọng, bảng màu.
-- Tham số riêng: `<trạm>/library/kits/real-estate/kit.local.json` (thương hiệu, CTA, giọng). Dùng chung giữa tập: `<trạm>/library/kits/real-estate/shared/` (logo, ranh KML đã xác nhận, ảnh nền có quyền).
+- Sổ tập: `<ô library>/kits/real-estate/episodes.jsonl`; mỗi tập ghi cách dựng đã dùng (`location`, `land-plot`, `short-map` hoặc phối), toạ độ và ranh dùng, giọng, bảng màu.
+- Tham số riêng: `<ô library>/kits/real-estate/kit.local.json` (thương hiệu, CTA, giọng). Dùng chung giữa tập: `<ô library>/kits/real-estate/shared/` (logo, ranh KML đã xác nhận, ảnh nền có quyền).
 - Hai bản `geo-capture.html` (ở `assets/real-estate/location/` và `assets/real-estate/land-plot/`) lệch nhau 4 dòng; giữ cả hai, mỗi bản trong thư mục cách dựng của mình, chưa gộp.
 - Lấy lại ranh hay ảnh nền của tập trước: chép từ `shared/` hoặc project của tập đó vào project mới và ghi quyền vào manifest. Ảnh nền không còn quyền thì quay lại.

@@ -1,5 +1,7 @@
 # Kit `vlog` — video kể chuyện / giảng dạy: người hoặc avatar + màn hình + hoạt hoạ
 
+Lấy đường `<ô library>` bằng `python "<gốc plugin>/scripts/station_resolve.py" slot library`.
+
 **Khi nào dùng:** chuỗi video giảng dạy, chia sẻ cộng đồng, vlog kiến thức hoặc kể chuyện có người dẫn (hoặc avatar), xen quay màn hình và hoạt hoạ; tập mới của một chuỗi vlog đã có. **Engine:** `hyperframes` (dựng), `video-edit` (cắt footage thật), `voice-routing` (giọng). Kit này thiết kế rồi giao dựng; nó không tự dựng.
 
 Cách làm một tập, từ lời thoại + clip thô + ý tưởng ra storyboard có mã mẫu, manifest tài nguyên và khung hình chính đã duyệt, nằm ở [vlog-design.md](vlog/vlog-design.md) (bảy bước, luật cứng, gotchas). Chi tiết từng bước ở [workflow.md](vlog/workflow.md); ví dụ điền sẵn ở [example-storyboard.md](vlog/example-storyboard.md). Thư viện mã mẫu (bố cục LY, chuyển cảnh TR, hình VO, chuyển động MO, chữ TX, infographic IG, ý → hình ST/RC, âm thanh AU) nằm ở `video-library/assets/vlog-catalog/`; đọc `pattern-index.md` trước.
@@ -36,7 +38,7 @@ Lời thoại, clip thô (người nói, màn hình, nền), avatar đã có l�
 
 ## 7. Tập cũ và tài sản kế thừa
 
-- Sổ tập: `<trạm>/library/kits/vlog/episodes.jsonl`; mỗi tập ghi mã bố cục đã dùng, intro/outro, nhạc, giọng, avatar.
-- Tham số riêng của chuỗi (tên kênh, giọng, avatar): `<trạm>/library/kits/vlog/kit.local.json`.
-- Dùng chung giữa các tập: `<trạm>/library/kits/vlog/shared/` (intro, outro, logo động, nhạc nền, họ icon). Lấy lại bằng cách chép file vào `assets/` của project mới và ghi vào `asset-manifest.md`.
+- Sổ tập: `<ô library>/kits/vlog/episodes.jsonl`; mỗi tập ghi mã bố cục đã dùng, intro/outro, nhạc, giọng, avatar.
+- Tham số riêng của chuỗi (tên kênh, giọng, avatar): `<ô library>/kits/vlog/kit.local.json`.
+- Dùng chung giữa các tập: `<ô library>/kits/vlog/shared/` (intro, outro, logo động, nhạc nền, họ icon). Lấy lại bằng cách chép file vào `assets/` của project mới và ghi vào `asset-manifest.md`.
 - Tập mới đọc `STORYBOARD.md` và `pacing.md` của tập trước để giữ cặp mã bố cục và nhịp chế độ; đổi nội dung, không đổi ngữ pháp hình.

@@ -5,6 +5,8 @@ description: The single skill for every media need in a HyperFrames project - re
 
 # Tìm, sinh và xử lý media
 
+Lấy đường `<ô assets>` bằng `python "<gốc plugin>/scripts/station_resolve.py" slot assets`.
+
 > **Nguồn:** `heygen-com/hyperframes` · `skills/media-use/SKILL.md` @ **v0.8.51** · Apache-2.0 ·
 > hash manifest `8f21655cd07a62ea` (158 file upstream, trong đó **19 file mp3** của bộ SFX và nhiều
 > LUT — **không** chép vào repo này vì giấy phép từng file chưa kiểm).
@@ -27,7 +29,7 @@ sáu tháng sau không ai trả lời được câu "ảnh này có được dù
 
 > **Luật của repo này:** không chép font, nhạc, ảnh của bên thứ ba vào repo. Cần thì ghi **hướng
 > dẫn tải** trong `docs/`, để người cài tự lấy về trạm của họ. Nhạc nền của trạm nằm ở
-> `<trạm>/assets/`, không nằm trong repo.
+> `<ô assets>/`, không nằm trong repo.
 
 Khi tìm hoặc lưu media dùng cùng một hiệu ứng, giữ ledger và quyền sử dụng của từng file; tra
 `video-library` để tìm pattern. Khi dựng project có trạm đã chọn và được phép ghi, chủ động

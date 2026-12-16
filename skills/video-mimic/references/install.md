@@ -1,5 +1,7 @@
 # Cài rea-video cho `video-mimic`, phương pháp sâu (ghim SHA, venv riêng, không build)
 
+Lấy đường `<ô cache>` bằng `python "<gốc plugin>/scripts/station_resolve.py" slot cache`.
+
 Mục tiêu: có `REA_VIDEO_PYTHON` + `REA_VIDEO_SRC` mà **không chạy bước build/postinstall của repo ngoài**.
 Làm theo `opcos-core:adopt-repo` (inspect trước, cổng người trước khi chạy code ngoài).
 
@@ -34,7 +36,7 @@ Khoá phiên bản: `locks/rea-video-windows.txt` (đã đo 19/11/2026: numpy 2.
 ```
 REA_VIDEO_PYTHON=<venv>/Scripts/python.exe
 REA_VIDEO_SRC=<đích clone>
-REA_VIDEO_HOME=<nơi đặt dữ liệu + model>   # mặc định <trạm>/cache/rea-video
+REA_VIDEO_HOME=<nơi đặt dữ liệu + model>   # mặc định <ô cache>/rea-video
 ```
 
 Lớp bọc đặt `HOME`/`USERPROFILE` của tiến trình con vào `REA_VIDEO_HOME` và **không chuyển** `REA_VLM_*`, `CAPSULE_*`,

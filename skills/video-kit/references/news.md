@@ -1,5 +1,7 @@
 # Kit `news` — bản tin dữ liệu 16:9 và short 9:16 từ một spec
 
+Lấy đường `<ô library>` bằng `python "<gốc plugin>/scripts/station_resolve.py" slot library`.
+
 **Khi nào dùng:** chuỗi bản tin ngày, recap tuần, deep-dive một tin hoặc một kho mã, dựng từ spec JSON bằng họ template tin có sẵn. **Engine:** `video-studio render` (HyperFrames ghim bản), không phải một skill dựng riêng. Kit này **chỉ trỏ** tới code và tài liệu đã có; không dời file tin nào.
 
 Đường đi một tập:
@@ -52,6 +54,6 @@ Spec JSON, `brand.json`, ảnh có quyền (cục bộ trong `assets/` của pro
 
 ## 7. Tập cũ và tài sản kế thừa
 
-- Sổ tập: `<trạm>/library/kits/news/episodes.jsonl`; mỗi tập ghi template, ngày, layout, ảnh và nguồn dùng, giọng.
-- Tham số riêng: `<trạm>/library/kits/news/kit.local.json` (thương hiệu, giọng, layout mặc định). Dùng chung: `<trạm>/library/kits/news/shared/` (logo kênh, intro/outro, nhạc nền có quyền).
+- Sổ tập: `<ô library>/kits/news/episodes.jsonl`; mỗi tập ghi template, ngày, layout, ảnh và nguồn dùng, giọng.
+- Tham số riêng: `<ô library>/kits/news/kit.local.json` (thương hiệu, giọng, layout mặc định). Dùng chung: `<ô library>/kits/news/shared/` (logo kênh, intro/outro, nhạc nền có quyền).
 - Dự án tin cũ nằm trong `projects/` của trạm; chép spec và ảnh có quyền sang tập mới thay vì dựng lại từ đầu. Đây là chuỗi của chính người dùng nên tái tạo y hệt được; bản tin dựng theo video của người khác thì chỉ lấy cấu trúc qua `video-mimic`.
