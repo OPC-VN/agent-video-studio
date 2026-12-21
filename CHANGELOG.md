@@ -13,6 +13,10 @@ kiểm).
 
 - Kit `video-story-telling` có danh mục 12 phong cách, gồm Sit-com và Pixel art 2.5D, cùng 27 hướng tham khảo theo loại câu chuyện. Khi đề bài để mở, dùng [quy trình thử phong cách](skills/video-kit/references/video-story-telling/style-pitch.md) để so ảnh và clip ngắn trước khi chốt hình cho phim dài.
 
+## 0.15.2 — 2026-12-21
+
+- Đồng bộ khuôn `scripts/station_resolve.py` từ create-repo (OpcOS SPR-232): `--help` không vỡ khi console không UTF-8; `studio.local.json#station` nhận đường tương đối (giải theo gốc repo) và `~`; API trong tiến trình có `ignore_station_env`.
+
 ## 0.15.1 — 2026-12-16
 
 - `AGENTS.md` mục 0 nêu đúng thứ tự tìm trạm v2 như `docs/WORKSPACE.md`: `--station`, `WS_AGENT_VIDEO_STUDIO`, pháp nhân, tên cũ `VIDEO_STATION`/`VIDEO_ROOT`, `studio.local.json`, trạm OpcOS, rồi `workspaces/` trong checkout. Mã không đổi (RQ-851).
