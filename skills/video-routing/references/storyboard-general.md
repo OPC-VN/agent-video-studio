@@ -6,7 +6,9 @@ Gộp từ skill `video-storyboard-design` (RQ-081). Cửa vào: [`video-routing
 
 Tạo file storyboard từ [mẫu chung](../assets/storyboard.md) trong project/trạm được chọn. Đây là thiết kế để người hoặc agent dựng tiếp; không tự coi là spec, EDL, code hay video đã chạy. Nếu chỉ giao storyboard, dừng ở storyboard.
 
-Khi người dùng cần storyboard để dựng, dùng **toàn bộ mẫu chi tiết**: brief, treatment, thiết kế chung, bản đồ cảnh, thẻ từng cảnh, nguồn/quyền và handoff. Mỗi cảnh cần lời nguyên văn, bố cục có vị trí, hình/icon cụ thể, lựa chọn motion có nguồn và lý do, bảng cue theo thời gian (trước → hành động → sau), âm, nối cảnh, chỉ dẫn dựng và mốc kiểm. Không thay thẻ chi tiết bằng một đoạn tóm tắt. Nếu chỉ được giao phác thảo ngắn, ghi rõ các phần chưa thiết kế.
+Chọn mức tự do trước ([creative-modes.md](creative-modes.md)). **Mức Dựa khuôn và Tự do, cùng một agent dựng tiếp:** một tệp ngắn là đủ (ý và ba ẩn dụ đã nghĩ, thế giới, dữ kiện có nguồn, bảng cảnh), kèm bảng ảnh tĩnh.
+
+Khi theo khuôn, có nhiều bên duyệt, hoặc storyboard giao cho người khác dựng, dùng **toàn bộ mẫu chi tiết**: brief, treatment, thiết kế chung, bản đồ cảnh, thẻ từng cảnh, nguồn/quyền và handoff. Mỗi cảnh cần lời nguyên văn, bố cục có vị trí, hình/icon cụ thể, lựa chọn motion có nguồn và lý do, bảng cue theo thời gian (trước → hành động → sau), âm, nối cảnh, chỉ dẫn dựng và mốc kiểm. Không thay thẻ chi tiết bằng một đoạn tóm tắt. Nếu chỉ được giao phác thảo ngắn, ghi rõ các phần chưa thiết kế.
 
 Khi mở rộng storyboard sẵn có, lấy bản đó làm baseline: giữ các cảnh và quyết định dựng còn hiệu lực (lời, bố cục, cue, caption, âm, asset, nguồn, kiểm); nếu thay/gộp thì ghi rõ nội dung chuyển đi đâu và lý do. Bản tóm tắt là file riêng trỏ tới bản đầy đủ khi người dùng yêu cầu. Trước khi giao, đối chiếu nội dung thực của từng trường trong từng cảnh với mẫu, không chỉ kiểm có tiêu đề; kiểm cue liên tục, nguồn/quyền, sự khớp lời–hình–âm và chỉ dẫn thực thi; ô thiếu hoặc chưa kiểm phải ghi rõ, không tuyên bố đã chứng minh video.
 

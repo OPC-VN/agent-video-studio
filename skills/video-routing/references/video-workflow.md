@@ -33,6 +33,8 @@ chung. `reference init` hiện không tự sinh storyboard: agent tạo tài li�
 
 ## Quy trình toàn diện
 
+Chọn mức tự do trước ([creative-modes.md](creative-modes.md)). Quy trình dưới là đủ bộ cho chuỗi và video nhiều bên duyệt; ở mức Dựa khuôn và Tự do chỉ bắt buộc: kịch bản → bảng ảnh tĩnh để duyệt → render, một tệp thiết kế ngắn, và các luật quyền, dữ kiện, kiểm bản cuối. Ở hai mức đó nghĩ ẩn dụ **trước**, tra `video-library` **sau** để tìm cách dựng.
+
 1. **Tiếp nhận và phân tích:** xác định mục tiêu, người xem, thông điệp, phạm vi giao, đầu ra,
    thời lượng/tỷ lệ, nguồn và quyền. Tìm thiếu sót làm thay đổi kết quả; điều chưa biết ghi rõ,
    không bịa. `video-routing` và `references/product-profiles.md` định tuyến sản phẩm.
@@ -65,8 +67,8 @@ chung. `reference init` hiện không tự sinh storyboard: agent tạo tài li�
    chuyên biệt. Dựng từ storyboard và tài sản được phép, không từ video mẫu. Đường tham chiếu phải
    khai tài sản và chạy `reference audit` trước dựng; mã 2 hoặc `checked` 0 thì không coi là sạch.
    Audit chỉ so trùng byte, không chứng minh các bản đã chuyển mã sạch; kiểm bằng mắt sau dựng.
-6. **Ba draft đầy đủ:** Dùng [`storyboard-general.md`](storyboard-general.md) và [review sáng tạo](storyboard-general/creative-review.md) để lập bảng đánh giá và kế hoạch sửa trước mỗi lượt; khi cần khác biệt rõ, nêu thay đổi cụ thể theo cảnh, lý do và bằng chứng, không tính thay nhãn nhỏ là nâng cấp đủ. dựng draft 1 từ storyboard; agent xem trực tiếp và nghe bản encode, ghi lỗi và khuyến nghị có mốc thời gian, gom sửa thành draft 2. Xem/nghe draft 2, ghi lỗi và cơ hội sáng tạo phù hợp, gom sửa thành draft 3. Kiểm draft 3 và giao cả ba kèm khác biệt, giới hạn và đề xuất để người dùng chọn. Pilot 1–3 cảnh rủi ro là tùy chọn và không tính là draft. Không render toàn phim sau từng lỗi nhỏ; dừng sau draft 3 trừ khi người dùng giao thêm. Nếu không xem hoặc nghe trực tiếp được, đánh dấu rõ chưa kiểm và không giả review; không tự nhận đạt hay hứa bước phụ thuộc đã hoàn thành. Lỗi kỹ thuật khiến file không xem được: tối đa hai lần thử lại có ghi lý do, vẫn hỏng thì dừng và báo.
-7. **Finalize:** kiểm và bàn giao ba draft hiện có; chỉ xuất thêm nếu người dùng yêu cầu. Xem/nghe bản cuối theo phạm vi khả dụng, lưu QA và các quyết
+6. **Dựng và tự sửa.** Mặc định: chụp bảng ảnh tĩnh, tự xem, sửa, gửi duyệt, rồi render **một bản hoàn chỉnh**; xem và nghe bản encode, sửa lỗi có mốc thời gian, giao kèm phần chưa kiểm. **Ba draft đầy đủ chỉ khi người dùng yêu cầu** hoặc quy trình của chuỗi đã định: dùng [`storyboard-general.md`](storyboard-general.md) và [review sáng tạo](storyboard-general/creative-review.md) để lập bảng đánh giá và kế hoạch sửa trước mỗi lượt; khi cần khác biệt rõ, nêu thay đổi cụ thể theo cảnh, lý do và bằng chứng, không tính thay nhãn nhỏ là nâng cấp đủ. dựng draft 1 từ storyboard; agent xem trực tiếp và nghe bản encode, ghi lỗi và khuyến nghị có mốc thời gian, gom sửa thành draft 2. Xem/nghe draft 2, ghi lỗi và cơ hội sáng tạo phù hợp, gom sửa thành draft 3. Kiểm draft 3 và giao cả ba kèm khác biệt, giới hạn và đề xuất để người dùng chọn. Pilot 1–3 cảnh rủi ro là tùy chọn và không tính là draft. Không render toàn phim sau từng lỗi nhỏ; dừng sau draft 3 trừ khi người dùng giao thêm. Nếu không xem hoặc nghe trực tiếp được, đánh dấu rõ chưa kiểm và không giả review; không tự nhận đạt hay hứa bước phụ thuộc đã hoàn thành. Lỗi kỹ thuật khiến file không xem được: tối đa hai lần thử lại có ghi lý do, vẫn hỏng thì dừng và báo.
+7. **Finalize:** kiểm và bàn giao bản hiện có (hoặc ba draft nếu đã làm); chỉ xuất thêm nếu người dùng yêu cầu. Xem/nghe bản cuối theo phạm vi khả dụng, lưu QA và các quyết
    định, ghi rõ phần chưa kiểm, đường output và cách tái dựng. Không coi chưa kiểm là đạt. Khi người
    dùng chỉ giao đến một bước, bàn giao ở bước đó; không tự đăng hay xuất bản.
 
@@ -95,7 +97,7 @@ Với tin, chuyện hoặc khái niệm cần nhân vật và hệ quả, dùng 
 
 ## Từ transcript tới final cho explainer có avatar
 
-Dùng khi chủ kênh chỉ đưa transcript và vài ý chỉnh, theme và format của kênh đã có. Nhánh này thay bước 6 (ba draft) bằng duyệt theo điểm dừng; chi tiết, số đo máy và bẫy ở [storyboard ảnh tĩnh trước](storyboard-general/storyboard-stills-first.md).
+Dùng khi chủ kênh chỉ đưa transcript và vài ý chỉnh, theme và format của kênh đã có. Nhánh này thay bước 6 bằng duyệt theo điểm dừng; chi tiết, số đo máy và bẫy ở [storyboard ảnh tĩnh trước](storyboard-general/storyboard-stills-first.md).
 
 | # | Bước | Skill sở hữu | Điểm dừng chờ chủ |
 |---|---|---|---|
