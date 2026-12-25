@@ -58,7 +58,7 @@ Cần intro, logo động, nhạc, bố cục của tập trước: đọc `epis
 ## Script
 
 - `scripts/pace_check.py <pacing.md> [--profile presenter|animation]`: kiểm nhịp cảnh của kit `vlog` (chạy, không cần đọc). Thoát 0 đạt, 1 lỗi nhịp, 2 không đọc được bảng.
-- `scripts/tech-3d/`: `timeline.py` (kịch bản → mốc từng từ), `stills.py` (bảng ảnh tĩnh), `mix.py` (lời, nhạc, tiếng động) của kit `tech-3d`.
+- `scripts/tech-3d/`: `new_project.py`, `timeline.py` (mốc từng từ), `stills.py` (bảng ảnh tĩnh), `mix.py` (âm).
 - `scripts/real-estate/short-map/`: `capture-map.mjs` (quay bản đồ từng khung bằng Chrome headless), `build.py` (dựng project HyperFrames từ job + ảnh quay), `mix.py` (trộn lời và hiệu ứng âm thanh) của cách dựng `short-map`; chạy theo [short-map.md](references/real-estate/short-map.md). Hai cách dựng còn lại: `assets/real-estate/location/`, `assets/real-estate/land-plot/`.
 
 ## Reference

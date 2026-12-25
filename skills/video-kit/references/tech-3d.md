@@ -33,11 +33,11 @@ Phim cần thứ `engine.js` chưa có (nước, vải, khói, bản đồ, nét
 `KIT` là `<gốc plugin>/skills/video-kit`, `P` là thư mục project trong ô `projects` của trạm. `mix.py` cần `numpy`; `timeline.py --voice` cần `faster-whisper`.
 
 1. **Nghĩ** theo [creative-modes.md](../../video-routing/references/creative-modes.md) (mức mặc định: Dựa khuôn), điền [storyboard.md](../assets/tech-3d/storyboard.md). Làm trước khi mở `scenes.js` mẫu: xem mẫu trước dễ kéo ý tưởng về cái bàn và kệ hàng của nó.
-2. **Chép** `KIT/assets/tech-3d/starter/` sang `P`. Viết `script.json` (câu, cảnh, cụm giữ liền ở phụ đề).
+2. **Tạo project:** `python KIT/scripts/tech-3d/new_project.py P` (tải font 125 KB bản ghim từ Google Fonts, báo người dùng trước; `--font <tệp .ttf>` nếu không có mạng). Viết `script.json` (câu, cảnh, cụm giữ liền ở phụ đề).
 3. **Mốc nháp:** `python KIT/scripts/tech-3d/timeline.py P`. Chưa cần giọng.
 4. **Viết `scenes.js`**, rồi chụp **bảng ảnh tĩnh:** `python KIT/scripts/tech-3d/stills.py P --out <thư mục> --every 3`. Tám ảnh mất chừng 10–20 giây. Tự xem, sửa, chụp lại tới khi mỗi ảnh tự kể được ý của nó. **Gửi bảng ảnh cho người dùng duyệt** trước bước đắt.
 5. **Giọng:** qua `voice-routing` của `agent-voice-studio`, mỗi câu một tệp `<mã câu>.wav`. Chạy `timeline.py P --voice <thư mục giọng>`: mốc từ thật thay mốc nháp, mọi hình gắn vào từ tự dời theo. Câu bị cảnh báo thì nghe lại.
-6. **Âm:** viết `sound.json` (mẫu ở đầu tệp `mix.py`), chạy `python KIT/scripts/tech-3d/mix.py P --voice <thư mục giọng>`, rồi đưa thẻ `<audio id="mix">` trong `index.html` ra khỏi chú thích và điền `data-duration`.
+6. **Âm:** viết `sound.json` (mẫu ở đầu tệp `mix.py`), chạy `python KIT/scripts/tech-3d/mix.py P --voice <thư mục giọng>`. Lệnh tự gắn thẻ âm thanh vào `index.html`; đổi mốc thời gian thì chạy lại.
 7. **Render một bản hoàn chỉnh:** `video-studio render --project-dir P --lib gsap --lib three --out <thư mục>`. Đọc mã thoát. Xem trọn, sửa, render lại nếu cần; không làm ba bản nháp khi người dùng không yêu cầu.
 
 ## Đồ nghề
@@ -62,7 +62,8 @@ Mỗi cảnh là hàm trả `{ scene, act(t), overlay(t) }`. `film(cảnh, {tran
 | Thấy | Vì sao, làm gì |
 |---|---|
 | Mọi khung giống hệt nhau hoặc đen | timeline đăng ký muộn (`await` trước khi gán `window.__timelines`): đăng ký ngay, nạp font sau |
-| Phim không tiếng dù có `<audio>` | thẻ thiếu `id`, hoặc thiếu `data-start`, `data-duration` |
+| Phim không tiếng dù có `<audio>` | thẻ thiếu `id`, hoặc thiếu `data-start`, `data-duration`: để `mix.py` gắn, đừng gõ tay. Thẻ nằm trong chú thích HTML vẫn bị bộ kiểm đọc |
+| Chữ có dấu trông lệch nét | thiếu tệp font: font engine tự tải không có bộ chữ Việt. Tạo project bằng `new_project.py` |
 | `render` trả mã 2 vì cảnh báo của three | `PCFSoftShadowMap` đã bị bỏ: giữ `PCFShadowMap` |
 | Màu vàng cháy thành trắng | hậu kỳ đẩy sáng: dùng cam đậm `#ff8f12` để ra hổ phách |
 | Khối lạ ở khung đầu | vật chưa tới giờ vẫn hiện: đặt `scale(vật, 0)` trước mốc của nó |
@@ -73,7 +74,7 @@ Mỗi cảnh là hàm trả `{ scene, act(t), overlay(t) }`. `film(cảnh, {tran
 ## 1. Nguồn gốc và quyền
 
 - Mã của kit tự viết cho repo này. Nhạc và tiếng động do `mix.py` tổng hợp, không có mẫu âm thanh của ai.
-- Font Quicksand theo SIL Open Font License 1.1, kèm `OFL.txt` ở `starter/assets/fonts/`; giữ tệp đó khi chép font. Đổi font thì khai `@font-face` mới, sửa `FONT` ở `engine.js`, ghi giấy phép.
+- Font Quicksand theo SIL Open Font License 1.1; repo không phân phối font, `new_project.py` tải tệp font kèm `OFL.txt` vào project. Đổi font: `--font`, tên họ font giữ nguyên trong mã, ghi giấy phép font mới vào storyboard.
 - Số liệu, sự kiện, phát ngôn: có nguồn trong storyboard và dòng `source(…)` trên hình; dự báo phải nói là dự báo. Người thật, giọng thật: chỉ khi có lời đồng ý ghi trong hồ sơ.
 
 ## 2. Bất biến sáng tạo

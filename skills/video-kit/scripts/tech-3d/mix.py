@@ -1,4 +1,4 @@
-"""Trộn lời, nhạc nền và tiếng động tự tổng hợp cho phim tech-3d → `assets/mix.wav`. Không dùng mẫu âm thanh của ai.
+"""Trộn lời, nhạc nền và tiếng động tự tổng hợp cho phim tech-3d → `assets/mix.wav`, gắn luôn vào index.html. Không dùng mẫu âm thanh của ai.
 
     python mix.py PROJECT --voice THƯ_MỤC      # cần numpy và ffmpeg; chạy sau timeline.py
     python mix.py PROJECT                      # không lời: chỉ nhạc và tiếng động
@@ -217,6 +217,16 @@ def mix(project, voice):
     return tl["dur"]
 
 
+def attach(page, dur):
+    """Gắn (hay cập nhật) thẻ âm thanh ngay dưới dòng gốc. Thẻ thiếu `id` thì engine xuất phim câm mà không báo."""
+    html = re.sub(r'\n *<audio id="mix".*?</audio>', "", page.read_text(encoding="utf-8"), flags=re.S)
+    tag = f'\n  <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="{round(dur, 3)}" data-track-index="1"></audio>'
+    html, n = re.subn(r'<div[^>]*data-composition-id="film"[^>]*>', lambda m: m[0] + tag, html, count=1)
+    if n != 1:
+        raise ValueError('index.html không có gốc data-composition-id="film"')
+    page.write_text(html, encoding="utf-8", newline="\n")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("project", type=Path)
@@ -224,15 +234,13 @@ def main(argv=None):
     a = ap.parse_args(argv)
     try:
         dur = mix(a.project, a.voice)
+        attach(a.project / "index.html", dur)
     except (ValueError, KeyError, json.JSONDecodeError, FileNotFoundError) as exc:
         print(f"[lỗi] {exc!r}", file=sys.stderr)
         return 2
     except (OSError, subprocess.CalledProcessError) as exc:
         print(f"[lỗi] {exc}", file=sys.stderr)
         return 1
-    html = (a.project / "index.html").read_text(encoding="utf-8")
-    if not re.search(r'<audio[^>]*\bid="[^"]+"[^>]*assets/mix\.wav', re.sub(r"<!--.*?-->", "", html, flags=re.S)):
-        print('[cảnh báo] index.html chưa có <audio id="mix" src="assets/mix.wav" …>: phim sẽ câm', file=sys.stderr)
     print(json.dumps({"out": "assets/mix.wav", "dur": round(dur, 2)}))
     return 0
 

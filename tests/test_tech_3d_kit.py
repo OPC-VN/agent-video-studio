@@ -47,10 +47,29 @@ def test_timeline_is_registered_synchronously():
     assert "PCFSoftShadowMap" not in re.sub(r"//.*", "", _js("engine.js"))
 
 
-def test_font_ships_with_its_licence():
-    fonts = STARTER / "assets" / "fonts"
-    assert (fonts / "Quicksand-VF.ttf").stat().st_size > 50_000
-    assert "SIL OPEN FONT LICENSE Version 1.1" in (fonts / "OFL.txt").read_text(encoding="utf-8")
+def test_new_project_brings_a_real_font_and_refuses_to_overwrite(tmp_path, monkeypatch):
+    """Font tự tải của engine thiếu chữ Việt, nên project phải có tệp font; repo không chứa font."""
+    new = _script("new_project")
+    assert not list(STARTER.rglob("*.ttf")) and 'url("assets/fonts/font.ttf")' in (STARTER / "index.html").read_text(encoding="utf-8")
+    font = tmp_path / "f.ttf"
+    font.write_bytes(b"font")
+    project = tmp_path / "p"
+    assert new.main([str(project), "--font", str(font)]) == 0
+    assert (project / "assets" / "fonts" / "font.ttf").read_bytes() == b"font" and (project / "assets" / "engine.js").is_file()
+    assert new.main([str(project), "--font", str(font)]) == 2
+    monkeypatch.setattr(new, "fetch", lambda *_: (_ for _ in ()).throw(OSError("mất mạng")))
+    assert new.main([str(tmp_path / "q")]) == 1 and not (tmp_path / "q").exists()
+
+
+def test_mix_attaches_one_audio_tag_with_id(tmp_path):
+    pytest.importorskip("numpy")
+    mix, page = _script("mix"), tmp_path / "index.html"
+    assert "<audio" not in (STARTER / "index.html").read_text(encoding="utf-8"), "bộ kiểm của engine đọc cả thẻ trong chú thích"
+    page.write_text((STARTER / "index.html").read_text(encoding="utf-8"), encoding="utf-8")
+    mix.attach(page, 10.0)
+    mix.attach(page, 12.5)
+    assert re.findall(r"<audio[^>]*>", page.read_text(encoding="utf-8")) == [
+        '<audio id="mix" src="assets/mix.wav" data-start="0" data-duration="12.5" data-track-index="1">']
 
 
 def test_toolbox_layers_hold_no_story():
