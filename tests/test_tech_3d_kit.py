@@ -56,6 +56,7 @@ def test_new_project_brings_a_real_font_and_refuses_to_overwrite(tmp_path, monke
     project = tmp_path / "p"
     assert new.main([str(project), "--font", str(font)]) == 0
     assert (project / "assets" / "fonts" / "font.ttf").read_bytes() == b"font" and (project / "assets" / "engine.js").is_file()
+    assert "<title>p</title>" in (project / "index.html").read_text(encoding="utf-8")
     assert new.main([str(project), "--font", str(font)]) == 2
     monkeypatch.setattr(new, "fetch", lambda *_: (_ for _ in ()).throw(OSError("mất mạng")))
     assert new.main([str(tmp_path / "q")]) == 1 and not (tmp_path / "q").exists()

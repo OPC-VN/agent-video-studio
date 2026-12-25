@@ -18,6 +18,7 @@ import sys
 from array import array
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[4]
 RATE = 16000
 CHARS_PER_S = 15.0      # tốc độ đọc tiếng Việt ước tính cho bản nháp
 LEAD = 0.6              # cảnh mở trước câu đầu của nó chừng này giây
@@ -105,6 +106,10 @@ def listen(voice, ids, language):
             raise FileNotFoundError(f"thiếu {wav.name} trong thư mục giọng")
         if not saved.is_file() or saved.stat().st_mtime < wav.stat().st_mtime:
             if model is None:
+                try:
+                    import video_studio  # noqa: F401
+                except ImportError:
+                    sys.path.insert(0, str(ROOT))
                 from video_studio.edit.transcribe import load_model
                 model = load_model()
             segments, _ = model.transcribe(str(wav), language=language, word_timestamps=True)
@@ -129,7 +134,8 @@ def build(data, voice=None, language="vi"):
             said = norm("".join(w[0] for w in heard[line["id"]]))
             match = max(difflib.SequenceMatcher(None, said, norm(line[k])).ratio() for k in ("text", "say") if line.get(k))
             if match < 0.9:
-                print(f"[cảnh báo] câu {line['id']}: máy nghe khớp {match:.2f}, cần người nghe lại", file=sys.stderr)
+                why = " (máy ghi số bằng chữ số, có thể không phải đọc sai)" if re.search(r"\d", said) and not re.search(r"\d", line["text"]) else ""
+                print(f"[cảnh báo] câu {line['id']}: máy nghe khớp {match:.2f}, cần người nghe lại{why}", file=sys.stderr)
         else:
             (starts, duration), env = estimate(line["text"]), []
         lines[line["id"]] = {"who": line.get("who", "N"), "text": " ".join(line["text"].split()), "t0": round(t, 3), "t1": round(t + duration, 3),

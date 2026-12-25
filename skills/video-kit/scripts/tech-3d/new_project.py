@@ -8,6 +8,8 @@ Mã thoát: 0 xong · 1 không tải được font · 2 gọi sai (thư mục đ
 """
 import argparse
 import hashlib
+import html
+import re
 import shutil
 import sys
 import urllib.request
@@ -50,6 +52,9 @@ def main(argv=None):
     fonts.mkdir(exist_ok=True)
     for name, data in files.items():
         (fonts / name).write_bytes(data)
+    page = a.project / "index.html"
+    title = html.escape(a.project.resolve().name)
+    page.write_text(re.sub(r"<title>.*?</title>", lambda _: f"<title>{title}</title>", page.read_text(encoding="utf-8"), count=1), encoding="utf-8", newline="\n")
     print(a.project)
     return 0
 
