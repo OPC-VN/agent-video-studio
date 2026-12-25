@@ -1,0 +1,22 @@
+{
+  "kit": "tech-3d",
+  "series": "narrated-3d-tech-explainer",
+  "ratio": ["16:9"],
+  "duration_s": {"min": 20, "max": 360},
+  "engine_skill": "hyperframes",
+  "storyboard": "video-kit/assets/tech-3d/storyboard.md",
+  "brief": "video-routing/assets/brief.md",
+  "library_entries": [
+    "video-routing/references/creative-modes.md",
+    "video-library/references/hyperframes-port.md"
+  ],
+  "style": "film-style",
+  "voice": "cloned-voice",
+  "rights": [
+    "self-authored-code",
+    "font-license",
+    "facts-need-source",
+    "voice-consent",
+    "no-copy-of-reference-footage"
+  ]
+}

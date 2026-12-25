@@ -76,7 +76,7 @@
           "upstream_path": "skills/general-video",
           "upstream_hash": "079d3479295e27b4",
           "upstream_files": 4,
-          "local_skill_sha256": "84acb643d6a7f1b99bb9825444e963ca5870ab39a865990950c540814ca0a624"
+          "local_skill_sha256": "ec55637e3e57a26e0b7f37e5b56cedb0f5f9db4ade3b53cdce4b27059396eaa0"
         },
         "hyperframes": {
           "path": "skills/hyperframes",

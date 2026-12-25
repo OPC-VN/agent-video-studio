@@ -1,0 +1,10 @@
+{
+  "lines": [
+    {"id": "l1", "scene": "far", "text": "Bộ xử lý làm việc rất nhanh, nhưng kho dữ liệu chính lại ở xa.", "gap": 1.2},
+    {"id": "l2", "scene": "far", "text": "Mỗi lần cần một thứ, nó phải chờ cả một chuyến đi.", "gap": 1.6},
+    {"id": "l3", "scene": "near", "text": "Vì vậy, máy đặt một kệ nhỏ ngay cạnh tay: bộ nhớ đệm.", "gap": 2.6},
+    {"id": "l4", "scene": "near", "text": "Thứ hay dùng nằm sẵn ở đó, với tay là có.", "gap": 1.0}
+  ],
+  "keep": ["bộ nhớ đệm", "kho dữ liệu chính"],
+  "tail": 3.0
+}

@@ -9,12 +9,12 @@ description: Author or edit a custom HyperFrames composition when no specialised
 > hash manifest `079d3479295e27b4` (4 file upstream).
 > Bản này **đã dịch, rút gọn và biên tập lại** (Apache-2.0 §4(b)).
 
-Đây là đường **cuối cùng**, không phải đường mặc định. Trước khi vào đây, đi qua `hyperframes` để
-chắc rằng không có workflow chuyên biệt nào khớp — workflow chuyên biệt mang theo cả bảng phân cảnh
-lẫn bộ luật của thể loại, tự dựng lại là tự bỏ cả hai.
+Có hai lý do hợp lệ để vào đây: không workflow chuyên biệt nào khớp, hoặc video ở mức **Tự do** theo
+`video-routing/references/creative-modes.md` (người dùng muốn khác đi, hoặc ý đã chọn không vừa khuôn nào).
+Còn lại thì dùng workflow chuyên biệt: nó mang theo bảng phân cảnh và bộ luật của thể loại.
 
-Trước khi tự tạo layout hoặc motion, tra `video-library`; giữ ID, nguồn và mức kiểm của
-thành phần được chọn. Khi dựng trong project có trạm đã được phép ghi, chủ động lưu và lập chỉ mục
+Nghĩ xong ý và ẩn dụ rồi mới tra `video-library` để tìm cách dựng; không có thì tự viết. Với phần lấy
+từ thư viện, giữ ID, nguồn và mức kiểm của thành phần được chọn. Khi dựng trong project có trạm đã được phép ghi, chủ động lưu và lập chỉ mục
 pattern, prompt, asset hoặc liên kết hữu ích có thể tái dùng theo `video-library`, rồi kiểm
 tìm lại. Ghi provenance, quyền và mức kiểm; quyền nguồn chưa rõ thì chỉ lưu metadata/liên kết
 `reference_only`, không chép nội dung. Chưa có trạm hoặc quyền ghi thì báo chưa lưu, không tự
@@ -46,5 +46,5 @@ chọn đường; chỉ tra cứu thì không ghi. Không coi bundle nhiều fil
 ## Khi nào nên quay lại workflow chuyên biệt
 
 Giữa chừng phát hiện video thật ra là "giải thích một chủ đề", "ra mắt sản phẩm", "cắt theo nhạc"
-hay "gắn card lên phỏng vấn" — thì **dừng và chuyển**. Đi tiếp bằng đường tự do chỉ để khỏi làm lại
-là cách tự bỏ bộ luật đã có người trả giá viết ra.
+hay "gắn card lên phỏng vấn" — thì **dừng và chuyển**, trừ khi đã chọn mức Tự do có chủ ý. Khi đó ở
+lại, nhưng mượn phần nghiệm thu của workflow gần nhất (chữ đọc được, nhịp, âm, quyền).

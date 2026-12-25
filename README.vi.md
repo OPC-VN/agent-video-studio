@@ -162,7 +162,7 @@ và reference [`storyboard-general.md`](skills/video-routing/references/storyboa
 theo từng cảnh, có lựa chọn hình, cue chuyển động, nguồn và chỉ dẫn bàn giao. Reference tra
 `video-library`; storyboard là thiết kế, chưa phải bằng chứng video đã render.
 
-[`video-kit`](skills/video-kit/SKILL.md) làm tập mới của một chuỗi video theo bộ mẫu (kit `vlog`, `real-estate`, `lyric`, `news`, `animated-film`). Kit `vlog` đưa lời thoại, clip thô và ý tưởng
+[`video-kit`](skills/video-kit/SKILL.md) làm tập mới của một chuỗi video theo bộ mẫu (kit `vlog`, `real-estate`, `lyric`, `news`, `animated-film`, `tech-3d`), hoặc cho video làm một lần mượn đồ nghề. Kit `vlog` đưa lời thoại, clip thô và ý tưởng
 của video giảng dạy hoặc kể chuyện (người dẫn hay avatar + quay màn hình + hoạt họa) thành storyboard
 có mã mẫu, manifest tài nguyên và khung hình chính đã duyệt, dựa trên thư viện bố cục, hình, chữ động
 và chuyển chế độ học từ video mẫu. Kit
@@ -171,7 +171,13 @@ tỉ lệ 16:9 bằng HyperFrames theo một phong cách phim (`style: <slug>` t
 kèm ba phim mẫu cùng nội dung `samples/news-mini` ở `skills/video-kit/assets/animated-film/examples/`:
 `papercut-red` (Traditional Crafts — giấy cắt 2D SVG có lỗ `mask`, `gsap`), `dataviz` (Data & Maps —
 đồ họa dữ liệu SVG và chữ HTML, `gsap`), và `lowpoly-island` (3D & Miniature — đảo 3D isometric
-trực giao dùng `three` + `gsap`).
+trực giao dùng `three` + `gsap`). Kit [`tech-3d`](skills/video-kit/references/tech-3d.md) là bộ đồ nghề three.js
+cho phim 3D giải thích 20–360 s có lời kể: ánh sáng, chất liệu, máy quay, hình khớp từng từ, phụ đề, nhạc tổng hợp.
+Câu chuyện, bối cảnh, nhân vật viết mới cho từng phim.
+
+Mọi video mới bắt đầu bằng việc chọn một trong [ba mức tự do](skills/video-routing/references/creative-modes.md):
+theo khuôn (chuỗi, kênh có thương hiệu), dựa khuôn (mặc định cho video làm một lần: mượn đồ nghề, tự nghĩ chuyện
+và hình), hoặc tự do.
 
 [Hướng dẫn nguồn hiệu ứng](skills/video-library/references/effect-sources.md#tiếp-nhận-nguồn-hiệu-ứng-mới)
 chỉ nơi đặt reference, mã dùng lại và template mới, cùng cách ghi quyền và bằng chứng kiểm.
