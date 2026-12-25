@@ -168,7 +168,7 @@ the right skill, and its reference [`storyboard-general.md`](skills/video-routin
 storyboard with visual choices, motion cues, sources and handoff instructions. It consults
 `video-library`; a storyboard is a design, not proof of a rendered video.
 
-[`video-kit`](skills/video-kit/SKILL.md) makes the next video of a series from a kit (`vlog`, `real-estate`, `lyric`, `news`, `animated-film`, `doodle`). Its `vlog` kit takes a script, raw clips and an idea
+[`video-kit`](skills/video-kit/SKILL.md) makes the next video of a series from a kit (`vlog`, `real-estate`, `lyric`, `news`, `animated-film`, `tech-3d`, `doodle`), or lends its tools to a one-off video. Its `vlog` kit takes a script, raw clips and an idea
 for a teaching or storytelling explainer (presenter or avatar + screen recordings + animation) to a
 coded storyboard, an asset manifest and approved keyframes, using a pattern library of layouts,
 visuals, text motion and mode-switch transitions learned from reference videos. Its
@@ -177,7 +177,13 @@ shorts in HyperFrames around one film style (`style: <slug>` from `video-studio 
 three ready-to-render examples from `samples/news-mini` at `skills/video-kit/assets/animated-film/examples/`:
 `papercut-red` (Traditional Crafts, 2D layered paper-cut SVG with masks and `gsap`), `dataviz` (Data
 & Maps, data-driven SVG and HTML typography with `gsap`), and `lowpoly-island` (3D & Miniature,
-orthographic isometric `three` + `gsap`).
+orthographic isometric `three` + `gsap`). Its [`tech-3d`](skills/video-kit/references/tech-3d.md) kit is a
+three.js toolbox for narrated 20–360 s 3D explainers: lighting, materials, camera, picture cues tied to spoken
+words, subtitles and synthesized music. The story, setting and characters are written fresh for each film.
+
+Every new video starts by picking one of three
+[creative modes](skills/video-routing/references/creative-modes.md): follow the kit (series, branded channels),
+borrow its tools but invent the story and imagery (the default for one-off videos), or work freely.
 
 For new effect sources, the [effect source guide](skills/video-library/references/effect-sources.md#tiếp-nhận-nguồn-hiệu-ứng-mới)
 maps references, reusable code and templates to their locations and records rights and verification.

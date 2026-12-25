@@ -7,6 +7,10 @@ kiểm).
 
 ## Chưa phát hành
 
+- Kit `tech-3d`: bộ đồ nghề three.js cho phim 3D giải thích 20–360 s có lời kể. Kèm lệnh tạo project, tính mốc từng từ, chụp bảng ảnh tĩnh, trộn lời với nhạc và tiếng động tổng hợp. Xem [tech-3d.md](skills/video-kit/references/tech-3d.md).
+- Ba mức tự do cho mọi video mới: Theo khuôn, Dựa khuôn (mặc định khi làm một lần), Tự do. Ở hai mức sau, agent nghĩ ẩn dụ trước rồi mới tra thư viện. Xem [creative-modes.md](skills/video-routing/references/creative-modes.md).
+- **Đổi cách làm mặc định:** một bảng ảnh tĩnh để duyệt rồi một bản render hoàn chỉnh. Ba bản nháp chỉ làm khi người dùng yêu cầu. Storyboard rút gọn dùng được khi cùng một agent dựng tiếp.
+
 - Thêm skill và kit Doodle với ảnh ImageGen, lịch viền, tô màu, chuyển động cục bộ và bìa cố định. [Danh mục video mẫu](samples/README.md) có bản phát và nguồn dựng để thử theo từng kit.
 
 - Video Routing có nhánh kể chuyện từ brief và lời kể liền đến hồ sơ nhân vật, khung hình tham chiếu và dựng. Kit `video-story-telling` có mẫu storyboard, thiết kế âm theo câu chuyện, style `paper-shadow-theatre` và ví dụ HyperFrames có âm tổng hợp tại chỗ. Xem [kế hoạch tích hợp](docs/storytelling-roadmap.md).
